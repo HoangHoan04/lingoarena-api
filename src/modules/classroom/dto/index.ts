@@ -96,9 +96,11 @@ export class CreateClassroomMemberDto {
   @IsUUID()
   userId: string;
 
-  @ApiProperty()
+  /** Không còn dùng: bảng classroom_members không có cột roleId. Giữ để client cũ không lỗi validate. */
+  @ApiPropertyOptional()
+  @IsOptional()
   @IsUUID()
-  roleId: string;
+  roleId?: string;
 }
 
 export class CreateAssignmentDto {

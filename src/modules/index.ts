@@ -23,5 +23,4 @@ export * from './translate';
 export * from './upload-file/';
 export * from './user/';
 export * from './vocabulary';
-export * from './voucher/';
 export * from './webhook/';

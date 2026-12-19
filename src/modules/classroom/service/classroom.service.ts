@@ -21,7 +21,6 @@ import {
   ClassroomMemberRepo,
   ClassroomRepo,
   MediaAttachmentRepo,
-  RoleRepo,
   UserRepo,
 } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
@@ -46,7 +45,6 @@ export class ClassroomService {
     private readonly assignmentRepo: AssignmentRepo,
     private readonly assignmentSubmissionRepo: AssignmentSubmissionRepo,
     private readonly mediaAttachmentRepo: MediaAttachmentRepo,
-    private readonly roleRepo: RoleRepo,
     private readonly notificationService: NotificationService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
@@ -75,12 +73,6 @@ export class ClassroomService {
       dataBefore: '{}',
       dataAfter: '{}',
     });
-  }
-
-  private async studentRoleId() {
-    const role = await this.roleRepo.findOne({ where: { code: 'student', isDeleted: false } });
-    if (!role) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.role'));
-    return role.id;
   }
 
   async pagination(body: PaginationDto<FilterClassroomDto>) {
@@ -356,10 +348,7 @@ export class ClassroomService {
     });
     if (classroom.capacity && count >= classroom.capacity)
       throw new BusinessException(this.i18n.commonTranslate('code_existing'));
-    await this.addMember(
-      { classroomId: classroom.id, userId: user.id, roleId: await this.studentRoleId() },
-      user,
-    );
+    await this.addMember({ classroomId: classroom.id, userId: user.id }, user);
     return this.userFindOne(classroom.id, user);
   }
 
