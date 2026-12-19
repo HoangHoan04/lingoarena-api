@@ -43,19 +43,15 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
 
     const roles = user.userRoles?.map(ur => ur.role?.code).filter(Boolean) || [];
     const permissions = Array.from(
-      new Set(
-        user.userRoles?.flatMap(ur => ur.role?.permissionCodes || []) || [],
-      ),
+      new Set(user.userRoles?.flatMap(ur => ur.role?.permissionCodes || []) || []),
     );
 
     const isAdmin = Boolean(
       (user as any).isAdmin ||
-      roles.some(
-        r => {
-          const upper = String(r).toUpperCase();
-          return upper === 'ADMIN' || upper === 'SUPER_ADMIN' || upper === 'SUPERADMIN';
-        },
-      ),
+      roles.some(r => {
+        const upper = String(r).toUpperCase();
+        return upper === 'ADMIN' || upper === 'SUPER_ADMIN' || upper === 'SUPERADMIN';
+      }),
     );
     const name = resolveDisplayName(user.profile, user) || user.email;
 

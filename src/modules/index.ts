@@ -18,7 +18,6 @@ export * from './notification';
 export * from './organization';
 export * from './question';
 export * from './role/';
-export * from './scale';
 export * from './support';
 export * from './translate';
 export * from './upload-file/';

@@ -73,10 +73,9 @@ export function mergeDictionary(
     ipa: lexical?.ipa || azure?.ipa,
     partOfSpeech: lexical?.partOfSpeech || azure?.partOfSpeech,
     meanings: lexical?.meanings?.length ? lexical.meanings : azure?.meanings || [],
-    alternateTranslations:
-      azure?.alternateTranslations?.length
-        ? azure.alternateTranslations
-        : lexical?.alternateTranslations || [],
+    alternateTranslations: azure?.alternateTranslations?.length
+      ? azure.alternateTranslations
+      : lexical?.alternateTranslations || [],
     examples: azure?.examples?.length ? azure.examples : lexical?.examples || [],
   };
   if (!base.headword) return null;

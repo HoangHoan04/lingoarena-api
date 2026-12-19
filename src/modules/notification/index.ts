@@ -8,7 +8,10 @@ import { NotificationService } from './service';
 @ChildModule({
   providers: [NotificationService],
   controllers: [],
-  imports: [TypeOrmExModule.forCustomRepository([NotificationRepo, UserProfileRepo]), ActionLogModule],
+  imports: [
+    TypeOrmExModule.forCustomRepository([NotificationRepo, UserProfileRepo]),
+    ActionLogModule,
+  ],
   exports: [NotificationService],
 })
 export class NotificationModule implements NestModule {

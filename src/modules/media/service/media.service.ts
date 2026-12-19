@@ -80,7 +80,8 @@ export class MediaService {
           : {}),
       },
     });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
     return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
   }
 
@@ -114,7 +115,8 @@ export class MediaService {
 
   async deactivateAsset(id: string, user: UserDto) {
     const item = await this.mediaAssetRepo.findOne({ where: { id, isDeleted: false } });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
     item.isDeleted = true;
     item.deletedAt = new Date();
     item.updatedBy = user.id;
@@ -131,7 +133,8 @@ export class MediaService {
 
   async activateAsset(id: string, user: UserDto) {
     const item = await this.mediaAssetRepo.findOne({ where: { id } });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
     item.isDeleted = false;
     item.deletedAt = null;
     item.updatedBy = user.id;
@@ -164,8 +167,11 @@ export class MediaService {
     caption?: string,
     sortOrder = 0,
   ) {
-    const asset = await this.mediaAssetRepo.findOne({ where: { id: mediaAssetId, isDeleted: false } });
-    if (!asset) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
+    const asset = await this.mediaAssetRepo.findOne({
+      where: { id: mediaAssetId, isDeleted: false },
+    });
+    if (!asset)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
     const item = await this.mediaAttachmentRepo.save(
       this.mediaAttachmentRepo.create({
         id: uuidv4(),

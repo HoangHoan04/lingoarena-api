@@ -86,7 +86,9 @@ export class UserRegisterDto {
 }
 
 export class LogoutDto {
-  @ApiPropertyOptional({ description: 'Refresh Token cần thu hồi (nếu bỏ trống sẽ thu hồi mọi phiên)' })
+  @ApiPropertyOptional({
+    description: 'Refresh Token cần thu hồi (nếu bỏ trống sẽ thu hồi mọi phiên)',
+  })
   @IsOptional()
   @IsString()
   refreshToken?: string;

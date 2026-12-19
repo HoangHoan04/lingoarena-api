@@ -4,13 +4,24 @@ import {
   WebSocketGateway,
   WebSocketServer,
 } from '@nestjs/websockets';
+import { JwtService } from '@nestjs/jwt';
 import { Socket } from 'socket.io';
 import { enumData } from '~/common/enums/base.enum';
 import { ConversationRepo } from '~/repositories';
 
+const socketCorsOrigins = () => {
+  if (process.env.NODE_ENV !== 'production') return true;
+  return [process.env.CUSTOMER_URL, process.env.WEB_FE_URL, process.env.WEB_FE_ACADEMY_URL].filter(
+    Boolean,
+  ) as string[];
+};
+
+const jwt = new JwtService({ secret: process.env.JWT_SECRET });
+
 @WebSocketGateway({
   cors: {
-    origin: '*',
+    origin: socketCorsOrigins(),
+    credentials: true,
   },
 })
 export class SocketGatewayService implements OnGatewayInit {
@@ -33,9 +44,39 @@ export class SocketGatewayService implements OnGatewayInit {
     console.log('Server initialized');
   }
 
+  /** Xác thực JWT khi kết nối: token gửi qua `auth.token` (ưu tiên) hoặc query `token`. */
+  private authenticate(client: Socket): string | null {
+    const raw =
+      (client.handshake.auth?.token as string) ||
+      (client.handshake.query?.token as string) ||
+      (client.handshake.headers?.authorization as string) ||
+      '';
+    const token = raw.replace(/^Bearer\s+/i, '');
+    if (!token) return null;
+    try {
+      const payload = jwt.verify<{ userId: string; isRefreshToken?: boolean }>(token);
+      if (!payload?.userId || payload.isRefreshToken) return null;
+      return payload.userId;
+    } catch {
+      return null;
+    }
+  }
+
+  private async isRoomHost(roomId: string, userId?: string): Promise<boolean> {
+    if (!userId) return false;
+    const room = await this.conversationRepo.findOne({ where: { id: roomId, isDeleted: false } });
+    return Boolean(room && (room.hostUserId === userId || room.createdBy === userId));
+  }
+
   handleConnection(client: Socket) {
+    const userId = this.authenticate(client);
+    if (!userId) {
+      client.emit('unauthorized', { message: 'Phiên đăng nhập không hợp lệ' });
+      client.disconnect(true);
+      return;
+    }
+    client.data.userId = userId;
     this.setSocketConnect.add(client.id);
-    const userId = client.handshake.query?.userId as string;
     if (userId) {
       if (!this.userSockets.has(userId)) {
         this.userSockets.set(userId, new Set());
@@ -68,9 +109,13 @@ export class SocketGatewayService implements OnGatewayInit {
 
   // --- SPEAKING ROOM REALTIME GATEWAY ---
   @SubscribeMessage('joinSpeakingRoom')
-  handleJoinSpeakingRoom(client: Socket, payload: { roomId: string; user: any }): void {
+  async handleJoinSpeakingRoom(
+    client: Socket,
+    payload: { roomId: string; user: any },
+  ): Promise<void> {
     const { roomId, user } = payload || {};
     if (!roomId || !user) return;
+    const isHost = await this.isRoomHost(roomId, client.data.userId);
 
     client.join(`speaking_room_${roomId}`);
 
@@ -80,8 +125,10 @@ export class SocketGatewayService implements OnGatewayInit {
 
     const roomMembers = this.speakingRooms.get(roomId);
     const participantInfo = {
-      socketId: client.id,
       ...user,
+      id: client.data.userId,
+      socketId: client.id,
+      isHost,
     };
     roomMembers.set(client.id, participantInfo);
 
@@ -131,16 +178,8 @@ export class SocketGatewayService implements OnGatewayInit {
     const { roomId, user } = payload || {};
     if (!roomId || !user) return;
 
-    // Check if the user is the Host of this room
-    let isHost = Boolean(user.isHost);
-    if (!isHost && user.id) {
-      const roomEntity = await this.conversationRepo.findOne({
-        where: { id: roomId, isDeleted: false },
-      });
-      if (roomEntity && (roomEntity.hostUserId === user.id || roomEntity.createdBy === user.id)) {
-        isHost = true;
-      }
-    }
+    // Chủ phòng được xác định từ database theo user trong token, không tin dữ liệu client gửi.
+    const isHost = await this.isRoomHost(roomId, client.data.userId);
 
     // If the user is the Host, admit immediately without approval!
     if (isHost) {
@@ -204,9 +243,11 @@ export class SocketGatewayService implements OnGatewayInit {
     if (!requestId) return;
 
     const request = this.speakingJoinRequests.get(requestId);
+    const responder = this.speakingRooms.get(request?.roomId || roomId)?.get(client.id);
+    if (!request || !responder?.isHost) return;
     this.speakingJoinRequests.delete(requestId);
 
-    const targetSocketId = applicantSocketId || request?.applicantSocketId;
+    const targetSocketId = request.applicantSocketId;
     if (!targetSocketId) return;
 
     if (approved) {

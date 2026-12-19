@@ -27,7 +27,11 @@ export class UserGamificationController {
 
   @DefPost('challenges/:code/progress')
   @ApiOperation({ summary: 'Cập nhật tiến độ thử thách' })
-  progressChallenge(@Param('code') code: string, @Body() dto: ChallengeProgressDto, @CurrentUser() user: UserDto) {
+  progressChallenge(
+    @Param('code') code: string,
+    @Body() dto: ChallengeProgressDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.progressChallenge(code, dto, user);
   }
 

@@ -1,7 +1,14 @@
 import { Body, Param, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
-import { CurrentUser, DefController, DefGet, DefPatch, DefPost, DefPut } from '~/common/core/decorator';
+import {
+  CurrentUser,
+  DefController,
+  DefGet,
+  DefPatch,
+  DefPost,
+  DefPut,
+} from '~/common/core/decorator';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
 import {
@@ -53,7 +60,11 @@ export class AdminGamificationController {
 
   @DefPatch('achievements/:id')
   @ApiOperation({ summary: 'Cập nhật thành tích' })
-  updateAchievement(@Param('id') id: string, @Body() dto: UpdateAchievementDto, @CurrentUser() user: UserDto) {
+  updateAchievement(
+    @Param('id') id: string,
+    @Body() dto: UpdateAchievementDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.updateAchievement(id, dto, user);
   }
 

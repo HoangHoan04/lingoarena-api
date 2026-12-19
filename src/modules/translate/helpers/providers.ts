@@ -1,10 +1,6 @@
 import { HttpService } from '@nestjs/axios';
 import { firstValueFrom } from 'rxjs';
-import {
-  confidenceToFrequency,
-  posLabel,
-  TranslateDictionaryData,
-} from './dictionary';
+import { confidenceToFrequency, posLabel, TranslateDictionaryData } from './dictionary';
 import {
   decodeHtmlEntities,
   fromAzureLang,
@@ -209,7 +205,8 @@ export async function translateMyMemory(
 
   return {
     translatedText: translated.join(' '),
-    detectedSourceLang: source === 'Autodetect' ? guessSourceLang(text) : sourceLang === 'auto' ? source : sourceLang,
+    detectedSourceLang:
+      source === 'Autodetect' ? guessSourceLang(text) : sourceLang === 'auto' ? source : sourceLang,
     provider: 'mymemory',
   };
 }
@@ -222,7 +219,9 @@ export async function dictionaryFreeEnglish(
   if (!word || /[^a-zA-Z'-]/.test(word)) return null;
   try {
     const { data } = await firstValueFrom(
-      http.get<any[]>(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`),
+      http.get<any[]>(
+        `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word.toLowerCase())}`,
+      ),
     );
     const entry = data?.[0];
     if (!entry) return null;
@@ -241,9 +240,7 @@ export async function dictionaryFreeEnglish(
       }),
     }));
     const ipa =
-      entry.phonetic ||
-      (entry.phonetics || []).find((p: any) => p.text)?.text ||
-      undefined;
+      entry.phonetic || (entry.phonetics || []).find((p: any) => p.text)?.text || undefined;
     return {
       headword: entry.word || word,
       ipa,

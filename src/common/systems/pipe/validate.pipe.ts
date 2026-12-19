@@ -1,10 +1,9 @@
-import
-    {
-        ArgumentMetadata,
-        BadRequestException,
-        HttpException,
-        ValidationPipe,
-    } from '@nestjs/common';
+import {
+  ArgumentMetadata,
+  BadRequestException,
+  HttpException,
+  ValidationPipe,
+} from '@nestjs/common';
 
 class ValidateException extends HttpException {
   public messages: {

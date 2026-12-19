@@ -37,18 +37,14 @@ import { UserSupportController } from '../support/controllers/user-support.contr
 import { TranslateModule } from '../translate';
 import { UserTranslateController } from '../translate/controllers/user-translate.controller';
 import { VietQrModule } from '../vietQr';
-import { VietQrController } from '../vietQr/vietQr.controller';
 import { VocabularyModule } from '../vocabulary';
 import { UserVocabularyController } from '../vocabulary/controllers/user-vocabulary.controller';
 import { ZaloModule } from '../zalo';
-import { ZaloController } from '../zalo/zalo.controller';
 
 @ChildModule({
   prefix: PREFIX_MODULE.user,
   controllers: [
     UserAuthController,
-    ZaloController,
-    VietQrController,
     UserExamController,
     UserCourseController,
     UserQuestionController,

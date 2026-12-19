@@ -109,7 +109,14 @@ export class RoleService {
     item.permissionCodes = dto.permissionCodes || [];
     item.createdBy = user.id;
     await this.repo.insert(item);
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, item.id, `Tạo mới vai trò: ${item.name}`, {}, item);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      item.id,
+      `Tạo mới vai trò: ${item.name}`,
+      {},
+      item,
+    );
     return { message: this.i18n.commonTranslate('create_success') };
   }
 
@@ -126,7 +133,14 @@ export class RoleService {
     if (dto.permissionCodes) item.permissionCodes = dto.permissionCodes;
     item.updatedBy = user.id;
     await this.repo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.UPDATE.code, item.id, `Cập nhật vai trò: ${item.name}`, oldData, item);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.UPDATE.code,
+      item.id,
+      `Cập nhật vai trò: ${item.name}`,
+      oldData,
+      item,
+    );
     return { message: this.i18n.commonTranslate('update_success') };
   }
 
@@ -134,16 +148,24 @@ export class RoleService {
   async deactivate(user: UserDto, id: string): Promise<SuccessResponse> {
     const item = await this.repo.findOne({ where: { id } });
     if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.role'));
-    if (item.isSystem) throw new BusinessException(this.i18n.commonTranslate('cannot_delete_system_role'));
+    if (item.isSystem)
+      throw new BusinessException(this.i18n.commonTranslate('cannot_delete_system_role'));
     await this.repo.update(id, {
       isDeleted: true,
       deletedAt: new Date(),
       deletedBy: user.id,
       updatedBy: user.id,
     });
-    await this.writeLog(user, enumData.ACTION_LOG.DEACTIVATE.code, item.id, `Ngừng hoạt động vai trò: ${item.name}`, item, {
-      isDeleted: true,
-    });
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.DEACTIVATE.code,
+      item.id,
+      `Ngừng hoạt động vai trò: ${item.name}`,
+      item,
+      {
+        isDeleted: true,
+      },
+    );
     return { message: this.i18n.commonTranslate('remove_success') };
   }
 
@@ -157,9 +179,16 @@ export class RoleService {
       deletedBy: null,
       updatedBy: user.id,
     });
-    await this.writeLog(user, enumData.ACTION_LOG.ACTIVATE.code, item.id, `Kích hoạt vai trò: ${item.name}`, item, {
-      isDeleted: false,
-    });
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.ACTIVATE.code,
+      item.id,
+      `Kích hoạt vai trò: ${item.name}`,
+      item,
+      {
+        isDeleted: false,
+      },
+    );
     return { message: this.i18n.commonTranslate('active_success') };
   }
 

@@ -1,12 +1,12 @@
 import { Body, UseGuards } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost, DefPut } from '~/common/core/decorator';
-import { JwtAuthGuard } from '~/common/guards';
+import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
 import { NotifyService } from '../notify.service';
 
 @ApiTags('Admin - Notify')
-@UseGuards(JwtAuthGuard)
+@UseGuards(JwtAuthGuard, PermissionGuard)
 @DefController('notify')
 export class NotifyAdminController {
   constructor(private readonly service: NotifyService) {}

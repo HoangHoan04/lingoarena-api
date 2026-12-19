@@ -3,7 +3,13 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPatch, DefPost } from '~/common/core/decorator';
 import { JwtAuthGuard, JwtOptionalGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
-import { CreateContactDto, CreateSupportTicketDto, CreateTicketMessageDto, FilterSupportDto, UpdateSupportTicketDto } from '../dto';
+import {
+  CreateContactDto,
+  CreateSupportTicketDto,
+  CreateTicketMessageDto,
+  FilterSupportDto,
+  UpdateSupportTicketDto,
+} from '../dto';
 import { SupportService } from '../service/support.service';
 
 @ApiTags('User - Support')
@@ -46,7 +52,11 @@ export class UserSupportController {
   @UseGuards(JwtAuthGuard)
   @DefPatch('tickets/:id')
   @ApiOperation({ summary: 'Cập nhật phiếu hỗ trợ' })
-  update(@Param('id') id: string, @Body() dto: UpdateSupportTicketDto, @CurrentUser() user: UserDto) {
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateSupportTicketDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.updateTicket(id, dto, user);
   }
 
@@ -54,7 +64,11 @@ export class UserSupportController {
   @UseGuards(JwtAuthGuard)
   @DefPost('tickets/:id/messages')
   @ApiOperation({ summary: 'Gửi tin nhắn phiếu hỗ trợ' })
-  addMessage(@Param('id') id: string, @Body() dto: CreateTicketMessageDto, @CurrentUser() user: UserDto) {
+  addMessage(
+    @Param('id') id: string,
+    @Body() dto: CreateTicketMessageDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.addMessage(id, dto, user);
   }
 }

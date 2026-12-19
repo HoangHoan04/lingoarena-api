@@ -1,7 +1,14 @@
 import { Body, Param, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
-import { CurrentUser, DefController, DefGet, DefPatch, DefPost, DefPut } from '~/common/core/decorator';
+import {
+  CurrentUser,
+  DefController,
+  DefGet,
+  DefPatch,
+  DefPost,
+  DefPut,
+} from '~/common/core/decorator';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
 import {
@@ -101,7 +108,11 @@ export class AdminCourseController {
 
   @DefPatch('sections/:id')
   @ApiOperation({ summary: 'Cập nhật chương khóa học' })
-  updateSection(@Param('id') id: string, @Body() dto: UpdateCourseSectionDto, @CurrentUser() user: UserDto) {
+  updateSection(
+    @Param('id') id: string,
+    @Body() dto: UpdateCourseSectionDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.updateSection(id, dto, user);
   }
 
@@ -119,7 +130,11 @@ export class AdminCourseController {
 
   @DefPatch('lessons/:id')
   @ApiOperation({ summary: 'Cập nhật bài học' })
-  updateLesson(@Param('id') id: string, @Body() dto: UpdateLessonDto, @CurrentUser() user: UserDto) {
+  updateLesson(
+    @Param('id') id: string,
+    @Body() dto: UpdateLessonDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.updateLesson(id, dto, user);
   }
 
@@ -137,7 +152,11 @@ export class AdminCourseController {
 
   @DefPatch('blocks/:id')
   @ApiOperation({ summary: 'Cập nhật block bài học' })
-  updateBlock(@Param('id') id: string, @Body() dto: UpdateLessonBlockDto, @CurrentUser() user: UserDto) {
+  updateBlock(
+    @Param('id') id: string,
+    @Body() dto: UpdateLessonBlockDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.updateBlock(id, dto, user);
   }
 

@@ -14,6 +14,7 @@ export const stringToBoolean = (value: string | boolean) => {
 
 export const dataSource = new DataSource({
   type: 'postgres',
+  url: process.env.DATABASE_URL || undefined,
   host: process.env.DB_PRIMARY_HOST,
   port: +process.env.DB_PRIMARY_PORT,
   username: process.env.DB_PRIMARY_USERNAME,

@@ -54,7 +54,11 @@ export function slugify(raw: string): string {
 
 export function defaultAnswerSchema(code: string): Record<string, unknown> {
   if (code === enumData.QUESTION_TYPE_CODE.MULTI_CHOICE.code) {
-    return { type: 'object', required: ['optionKeys'], properties: { optionKeys: { type: 'array' } } };
+    return {
+      type: 'object',
+      required: ['optionKeys'],
+      properties: { optionKeys: { type: 'array' } },
+    };
   }
   if (code === enumData.QUESTION_TYPE_CODE.FILL_BLANK.code) {
     return { type: 'object', required: ['blanks'], properties: { blanks: { type: 'array' } } };
@@ -94,16 +98,18 @@ export function listQuestionTypes() {
 
 export function questionTypeShape(code?: string | null) {
   if (!code) return null;
-  return listQuestionTypes().find(item => item.code === code) || {
-    id: code,
-    code,
-    name: code,
-    value: code,
-    label: code,
-    gradingStrategy: enumData.GRADING_STRATEGY.EXACT_MATCH.code,
-    supportsAutoGrading: AUTO_GRADE_TYPES.includes(code),
-    answerSchema: defaultAnswerSchema(code),
-  };
+  return (
+    listQuestionTypes().find(item => item.code === code) || {
+      id: code,
+      code,
+      name: code,
+      value: code,
+      label: code,
+      gradingStrategy: enumData.GRADING_STRATEGY.EXACT_MATCH.code,
+      supportsAutoGrading: AUTO_GRADE_TYPES.includes(code),
+      answerSchema: defaultAnswerSchema(code),
+    }
+  );
 }
 
 export function deriveCorrectAnswer(
@@ -113,8 +119,7 @@ export function deriveCorrectAnswer(
 ): Record<string, unknown> {
   if (typeCode === enumData.QUESTION_TYPE_CODE.SINGLE_CHOICE.code) {
     const key =
-      options.find(item => item.isCorrect)?.optionKey ||
-      String(correctAnswerJson?.optionKey || '');
+      options.find(item => item.isCorrect)?.optionKey || String(correctAnswerJson?.optionKey || '');
     return { optionKey: key };
   }
   if (typeCode === enumData.QUESTION_TYPE_CODE.MULTI_CHOICE.code) {
@@ -185,7 +190,9 @@ export function buildQuestionPayload(question: any, publicOnly = false) {
     questionGroupId: question.questionGroupId,
     examTypeId: question.examTypeId,
     examStructureId: question.examStructureId,
-    examSkillId: skill?.id || (structure?.nodeType === enumData.EXAM_NODE_TYPE.SKILL.code ? structure.id : null),
+    examSkillId:
+      skill?.id ||
+      (structure?.nodeType === enumData.EXAM_NODE_TYPE.SKILL.code ? structure.id : null),
     examSectionId: section?.id || null,
     questionTypeId: question.questionType,
     questionTypeCode: question.questionType,
@@ -229,7 +236,8 @@ export function buildQuestionPayload(question: any, publicOnly = false) {
     explanationEn: publicOnly ? undefined : question.explanationEn,
     contentJson: question.contentJson || null,
     correctAnswerJson: publicOnly ? undefined : question.correctAnswerJson,
-    imageUrl: question.imageUrl || (typeof contentJson.imageUrl === 'string' ? contentJson.imageUrl : null),
+    imageUrl:
+      question.imageUrl || (typeof contentJson.imageUrl === 'string' ? contentJson.imageUrl : null),
     audioUrl: typeof contentJson.audioUrl === 'string' ? contentJson.audioUrl : null,
     minWords: question.minWords ?? contentJson.minWords ?? null,
     maxWords: question.maxWords ?? contentJson.maxWords ?? null,

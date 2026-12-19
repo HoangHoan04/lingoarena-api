@@ -3,7 +3,12 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost } from '~/common/core/decorator';
 import { JwtAuthGuard, JwtOptionalGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
-import { CreateCourseReviewDto, EnrollCourseDto, FilterCourseDto, UpdateLessonProgressDto } from '../dto';
+import {
+  CreateCourseReviewDto,
+  EnrollCourseDto,
+  FilterCourseDto,
+  UpdateLessonProgressDto,
+} from '../dto';
 import { CourseService } from '../service/course.service';
 
 @ApiTags('User - Course')

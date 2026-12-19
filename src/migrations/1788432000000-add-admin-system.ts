@@ -1,10 +1,8 @@
 import { hash } from 'bcrypt';
 import { MigrationInterface, QueryRunner } from 'typeorm';
 import { PWD_SALT_ROUNDS } from '../common/constants';
+import { resolveBootstrapAdmin } from '../database/bootstrap-admin';
 
-const ADMIN_EMAIL = 'admin@lingoarena.com';
-const ADMIN_USERNAME = 'admin';
-const ADMIN_PASSWORD = 'admin123@';
 const ADMIN_FULL_NAME = 'Quản trị hệ thống';
 const SUPER_ADMIN_CODE = 'SUPER_ADMIN';
 
@@ -12,6 +10,11 @@ export class AddAdminSystem1788432000000 implements MigrationInterface {
   name = 'AddAdminSystem1788432000000';
 
   public async up(queryRunner: QueryRunner): Promise<void> {
+    const {
+      email: ADMIN_EMAIL,
+      username: ADMIN_USERNAME,
+      password: ADMIN_PASSWORD,
+    } = resolveBootstrapAdmin();
     const passwordHash = await hash(ADMIN_PASSWORD, PWD_SALT_ROUNDS);
 
     const roleRows = await queryRunner.query(`SELECT id FROM roles WHERE code = $1 LIMIT 1`, [
@@ -110,6 +113,7 @@ export class AddAdminSystem1788432000000 implements MigrationInterface {
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
+    const ADMIN_EMAIL = (process.env.ADMIN_BOOTSTRAP_EMAIL || 'admin@lingoarena.com').trim();
     const users = await queryRunner.query(
       `SELECT id FROM users WHERE LOWER(email) = LOWER($1) LIMIT 1`,
       [ADMIN_EMAIL],

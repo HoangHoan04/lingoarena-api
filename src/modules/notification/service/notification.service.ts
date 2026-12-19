@@ -53,8 +53,11 @@ export class NotificationService {
 
   @DefTransaction()
   async markRead(id: string, user: UserDto) {
-    const item = await this.notificationRepo.findOne({ where: { id, userId: user.id, isDeleted: false } });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.notification'));
+    const item = await this.notificationRepo.findOne({
+      where: { id, userId: user.id, isDeleted: false },
+    });
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.notification'));
     item.readAt = item.readAt || new Date();
     item.updatedBy = user.id;
     await this.notificationRepo.save(item);
@@ -84,7 +87,10 @@ export class NotificationService {
   async upsertPreferences(items: UpsertNotificationPreferenceDto[], user: UserDto) {
     const profile = await this.userProfileRepo.findOne({ where: { userId: user.id } });
     if (!profile) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.user'));
-    const next = { ...(profile.notificationPrefsJson || {}) } as Record<string, Record<string, boolean>>;
+    const next = { ...(profile.notificationPrefsJson || {}) } as Record<
+      string,
+      Record<string, boolean>
+    >;
     for (const dto of items) {
       if (!next[dto.channel]) next[dto.channel] = {};
       next[dto.channel][dto.eventType] = dto.enabled ?? true;

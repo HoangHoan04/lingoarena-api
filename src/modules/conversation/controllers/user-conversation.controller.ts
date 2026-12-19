@@ -33,7 +33,10 @@ export class UserConversationController {
 
   @DefPost('speaking-rooms/pagination')
   @ApiOperation({ summary: 'Danh sách phòng luyện nói' })
-  paginationSpeakingRooms(@Body() body: PaginationDto<FilterConversationDto>, @CurrentUser() user: UserDto) {
+  paginationSpeakingRooms(
+    @Body() body: PaginationDto<FilterConversationDto>,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.paginationSpeakingRooms(body, user);
   }
 
@@ -45,13 +48,20 @@ export class UserConversationController {
 
   @DefPost('speaking-rooms/:id/join')
   @ApiOperation({ summary: 'Tham gia phòng luyện nói' })
-  joinSpeakingRoom(@Param('id') id: string, @Body() dto: JoinSpeakingRoomDto, @CurrentUser() user: UserDto) {
+  joinSpeakingRoom(
+    @Param('id') id: string,
+    @Body() dto: JoinSpeakingRoomDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.joinSpeakingRoom(id, dto, user);
   }
 
   @DefPost('ai-sessions/pagination')
   @ApiOperation({ summary: 'Phiên hội thoại AI của tôi' })
-  paginationAiSessions(@Body() body: PaginationDto<FilterConversationDto>, @CurrentUser() user: UserDto) {
+  paginationAiSessions(
+    @Body() body: PaginationDto<FilterConversationDto>,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.paginationMyAiSessions(body, user);
   }
 
@@ -69,7 +79,11 @@ export class UserConversationController {
 
   @DefPost('conversations/:id/messages')
   @ApiOperation({ summary: 'Gửi tin nhắn hội thoại' })
-  postMessage(@Param('id') id: string, @Body() dto: CreateConversationMessageDto, @CurrentUser() user: UserDto) {
+  postMessage(
+    @Param('id') id: string,
+    @Body() dto: CreateConversationMessageDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.postMessage(id, dto, user);
   }
 

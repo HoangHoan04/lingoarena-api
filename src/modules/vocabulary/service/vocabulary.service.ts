@@ -211,7 +211,10 @@ export class VocabularyService {
   }
 
   private async loadWordTopics(wordIds: string[]) {
-    const map = new Map<string, { id: string; name: string; nameEn?: string | null; slug?: string }[]>();
+    const map = new Map<
+      string,
+      { id: string; name: string; nameEn?: string | null; slug?: string }[]
+    >();
     if (!wordIds.length) return map;
     const links = await this.contentTaxonomyRepo.find({
       where: { entityType: VOCAB_ENTITY_TYPE, entityId: In(wordIds), isDeleted: false },
@@ -222,7 +225,10 @@ export class VocabularyService {
       where: { id: In(taxonomyIds), isDeleted: false },
     });
     const taxMap = new Map(
-      taxonomies.map(t => [t.id, { id: t.id, name: t.name, nameEn: t.nameEn || null, slug: t.slug }]),
+      taxonomies.map(t => [
+        t.id,
+        { id: t.id, name: t.name, nameEn: t.nameEn || null, slug: t.slug },
+      ]),
     );
     for (const link of links) {
       const tax = taxMap.get(link.taxonomyId);

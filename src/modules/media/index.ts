@@ -8,7 +8,10 @@ import { MediaService } from './service';
 @ChildModule({
   providers: [MediaService],
   controllers: [],
-  imports: [TypeOrmExModule.forCustomRepository([MediaAssetRepo, MediaAttachmentRepo]), ActionLogModule],
+  imports: [
+    TypeOrmExModule.forCustomRepository([MediaAssetRepo, MediaAttachmentRepo]),
+    ActionLogModule,
+  ],
   exports: [MediaService],
 })
 export class MediaModule implements NestModule {

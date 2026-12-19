@@ -1,7 +1,14 @@
 import { Body, Param, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
-import { CurrentUser, DefController, DefGet, DefPatch, DefPost, DefPut } from '~/common/core/decorator';
+import {
+  CurrentUser,
+  DefController,
+  DefGet,
+  DefPatch,
+  DefPost,
+  DefPut,
+} from '~/common/core/decorator';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
 import { ConversationService } from '../conversation.service';
@@ -65,7 +72,11 @@ export class AdminConversationController {
 
   @DefPatch('personas/:id')
   @ApiOperation({ summary: 'Cập nhật nhân vật AI' })
-  update(@Param('id') id: string, @Body() dto: UpdateAiTutorPersonaDto, @CurrentUser() user: UserDto) {
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateAiTutorPersonaDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.updatePersona(id, dto, user);
   }
 }

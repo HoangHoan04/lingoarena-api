@@ -83,7 +83,8 @@ export class TranslateService {
         throw new BusinessException(this.i18n.commonTranslate('translate_failed'));
       }
 
-      const detected = translated.detectedSourceLang || (sourceLang === 'auto' ? undefined : sourceLang);
+      const detected =
+        translated.detectedSourceLang || (sourceLang === 'auto' ? undefined : sourceLang);
       let dictionary: TranslateDictionaryData | null = null;
       if (isDictionaryQuery(text)) {
         dictionary = await this.loadDictionary(text, detected || sourceLang, targetLang, provider);

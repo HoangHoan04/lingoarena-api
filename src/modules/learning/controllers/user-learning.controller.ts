@@ -3,7 +3,11 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost, DefPut } from '~/common/core/decorator';
 import { JwtAuthGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
-import { CompleteLearningPathItemDto, CreateLearningGoalDto, FilterUserErrorItemsDto } from '../dto';
+import {
+  CompleteLearningPathItemDto,
+  CreateLearningGoalDto,
+  FilterUserErrorItemsDto,
+} from '../dto';
 import { LearningService } from '../service';
 
 @ApiBearerAuth()

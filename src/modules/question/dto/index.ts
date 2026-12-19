@@ -768,7 +768,10 @@ export class GradePracticeDto {
 }
 
 export class StartGroupSessionDto {
-  @ApiPropertyOptional({ example: 'READING', description: 'READING hoặc DICTATION. Bỏ trống thì suy ra từ stimulusType.' })
+  @ApiPropertyOptional({
+    example: 'READING',
+    description: 'READING hoặc DICTATION. Bỏ trống thì suy ra từ stimulusType.',
+  })
   @IsOptional()
   @IsString()
   sessionType?: string;

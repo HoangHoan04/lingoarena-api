@@ -57,7 +57,13 @@ export class ClassroomService {
     return user.fullName || user.name || user.username || user.email || 'Admin';
   }
 
-  private async writeLog(user: UserDto, actionType: string, entityType: string, entityId: string, description: string) {
+  private async writeLog(
+    user: UserDto,
+    actionType: string,
+    entityType: string,
+    entityId: string,
+    description: string,
+  ) {
     await this.actionLogService.create({
       entityId,
       entityType,
@@ -121,7 +127,13 @@ export class ClassroomService {
         createdBy: user.id,
       }),
     );
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, 'ClassroomEntity', item.id, `Tạo lớp: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      'ClassroomEntity',
+      item.id,
+      `Tạo lớp: ${item.code}`,
+    );
     return this.findOne(item.id);
   }
 
@@ -131,7 +143,8 @@ export class ClassroomService {
     if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
     if (dto.code && dto.code !== item.code) {
       const exist = await this.classroomRepo.findOne({ where: { code: dto.code } });
-      if (exist && exist.id !== id) throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+      if (exist && exist.id !== id)
+        throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     }
     Object.assign(item, {
       name: dto.name ?? item.name,
@@ -145,7 +158,13 @@ export class ClassroomService {
       updatedBy: user.id,
     });
     await this.classroomRepo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.UPDATE.code, 'ClassroomEntity', id, `Cập nhật lớp: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.UPDATE.code,
+      'ClassroomEntity',
+      id,
+      `Cập nhật lớp: ${item.code}`,
+    );
     return this.findOne(id);
   }
 
@@ -157,7 +176,13 @@ export class ClassroomService {
     item.deletedAt = new Date();
     item.updatedBy = user.id;
     await this.classroomRepo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.DEACTIVATE.code, 'ClassroomEntity', id, `Ngưng lớp: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.DEACTIVATE.code,
+      'ClassroomEntity',
+      id,
+      `Ngưng lớp: ${item.code}`,
+    );
     return { message: this.i18n.commonTranslate('remove_success'), data: { id } };
   }
 
@@ -169,7 +194,13 @@ export class ClassroomService {
     item.deletedAt = null;
     item.updatedBy = user.id;
     await this.classroomRepo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.ACTIVATE.code, 'ClassroomEntity', id, `Kích hoạt lớp: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.ACTIVATE.code,
+      'ClassroomEntity',
+      id,
+      `Kích hoạt lớp: ${item.code}`,
+    );
     return this.findOne(id);
   }
 
@@ -184,12 +215,16 @@ export class ClassroomService {
 
   @DefTransaction()
   async addMember(dto: CreateClassroomMemberDto, user: UserDto) {
-    const classroom = await this.classroomRepo.findOne({ where: { id: dto.classroomId, isDeleted: false } });
-    if (!classroom) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
+    const classroom = await this.classroomRepo.findOne({
+      where: { id: dto.classroomId, isDeleted: false },
+    });
+    if (!classroom)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
     let member = await this.classroomMemberRepo.findOne({
       where: { classroomId: dto.classroomId, userId: dto.userId },
     });
-    if (member && !member.isDeleted) throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+    if (member && !member.isDeleted)
+      throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     if (!member) {
       member = this.classroomMemberRepo.create({
         id: uuidv4(),
@@ -206,7 +241,13 @@ export class ClassroomService {
       member.updatedBy = user.id;
     }
     await this.classroomMemberRepo.save(member);
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, 'ClassroomMemberEntity', member.id, 'Thêm thành viên lớp');
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      'ClassroomMemberEntity',
+      member.id,
+      'Thêm thành viên lớp',
+    );
     return this.findOne(dto.classroomId);
   }
 
@@ -221,8 +262,11 @@ export class ClassroomService {
 
   @DefTransaction()
   async createAssignment(dto: CreateAssignmentDto, user: UserDto) {
-    const classroom = await this.classroomRepo.findOne({ where: { id: dto.classroomId, isDeleted: false } });
-    if (!classroom) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
+    const classroom = await this.classroomRepo.findOne({
+      where: { id: dto.classroomId, isDeleted: false },
+    });
+    if (!classroom)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
     const item = await this.assignmentRepo.save(
       this.assignmentRepo.create({
         id: uuidv4(),
@@ -238,7 +282,11 @@ export class ClassroomService {
       }),
     );
     const members = await this.classroomMemberRepo.find({
-      where: { classroomId: dto.classroomId, isDeleted: false, status: enumData.CLASSROOM_MEMBER_STATUS.ACTIVE.code },
+      where: {
+        classroomId: dto.classroomId,
+        isDeleted: false,
+        status: enumData.CLASSROOM_MEMBER_STATUS.ACTIVE.code,
+      },
     });
     for (const member of members) {
       await this.notificationService.notify(
@@ -249,7 +297,13 @@ export class ClassroomService {
         `/classroom/${classroom.id}`,
       );
     }
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, 'AssignmentEntity', item.id, `Giao bài: ${item.title}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      'AssignmentEntity',
+      item.id,
+      `Giao bài: ${item.title}`,
+    );
     return { message: this.i18n.commonTranslate('save_success'), data: transformKeys(item) };
   }
 
@@ -270,10 +324,14 @@ export class ClassroomService {
       where: { id, isDeleted: false },
       relations: { assignments: true, members: true },
     });
-    if (!classroom) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
+    if (!classroom)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
     const isTeacher = classroom.teacherUserId === user.id;
-    const isMember = (classroom.members || []).some(member => member.userId === user.id && !member.isDeleted);
-    if (!isTeacher && !isMember) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
+    const isMember = (classroom.members || []).some(
+      member => member.userId === user.id && !member.isDeleted,
+    );
+    if (!isTeacher && !isMember)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
     classroom.assignments = (classroom.assignments || []).filter(item => !item.isDeleted);
     return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(classroom) };
   }
@@ -283,15 +341,21 @@ export class ClassroomService {
     const classroom = await this.classroomRepo.findOne({
       where: { code: dto.code.trim(), isDeleted: false },
     });
-    if (!classroom) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
+    if (!classroom)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
     const existing = await this.classroomMemberRepo.findOne({
       where: { classroomId: classroom.id, userId: user.id },
     });
     if (existing && !existing.isDeleted) return this.userFindOne(classroom.id, user);
     const count = await this.classroomMemberRepo.count({
-      where: { classroomId: classroom.id, isDeleted: false, status: enumData.CLASSROOM_MEMBER_STATUS.ACTIVE.code },
+      where: {
+        classroomId: classroom.id,
+        isDeleted: false,
+        status: enumData.CLASSROOM_MEMBER_STATUS.ACTIVE.code,
+      },
     });
-    if (classroom.capacity && count >= classroom.capacity) throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+    if (classroom.capacity && count >= classroom.capacity)
+      throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     await this.addMember(
       { classroomId: classroom.id, userId: user.id, roleId: await this.studentRoleId() },
       user,
@@ -302,11 +366,13 @@ export class ClassroomService {
   @DefTransaction()
   async submitAssignment(id: string, dto: SubmitAssignmentDto, user: UserDto) {
     const assignment = await this.assignmentRepo.findOne({ where: { id, isDeleted: false } });
-    if (!assignment) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.assignment'));
+    if (!assignment)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.assignment'));
     const member = await this.classroomMemberRepo.findOne({
       where: { classroomId: assignment.classroomId, userId: user.id, isDeleted: false },
     });
-    if (!member) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom_member'));
+    if (!member)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom_member'));
     let submission = await this.assignmentSubmissionRepo.findOne({
       where: { assignmentId: id, userId: user.id },
     });
@@ -352,7 +418,13 @@ export class ClassroomService {
         ),
       );
     }
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, 'AssignmentSubmissionEntity', submission.id, 'Nộp bài tập');
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      'AssignmentSubmissionEntity',
+      submission.id,
+      'Nộp bài tập',
+    );
     return { message: this.i18n.commonTranslate('save_success'), data: transformKeys(submission) };
   }
 

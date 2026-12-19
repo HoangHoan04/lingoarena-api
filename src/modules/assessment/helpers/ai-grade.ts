@@ -58,7 +58,8 @@ export async function gradeWithChatCompletion(input: {
       messages: [
         {
           role: 'system',
-          content: 'You are an exam grader. Reply with JSON only: {"overallScore":number,"generalFeedback":string,"criterionScores":[{"code":string,"score":number,"comment":string}]}',
+          content:
+            'You are an exam grader. Reply with JSON only: {"overallScore":number,"generalFeedback":string,"criterionScores":[{"code":string,"score":number,"comment":string}]}',
         },
         { role: 'user', content: input.prompt },
       ],

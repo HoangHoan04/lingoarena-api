@@ -111,7 +111,10 @@ export function splitCodes(value: unknown): string[] {
     .filter(item => item && item !== '(Bắt buộc)');
 }
 
-export function parseJsonValue<T = Record<string, unknown>>(value: unknown, fallback?: T): T | undefined {
+export function parseJsonValue<T = Record<string, unknown>>(
+  value: unknown,
+  fallback?: T,
+): T | undefined {
   if (value === undefined || value === null || value === '') return fallback;
   if (typeof value === 'object') return value as T;
   const text = String(value).trim();

@@ -10,7 +10,6 @@ import { AdminAssessmentController } from '../assessment/controllers/admin-asses
 import { AuthModule } from '../auth';
 import { AdminAuthController } from '../auth/controllers/admin-auth.controller';
 import { CacheCustomModule } from '../cache';
-import { CacheController } from '../cache/cache.controller';
 import { ClassroomModule } from '../classroom';
 import { AdminClassroomController } from '../classroom/controllers/admin-classroom.controller';
 import { PREFIX_MODULE } from '../config-module';
@@ -19,7 +18,6 @@ import { AdminConversationController } from '../conversation/controllers/admin-c
 import { CourseModule } from '../course';
 import { AdminCourseController } from '../course/controllers/admin-course.controller';
 import { EmailModule } from '../email';
-import { EmailController } from '../email/email.controller';
 import { ExamModule } from '../exam';
 import { AdminExamController } from '../exam/controllers/admin-exam.controller';
 import { GamificationModule } from '../gamification';
@@ -51,9 +49,7 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
   controllers: [
     AdminAuthController,
     AdminActionLogController,
-    EmailController,
     NotifyAdminController,
-    CacheController,
     AdminRoleController,
     AdminExamController,
     AdminCourseController,

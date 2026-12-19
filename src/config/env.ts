@@ -104,3 +104,22 @@ export function configEnv() {
 }
 
 export type AppConfig = ReturnType<typeof configEnv>;
+
+/** Dừng app ngay khi thiếu cấu hình bắt buộc ở production, thay vì chạy với giá trị rỗng. */
+export function assertProductionEnv() {
+  if (process.env.NODE_ENV !== 'production') return;
+  const env = process.env;
+  const missing = ['JWT_SECRET', 'JWT_REFRESH_TOKEN_SECRET', 'CUSTOMER_URL', 'WEB_FE_URL'].filter(
+    key => !env[key],
+  );
+  if (!env.DATABASE_URL && !env.DB_PRIMARY_HOST) missing.push('DB_PRIMARY_HOST hoặc DATABASE_URL');
+  if (missing.length) throw new Error(`Thiếu biến môi trường production: ${missing.join(', ')}`);
+
+  const problems: string[] = [];
+  if ((env.JWT_SECRET || '').length < 32) problems.push('JWT_SECRET phải dài ít nhất 32 ký tự');
+  if ((env.JWT_REFRESH_TOKEN_SECRET || '').length < 32)
+    problems.push('JWT_REFRESH_TOKEN_SECRET phải dài ít nhất 32 ký tự');
+  if (env.JWT_SECRET === env.JWT_REFRESH_TOKEN_SECRET)
+    problems.push('JWT_SECRET và JWT_REFRESH_TOKEN_SECRET phải khác nhau');
+  if (problems.length) throw new Error(problems.join('; '));
+}

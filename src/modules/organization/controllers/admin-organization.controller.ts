@@ -1,10 +1,22 @@
 import { Body, Param, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
-import { CurrentUser, DefController, DefGet, DefPatch, DefPost, DefPut } from '~/common/core/decorator';
+import {
+  CurrentUser,
+  DefController,
+  DefGet,
+  DefPatch,
+  DefPost,
+  DefPut,
+} from '~/common/core/decorator';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { CreateOrganizationDto, CreateOrganizationMemberDto, FilterOrganizationDto, UpdateOrganizationDto } from '../dto';
+import {
+  CreateOrganizationDto,
+  CreateOrganizationMemberDto,
+  FilterOrganizationDto,
+  UpdateOrganizationDto,
+} from '../dto';
 import { OrganizationService } from '../service/organization.service';
 
 @ApiBearerAuth()
@@ -59,7 +71,11 @@ export class AdminOrganizationController {
 
   @DefPatch(':id')
   @ApiOperation({ summary: 'Cập nhật tổ chức' })
-  update(@Param('id') id: string, @Body() dto: UpdateOrganizationDto, @CurrentUser() user: UserDto) {
+  update(
+    @Param('id') id: string,
+    @Body() dto: UpdateOrganizationDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.update(id, dto, user);
   }
 

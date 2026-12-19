@@ -18,7 +18,12 @@ import { OrganizationMemberRepo, OrganizationRepo } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
-import { CreateOrganizationDto, CreateOrganizationMemberDto, FilterOrganizationDto, UpdateOrganizationDto } from '../dto';
+import {
+  CreateOrganizationDto,
+  CreateOrganizationMemberDto,
+  FilterOrganizationDto,
+  UpdateOrganizationDto,
+} from '../dto';
 
 @Injectable()
 export class OrganizationService {
@@ -33,7 +38,13 @@ export class OrganizationService {
     return user.fullName || user.name || user.username || user.email || 'Admin';
   }
 
-  private async writeLog(user: UserDto, actionType: string, entityType: string, entityId: string, description: string) {
+  private async writeLog(
+    user: UserDto,
+    actionType: string,
+    entityType: string,
+    entityId: string,
+    description: string,
+  ) {
     await this.actionLogService.create({
       entityId,
       entityType,
@@ -66,7 +77,8 @@ export class OrganizationService {
       where: { id },
       relations: { members: true },
     });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
     item.members = (item.members || []).filter(member => !member.isDeleted);
     return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
   }
@@ -89,17 +101,25 @@ export class OrganizationService {
         createdBy: user.id,
       }),
     );
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, 'OrganizationEntity', item.id, `Tạo tổ chức: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      'OrganizationEntity',
+      item.id,
+      `Tạo tổ chức: ${item.code}`,
+    );
     return this.findOne(item.id);
   }
 
   @DefTransaction()
   async update(id: string, dto: UpdateOrganizationDto, user: UserDto) {
     const item = await this.organizationRepo.findOne({ where: { id, isDeleted: false } });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
     if (dto.code && dto.code !== item.code) {
       const exist = await this.organizationRepo.findOne({ where: { code: dto.code } });
-      if (exist && exist.id !== id) throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+      if (exist && exist.id !== id)
+        throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     }
     Object.assign(item, {
       code: dto.code ?? item.code,
@@ -112,31 +132,51 @@ export class OrganizationService {
       updatedBy: user.id,
     });
     await this.organizationRepo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.UPDATE.code, 'OrganizationEntity', id, `Cập nhật tổ chức: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.UPDATE.code,
+      'OrganizationEntity',
+      id,
+      `Cập nhật tổ chức: ${item.code}`,
+    );
     return this.findOne(id);
   }
 
   @DefTransaction()
   async deactivate(id: string, user: UserDto) {
     const item = await this.organizationRepo.findOne({ where: { id, isDeleted: false } });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
     item.isDeleted = true;
     item.deletedAt = new Date();
     item.updatedBy = user.id;
     await this.organizationRepo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.DEACTIVATE.code, 'OrganizationEntity', id, `Ngưng tổ chức: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.DEACTIVATE.code,
+      'OrganizationEntity',
+      id,
+      `Ngưng tổ chức: ${item.code}`,
+    );
     return { message: this.i18n.commonTranslate('remove_success'), data: { id } };
   }
 
   @DefTransaction()
   async activate(id: string, user: UserDto) {
     const item = await this.organizationRepo.findOne({ where: { id } });
-    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
     item.isDeleted = false;
     item.deletedAt = null;
     item.updatedBy = user.id;
     await this.organizationRepo.save(item);
-    await this.writeLog(user, enumData.ACTION_LOG.ACTIVATE.code, 'OrganizationEntity', id, `Kích hoạt tổ chức: ${item.code}`);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.ACTIVATE.code,
+      'OrganizationEntity',
+      id,
+      `Kích hoạt tổ chức: ${item.code}`,
+    );
     return this.findOne(id);
   }
 
@@ -151,13 +191,17 @@ export class OrganizationService {
 
   @DefTransaction()
   async addMember(dto: CreateOrganizationMemberDto, user: UserDto) {
-    const org = await this.organizationRepo.findOne({ where: { id: dto.organizationId, isDeleted: false } });
-    if (!org) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
+    const org = await this.organizationRepo.findOne({
+      where: { id: dto.organizationId, isDeleted: false },
+    });
+    if (!org)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
     const memberRole = dto.role || enumData.ORG_MEMBER_ROLE.MEMBER.code;
     let member = await this.organizationMemberRepo.findOne({
       where: { organizationId: dto.organizationId, userId: dto.userId },
     });
-    if (member && !member.isDeleted) throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+    if (member && !member.isDeleted)
+      throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     if (!member) {
       member = this.organizationMemberRepo.create({
         id: uuidv4(),
@@ -174,7 +218,13 @@ export class OrganizationService {
       member.updatedBy = user.id;
     }
     await this.organizationMemberRepo.save(member);
-    await this.writeLog(user, enumData.ACTION_LOG.CREATE.code, 'OrganizationMemberEntity', member.id, 'Thêm thành viên tổ chức');
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.CREATE.code,
+      'OrganizationMemberEntity',
+      member.id,
+      'Thêm thành viên tổ chức',
+    );
     return this.findOne(org.id);
   }
 

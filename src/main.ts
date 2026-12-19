@@ -1,5 +1,6 @@
 import { ClassSerializerInterceptor, INestApplication } from '@nestjs/common';
 import { NestFactory, Reflector } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 
 import * as bodyParser from 'body-parser';
@@ -7,6 +8,7 @@ import { getFromContainer, MetadataStorage } from 'class-validator';
 import { validationMetadatasToSchemas } from 'class-validator-jsonschema';
 import * as dotenv from 'dotenv';
 import basicAuth from 'express-basic-auth';
+import helmet from 'helmet';
 import 'extensionsjs/lib';
 import { I18nService, I18nValidationExceptionFilter } from 'nestjs-i18n';
 import 'reflect-metadata';
@@ -16,7 +18,7 @@ import { getExcludePrefixRoutes, GLOBAL_PREFIX } from './common/constants';
 import { HttpExceptionFilter } from './common/systems/exceptions';
 import { LogInterceptor, ResolvePromisesInterceptor } from './common/systems/interceptors';
 import { ValidatePipe } from './common/systems/pipe';
-import { configEnv } from './config/env';
+import { assertProductionEnv, configEnv } from './config/env';
 import { dataSource, SqlFormatter } from './typeorm';
 
 dotenv.config();
@@ -79,16 +81,31 @@ const configSwagger = (app: INestApplication) => {
 };
 
 const bootstrap = async () => {
+  assertProductionEnv();
   initializeTransactionalContext();
   const env = configEnv();
   const corsOrigins = [env.CUSTOMER_URL, env.WEB_FE_URL, env.WEB_FE_ACADEMY_URL].filter(Boolean);
-  const app = await NestFactory.create(AppModule, {
+  const isProduction = env.NODE_ENV === 'production';
+  if (isProduction && !corsOrigins.length) {
+    throw new Error('Production cần CUSTOMER_URL và WEB_FE_URL để cấu hình CORS.');
+  }
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     cors: {
-      origin: env.NODE_ENV === 'production' && corsOrigins.length ? corsOrigins : true,
+      origin: isProduction ? corsOrigins : true,
       credentials: true,
     },
+    bodyParser: false,
   });
-  const port = process.env.PORT || 3000;
+  // Đứng sau Caddy/Cloudflare: lấy IP thật cho rate limit và log.
+  app.set('trust proxy', Number(process.env.TRUST_PROXY_HOPS || 1));
+  app.use(
+    helmet({
+      contentSecurityPolicy: false, // API trả JSON; CSP đặt ở frontend
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+    }),
+  );
+  app.enableShutdownHooks();
+  const port = process.env.PORT || 4300;
   app.setGlobalPrefix(GLOBAL_PREFIX.API, { exclude: getExcludePrefixRoutes() });
   app.useGlobalPipes(
     new ValidatePipe({
@@ -108,9 +125,13 @@ const bootstrap = async () => {
   app.useGlobalFilters(new HttpExceptionFilter(i18n));
 
   addTransactionalDataSource(dataSource);
-  app.use(bodyParser.json({ limit: '100mb' }));
+  const bodyLimit = process.env.JSON_BODY_LIMIT || '5mb';
+  app.use(bodyParser.json({ limit: bodyLimit }));
+  app.use(bodyParser.urlencoded({ limit: bodyLimit, extended: true }));
 
-  configSwagger(app);
+  if (!isProduction || process.env.SWAGGER_ENABLED === 'true') {
+    configSwagger(app);
+  }
 
   if (process.env.NODE_ENV !== 'production') {
     await SqlFormatter.initialize();

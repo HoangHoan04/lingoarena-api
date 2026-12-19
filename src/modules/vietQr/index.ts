@@ -6,14 +6,13 @@ import { configEnv } from '~/config/env';
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
 import { SocketModule } from '../socket/socket.module';
-import { VietQrController } from './vietQr.controller';
 import { VietQrService } from './vietQr.service';
 
 const { JWT_EXPIRY, JWT_SECRET } = configEnv();
 
 @ChildModule({
   providers: [JwtService, VietQrService],
-  controllers: [VietQrController],
+  controllers: [],
   exports: [VietQrService],
   imports: [
     TypeOrmExModule.forCustomRepository([]),

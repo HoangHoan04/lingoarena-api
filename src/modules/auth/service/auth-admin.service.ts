@@ -80,9 +80,7 @@ export class AuthAdminService {
     await this.userRepo.update(user.id, { lastLoginAt: new Date() });
 
     const permissions = Array.from(
-      new Set(
-        user.userRoles?.flatMap(ur => ur.role?.permissionCodes || []) || [],
-      ),
+      new Set(user.userRoles?.flatMap(ur => ur.role?.permissionCodes || []) || []),
     );
 
     const payload = {
@@ -169,9 +167,7 @@ export class AuthAdminService {
 
     const roles = user.userRoles?.map(ur => ur.role?.code).filter(Boolean) || [];
     const permissions = Array.from(
-      new Set(
-        user.userRoles?.flatMap(ur => ur.role?.permissionCodes || []) || [],
-      ),
+      new Set(user.userRoles?.flatMap(ur => ur.role?.permissionCodes || []) || []),
     );
 
     return {
@@ -251,7 +247,11 @@ export class AuthAdminService {
         kw: `%${String(where.keyword).trim().toLowerCase()}%`,
       });
     }
-    const [data, total] = await qb.orderBy('u.createdAt', 'DESC').skip(skip).take(take || 20).getManyAndCount();
+    const [data, total] = await qb
+      .orderBy('u.createdAt', 'DESC')
+      .skip(skip)
+      .take(take || 20)
+      .getManyAndCount();
     return {
       data: data.map(item => ({
         id: item.id,

@@ -22,7 +22,9 @@ export class YoutubeTranscriptService {
     try {
       rawItems = await YoutubeTranscript.fetchTranscript(youtubeId, { lang: 'en' });
     } catch (err) {
-      this.logger.warn(`Failed to fetch English transcript for ${youtubeId}, trying default: ${err.message}`);
+      this.logger.warn(
+        `Failed to fetch English transcript for ${youtubeId}, trying default: ${err.message}`,
+      );
       // 2. Fallback to default
       try {
         rawItems = await YoutubeTranscript.fetchTranscript(youtubeId);

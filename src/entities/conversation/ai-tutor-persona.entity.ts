@@ -89,5 +89,4 @@ export class AiTutorPersonaEntity extends PrimaryBaseEntity {
   @ApiPropertyOptional({ description: 'Câu gợi ý mở lời, dạng [{ en, vi }]' })
   @Column({ type: 'jsonb', nullable: true })
   samplePromptsJson?: Record<string, unknown>[];
-
 }

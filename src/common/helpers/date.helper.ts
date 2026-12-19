@@ -203,4 +203,3 @@ export function toVnIso(
   const hhmmss = raw.length >= 8 ? raw.slice(0, 8) : `${raw.slice(0, 5)}:00`;
   return new Date(`${date}T${hhmmss}${VN_OFFSET}`).toISOString();
 }
-

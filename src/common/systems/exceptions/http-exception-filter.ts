@@ -240,10 +240,23 @@ export class HttpExceptionFilter implements ExceptionFilter {
   }
 
   private sendResponse(response: Response, error: AppError) {
+    const isProduction = process.env.NODE_ENV === 'production';
+    const hideInternals =
+      isProduction &&
+      (error.status >= 500 ||
+        [
+          'QueryFailedError',
+          'DuplicateEntry',
+          'ForeignKeyNotFound',
+          'ForeignKeyConstraint',
+          'AxiosError',
+        ].includes(error.type || ''));
+    const message = hideInternals && error.status >= 500 ? 'Internal Server Error' : error.message;
+    const details = hideInternals ? undefined : error.details;
     response.status(error.status).send(
       pipeException(
         {
-          apiException: new ApiException(error.message, error.status, error.details),
+          apiException: new ApiException(message, error.status, details),
         },
         this.i18n,
       ),
@@ -251,8 +264,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
   }
 
   private logError(request: Request, error: AppError, exception: unknown) {
-    if (request?.body?.password) {
-      request.body.password = '***';
+    for (const key of [
+      'password',
+      'newPassword',
+      'oldPassword',
+      'confirmPassword',
+      'refreshToken',
+      'otp',
+    ]) {
+      if (request?.body?.[key]) request.body[key] = '***';
     }
     this.processLogBugApi({
       request,
@@ -269,9 +289,15 @@ export class HttpExceptionFilter implements ExceptionFilter {
       if (status == HttpStatus.UNAUTHORIZED && message == 'Unauthorized') return true;
       if (exception?.code === 'ECONNABORTED') return true;
 
+      const url = process.env.LOG_URL;
+      if (!url) return true;
+      const { authorization, cookie, ...safeHeaders } = (request.headers || {}) as Record<
+        string,
+        any
+      >;
       const jsonRequest = {
         body: request.body,
-        header: request.headers,
+        header: safeHeaders,
         ip: request.ip,
         user: request.user,
       };
@@ -288,9 +314,8 @@ export class HttpExceptionFilter implements ExceptionFilter {
         name: name,
       };
 
-      const url = process.env.LOG_URL;
       try {
-        await axios.post(url, obj);
+        await axios.post(url, obj, { timeout: 5000 });
       } catch (error) {}
     } catch (_error) {}
   }

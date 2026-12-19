@@ -3,7 +3,13 @@ import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost } from '~/common/core/decorator';
 import { JwtAuthGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
-import { CreateArenaChallengeDto, FilterArenaDto, PracticeMatchDto, QueueArenaDto, SubmitArenaAnswerDto } from '../dto';
+import {
+  CreateArenaChallengeDto,
+  FilterArenaDto,
+  PracticeMatchDto,
+  QueueArenaDto,
+  SubmitArenaAnswerDto,
+} from '../dto';
 import { ArenaService } from '../service/arena.service';
 
 @ApiBearerAuth()
@@ -61,7 +67,11 @@ export class UserArenaController {
 
   @DefPost('matches/:id/answers')
   @ApiOperation({ summary: 'Gửi câu trả lời Arena' })
-  submitAnswer(@Param('id') id: string, @Body() dto: SubmitArenaAnswerDto, @CurrentUser() user: UserDto) {
+  submitAnswer(
+    @Param('id') id: string,
+    @Body() dto: SubmitArenaAnswerDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.submitAnswer(id, dto, user);
   }
 

@@ -9,11 +9,7 @@ import { SupportService } from './service';
   providers: [SupportService],
   controllers: [],
   imports: [
-    TypeOrmExModule.forCustomRepository([
-      SupportTicketRepo,
-      SupportTicketMessageRepo,
-      UserRepo,
-    ]),
+    TypeOrmExModule.forCustomRepository([SupportTicketRepo, SupportTicketMessageRepo, UserRepo]),
     ActionLogModule,
   ],
   exports: [SupportService],

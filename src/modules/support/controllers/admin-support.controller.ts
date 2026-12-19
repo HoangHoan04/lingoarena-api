@@ -27,13 +27,21 @@ export class AdminSupportController {
 
   @DefPatch('tickets/:id/status')
   @ApiOperation({ summary: 'Cập nhật trạng thái phiếu' })
-  patchStatus(@Param('id') id: string, @Body() dto: PatchTicketStatusDto, @CurrentUser() user: UserDto) {
+  patchStatus(
+    @Param('id') id: string,
+    @Body() dto: PatchTicketStatusDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.patchStatus(id, dto, user);
   }
 
   @DefPost('tickets/:id/messages')
   @ApiOperation({ summary: 'Trả lời phiếu hỗ trợ' })
-  reply(@Param('id') id: string, @Body() dto: CreateTicketMessageDto, @CurrentUser() user: UserDto) {
+  reply(
+    @Param('id') id: string,
+    @Body() dto: CreateTicketMessageDto,
+    @CurrentUser() user: UserDto,
+  ) {
     return this.service.addMessage(id, dto, user, true);
   }
 }
