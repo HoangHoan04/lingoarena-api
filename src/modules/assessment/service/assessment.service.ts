@@ -916,7 +916,7 @@ export class AssessmentService {
       relations: { answer: true },
       order: { sortOrder: 'ASC' },
     });
-    let objectiveScore = 0;
+    const objectiveScore = 0;
     let pendingSubjective = 0;
     const results: Array<{
       attemptQuestionId?: string;

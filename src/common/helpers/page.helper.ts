@@ -7,28 +7,28 @@ type TOperatorSelect = 'IN' | 'NOT IN';
 type TOperatorBoolean = '=';
 
 export class FilterItemString {
-  type: 'TEXT' = 'TEXT';
+  type = 'TEXT' as const;
   value: string = '';
   compare?: TOperatorString = 'LIKE';
 }
 export class FilterItemNumber {
-  type: 'NUMBER' = 'NUMBER';
+  type = 'NUMBER' as const;
   value: number;
   compare?: TOperatorNumber = '=';
 }
 export class FilterItemDate {
-  type: 'DATE' = 'DATE';
+  type = 'DATE' as const;
   value: Date;
   compare?: TOperatorDate = '=';
 }
 export class FilterItemBoolean {
-  type: 'BOOLEAN' = 'BOOLEAN';
+  type = 'BOOLEAN' as const;
   value: boolean;
   compare?: TOperatorBoolean = '=';
 }
 
 export class FilterItemSelect {
-  type: 'SELECT' = 'SELECT';
+  type = 'SELECT' as const;
   value: any[] = [];
   compare?: TOperatorSelect = 'IN';
 }

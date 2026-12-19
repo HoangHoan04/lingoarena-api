@@ -1350,7 +1350,7 @@ export class VocabularyService {
       take: limit,
     });
     const dueIds = dueStates.map(item => item.vocabularyId);
-    let words = dueIds.length
+    const words = dueIds.length
       ? await this.vocabularyRepo.find({
           where: { id: In(dueIds), isDeleted: false },
           relations: this.wordRelations(),

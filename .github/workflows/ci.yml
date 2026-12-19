@@ -1,18 +1,144 @@
-name: CI
+name: CI/CD
 
 on:
   push:
-    branches: [main, master, develop]
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/lingoarena-api
 
 jobs:
-  typecheck:
+  test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: lingoarena_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ['6379:6379']
+    env:
+      NODE_ENV: test
+      DB_PRIMARY_HOST: localhost
+      DB_PRIMARY_PORT: 5432
+      DB_PRIMARY_USERNAME: postgres
+      DB_PRIMARY_PASSWORD: postgres
+      DB_PRIMARY_DATABASE: lingoarena_test
+      DB_PRIMARY_SSL: 'false'
+      REDIS_HOST: localhost
+      REDIS_PORT: 6379
+      JWT_SECRET: ci-jwt-secret-ci-jwt-secret-ci-jwt-secret
+      JWT_EXPIRY: 1h
+      JWT_REFRESH_TOKEN_SECRET: ci-refresh-secret-ci-refresh-secret-123
+      JWT_REFRESH_TOKEN_EXPIRY: 7d
+      ADMIN_BOOTSTRAP_PASSWORD: ci-admin-password-123
+      CLOUDINARY_CLOUD_NAME: ci
+      CLOUDINARY_API_KEY: ci
+      CLOUDINARY_API_SECRET: ci
+      SWAGGER_USER: ci
+      SWAGGER_PASSWORD: ci
+      ENVIRONMENT: DEVELOP
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: yarn
       - run: yarn install --frozen-lockfile
+      - name: Lint (chặn khi có lỗi, cảnh báo không chặn)
+        run: yarn lint --quiet
       - run: yarn tsc --noEmit
+      - run: yarn build
+      - name: Migration trên database trống
+        run: yarn migration:run
+      - name: Schema khớp entity (migration:generate phải không sinh thay đổi đáng kể)
+        run: |
+          yarn typeorm migration:generate /tmp/drift/Drift --dr > /tmp/drift.log 2>&1 || true
+          # TypeORM luôn sinh lại default jsonb của roles.permissionCodes (lỗi so sánh của TypeORM), bỏ qua dòng đó
+          if grep "queryRunner.query" /tmp/drift.log | grep -v "permissionCodes" | grep -q .; then
+            cat /tmp/drift.log; echo "::error::Entity lệch với migration. Hãy tạo migration mới."; exit 1
+          fi
+      - name: Test e2e
+        if: hashFiles('test/jest-e2e.json') != ''
+        run: yarn test:e2e
+      - name: Kiểm tra route công khai
+        run: |
+          node dist/main > /tmp/api.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS localhost:4300/health && break; sleep 2; done
+          SWAGGER_USER=ci SWAGGER_PASSWORD=ci node scripts/audit-public-routes.mjs http://localhost:4300 || (tail -50 /tmp/api.log; exit 1)
+        env:
+          PORT: 4300
+
+  docker:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: ${{ steps.meta.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: meta
+        run: echo "tag=sha-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:main
+            ${{ env.IMAGE }}:${{ steps.meta.outputs.tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy:
+    needs: docker
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.DEPLOY_HOST != ''
+      - name: Đồng bộ file triển khai (compose, Caddyfile, scripts)
+        if: env.DEPLOY_HOST != ''
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || 22 }}
+          source: 'deploy/docker-compose.yml,deploy/Caddyfile,deploy/scripts/*'
+          target: /opt/lingoarena
+          strip_components: 1
+      - name: Deploy API
+        if: env.DEPLOY_HOST != ''
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          port: ${{ secrets.DEPLOY_PORT || 22 }}
+          script: cd /opt/lingoarena && chmod +x scripts/*.sh && ./scripts/deploy.sh api ${{ needs.docker.outputs.tag }}
+      - name: Bỏ qua deploy
+        if: env.DEPLOY_HOST == ''
+        run: echo "Chưa cấu hình secret DEPLOY_HOST, bỏ qua bước deploy."

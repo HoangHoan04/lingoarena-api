@@ -39,7 +39,7 @@ export class YoutubeTranscriptService {
     // 3. Filter noise tags and clean text
     const cleanItems = rawItems
       .map(item => {
-        let text = (item.text || '')
+        const text = (item.text || '')
           .replace(/\[(?:Music|Applause|Laughter|Sound)\]/gi, '')
           .replace(/\((?:music|applause|laughter)\)/gi, '')
           .replace(/[\r\n]+/g, ' ')

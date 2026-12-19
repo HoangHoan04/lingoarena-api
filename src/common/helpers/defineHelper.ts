@@ -15,7 +15,7 @@ declare global {
 Array.prototype.filterAndMap = function <T, U>(
   callback: (value: T, index: number, array: T[]) => [any, U],
 ): U[] {
-  let result: U[] = [];
+  const result: U[] = [];
   for (let i = 0; i < this.length; i++) {
     const resCallback = callback(this[i], i, this);
     if (resCallback?.[0]) {

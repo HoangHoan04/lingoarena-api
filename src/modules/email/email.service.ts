@@ -15,15 +15,16 @@ export class EmailService {
   private transporter: nodemailer.Transporter;
 
   constructor(private readonly emailQueue: EmailQueueService) {
-    this.smtpEndpoint = 'smtp.gmail.com';
-    this.port = 587;
+    // Mặc định Gmail; đổi sang Brevo/SES/Google Workspace bằng SMTP_HOST/SMTP_PORT.
+    this.smtpEndpoint = process.env.SMTP_HOST || 'smtp.gmail.com';
+    this.port = Number(process.env.SMTP_PORT || 587);
     this.senderAddress = process.env.EMAIL_VALIDATE_ACCOUNT || '';
     this.senderPassword = process.env.EMAIL_VALIDATE_PASSWORD || '';
 
     this.transporter = nodemailer.createTransport({
       host: this.smtpEndpoint,
       port: this.port,
-      secure: false,
+      secure: process.env.SMTP_SECURE === 'true' || this.port === 465,
       auth: {
         user: this.senderAddress,
         pass: this.senderPassword,

@@ -32,7 +32,7 @@ export class ActionLogService {
 
   async createList(dto: ActionLogCreateDto[]): Promise<void> {
     const lstInsert = [];
-    for (let item of dto) {
+    for (const item of dto) {
       const actionLog = new ActionLogEntity();
       actionLog.id = uuidv4();
       actionLog.entityId = item.entityId;
@@ -77,7 +77,7 @@ export class ActionLogService {
       },
     });
     const mapUser = new Map(lstUser.map(user => [user.id, user]));
-    for (let item of res[0]) {
+    for (const item of res[0]) {
       const curUser = mapUser.get(item.createdBy);
       if (curUser) {
         item.createdByName = curUser.email || '';

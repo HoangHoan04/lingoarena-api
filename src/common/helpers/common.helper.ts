@@ -42,7 +42,7 @@ const transformDataUpdate = (
   CREATE: any[];
   DELETE: any[];
 } => {
-  let data = {
+  const data = {
     UPDATE: [] as any[],
     CREATE: [] as any[],
     DELETE: [] as any[],

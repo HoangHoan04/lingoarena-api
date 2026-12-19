@@ -23,7 +23,7 @@ function toPascalCase(str: string): string {
 }
 
 export function ChildModule(childMetadata?: IChildModuleMetadata): ClassDecorator {
-  let { prefix = '', ...metadata } = childMetadata;
+  const { prefix = '', ...metadata } = childMetadata;
   const propsKeys = Object.keys(metadata);
   validateModuleKeys(propsKeys);
   return target => {

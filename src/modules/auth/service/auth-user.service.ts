@@ -1035,7 +1035,7 @@ export class AuthUserService {
   ) {
     const destination = data.identifier.trim().toLowerCase();
 
-    let user = await this.userRepo.findOne({
+    const user = await this.userRepo.findOne({
       where: [{ email: destination }, { phone: destination }],
     });
 
