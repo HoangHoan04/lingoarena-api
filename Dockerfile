@@ -5,7 +5,7 @@ COPY package.json yarn.lock ./
 RUN yarn install --frozen-lockfile --network-timeout 600000
 COPY . .
 RUN yarn build \
- && yarn install --frozen-lockfile --production --ignore-scripts=false --network-timeout 600000 \
+ && yarn install --frozen-lockfile --production --network-timeout 600000 \
  && yarn cache clean
 
 # ---- runtime ----

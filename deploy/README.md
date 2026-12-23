@@ -59,7 +59,7 @@ Sửa `.env` và `api.env`. Sinh chuỗi ngẫu nhiên bằng `openssl rand -hex
 | --- | --- |
 | `.env` | `DOMAIN`, `ACME_EMAIL`, `DB_PASSWORD`, `REDIS_PASSWORD` |
 | `api.env` | `CUSTOMER_URL`, `WEB_FE_URL`, `JWT_SECRET`, `JWT_REFRESH_TOKEN_SECRET`, `ADMIN_BOOTSTRAP_PASSWORD`, `CLOUDINARY_*`, `EMAIL_VALIDATE_ACCOUNT`, `EMAIL_VALIDATE_PASSWORD` |
-| `api.env` (nên có) | `GOOGLE_*`, `OPENAI_API_KEY`, `TRANSLATE_PROVIDER` + key, `TELEGRAM_*` |
+| `api.env` (nên có) | `GOOGLE_*`, `OPENAI_API_KEY`, `AI_DAILY_MESSAGE_LIMIT`, `AI_MONTHLY_TOKEN_LIMIT`, `TRANSLATE_PROVIDER` + key, `TELEGRAM_*` |
 
 ## 4. Đăng nhập GitHub Container Registry trên VPS
 
@@ -83,6 +83,8 @@ echo <TOKEN> | docker login ghcr.io -u HoangHoan04 --password-stdin
 | cả 3 | Secret (tuỳ chọn) | `DEPLOY_PORT` | cổng SSH nếu khác 22 |
 | customer | Variable | `NEXT_PUBLIC_API_URL` | `https://api.<DOMAIN>/api` |
 | customer | Variable | `NEXT_PUBLIC_SITE_URL` | `https://<DOMAIN>` |
+| customer | Variable | `NEXT_PUBLIC_SUPPORT_EMAIL` | email hỗ trợ hiện trên trang |
+| customer | Variable | `NEXT_PUBLIC_OPERATOR_NAME` | tên đơn vị vận hành (trang pháp lý) |
 | admin | Variable | `VITE_API_URL` | `https://api.<DOMAIN>/api` |
 
 Customer và Admin chỉ build image khi đã đặt Variable tương ứng (địa chỉ API được đóng vào bản build).
