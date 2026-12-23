@@ -20,6 +20,8 @@ Code đã xong phần có thể tự động hoá. Những việc dưới đây 
 
 ## C. GitHub
 
+- [ ] Nếu job `docker` báo `denied: permission_denied` khi đẩy image: vào GitHub > ảnh đại diện > **Packages** > chọn package (ví dụ `lingoarena-api`) > **Package settings** > **Manage Actions access** > thêm repo cùng tên với quyền **Write**. Hoặc xoá package cũ rồi chạy lại workflow.
+- [ ] Settings > Actions > General > Workflow permissions: chọn **Read and write permissions** cho cả 3 repo.
 - [ ] Thêm secret `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY` cho cả 3 repo.
 - [ ] Thêm variable `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPPORT_EMAIL`, `NEXT_PUBLIC_OPERATOR_NAME` (customer) và `VITE_API_URL` (admin).
 - [ ] Trên VPS: `docker login ghcr.io` bằng token chỉ có quyền `read:packages` (hoặc đổi các package sang Public).
