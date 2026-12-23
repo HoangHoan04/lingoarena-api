@@ -15,6 +15,12 @@ import {
   splitCodes,
   transformKeys,
 } from '~/common/helpers';
+import {
+  chatCompletion,
+  isLlmConfigured,
+  LlmMessage,
+  parseJsonLoose,
+} from '~/common/helpers/llm.helper';
 import { BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
 import { AiTutorPersonaEntity, ConversationEntity } from '~/entities';
@@ -470,7 +476,10 @@ export class ConversationService {
     return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
   }
 
-  @DefTransaction()
+  /**
+   * Gửi tin nhắn. Với hội thoại AI_TUTOR, gọi LLM để tạo câu trả lời của nhân vật AI rồi lưu lại.
+   * Không bọc transaction: lời gọi AI mất vài giây, không giữ kết nối DB trong lúc chờ.
+   */
   async postMessage(id: string, dto: CreateConversationMessageDto, user: UserDto) {
     const item = await this.conversationRepo.findOne({ where: { id, isDeleted: false } });
     if (!item)
@@ -483,6 +492,9 @@ export class ConversationService {
     });
     if (!member)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.conversation'));
+    const isAiTutor =
+      item.conversationType === enumData.CONVERSATION_TYPE.AI_TUTOR.code && Boolean(item.personaId);
+    if (isAiTutor) await this.assertAiQuota(user.id);
     const message = await this.messageRepo.save(
       this.messageRepo.create({
         id: uuidv4(),
@@ -502,7 +514,152 @@ export class ConversationService {
     item.messageCount = Number(item.messageCount || 0) + 1;
     item.lastMessageAt = message.sentAt;
     await this.conversationRepo.save(item);
-    return { message: this.i18n.commonTranslate('save_success'), data: transformKeys(message) };
+
+    let aiReply = null;
+    let aiError: string | undefined;
+    if (isAiTutor) {
+      const result = await this.generateAiReply(item);
+      if (result) {
+        aiReply = result;
+        item.messageCount = Number(item.messageCount || 0) + 1;
+        item.lastMessageAt = result.sentAt;
+        await this.conversationRepo.save(item);
+      } else {
+        aiError = isLlmConfigured()
+          ? 'Trợ lý AI đang bận, bạn thử gửi lại sau ít phút nhé.'
+          : 'Tính năng AI chưa được cấu hình trên máy chủ.';
+      }
+    }
+
+    return {
+      message: this.i18n.commonTranslate('save_success'),
+      data: {
+        ...transformKeys(message),
+        aiReply: aiReply ? transformKeys(aiReply) : null,
+        aiError,
+      },
+    };
+  }
+
+  /** Giới hạn số tin nhắn gửi cho AI mỗi người mỗi ngày (AI_DAILY_MESSAGE_LIMIT, mặc định 30). */
+  private async assertAiQuota(userId: string) {
+    const limit = Number(process.env.AI_DAILY_MESSAGE_LIMIT || 30);
+    if (!limit || limit < 0) return;
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const used = await this.messageRepo
+      .createQueryBuilder('m')
+      .innerJoin('m.conversation', 'c')
+      .where('m.senderUserId = :userId', { userId })
+      .andWhere('m.senderRole = :role', { role: enumData.CONVERSATION_ROLE.USER.code })
+      .andWhere('c.conversationType = :type', { type: enumData.CONVERSATION_TYPE.AI_TUTOR.code })
+      .andWhere('m.sentAt >= :start', { start: startOfDay })
+      .andWhere('m.isDeleted = false')
+      .getCount();
+    if (used >= limit) {
+      throw new BusinessException(
+        `Bạn đã dùng hết ${limit} lượt trò chuyện với AI hôm nay. Hãy quay lại vào ngày mai nhé!`,
+      );
+    }
+    await this.assertMonthlyTokenBudget();
+  }
+
+  /**
+   * Trần chi phí AI toàn hệ thống theo tháng (AI_MONTHLY_TOKEN_LIMIT, 0 = không giới hạn).
+   * Đếm từ số token ghi trong feedbackJson của mỗi câu trả lời AI.
+   */
+  private async assertMonthlyTokenBudget() {
+    const limit = Number(process.env.AI_MONTHLY_TOKEN_LIMIT || 0);
+    if (!limit || limit < 0) return;
+    const startOfMonth = new Date();
+    startOfMonth.setDate(1);
+    startOfMonth.setHours(0, 0, 0, 0);
+    const row = await this.messageRepo
+      .createQueryBuilder('m')
+      .select(
+        `COALESCE(SUM(COALESCE((m."feedbackJson"->>'promptTokens')::int, 0) + COALESCE((m."feedbackJson"->>'completionTokens')::int, 0)), 0)`,
+        'total',
+      )
+      .where('m.senderRole = :role', { role: enumData.CONVERSATION_ROLE.AI.code })
+      .andWhere('m.sentAt >= :start', { start: startOfMonth })
+      .getRawOne<{ total: string }>();
+    if (Number(row?.total || 0) >= limit) {
+      throw new BusinessException(
+        'Trợ lý AI tạm nghỉ vì đã dùng hết hạn mức tháng này. Các tính năng học khác vẫn dùng bình thường.',
+      );
+    }
+  }
+
+  private buildTutorSystemPrompt(persona: AiTutorPersonaEntity, conversation: ConversationEntity) {
+    const level = conversation.cefrLevel || 'B1';
+    const topic = conversation.topic || conversation.title || 'everyday conversation';
+    return [
+      `You are ${persona.name}, ${persona.title || 'an English tutor'} on LingoArena, an English learning app for Vietnamese learners.`,
+      persona.roleDescription ? `Role: ${persona.roleDescription}` : '',
+      persona.personality ? `Personality: ${persona.personality}` : '',
+      persona.accentLabel ? `Accent: ${persona.accentLabel}.` : '',
+      `Conversation topic: ${topic}. Learner level: CEFR ${level}.`,
+      'Rules:',
+      '- Stay in character and keep the conversation going with one follow-up question.',
+      `- Use vocabulary and grammar suitable for ${level}. Keep replies under 80 words.`,
+      '- If the learner makes a grammar or word-choice mistake, give a short, friendly correction in Vietnamese.',
+      '- Never produce harmful, sexual or political content; steer back to English practice.',
+      'Respond ONLY with JSON: {"reply": string (English), "translationVi": string (Vietnamese translation of reply), "correction": string | null (Vietnamese explanation of the learner\'s mistake, null if none), "correctedSentence": string | null}',
+    ]
+      .filter(Boolean)
+      .join('\n');
+  }
+
+  private async generateAiReply(conversation: ConversationEntity) {
+    const persona = await this.personaRepo.findOne({
+      where: { id: conversation.personaId, isDeleted: false },
+    });
+    if (!persona) return null;
+
+    const history = await this.messageRepo.find({
+      where: { conversationId: conversation.id, isDeleted: false },
+      order: { sentAt: 'DESC' },
+      take: 20,
+    });
+    const messages: LlmMessage[] = [
+      { role: 'system', content: this.buildTutorSystemPrompt(persona, conversation) },
+      ...history.reverse().map(m => ({
+        role: (m.senderRole === enumData.CONVERSATION_ROLE.USER.code ? 'user' : 'assistant') as
+          'user' | 'assistant',
+        content: String(m.content || '').slice(0, 2000),
+      })),
+    ];
+
+    const result = await chatCompletion({ messages, temperature: 0.7, maxTokens: 500, json: true });
+    if (!result) return null;
+    const parsed = parseJsonLoose<{
+      reply?: string;
+      translationVi?: string;
+      correction?: string | null;
+      correctedSentence?: string | null;
+    }>(result.content);
+    const reply = (parsed?.reply || result.content).trim();
+    if (!reply) return null;
+
+    return this.messageRepo.save(
+      this.messageRepo.create({
+        id: uuidv4(),
+        conversationId: conversation.id,
+        senderRole: enumData.CONVERSATION_ROLE.AI.code,
+        content: reply,
+        translationVi: parsed?.translationVi || undefined,
+        feedbackJson: {
+          correction: parsed?.correction || null,
+          correctedSentence: parsed?.correctedSentence || null,
+          model: result.model,
+          promptTokens: result.promptTokens,
+          completionTokens: result.completionTokens,
+          durationMs: result.durationMs,
+        },
+        isSystem: false,
+        sentAt: new Date(),
+      }),
+    );
   }
 
   @DefTransaction()

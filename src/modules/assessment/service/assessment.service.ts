@@ -1,3 +1,4 @@
+import { isLlmConfigured } from '~/common/helpers/llm.helper';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere, In, MoreThan } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -1265,6 +1266,22 @@ export class AssessmentService {
     const ai = await gradeWithChatCompletion({
       prompt: `Rubric: ${evaluation.rubric?.name}\nCriteria: ${JSON.stringify(criteria.map(item => ({ code: item.code, name: item.name, maxScore: item.maxScore })))}\nAnswer:\n${answerText}`,
     }).catch(() => null);
+    if (!ai) {
+      // Không bịa điểm khi AI không chấm được: đánh dấu thất bại để chấm lại hoặc giáo viên chấm tay.
+      evaluation.status = enumData.AI_JOB_STATUS.FAILED.code;
+      evaluation.aiRawResponseJson = {
+        error: isLlmConfigured() ? 'AI_UNAVAILABLE' : 'AI_NOT_CONFIGURED',
+      };
+      evaluation.updatedBy = user.id;
+      await this.answerEvaluationRepo.save(evaluation);
+      // Trả về (không ném lỗi) để transaction không hoàn tác trạng thái FAILED vừa lưu.
+      return {
+        message: isLlmConfigured()
+          ? 'AI chưa chấm được bài này, vui lòng thử lại sau ít phút.'
+          : 'Máy chủ chưa cấu hình AI chấm bài. Bài sẽ được giáo viên chấm.',
+        data: transformKeys({ evaluation, overallScore: null, modelUsed: null, failed: true }),
+      };
+    }
     if (ai) {
       overallScore = Number(ai.overallScore || heuristicScore);
       generalFeedback = ai.generalFeedback || generalFeedback;

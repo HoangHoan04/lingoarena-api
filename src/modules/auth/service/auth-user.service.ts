@@ -770,6 +770,57 @@ export class AuthUserService {
   }
 
   /**
+   * Người dùng tự xoá tài khoản. Dữ liệu cá nhân bị ẩn danh ngay (email, tên, ảnh, số điện thoại,
+   * liên kết Google/Facebook, phiên đăng nhập). Kết quả học tập còn lại không gắn với danh tính.
+   */
+  async deleteAccount(dto: { password?: string; confirmEmail: string }, userDto: any) {
+    const user = await this.userRepo.findOne({ where: { id: userDto.id, isDeleted: false } });
+    if (!user) throw new BadRequestException('Người dùng không tồn tại');
+    if (user.isAdmin) throw new BadRequestException('Không thể tự xoá tài khoản quản trị');
+    if ((dto.confirmEmail || '').trim().toLowerCase() !== (user.email || '').toLowerCase()) {
+      throw new BadRequestException('Email xác nhận không khớp với tài khoản');
+    }
+    if (user.passwordHash) {
+      if (!dto.password || !(await user.comparePassword(dto.password))) {
+        throw new BadRequestException('Mật khẩu không chính xác');
+      }
+    }
+
+    const anonymousEmail = `deleted+${user.id}@deleted.lingoarena.invalid`;
+    // update() không chạy hook hashPassword, nên passwordHash được xoá thật sự.
+    await this.userRepo.update(
+      { id: user.id },
+      {
+        email: anonymousEmail,
+        username: null as any,
+        phone: null as any,
+        passwordHash: null as any,
+        emailVerifiedAt: null as any,
+        phoneVerifiedAt: null as any,
+        isDeleted: true,
+      },
+    );
+    await this.userProfileRepo.update(
+      { userId: user.id },
+      {
+        fullName: 'Người dùng đã xoá',
+        displayName: null as any,
+        avatarUrl: null as any,
+        dateOfBirth: null as any,
+        gender: null as any,
+        occupation: null as any,
+        schoolOrCompany: null as any,
+        bio: null as any,
+      },
+    );
+    await this.oauthAccountRepo.delete({ userId: user.id });
+    await this.userSessionRepo.delete({ userId: user.id });
+    await this.verificationCodeRepo.delete({ userId: user.id });
+
+    return { message: 'Tài khoản đã được xoá' };
+  }
+
+  /**
    * Đổi mật khẩu với xác nhận (confirmPassword)
    */
   async changePassword(

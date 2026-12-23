@@ -11,6 +11,7 @@ import {
   ResetPasswordDto,
   SendOtpDto,
   UpdatePasswordDto,
+  DeleteAccountDto,
   UpdateProfileDto,
   UserLoginDto,
   UserRegisterDto,
@@ -160,6 +161,14 @@ export class UserAuthController {
   @DefPost('update-password')
   async updatePassword(@Body() info: UpdatePasswordDto, @CurrentUser() user: UserDto) {
     return await this.service.updatePassword(info, user);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Xoá tài khoản (ẩn danh dữ liệu cá nhân)' })
+  @DefPost('delete-account')
+  async deleteAccount(@Body() dto: DeleteAccountDto, @CurrentUser() user: UserDto) {
+    return await this.service.deleteAccount(dto, user);
   }
 
   @DefGet('get-token-id')

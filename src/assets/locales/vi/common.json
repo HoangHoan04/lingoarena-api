@@ -105,5 +105,6 @@
   "translate_failed": "Không dịch được văn bản, vui lòng thử lại",
   "translate_text_required": "Vui lòng nhập văn bản cần dịch",
   "translate_text_too_long": "Văn bản vượt quá 5.000 ký tự",
-  "translate_provider_not_configured": "Chưa cấu hình nhà cung cấp dịch thuật"
+  "translate_provider_not_configured": "Chưa cấu hình nhà cung cấp dịch thuật",
+  "save_success": "Lưu thành công"
 }
