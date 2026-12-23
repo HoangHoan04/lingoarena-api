@@ -67,16 +67,26 @@ jobs:
           if grep "queryRunner.query" /tmp/drift.log | grep -v "permissionCodes" | grep -q .; then
             cat /tmp/drift.log; echo "::error::Entity lệch với migration. Hãy tạo migration mới."; exit 1
           fi
-      - name: Test e2e
-        if: hashFiles('test/jest-e2e.json') != ''
-        run: yarn test:e2e
-      - name: Kiểm tra route công khai
+      - name: Khởi động API (bản build) + máy chủ AI giả lập
         run: |
+          node test/e2e/mock-ai-server.mjs > /tmp/mock-ai.log 2>&1 &
           node dist/main > /tmp/api.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS localhost:4300/health && break; sleep 2; done
-          SWAGGER_USER=ci SWAGGER_PASSWORD=ci node scripts/audit-public-routes.mjs http://localhost:4300 || (tail -50 /tmp/api.log; exit 1)
+          curl -fsS localhost:4300/health
         env:
           PORT: 4300
+          OPENAI_API_KEY: test
+          OPENAI_BASE_URL: http://localhost:5055/v1
+          AI_DAILY_MESSAGE_LIMIT: 3
+      - name: Test e2e
+        run: yarn test:e2e
+        env:
+          AI_DAILY_MESSAGE_LIMIT: 3
+      - name: Kiểm tra route công khai
+        run: SWAGGER_USER=ci SWAGGER_PASSWORD=ci node scripts/audit-public-routes.mjs http://localhost:4300
+      - name: Log API khi lỗi
+        if: failure()
+        run: tail -100 /tmp/api.log || true
 
   docker:
     needs: test
