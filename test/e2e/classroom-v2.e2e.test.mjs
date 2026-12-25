@@ -111,6 +111,8 @@ describe('Luyện thi', () => {
     assert.ok(JSON.stringify(summary).match(/[1-9]/), JSON.stringify(summary));
     const res = await call('POST', '/user/learning/errors', page(), learner.token);
     const [error] = res.json.data;
+    assert.deepEqual([error.wrongText, error.correctedText], ['B. sai', 'A. đúng']);
+    assert.equal(error.description, `Chọn từ đúng ${uid}`);
     const after = await ok('POST', `/user/learning/errors/${error.id}/practice`, { correct: true }, learner.token);
     assert.equal(after.remainingDays, 2);
     await refused(404, null, 'POST', `/user/learning/errors/${error.id}/practice`, { correct: true }, outsider.token);

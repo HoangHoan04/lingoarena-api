@@ -4,13 +4,13 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
 
 ## Đã xong
 
-- Bảng và dữ liệu gốc: migration `1788489600000` đến `1788490100000`.
+- Bảng và dữ liệu gốc: migration `1788489600000` đến `1788490200000`.
 - Lõi chấm 20 dạng câu: `src/modules/exercise/core` (TypeScript thuần).
 - Người học A1–A12: `platform`, `account`, `learn`, `lexicon`, `memory`, `engagement`, `ai`, `billing`, `assessment`, `learning`, `classroom`.
 - Quản trị phần B: `studio` (soạn, duyệt, xuất bản), `operations` (giải đấu, nhiệm vụ, AI, người dùng, hệ thống, phân tích), `billing`.
 - 25 mục bổ sung cho màn quản trị cũ.
 - Nội dung mở đầu tiếng Anh A1, tiếng Trung HSK 1: `src/seed/content`, nạp bằng `yarn seed:content --publish`.
-- Test e2e: `api`, `learner-v2`, `admin-v2`, `classroom-v2`.
+- Test e2e: `api`, `learner-v2`, `admin-v2`, `classroom-v2`, `arena-v2`.
 
 ## Chưa có hoặc chưa kiểm chứng
 
@@ -22,6 +22,7 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
   - HSK: tài liệu và trang chinesetest.cn không nêu cách tính điểm từng câu.
 - HSK 5, 6: trang chính thức không nêu điểm đạt nên mô tả không ghi. HSK 7–9 chưa thêm.
 - Người chấm chỉ đọc phần chép lời của bài nói, không nghe được bản ghi: người học mới đồng ý cho hệ thống lưu, chưa đồng ý cho người khác nghe.
+- Đấu trường: thời gian trả lời do trình duyệt gửi lên, người cố ý gian lận có thể khai nhanh hơn thật.
 - Nội dung mở đầu cần giáo viên và người bản ngữ đọc lại; từ vựng chưa đối chiếu với danh sách HSK mới.
 - Đăng nhập Google, Facebook đã kiểm tra token đúng ứng dụng (có test cho phần xét điều kiện), chưa thử với tài khoản thật.
 

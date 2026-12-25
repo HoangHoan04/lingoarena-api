@@ -1,6 +1,19 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsInt, IsObject, IsOptional, IsString, IsUUID, MaxLength, Min } from 'class-validator';
+import {
+  IsBoolean,
+  IsIn,
+  IsInt,
+  IsObject,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Matches,
+  Max,
+  MaxLength,
+  Min,
+} from 'class-validator';
+import { BOT_LEVELS, BotLevel } from '../helpers/arena.rules';
 
 export class CreateArenaChallengeDto {
   @ApiProperty()
@@ -93,12 +106,42 @@ export class PracticeMatchDto {
   @Type(() => Number)
   @IsInt()
   @Min(1)
+  @Max(50)
   questionCount?: number;
+
+  @ApiPropertyOptional({ enum: Object.keys(BOT_LEVELS), default: 'MEDIUM' })
+  @IsOptional()
+  @IsIn(Object.keys(BOT_LEVELS))
+  difficulty?: BotLevel;
 
   @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()
   taxonomyId?: string;
+}
+
+export class CreateArenaRoomDto {
+  @ApiPropertyOptional({ description: 'Node cấu trúc cấp SKILL' })
+  @IsOptional()
+  @IsUUID()
+  examStructureId?: string;
+
+  @ApiPropertyOptional({ description: 'Alias của examStructureId' })
+  @IsOptional()
+  @IsUUID()
+  examSkillId?: string;
+}
+
+export class JoinArenaRoomDto {
+  @ApiProperty({ description: 'Mã phòng 6 số' })
+  @Matches(/^\d{6}$/, { message: 'Mã phòng gồm 6 chữ số' })
+  code: string;
+}
+
+export class RespondChallengeDto {
+  @ApiProperty()
+  @IsBoolean()
+  accept: boolean;
 }
 
 export class SubmitArenaAnswerDto {

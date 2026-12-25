@@ -6,7 +6,13 @@ import { enumData } from '~/common/enums/base.enum';
 import { transformKeys } from '~/common/helpers';
 import { BusinessException } from '~/common/systems/exceptions';
 import { PaginationDto, UserDto } from '~/dto';
-import { ArenaMatchEntity, ArenaMatchParticipantEntity, QuestionEntity } from '~/entities';
+import {
+  ArenaMatchEntity,
+  ArenaMatchParticipantEntity,
+  ArenaQueueTicketEntity,
+  ArenaRatingEntity,
+  QuestionEntity,
+} from '~/entities';
 import {
   ArenaChallengeRepo,
   ArenaMatchAnswerRepo,
@@ -19,9 +25,15 @@ import {
   UserRepo,
 } from '~/repositories';
 import { ActionLogService } from '../../action-log/action-log.service';
+import { PeopleService } from '../../engagement/service';
 import { GamificationService } from '../../gamification/service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
-import { AUTO_GRADE_TYPES, gradeAnswer } from '../../question/helpers/question.helper';
+import { PlatformService } from '../../platform/service';
+import {
+  AUTO_GRADE_TYPES,
+  deriveCorrectAnswer,
+  gradeAnswer,
+} from '../../question/helpers/question.helper';
 import {
   CreateArenaChallengeDto,
   FilterArenaDto,
@@ -29,6 +41,16 @@ import {
   QueueArenaDto,
   SubmitArenaAnswerDto,
 } from '../dto';
+import {
+  answerPoints,
+  BOT_LEVELS,
+  BotLevel,
+  eloWindow,
+  settleOutcomes,
+} from '../helpers/arena.rules';
+
+const QUEUE_TTL_MS = 60_000;
+const BOT_EMAIL = 'bot@lingoarena.com';
 
 type QuestionSnapshot = {
   questionId: string;
@@ -63,6 +85,8 @@ export class ArenaService {
     private readonly gamificationService: GamificationService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly people: PeopleService,
+    private readonly platform: PlatformService,
   ) {}
 
   private actorName(user: UserDto) {
@@ -130,7 +154,8 @@ export class ArenaService {
     };
   }
 
-  private async attachUsers<T extends { userId: string }>(rows: T[]) {
+  /** Email chỉ dành cho quản trị; đối thủ không được thấy. */
+  private async attachUsers<T extends { userId: string }>(rows: T[], admin = false) {
     const ids = [...new Set(rows.map(item => item.userId).filter(Boolean))];
     if (!ids.length) return rows.map(item => ({ ...item, user: null }));
     const users = await this.userRepo.find({
@@ -138,6 +163,7 @@ export class ArenaService {
       relations: { profile: true },
     });
     const map = new Map(users.map(item => [item.id, item]));
+    const people = await this.people.map(ids);
     return rows.map(item => {
       const user = map.get(item.userId);
       return {
@@ -145,10 +171,10 @@ export class ArenaService {
         user: user
           ? {
               id: user.id,
-              email: user.email,
-              username: user.username,
+              email: admin ? user.email : undefined,
+              username: admin || !user.username?.includes('@') ? user.username : undefined,
               fullName: user.profile?.fullName,
-              displayName: user.profile?.displayName || user.profile?.fullName || user.username,
+              displayName: people.get(user.id)?.name,
               avatarUrl: user.profile?.avatarUrl,
             }
           : null,
@@ -201,7 +227,7 @@ export class ArenaService {
     const withUsers = await Promise.all(
       data.map(async item => ({
         ...item,
-        participants: await this.attachUsers(item.participants || []),
+        participants: await this.attachUsers(item.participants || [], true),
       })),
     );
     return { data: transformKeys(withUsers), total };
@@ -221,54 +247,86 @@ export class ArenaService {
 
   async queue(dto: QueueArenaDto, user: UserDto) {
     const examStructureId = this.resolveExamStructureId(dto);
-    const matchMode = dto.matchMode || enumData.ARENA_MATCH_MODE.RANKED.code;
+    const { QUICKPLAY, RANKED } = enumData.ARENA_MATCH_MODE;
+    const matchMode = dto.matchMode === QUICKPLAY.code ? QUICKPLAY.code : RANKED.code;
+    const { WAITING, CANCELLED } = enumData.ARENA_QUEUE_STATUS;
+    if (!(await this.pickQuestions(examStructureId, 1)).length) {
+      throw new BusinessException('Kỹ năng này chưa có câu hỏi để thi đấu');
+    }
     await this.getOrCreateRating(user.id, examStructureId);
+    await this.arenaQueueTicketRepo.update(
+      { userId: user.id, status: WAITING.code },
+      { status: CANCELLED.code },
+    );
     const ticket = await this.arenaQueueTicketRepo.save(
       this.arenaQueueTicketRepo.create({
         id: uuidv4(),
         userId: user.id,
         examStructureId,
         matchMode,
-        status: enumData.ARENA_QUEUE_STATUS.WAITING.code,
+        status: WAITING.code,
         enqueuedAt: new Date(),
-        expiresAt: new Date(Date.now() + 60_000),
+        expiresAt: new Date(Date.now() + QUEUE_TTL_MS),
         createdBy: user.id,
       }),
     );
-    const other = await this.arenaQueueTicketRepo.findOne({
-      where: {
-        examStructureId,
-        matchMode,
-        status: enumData.ARENA_QUEUE_STATUS.WAITING.code,
-        expiresAt: MoreThan(new Date()),
-        isDeleted: false,
-        userId: Not(user.id),
-        id: Not(ticket.id),
-      },
-      order: { createdAt: 'ASC' },
-    });
-    if (other) {
-      const match = await this.createMatch(
-        examStructureId,
-        matchMode,
-        [
-          { userId: other.userId, isBot: false },
-          { userId: user.id, isBot: false },
-        ],
-        5,
-        dto.taxonomyId,
+    return { data: transformKeys(await this.pair(ticket, dto.taxonomyId)) };
+  }
+
+  /** Ghép với người có Elo gần nhất trong khoảng chấp nhận của người chờ lâu hơn. */
+  @DefTransaction()
+  async pair(ticket: ArenaQueueTicketEntity, taxonomyId?: string) {
+    const { WAITING, MATCHED } = enumData.ARENA_QUEUE_STATUS;
+    const { examStructureId, matchMode } = ticket;
+    // Mỗi hàng đợi ghép lần lượt, nên không ai bị ghép vào hai trận.
+    await this.arenaQueueTicketRepo.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [
+      `arena:${examStructureId}:${matchMode}`,
+    ]);
+    const mine = await this.arenaQueueTicketRepo.findOneBy({ id: ticket.id });
+    if (mine.status !== WAITING.code || mine.expiresAt < new Date()) return mine;
+    const rating = await this.getOrCreateRating(mine.userId, examStructureId);
+    const [nearest]: { id: string; gap: number; enqueuedAt: Date }[] =
+      await this.arenaQueueTicketRepo.query(
+        `SELECT t.id, t."enqueuedAt", abs(COALESCE(r."eloRating", 1000) - $4)::int AS gap
+         FROM arena_queue_tickets t
+         LEFT JOIN arena_ratings r ON r."userId" = t."userId" AND r."examStructureId" = t."examStructureId" AND r."isDeleted" = false
+         WHERE t."examStructureId" = $1 AND t."matchMode" = $2 AND t."userId" <> $3
+           AND t.status = 'WAITING' AND t."expiresAt" > now() AND t."isDeleted" = false
+         ORDER BY gap, t."enqueuedAt" LIMIT 1`,
+        [examStructureId, matchMode, mine.userId, rating.eloRating],
       );
-      other.status = enumData.ARENA_QUEUE_STATUS.MATCHED.code;
-      other.matchedMatchId = match.id;
-      ticket.status = enumData.ARENA_QUEUE_STATUS.MATCHED.code;
-      ticket.matchedMatchId = match.id;
-      await this.arenaQueueTicketRepo.save([other, ticket]);
+    if (!nearest) return mine;
+    const since = Math.min(+new Date(nearest.enqueuedAt), +mine.enqueuedAt);
+    if (nearest.gap > eloWindow(Date.now() - since)) return mine;
+
+    const other = await this.arenaQueueTicketRepo.findOneBy({ id: nearest.id });
+    const match = await this.createMatch(
+      examStructureId,
+      matchMode,
+      [{ userId: other.userId }, { userId: mine.userId }],
+      5,
+      taxonomyId,
+    );
+    for (const row of [other, mine]) {
+      row.status = MATCHED.code;
+      row.matchedMatchId = match.id;
     }
-    return { data: transformKeys(ticket) };
+    await this.arenaQueueTicketRepo.save([other, mine]);
+    return mine;
+  }
+
+  async cancelQueue(id: string, user: UserDto) {
+    const { WAITING, CANCELLED } = enumData.ARENA_QUEUE_STATUS;
+    await this.arenaQueueTicketRepo.update(
+      { id, userId: user.id, status: WAITING.code },
+      { status: CANCELLED.code },
+    );
+    // Có thể vừa được ghép trước khi bấm hủy: trả trạng thái thật để giao diện vào trận.
+    return this.getQueueTicket(id, user);
   }
 
   async getQueueTicket(id: string, user: UserDto) {
-    const ticket = await this.arenaQueueTicketRepo.findOne({
+    let ticket = await this.arenaQueueTicketRepo.findOne({
       where: { id, userId: user.id, isDeleted: false },
     });
     if (!ticket)
@@ -280,6 +338,8 @@ export class ArenaService {
       ticket.status = enumData.ARENA_QUEUE_STATUS.EXPIRED.code;
       await this.arenaQueueTicketRepo.save(ticket);
     }
+    if (ticket.status === enumData.ARENA_QUEUE_STATUS.WAITING.code)
+      ticket = await this.pair(ticket);
     let matchedMatch = null;
     if (ticket.matchedMatchId) {
       matchedMatch = await this.arenaMatchRepo.findOne({ where: { id: ticket.matchedMatchId } });
@@ -289,15 +349,8 @@ export class ArenaService {
 
   async practiceMatch(dto: PracticeMatchDto, user: UserDto) {
     const examStructureId = this.resolveExamStructureId(dto);
-    const bot = await this.userRepo.findOne({
-      where: { email: 'bot@lingoarena.com', isDeleted: false },
-    });
-    const players = bot
-      ? [
-          { userId: user.id, isBot: false },
-          { userId: bot.id, isBot: true },
-        ]
-      : [{ userId: user.id, isBot: false }];
+    const botId = await this.botUserId();
+    const players = [{ userId: user.id }, { userId: botId, isBot: true }];
     const match = await this.createMatch(
       examStructureId,
       enumData.ARENA_MATCH_MODE.QUICKPLAY.code,
@@ -305,11 +358,29 @@ export class ArenaService {
       dto.questionCount || 5,
       dto.taxonomyId,
     );
-    if (bot) await this.answerAsBot(match.id, bot.id);
+    await this.answerAsBot(match.id, botId, BOT_LEVELS[dto.difficulty] || BOT_LEVELS.MEDIUM);
     return this.findMatch(match.id, user);
   }
 
-  private async createMatch(
+  /** Tài khoản đối thủ máy: không có mật khẩu nên không ai đăng nhập được. */
+  private async botUserId(): Promise<string> {
+    const find = () => this.userRepo.findOne({ where: { email: BOT_EMAIL }, select: { id: true } });
+    const existing = await find();
+    if (existing) return existing.id;
+    const { manager } = this.userRepo;
+    await manager.query(
+      `WITH bot AS (
+         INSERT INTO users (email, username, "emailVerifiedAt", "createdBy") VALUES ($1, 'lingobot', now(), 'system')
+         ON CONFLICT DO NOTHING RETURNING id
+       )
+       INSERT INTO user_profiles ("userId", "displayName", "fullName", "createdBy")
+       SELECT id, 'LingoBot', 'LingoBot', 'system' FROM bot`,
+      [BOT_EMAIL],
+    );
+    return (await find()).id;
+  }
+
+  async createMatch(
     examStructureId: string,
     matchMode: string,
     players: Array<{ userId: string; isBot?: boolean }>,
@@ -366,49 +437,78 @@ export class ArenaService {
     return match;
   }
 
+  /** Bốc ngẫu nhiên câu chấm tự động được của kỹ năng, gồm cả câu gắn vào từng phần của kỹ năng. */
   private async pickQuestions(examStructureId: string, take: number) {
-    return this.questionRepo
-      .createQueryBuilder('question')
-      .leftJoinAndSelect('question.options', 'options')
-      .where('question.examStructureId = :examStructureId', { examStructureId })
-      .andWhere('question.isDeleted = false')
-      .andWhere('question.questionType IN (:...types)', { types: AUTO_GRADE_TYPES })
-      .orderBy('RANDOM()')
-      .take(take)
-      .getMany();
+    const picked: { id: string }[] = await this.questionRepo.query(
+      `SELECT q.id FROM questions q JOIN exam_structures x ON x.id = q."examStructureId"
+       WHERE (x.id = $1 OR x."parentId" = $1) AND q."isDeleted" = false AND q."questionType" = ANY($2)
+       ORDER BY random() LIMIT $3`,
+      [examStructureId, AUTO_GRADE_TYPES, take],
+    );
+    return this.questionRepo.find({
+      where: { id: In(picked.map(row => row.id)) },
+      relations: { options: true },
+    });
   }
 
   async findMatch(id: string, user: UserDto, admin = false) {
+    if (!admin) {
+      await this.getParticipant(id, user.id);
+      await this.settle(id);
+    }
     const match = await this.arenaMatchRepo.findOne({
       where: { id, isDeleted: false },
       relations: { participants: true, questions: true, examStructure: true },
     });
-    if (!match || (!admin && !(match.participants || []).some(item => item.userId === user.id))) {
+    if (!match) {
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.arena_match'));
     }
+    const isOpen = match.status === enumData.ARENA_MATCH_STATUS.IN_PROGRESS.code;
     const publicOnly = !admin && match.status !== enumData.ARENA_MATCH_STATUS.FINISHED.code;
+    const players = match.participants || [];
+    const answers = match.questions?.length
+      ? await this.arenaMatchAnswerRepo.findBy({
+          arenaMatchQuestionId: In(match.questions.map(item => item.id)),
+          isDeleted: false,
+        })
+      : [];
+    const answersOf = (questionId: string) =>
+      answers.filter(row => row.arenaMatchQuestionId === questionId);
+    // Trong trận chỉ lộ câu mà mọi người đã trả lời, để không ai chép được đáp án của đối thủ.
+    const isRevealed = (questionId: string) =>
+      admin || !isOpen || answersOf(questionId).length >= players.length;
     const matchQuestions = (match.questions || [])
       .slice()
       .sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0))
-      .map(item => ({
-        ...item,
-        question: this.publicSnapshot(
-          (item.questionSnapshotJson || {}) as QuestionSnapshot,
-          publicOnly,
-        ),
-      }));
-    const participants = await this.attachUsers(match.participants || []);
-    if (admin && matchQuestions.length) {
-      const answers = await this.arenaMatchAnswerRepo.findBy({
-        arenaMatchQuestionId: In(matchQuestions.map(item => item.id)),
-        isDeleted: false,
+      .map(item => {
+        const snapshot = (item.questionSnapshotJson || {}) as QuestionSnapshot;
+        const { questionSnapshotJson: _snapshot, ...rest } = item;
+        return {
+          ...(admin ? item : rest),
+          question: this.publicSnapshot(snapshot, publicOnly),
+          answers: isRevealed(item.id)
+            ? answersOf(item.id).map(row => ({
+                userId: row.userId,
+                optionKey: (row.answerJson?.optionKey as string) || null,
+                isCorrect: row.isCorrect,
+                timeTakenMs: row.timeTakenMs,
+                points: row.pointsAwarded,
+              }))
+            : [],
+        };
       });
-      for (const item of matchQuestions as any[]) {
-        item.answers = answers
-          .filter(row => row.arenaMatchQuestionId === item.id)
-          .map(({ userId, isCorrect, timeTakenMs }) => ({ userId, isCorrect, timeTakenMs }));
-      }
-    }
+    const participants = (await this.attachUsers(players, admin)).map(row => {
+      if (admin || !isOpen || row.userId === user.id) return row;
+      const seen = answers.filter(
+        item => item.userId === row.userId && isRevealed(item.arenaMatchQuestionId),
+      );
+      return {
+        ...row,
+        score: seen.reduce((sum, item) => sum + item.pointsAwarded, 0),
+        correctCount: seen.filter(item => item.isCorrect).length,
+        totalAnswered: seen.length,
+      };
+    });
     const payload = {
       ...match,
       questions: matchQuestions,
@@ -422,6 +522,7 @@ export class ArenaService {
     const participant = await this.getParticipant(matchId, user.id);
     const matchQuestion = await this.arenaMatchQuestionRepo.findOne({
       where: { id: dto.arenaMatchQuestionId, arenaMatchId: matchId, isDeleted: false },
+      relations: { arenaMatch: true },
     });
     if (!matchQuestion)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.arena_match'));
@@ -432,61 +533,95 @@ export class ArenaService {
       correctAnswerJson: snapshot.correctAnswerJson,
       answerJson: dto.answerJson,
     });
-    let answer = await this.arenaMatchAnswerRepo.findOne({
-      where: { userId: user.id, arenaMatchQuestionId: matchQuestion.id },
-    });
-    if (!answer) {
-      answer = this.arenaMatchAnswerRepo.create({
-        id: uuidv4(),
-        userId: user.id,
-        arenaMatchQuestionId: matchQuestion.id,
-        createdBy: user.id,
-      });
+    const { arenaMatch: match } = matchQuestion;
+    const key = { userId: user.id, arenaMatchQuestionId: matchQuestion.id };
+    const existing = await this.arenaMatchAnswerRepo.findOneBy(key);
+    if (existing) return { data: transformKeys({ ...existing, grading: result }) };
+    if (match.status !== enumData.ARENA_MATCH_STATUS.IN_PROGRESS.code || this.isTimeOver(match)) {
+      throw new BusinessException('Trận đấu đã kết thúc');
     }
-    answer.answerJson = dto.answerJson || {};
-    answer.isCorrect = result.isCorrect;
-    answer.timeTakenMs = dto.timeTakenMs || 0;
-    answer.pointsAwarded = result.isCorrect ? 100 : 0;
-    await this.arenaMatchAnswerRepo.save(answer);
+    // Mỗi câu chỉ trả lời một lần; gửi trùng thì giữ câu đầu.
+    await this.arenaMatchAnswerRepo
+      .createQueryBuilder()
+      .insert()
+      .values({
+        ...key,
+        answerJson: (dto.answerJson || {}) as any,
+        isCorrect: result.isCorrect,
+        timeTakenMs: dto.timeTakenMs || 0,
+        pointsAwarded: answerPoints(
+          result.isCorrect,
+          dto.timeTakenMs,
+          matchQuestion.timeLimitSeconds,
+        ),
+        createdBy: user.id,
+      })
+      .orIgnore()
+      .execute();
+    const answer = await this.arenaMatchAnswerRepo.findOneBy(key);
     await this.recountParticipant(participant);
+    await this.settle(matchId);
     return { data: transformKeys({ ...answer, grading: result }) };
   }
 
+  /** Trận chỉ đóng khi mọi người đã trả lời hết hoặc hết giờ; chưa đóng thì trả trận đang diễn ra. */
   async finishMatch(matchId: string, user: UserDto) {
+    return this.findMatch(matchId, user);
+  }
+
+  private isTimeOver(match: ArenaMatchEntity) {
+    const startedAt = +(match.startedAt || match.createdAt);
+    return Date.now() > startedAt + match.durationSeconds * 1000;
+  }
+
+  private async settle(matchId: string) {
+    const { IN_PROGRESS } = enumData.ARENA_MATCH_STATUS;
     const match = await this.arenaMatchRepo.findOne({
-      where: { id: matchId, isDeleted: false },
+      where: { id: matchId, status: IN_PROGRESS.code, isDeleted: false },
       relations: { participants: true },
     });
-    if (!match || !(match.participants || []).some(item => item.userId === user.id)) {
-      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.arena_match'));
-    }
-    for (const participant of match.participants || []) {
-      await this.recountParticipant(participant);
-    }
+    if (!match) return;
+    const isDone = match.participants.every(item => item.totalAnswered >= match.questionCount);
+    if (isDone || this.isTimeOver(match)) await this.closeMatch(match);
+  }
+
+  @DefTransaction()
+  async closeMatch(match: ArenaMatchEntity) {
+    const { IN_PROGRESS, FINISHED } = enumData.ARENA_MATCH_STATUS;
+    // Đổi trạng thái có điều kiện: hai người cùng xong một lúc cũng chỉ tính Elo một lần.
+    const changed = await this.arenaMatchRepo.update(
+      { id: match.id, status: IN_PROGRESS.code },
+      { status: FINISHED.code, finishedAt: new Date() },
+    );
+    if (!changed.affected) return;
     const participants = await this.arenaMatchParticipantRepo.find({
-      where: { arenaMatchId: matchId },
-      order: { score: 'DESC' },
+      where: { arenaMatchId: match.id, isDeleted: false },
+      order: { userId: 'ASC' },
     });
-    await this.applyRanksAndElo(match, participants);
-    match.status = enumData.ARENA_MATCH_STATUS.FINISHED.code;
-    match.finishedAt = new Date();
-    await this.arenaMatchRepo.save(match);
-    await this.writeLog(
-      user,
-      enumData.ACTION_LOG.UPDATE.code,
-      'ArenaMatchEntity',
-      match.id,
-      'Kết thúc trận Arena',
-    );
-    await this.gamificationService.awardPoints(
-      user.id,
-      15,
-      enumData.POINT_REASON.ARENA_WIN.code,
-      'arena_match',
-      match.id,
-      'Hoàn thành trận Arena',
-    );
-    return this.findMatch(matchId, user);
+    for (const participant of participants) await this.recountParticipant(participant);
+    await this.applyResults(match, participants);
+    for (const { userId, isBot, totalAnswered } of participants) {
+      if (isBot || !totalAnswered) continue;
+      await this.gamificationService.awardPoints(
+        userId,
+        15,
+        enumData.POINT_REASON.ARENA_WIN.code,
+        'arena_match',
+        match.id,
+        'Hoàn thành trận Arena',
+      );
+    }
+    await this.actionLogService.create({
+      entityId: match.id,
+      entityType: 'ArenaMatchEntity',
+      actionType: enumData.ACTION_LOG.UPDATE.code,
+      createdBy: 'system',
+      actorCode: 'system',
+      actorName: 'Hệ thống',
+      description: 'Kết thúc trận Arena',
+      dataBefore: '{}',
+      dataAfter: '{}',
+    });
   }
 
   private async getParticipant(matchId: string, userId: string) {
@@ -554,7 +689,12 @@ export class ArenaService {
     const participants = await this.arenaMatchParticipantRepo.find({
       where: { arenaMatchId: match.id, isDeleted: false },
     });
+    // Trận chơi nhanh của bản cũ vẫn đổi Elo, nên xét cả thay đổi đã ghi.
+    const isCounted =
+      participants.some(item => item.eloChange !== 0) ||
+      (this.isRated(match) && participants.some(item => item.totalAnswered > 0));
     for (const participant of participants) {
+      if (!isCounted) break;
       const rating = await this.getOrCreateRating(participant.userId, match.examStructureId);
       const took = (code: string) => (participant.result === code ? 1 : 0);
       rating.eloRating -= participant.eloChange;
@@ -569,54 +709,49 @@ export class ArenaService {
     }
   }
 
-  private expectedScore(a: number, b: number) {
-    return 1 / (1 + Math.pow(10, (b - a) / 400));
+  /** Chỉ trận xếp hạng đổi Elo và số trận thắng thua. */
+  private isRated(match: ArenaMatchEntity) {
+    const { RANKED, TOURNAMENT } = enumData.ARENA_MATCH_MODE;
+    return ([RANKED.code, TOURNAMENT.code] as string[]).includes(match.matchMode);
   }
 
-  private async applyRanksAndElo(
-    match: ArenaMatchEntity,
-    participants: ArenaMatchParticipantEntity[],
-  ) {
-    const ordered = [...participants].sort((a, b) => Number(b.score || 0) - Number(a.score || 0));
-    const opponentDefault = 1000;
-    for (const participant of ordered) {
-      const rating = await this.getOrCreateRating(participant.userId, match.examStructureId);
-      const opponent = ordered.find(item => item.userId !== participant.userId);
-      const opponentRating = opponent
-        ? await this.getOrCreateRating(opponent.userId, match.examStructureId)
-        : null;
-      const resultScore = !opponent
-        ? 1
-        : Number(participant.score) > Number(opponent.score)
-          ? 1
-          : Number(participant.score) === Number(opponent.score)
-            ? 0.5
-            : 0;
-      const expected = this.expectedScore(
-        rating.eloRating,
-        opponentRating?.eloRating || opponentDefault,
-      );
-      const change = Math.round(32 * (resultScore - expected));
-      participant.result =
-        resultScore === 1
-          ? enumData.ARENA_PARTICIPANT_RESULT.WIN.code
-          : resultScore === 0.5
-            ? enumData.ARENA_PARTICIPANT_RESULT.DRAW.code
-            : enumData.ARENA_PARTICIPANT_RESULT.LOSS.code;
-      participant.eloBefore = rating.eloRating;
-      rating.eloRating += change;
+  private async applyResults(match: ArenaMatchEntity, participants: ArenaMatchParticipantEntity[]) {
+    const isRated = this.isRated(match);
+    const ratings = new Map<string, ArenaRatingEntity>();
+    for (const { userId } of participants) {
+      ratings.set(userId, await this.getOrCreateRating(userId, match.examStructureId));
+    }
+    // Không ai trả lời câu nào thì coi như trận không diễn ra.
+    const isPlayed = participants.some(item => item.totalAnswered > 0);
+    const outcomes = settleOutcomes(
+      participants.map(({ userId, score }) => ({
+        userId,
+        score,
+        elo: ratings.get(userId).eloRating,
+      })),
+      isRated && isPlayed,
+    );
+    for (const { userId, result, eloChange } of outcomes) {
+      const participant = participants.find(item => item.userId === userId);
+      const rating = ratings.get(userId);
+      Object.assign(participant, { result, eloChange, eloBefore: rating.eloRating });
+      await this.arenaMatchParticipantRepo.save(participant);
+      if (!isRated || !isPlayed) continue;
+      rating.eloRating += eloChange;
       rating.peakElo = Math.max(rating.peakElo || 1000, rating.eloRating);
       rating.matchesPlayed += 1;
-      rating.wins += resultScore === 1 ? 1 : 0;
-      rating.draws += resultScore === 0.5 ? 1 : 0;
-      rating.losses += resultScore === 0 ? 1 : 0;
-      participant.eloChange = change;
+      rating.wins += result === 'WIN' ? 1 : 0;
+      rating.draws += result === 'DRAW' ? 1 : 0;
+      rating.losses += result === 'LOSS' ? 1 : 0;
       await this.arenaRatingRepo.save(rating);
-      await this.arenaMatchParticipantRepo.save(participant);
     }
   }
 
-  private async answerAsBot(matchId: string, botUserId: string) {
+  private async answerAsBot(
+    matchId: string,
+    botUserId: string,
+    level: (typeof BOT_LEVELS)[BotLevel],
+  ) {
     const participant = await this.getParticipant(matchId, botUserId);
     const matchQuestions = await this.arenaMatchQuestionRepo.find({
       where: { arenaMatchId: matchId, isDeleted: false },
@@ -624,10 +759,13 @@ export class ArenaService {
     const answers = matchQuestions.map(matchQuestion => {
       const snapshot = (matchQuestion.questionSnapshotJson || {}) as QuestionSnapshot;
       const options = snapshot.options || [];
-      const correct = options.find(item => item.isCorrect);
-      const random = options[Math.floor(Math.random() * Math.max(options.length, 1))];
-      const selected = Math.random() < 0.5 && correct ? correct : random;
-      const answerJson = selected ? { optionKey: selected.optionKey } : {};
+      const right = deriveCorrectAnswer(snapshot.questionType, options, snapshot.correctAnswerJson);
+      const wrong = options.filter(item => !item.isCorrect);
+      const answerJson: Record<string, unknown> =
+        Math.random() < level.accuracy
+          ? right
+          : { optionKey: wrong[Math.floor(Math.random() * wrong.length)]?.optionKey };
+      const timeTakenMs = Math.round(level.minMs + Math.random() * (level.maxMs - level.minMs));
       const result = gradeAnswer({
         typeCode: snapshot.questionType,
         options,
@@ -640,8 +778,8 @@ export class ArenaService {
         arenaMatchQuestionId: matchQuestion.id,
         answerJson,
         isCorrect: result.isCorrect,
-        timeTakenMs: 1500 + Math.floor(Math.random() * 4000),
-        pointsAwarded: result.isCorrect ? 100 : 0,
+        timeTakenMs,
+        pointsAwarded: answerPoints(result.isCorrect, timeTakenMs, matchQuestion.timeLimitSeconds),
         createdBy: botUserId,
       });
     });
@@ -657,7 +795,16 @@ export class ArenaService {
     const opponent = await this.userRepo.findOne({
       where: { id: dto.opponentUserId, isDeleted: false },
     });
-    if (!opponent) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.user'));
+    if (!opponent || opponent.email === BOT_EMAIL)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.user'));
+    const waiting = await this.arenaChallengeRepo.findOneBy({
+      challengerUserId: user.id,
+      opponentUserId: dto.opponentUserId,
+      status: enumData.ARENA_CHALLENGE_STATUS.PENDING.code,
+      expiresAt: MoreThan(new Date()),
+      isDeleted: false,
+    });
+    if (waiting) return { message: 'Bạn đã gửi lời thách đấu', data: transformKeys(waiting) };
     const item = await this.arenaChallengeRepo.save(
       this.arenaChallengeRepo.create({
         id: uuidv4(),
@@ -676,6 +823,14 @@ export class ArenaService {
       'ArenaChallengeEntity',
       item.id,
       'Gửi lời thách đấu',
+    );
+    const { name } = await this.people.one(user.id);
+    await this.platform.notify(
+      dto.opponentUserId,
+      'arena_challenge',
+      `${name} thách đấu bạn`,
+      dto.message || 'Vào đấu trường để nhận lời',
+      '/arena',
     );
     return { message: this.i18n.commonTranslate('save_success'), data: transformKeys(item) };
   }

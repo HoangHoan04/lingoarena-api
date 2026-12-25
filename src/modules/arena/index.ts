@@ -15,10 +15,10 @@ import {
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
 import { GamificationModule } from '../gamification';
-import { ArenaService } from './service';
+import { ArenaService, ArenaSocialService } from './service';
 
 @ChildModule({
-  providers: [ArenaService],
+  providers: [ArenaService, ArenaSocialService],
   controllers: [],
   imports: [
     TypeOrmExModule.forCustomRepository([
@@ -36,7 +36,7 @@ import { ArenaService } from './service';
     ActionLogModule,
     GamificationModule,
   ],
-  exports: [ArenaService],
+  exports: [ArenaService, ArenaSocialService],
 })
 export class ArenaModule implements NestModule {
   configure(_consumer: MiddlewareConsumer) {}

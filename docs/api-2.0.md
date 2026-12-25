@@ -392,6 +392,16 @@ Người học
   - `attemptQuestions[].grading { status, graderType: 'AI'|'TEACHER'|null, feedback, criteria: [{ code?, name, score, max, comment? }], evaluatedAt } | null`.
 - Lớp học, chấm bài làm đề: `GET /user/classroom/teach/submissions/:id/attempt` → `{ attemptId, status, submittedAt, objectiveScore, totalScore, maxTotal, suggestedScore|null, answers[] }` (chỉ câu nói và viết, có phần chép lời, không có đường dẫn ghi âm); `PUT .../attempt/answers/:attemptQuestionId/grade { score, feedback?, criteria? }` trả về cùng dạng. `suggestedScore` có khi đã chấm hết, theo thang điểm của bài tập; trả điểm bài tập vẫn dùng `PUT teach/submissions/:id/grade`.
 - Đăng nhập Google, Facebook chỉ nhận token cấp cho đúng ứng dụng của LingoArena. Thiếu `GOOGLE_CLIENT_ID` (nhiều mã cách nhau bằng dấu phẩy, mã đầu là web) hoặc `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` thì nhận lỗi 400 "chưa được cấu hình".
+- Sổ lỗi từ đề thi: `description` là đề bài, `wrongText` là câu đã trả lời, `correctedText` là đáp án (`null` nếu đề không cho xem đáp án sau khi nộp).
+- Đấu trường (`/user/arena`)
+  - Trận đóng khi mọi người trả lời hết hoặc hết `durationSeconds`; `finish` gọi sớm trả trận `IN_PROGRESS`, gọi lại không đổi gì. Chỉ `RANKED` đổi Elo và số trận thắng thua. Mỗi câu trả lời một lần, gửi lại trả câu đầu. Đúng được 50 cộng tối đa 50 theo thời gian còn lại; không gửi `timeTakenMs` thì không có điểm tốc độ.
+  - `GET matches/:id`: `matchQuestions[].answers [{ userId, optionKey, isCorrect, timeTakenMs, points }]` chỉ có ở câu mọi người đã trả lời; điểm của đối thủ khi đang đấu cũng chỉ tính các câu đó. Không trả email của đối thủ.
+  - `practice-match { examSkillId, questionCount?, difficulty?: 'EASY'|'MEDIUM'|'HARD' }`: luôn có đối thủ LingoBot.
+  - `queue`: ghép người Elo gần nhất, bắt đầu trong khoảng 100 rồi nới 15 mỗi giây, hết hạn sau 60 giây; gọi `GET queue/:id` để vừa hỏi vừa ghép. `DELETE queue/:id` trả trạng thái thật, có thể là `MATCHED` nếu vừa được ghép.
+  - Phòng riêng: `POST rooms { examSkillId }`, `POST rooms/join { code }`, `GET rooms/:id`, `POST rooms/:id/start`, `DELETE rooms/:id` (khách gọi thì chỉ rời phòng) → `{ id, code, status: 'WAITING'|'READY'|'STARTED', examStructureId, host, guest?, isHost, matchId?, expiresAt }`. Phòng mở 30 phút, quá hạn trả 404.
+  - Thách đấu: `GET challenges` → `[{ id, person, message, examStructureId, expiresAt }]`; `POST challenges/:id/respond { accept }` → `{ matchId? }`, trận bắt đầu ngay; `GET challenges/:id` → `{ id, status: 'PENDING'|'ACCEPTED'|'DECLINED'|'EXPIRED', matchId?, expiresAt }`. Hai bên nhận thông báo loại `arena_challenge`.
+  - `GET me/matches` nhận `skip`, `take` ở query.
+- `GET /user/leaderboard/snapshots?boardType=STUDY_POINTS|ARENA_ELO&period=ALL_TIME|MONTHLY|WEEKLY&examCode=`: mỗi dòng thêm `person`, `isMe`; tính trực tiếp, bỏ người đã tắt `publicLeaderboard`. Elo theo tuần, tháng là Elo hiện tại của người có trận xếp hạng trong kỳ.
 - Bộ thẻ: lọc `examTypeId` hoặc `examCode`; `progress` có khi gửi kèm token. Chủ đề ngữ pháp có `masteryPercent` (null nếu chưa luyện) khi gửi kèm token.
 - Phòng nói: `participants[].person { userId, name, username, avatarUrl }`. Chủ phòng và người đã vào không phải nhập lại mật khẩu.
 - Trò chuyện AI bằng tiếng Trung: tin nhắn của AI có `feedbackJson.reading` (pinyin).

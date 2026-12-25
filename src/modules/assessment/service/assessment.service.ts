@@ -23,7 +23,13 @@ import {
 } from '~/common/helpers';
 import { ApiException, BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { AnswerEvaluationEntity, AssessmentAttemptEntity, RubricEntity } from '~/entities';
+import {
+  AnswerEvaluationEntity,
+  AssessmentAttemptEntity,
+  AttemptAnswerEntity,
+  AttemptQuestionEntity,
+  RubricEntity,
+} from '~/entities';
 import {
   AnswerEvaluationRepo,
   AssessmentAttemptRepo,
@@ -1250,9 +1256,26 @@ export class AssessmentService {
     return row;
   }
 
-  private async upsertWrongItem(userId: string, questionId: string, attemptAnswerId: string) {
+  /** Đáp án đúng chỉ ghi vào sổ khi đề cho xem đáp án sau khi nộp. */
+  private async upsertWrongItem(
+    userId: string,
+    question: AttemptQuestionEntity,
+    answer: AttemptAnswerEntity,
+    showCorrect: boolean,
+  ) {
+    const { questionId } = question;
+    const attemptAnswerId = answer.id;
+    const snapshot = (question.questionSnapshotJson || {}) as Record<string, any>;
+    const example = {
+      description: String(snapshot.prompt || '').slice(0, 1000) || 'Sai câu trong đề thi',
+      wrongText: describeAnswer(answer.answerJson, snapshot.options),
+      correctedText: showCorrect
+        ? describeAnswer(question.correctAnswerSnapshotJson, snapshot.options)
+        : null,
+    };
     const existing = await this.userErrorItemRepo.findOne({ where: { userId, questionId } });
     if (existing) {
+      Object.assign(existing, example);
       existing.occurrenceCount = Number(existing.occurrenceCount || 0) + 1;
       existing.lastOccurredAt = new Date();
       existing.sourceType = 'attempt_answer';
@@ -1271,7 +1294,7 @@ export class AssessmentService {
         sourceType: 'attempt_answer',
         sourceId: attemptAnswerId,
         errorType: enumData.ERROR_TYPE.COMPREHENSION.code,
-        description: 'Sai câu trong đề thi',
+        ...example,
         occurrenceCount: 1,
         lastOccurredAt: new Date(),
       }),
@@ -1328,6 +1351,10 @@ export class AssessmentService {
     });
     let objectiveScore = 0;
     let pendingSubjective = 0;
+    const showCorrect = this.canShowAnswers(
+      attempt.assessment,
+      enumData.ATTEMPT_STATUS.SUBMITTED.code,
+    );
     const results: Array<{
       attemptQuestionId?: string;
       questionId: string;
@@ -1364,7 +1391,7 @@ export class AssessmentService {
       }
       objectiveScore += Number(grade.scoreAwarded || 0);
       if (grade.isCorrect === false && !isSubjective) {
-        await this.upsertWrongItem(user.id, question.questionId, saved.id);
+        await this.upsertWrongItem(user.id, question, saved, showCorrect);
       }
       results.push({
         attemptQuestionId: question.id,
