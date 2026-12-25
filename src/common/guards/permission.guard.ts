@@ -7,7 +7,12 @@ import {
 } from '@nestjs/common';
 import { DataSource, In } from 'typeorm';
 import { DATA_SOURCE } from '~/common/constants/typeorm';
-import { canAccessApiPath, mergeRolePermissions } from '~/common/helpers/permission.helper';
+import {
+  canAccessApiPath,
+  matchApiPath,
+  mergeRolePermissions,
+} from '~/common/helpers/permission.helper';
+import { hasPermission, requiredPermission } from '~/common/helpers/permission-matrix';
 import { RoleEntity, UserRoleEntity } from '~/entities';
 
 @Injectable()
@@ -27,6 +32,10 @@ export class PermissionGuard implements CanActivate {
     if (canAccessApiPath(requestPath, profile, false)) {
       return true;
     }
+    // Mã quyền của bảng phân quyền 2.0, ví dụ `content.review`. Đường dẫn bị cấm vẫn bị cấm.
+    const isDenied = profile.apiNoAccess.some(path => matchApiPath(requestPath, path));
+    const required = requiredPermission(request.method, requestPath);
+    if (!isDenied && hasPermission(profile.permissions, required)) return true;
 
     throw new ForbiddenException('Bạn không có quyền truy cập chức năng này');
   }

@@ -10,6 +10,8 @@ import { AdminAssessmentController } from '../assessment/controllers/admin-asses
 import { AuthModule } from '../auth';
 import { AdminAuthController } from '../auth/controllers/admin-auth.controller';
 import { CacheCustomModule } from '../cache';
+import { BillingModule } from '../billing';
+import { AdminBillingController } from '../billing/controllers/admin-billing.controller';
 import { ClassroomModule } from '../classroom';
 import { AdminClassroomController } from '../classroom/controllers/admin-classroom.controller';
 import { PREFIX_MODULE } from '../config-module';
@@ -39,6 +41,9 @@ import { QuestionModule } from '../question';
 import { AdminQuestionController } from '../question/controllers/admin-question.controller';
 import { RoleModule } from '../role';
 import { AdminRoleController } from '../role/controllers/admin-role.controller';
+import { StudioModule } from '../studio';
+import { AdminContentController } from '../studio/controllers/admin-content.controller';
+import { AdminCourseBuilderController } from '../studio/controllers/admin-course-builder.controller';
 import { SupportModule } from '../support';
 import { AdminSupportController } from '../support/controllers/admin-support.controller';
 import { VocabularyModule } from '../vocabulary';
@@ -47,6 +52,10 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
 @ChildModule({
   prefix: PREFIX_MODULE.admin,
   controllers: [
+    // Phần 2.0 đứng trước để đường dẫn cố định không bị `:id` của v1 nuốt.
+    AdminCourseBuilderController,
+    AdminContentController,
+    AdminBillingController,
     AdminAuthController,
     AdminActionLogController,
     NotifyAdminController,
@@ -69,6 +78,8 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
   ],
   imports: [
     PermissionModule,
+    StudioModule,
+    BillingModule,
     AuthModule,
     ActionLogModule,
     EmailModule,

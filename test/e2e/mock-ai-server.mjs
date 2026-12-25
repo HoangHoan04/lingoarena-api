@@ -8,6 +8,27 @@ import http from 'node:http';
 
 const port = Number(process.env.MOCK_AI_PORT || 5055);
 
+/** Trả lời cho các lời nhắc 2.0, nhận ra nhau qua câu mở đầu của lời nhắc gốc. */
+function teacherReply(prompt) {
+  if (prompt.includes('Giải thích ngắn gọn')) {
+    return { explanation: 'Vì nghĩa của câu là như vậy.', examples: [{ text: 'Hello', translation: 'Xin chào' }], followUps: ['Khi nào dùng?'] };
+  }
+  if (prompt.includes('chấm bài viết')) {
+    return {
+      overall: 6,
+      criteria: [{ code: 'TASK', score: 6, comment: 'Đủ ý' }, { code: 'GRAMMAR', score: 5, comment: 'Sai chia động từ' }],
+      highlights: [{ text: 'I goes', type: 'FIX', suggestion: 'I go', note: 'I đi với go' }, { text: 'không có trong bài', type: 'GOOD', note: '' }],
+      priorities: [{ title: 'Chia động từ', note: 'Xem lại hiện tại đơn' }],
+      summary: 'Bài ngắn, rõ ý.',
+    };
+  }
+  if (prompt.includes('câu trả lời nói')) return { correct: true, score: 85, feedback: 'Tốt', corrections: [] };
+  if (prompt.includes('Bạn soạn bài tập')) {
+    return { items: [{ prompt: 'hello', options: [{ text: 'xin chào', correct: true }, { text: 'tạm biệt', correct: false }] }, { prompt: '', options: [] }] };
+  }
+  return { correct: true, feedback: 'Cũng đúng', corrections: [], suggestions: [], score: 5, comment: 'Khá' };
+}
+
 http
   .createServer((req, res) => {
     let body = '';
@@ -16,7 +37,9 @@ http
       const payload = JSON.parse(body || '{}');
       const system = String(payload.messages?.[0]?.content || '');
       const last = String(payload.messages?.at(-1)?.content || '');
-      const content = system.includes('exam grader')
+      const content = system.includes('careful language teacher')
+        ? teacherReply(last)
+        : system.includes('exam grader')
         ? { overallScore: 6.5, generalFeedback: 'Bài viết rõ ý.', criterionScores: [] }
         : {
             reply: `Nice! You said "${last}". What do you like to do on weekends?`,

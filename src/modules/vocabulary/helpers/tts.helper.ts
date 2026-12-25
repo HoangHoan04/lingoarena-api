@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export type TtsAccent = 'uk' | 'us';
+export type TtsAccent = 'uk' | 'us' | 'zh';
 
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36';
@@ -8,11 +8,13 @@ const USER_AGENT =
 const STREAM_ELEMENTS_VOICE: Record<TtsAccent, string> = {
   uk: 'Brian',
   us: 'Joanna',
+  zh: 'Zhiyu',
 };
 
 const GOOGLE_TTS_LANG: Record<TtsAccent, string> = {
   uk: 'en-GB',
   us: 'en-US',
+  zh: 'zh-CN',
 };
 
 function toBuffer(data: unknown): Buffer {
