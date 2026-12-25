@@ -9,6 +9,7 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
   Max,
   MaxLength,
   Min,
@@ -330,4 +331,17 @@ export class CreateCourseReviewDto {
   @IsOptional()
   @IsString()
   comment?: string;
+}
+
+export class LessonQuestionDto {
+  @ApiProperty()
+  @IsString()
+  @Matches(/\S/, { message: 'Nội dung không được để trống' })
+  @MaxLength(2000)
+  content: string;
+
+  @ApiPropertyOptional({ description: 'Câu hỏi được trả lời' })
+  @IsOptional()
+  @IsUUID()
+  parentId?: string;
 }

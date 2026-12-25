@@ -14,6 +14,7 @@ import { ActionLogModule } from '../action-log';
 import { AiModule } from '../ai';
 import { AssessmentModule } from '../assessment';
 import { NotificationModule } from '../notification';
+import { UploadFileModule } from '../upload-file';
 import { ClassroomService, TeachService } from './service';
 
 @ChildModule({
@@ -33,6 +34,7 @@ import { ClassroomService, TeachService } from './service';
     AiModule,
     AssessmentModule,
     NotificationModule,
+    UploadFileModule,
   ],
   exports: [ClassroomService, TeachService],
 })

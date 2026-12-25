@@ -383,6 +383,14 @@ Người học
 - Gửi bản ghi giọng nói khi chưa đồng ý: HTTP 403 `VOICE_CONSENT_REQUIRED`. Nghe lại bản ghi của mình: `GET /user/settings/recordings/:id/audio`.
 - Mã lỗi khác: `AI_UNAVAILABLE`, `AI_BUDGET_EXCEEDED`, `WRITING_LIMIT`, `PLAN_NOT_FOR_SALE`, `QUOTA_EXCEEDED`. Tài khoản bị khóa nhận HTTP 403 khi đăng nhập và ở mọi API cần đăng nhập.
 - Lớp học: người không thuộc lớp nhận 404. `teach/submissions` trả `status: pending` (chưa nộp, còn hạn), `missing` (quá hạn), `submitted`, `late`, `graded`. Bài `learn_unit` và `assessment` tự ghi nhận khi người học làm xong. Bài đã chấm không nộp lại được. Nhắc một người tối đa 12 giờ một lần.
+- `GET /user/course/by-slug/:slug`: bài chưa mở khóa có `isLocked: true`, `blocks: []`, vẫn có `blockTypes[]`. Bài xem thử và mọi bài sau khi ghi danh có đủ `blocks[].contentJson`. Trả thêm `lessonCount`, `enrollment|null`, `progress:[{lessonId,status,progressPercent,lastPositionJson}]`, `reviews[].person`.
+- Ghi danh khóa có giá: HTTP 403 `COURSE_NOT_PURCHASED` (kèm `price`). Người đã ghi danh từ trước và học viên của lớp gắn với khóa vẫn ghi danh được. Chưa có luồng mua lẻ khóa học.
+- `GET /user/course/me/enrollments` thêm `lessonCount`, `completedLessons`, `lastLessonId|null`; `progressPercent` tính theo số bài đã xong. Học hết bài thì `status` thành `COMPLETED`.
+- `GET|POST /user/course/lessons/:id/questions` (POST `{content, parentId?}`) → `[{id,person,content,createdAt,isMine,replies[]}]`, mới nhất trước, trả lời một cấp. `DELETE /user/course/lesson-questions/:id` xóa câu của mình. Chưa mở khóa bài thì nhận 404.
+- `GET /user/classroom/me/classes`: `memberships[].classroom` và `taught[]` thêm `teacher`, `memberCount`, `openAssignments`, `nextDueAt`, `onTimeRate` (0–1, `null` khi chưa bài nào tới hạn). `openAssignments` của học viên chỉ tính bài được giao mà chưa nộp.
+- `GET /user/classroom/:id/ranking` → `[{person,xp,onTimeRate,isMe}]` theo XP tuần này; `null` khi giáo viên tắt (giáo viên vẫn xem được). Người ẩn mình khỏi bảng xếp hạng thì bạn cùng lớp không thấy. Bật tắt: `PUT /user/classroom/:id/teach/settings {showRanking}`.
+- `POST /user/classroom/assignments/:id/files` (multipart `file`, tối đa `MAX_UPLOAD_MB`, mặc định 25) → `{id,name,url}`. Nộp bài chỉ nhận tệp do chính mình tải lên.
+- Thông báo của lớp dẫn tới `/classes/:id`.
 - `GET /user/classroom/:id` thêm `teacher`, `memberCount`, `isTeacher`, `assignments[].mySubmission`, `members[].person`.
 - `POST /user/learning/errors/:id/practice` trả thêm `remainingDays`.
 - Thi: hết giờ thì bài tự nộp khi có lần gọi kế tiếp; `answers`/`heartbeat` trả 400 rồi đọc `GET /user/assessment/attempts/:id/result`. `convertedScore` là `null` vì chưa kỳ thi nào công bố đủ cách đổi ra điểm toàn bài. Bài viết, bài nói bỏ trống được 0 điểm.

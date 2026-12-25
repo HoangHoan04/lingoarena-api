@@ -16,7 +16,7 @@ import { UploadFileService } from './upload-file.service';
 const MAX_UPLOAD_BYTES = Number(process.env.MAX_UPLOAD_MB || 25) * 1024 * 1024;
 const ALLOWED_MIME =
   /^(image\/(jpeg|png|gif|webp|svg\+xml)|audio\/[\w.+-]+|video\/(mp4|webm)|application\/(pdf|msword|vnd\.openxmlformats-officedocument\.[\w.]+))$/;
-const UPLOAD_OPTIONS = {
+export const UPLOAD_OPTIONS = {
   limits: { fileSize: MAX_UPLOAD_BYTES, files: 10 },
   fileFilter: (
     _req: unknown,

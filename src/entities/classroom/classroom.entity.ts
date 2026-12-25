@@ -77,6 +77,10 @@ export class ClassroomEntity extends PrimaryBaseEntity {
   @Column({ type: 'varchar', length: 20, default: enumData.CLASSROOM_STATUS.NEW.code })
   status: string;
 
+  @ApiProperty({ description: 'Học viên xem được bảng xếp hạng của lớp' })
+  @Column({ type: 'boolean', default: true })
+  showRanking: boolean;
+
   @OneToMany(() => ClassroomMemberEntity, member => member.classroom)
   members?: ClassroomMemberEntity[];
 

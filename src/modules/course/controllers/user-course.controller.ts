@@ -1,20 +1,24 @@
-import { Body, Param, UseGuards } from '@nestjs/common';
+import { Body, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CurrentUser, DefController, DefGet, DefPost } from '~/common/core/decorator';
+import { CurrentUser, DefController, DefDelete, DefGet, DefPost } from '~/common/core/decorator';
 import { JwtAuthGuard, JwtOptionalGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
 import {
   CreateCourseReviewDto,
   EnrollCourseDto,
   FilterCourseDto,
+  LessonQuestionDto,
   UpdateLessonProgressDto,
 } from '../dto';
-import { CourseService } from '../service/course.service';
+import { CourseService, LessonQuestionService } from '../service';
 
 @ApiTags('User - Course')
 @DefController('course')
 export class UserCourseController {
-  constructor(private readonly service: CourseService) {}
+  constructor(
+    private readonly service: CourseService,
+    private readonly questions: LessonQuestionService,
+  ) {}
 
   @UseGuards(JwtOptionalGuard)
   @DefPost('pagination')
@@ -26,8 +30,8 @@ export class UserCourseController {
   @UseGuards(JwtOptionalGuard)
   @DefGet('by-slug/:slug')
   @ApiOperation({ summary: 'Chi tiết khóa học theo slug' })
-  findBySlug(@Param('slug') slug: string) {
-    return this.service.findBySlug(slug);
+  findBySlug(@Param('slug') slug: string, @CurrentUser() user?: UserDto) {
+    return this.service.findBySlug(slug, user?.id);
   }
 
   @ApiBearerAuth()
@@ -72,6 +76,34 @@ export class UserCourseController {
     @CurrentUser() user: UserDto,
   ) {
     return this.service.updateProgress(id, user.id, dto);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefGet('lessons/:id/questions')
+  @ApiOperation({ summary: 'Hỏi đáp dưới bài học' })
+  async lessonQuestions(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return { data: await this.questions.list(id, user) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefPost('lessons/:id/questions')
+  @ApiOperation({ summary: 'Đặt câu hỏi hoặc trả lời dưới bài học' })
+  async askLesson(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: LessonQuestionDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return { data: await this.questions.create(id, dto, user) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefDelete('lesson-questions/:id')
+  @ApiOperation({ summary: 'Xóa câu hỏi hoặc câu trả lời của mình' })
+  async removeLessonQuestion(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return { data: await this.questions.remove(id, user) };
   }
 
   @ApiBearerAuth()

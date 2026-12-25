@@ -12,10 +12,10 @@ import {
 } from '~/repositories';
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
-import { CourseService } from './service';
+import { CourseService, LessonQuestionService } from './service';
 
 @ChildModule({
-  providers: [CourseService],
+  providers: [CourseService, LessonQuestionService],
   controllers: [],
   imports: [
     TypeOrmExModule.forCustomRepository([
@@ -30,7 +30,7 @@ import { CourseService } from './service';
     ]),
     ActionLogModule,
   ],
-  exports: [CourseService],
+  exports: [CourseService, LessonQuestionService],
 })
 export class CourseModule implements NestModule {
   configure(_consumer: MiddlewareConsumer) {}

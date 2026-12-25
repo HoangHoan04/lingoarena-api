@@ -4,7 +4,7 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
 
 ## Đã xong
 
-- Bảng và dữ liệu gốc: migration `1788489600000` đến `1788490200000`.
+- Bảng và dữ liệu gốc: migration `1788489600000` đến `1788490300000`.
 - Lõi chấm 20 dạng câu: `src/modules/exercise/core` (TypeScript thuần).
 - Người học A1–A12: `platform`, `account`, `learn`, `lexicon`, `memory`, `engagement`, `ai`, `billing`, `assessment`, `learning`, `classroom`.
 - Quản trị phần B: `studio` (soạn, duyệt, xuất bản), `operations` (giải đấu, nhiệm vụ, AI, người dùng, hệ thống, phân tích), `billing`.

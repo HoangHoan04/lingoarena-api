@@ -1,6 +1,7 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { DataSource, In } from 'typeorm';
 import { DATA_SOURCE } from '~/common/constants/typeorm';
+import { enumData } from '~/common/enums/base.enum';
 import { BusinessException } from '~/common/systems/exceptions';
 import { UserDto } from '~/dto';
 import {
@@ -9,15 +10,17 @@ import {
   ClassroomAnnouncementEntity,
   ClassroomEntity,
   ClassroomMemberEntity,
+  MediaAssetEntity,
 } from '~/entities';
 import { AiService } from '../../ai/service';
 import { GradeAttemptAnswerDto } from '../../assessment/dto';
 import { AssessmentService } from '../../assessment/service';
 import { PeopleService } from '../../engagement/service';
 import { SKILL_BY_TYPE } from '../../exercise/core';
-import { addDays, daysBetween, localDate, startOfLocalDay } from '../../platform/helpers';
+import { addDays, daysBetween, localDate, mondayOf, startOfLocalDay } from '../../platform/helpers';
 import { PlatformService } from '../../platform/service';
-import { GradeSubmissionDto, TeachAssignmentDto } from '../dto';
+import { UploadFileService } from '../../upload-file/upload-file.service';
+import { ClassroomSettingsDto, GradeSubmissionDto, TeachAssignmentDto } from '../dto';
 
 const INACTIVE_DAYS = 5;
 /** Loại bài hệ thống tự ghi nhận khi người học làm xong, giáo viên không phải chấm. */
@@ -40,6 +43,7 @@ export class TeachService {
     private readonly platform: PlatformService,
     private readonly ai: AiService,
     private readonly assessment: AssessmentService,
+    private readonly uploads: UploadFileService,
   ) {}
 
   private assignments() {
@@ -122,7 +126,7 @@ export class TeachService {
         'CLASSROOM',
         `${classroom.name}: ${body.title.trim()}`.slice(0, 200),
         body.content.trim().slice(0, 200),
-        `/classroom/${id}`,
+        `/classes/${id}`,
       );
     }
     return this.announcements(id, user);
@@ -245,7 +249,7 @@ export class TeachService {
         'assignment_due',
         row.title,
         `Bài tập mới: ${row.title}`,
-        `/classroom/${id}`,
+        `/classes/${id}`,
       );
     }
     return (await this.teachAssignments(id, user)).find(item => item.id === row.id);
@@ -403,7 +407,7 @@ export class TeachService {
       'assignment_graded',
       `Đã có điểm: ${assignment.title}`,
       dto.feedback?.slice(0, 200) || `Bạn được ${dto.score}${maxScore ? `/${maxScore}` : ''} điểm`,
-      `/classroom/${assignment.classroomId}`,
+      `/classes/${assignment.classroomId}`,
     );
     const saved = await this.submissions().findOneBy({ id });
     return this.submissionView(saved, await this.attachments([id]));
@@ -511,7 +515,13 @@ export class TeachService {
     const totalDue = due.reduce((sum, row) => sum + row.due, 0);
     const weekAgo = addDays(today, -6);
     return {
-      classroom: { id, name: classroom.name, code: classroom.code, status: classroom.status },
+      classroom: {
+        id,
+        name: classroom.name,
+        code: classroom.code,
+        status: classroom.status,
+        showRanking: classroom.showRanking,
+      },
       memberCount: members.length,
       activeThisWeek: active.filter((row: any) => row.last >= weekAgo).length,
       onTimeRate: totalDue ? due.reduce((sum, row) => sum + row.onTime, 0) / totalDue : null,
@@ -529,7 +539,7 @@ export class TeachService {
     const [recent] = await this.ds.query(
       `SELECT 1 FROM notifications WHERE "userId" = $1 AND type = 'CLASSROOM_REMIND' AND "actionUrl" = $2
          AND "createdAt" > now() - interval '12 hours' LIMIT 1`,
-      [body.userId, `/classroom/${id}`],
+      [body.userId, `/classes/${id}`],
     );
     if (recent) throw new BusinessException('Bạn vừa nhắc học viên này, thử lại sau nhé');
     await this.platform.notify(
@@ -537,7 +547,7 @@ export class TeachService {
       'CLASSROOM_REMIND',
       `Lời nhắc từ lớp ${classroom.name}`.slice(0, 200),
       body.message?.trim().slice(0, 500) || 'Giáo viên nhắc bạn quay lại học và nộp bài còn thiếu.',
-      `/classroom/${id}`,
+      `/classes/${id}`,
     );
   }
 
@@ -583,6 +593,107 @@ export class TeachService {
         weakest: of(skills, userId)?.code,
       };
     });
+  }
+
+  /** Số liệu mỗi lớp cho trang "Lớp của tôi". Giáo viên không có tỉ lệ nộp đúng hạn của riêng mình. */
+  async summary(classroomId: string, user: UserDto) {
+    await this.sync(classroomId);
+    const [{ teacher, count }, due, [open]] = await Promise.all([
+      this.describe(classroomId),
+      this.dueRows(classroomId, null, new Date()),
+      this.ds.query(
+        `SELECT count(*)::int AS n, min(a."dueAt") AS next FROM assignments a
+         JOIN classrooms c ON c.id = a."classroomId"
+         WHERE a."classroomId" = $1 AND a."isDeleted" = false AND a."dueAt" > now()
+           AND (c."teacherUserId" = $2 OR (
+             (a."targetUserIds" IS NULL OR a."targetUserIds" ? $2::text)
+             AND NOT EXISTS (SELECT 1 FROM assignment_submissions s
+               WHERE s."assignmentId" = a.id AND s."userId" = $2 AND s."isDeleted" = false)))`,
+        [classroomId, user.id],
+      ),
+    ]);
+    const own = due.find(row => row.userId === user.id);
+    return {
+      teacher,
+      memberCount: count,
+      openAssignments: open.n,
+      nextDueAt: open.next,
+      onTimeRate: own?.due ? own.onTime / own.due : null,
+    };
+  }
+
+  /** XP tuần này trong lớp. Trả null cho học viên khi giáo viên tắt; giáo viên vẫn xem được. */
+  async ranking(id: string, user: UserDto) {
+    const classroom = await this.joined(id, user);
+    const isTeacher = classroom.teacherUserId === user.id;
+    if (!isTeacher && !classroom.showRanking) return null;
+    await this.sync(id);
+    const members = await this.memberIds(id);
+    const [xp, due, people] = await Promise.all([
+      this.ds.query(
+        `SELECT m.id AS "userId", COALESCE(sum(a."pointsEarned"), 0)::int AS xp
+         FROM unnest($1::uuid[]) m(id)
+         LEFT JOIN user_settings c ON c."userId" = m.id
+         LEFT JOIN user_daily_activities a ON a."userId" = m.id AND a."isDeleted" = false AND a."activityDate" >= $2::date
+         WHERE $4 OR m.id = $3 OR COALESCE(c.data->'privacy'->>'publicLeaderboard', 'true') <> 'false'
+         GROUP BY 1 ORDER BY xp DESC, 1`,
+        [members, mondayOf(localDate()), user.id, isTeacher],
+      ),
+      this.dueRows(id, null, new Date()),
+      this.people.map(members),
+    ]);
+    return xp.map((row: { userId: string; xp: number }) => {
+      const own = due.find(item => item.userId === row.userId);
+      return {
+        person: people.get(row.userId) || { userId: row.userId, name: 'Người học' },
+        xp: row.xp,
+        onTimeRate: own?.due ? own.onTime / own.due : null,
+        isMe: row.userId === user.id,
+      };
+    });
+  }
+
+  async updateSettings(id: string, dto: ClassroomSettingsDto, user: UserDto) {
+    await this.taught(id, user);
+    await this.ds
+      .getRepository(ClassroomEntity)
+      .update({ id }, { showRanking: dto.showRanking, updatedBy: user.id });
+    return { showRanking: dto.showRanking };
+  }
+
+  /** Nhận tệp cho bài sắp nộp; tệp chỉ gắn vào bài khi gọi nộp bài với id này. */
+  async uploadFile(id: string, file: Express.Multer.File, user: UserDto) {
+    const assignment = await this.assignments().findOneBy({ id, isDeleted: false });
+    if (!assignment) throw new NotFoundException('Không tìm thấy bài tập');
+    if (
+      !(await this.memberIds(assignment.classroomId)).includes(user.id) ||
+      (assignment.targetUserIds && !assignment.targetUserIds.includes(user.id))
+    ) {
+      throw new NotFoundException('Không tìm thấy bài tập');
+    }
+    if (!file) throw new BusinessException('Chưa chọn tệp');
+    if (assignment.dueAt < new Date() && !assignment.allowLate) {
+      throw new BusinessException('Đã quá hạn nộp bài');
+    }
+    const uploaded = await this.uploads.uploadSingle(file);
+    // Trình duyệt gửi tên tệp bằng UTF-8 nhưng thư viện đọc thành latin1.
+    const name = Buffer.from(file.originalname, 'latin1').toString('utf8').slice(0, 255);
+    const kind = file.mimetype.split('/')[0].toUpperCase();
+    const { AUDIO, VIDEO, IMAGE, DOCUMENT } = enumData.MEDIA_ASSET_TYPE;
+    const types: string[] = [AUDIO.code, VIDEO.code, IMAGE.code];
+    const asset = await this.ds.getRepository(MediaAssetEntity).save({
+      ownerId: user.id,
+      assetType: types.includes(kind) ? kind : DOCUMENT.code,
+      storageProvider: uploaded.storage,
+      storageKey: uploaded.fileName,
+      publicUrl: uploaded.fileUrl,
+      originalFilename: name,
+      mimeType: file.mimetype,
+      sizeBytes: file.size,
+      visibility: enumData.VISIBILITY.PRIVATE.code,
+      createdBy: user.id,
+    });
+    return { id: asset.id, name, url: uploaded.fileUrl };
   }
 
   /** Tên học viên và giáo viên cho trang lớp; học viên chỉ thấy số người. */

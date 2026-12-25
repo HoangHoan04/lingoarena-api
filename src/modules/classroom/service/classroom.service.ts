@@ -1,6 +1,6 @@
 import { countById, usersById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { FindOptionsWhere } from 'typeorm';
+import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums/base.enum';
@@ -15,7 +15,12 @@ import {
 } from '~/common/helpers';
 import { BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { AssignmentEntity, ClassroomEntity, ClassroomMemberEntity } from '~/entities';
+import {
+  AssignmentEntity,
+  ClassroomEntity,
+  ClassroomMemberEntity,
+  MediaAssetEntity,
+} from '~/entities';
 import {
   AssignmentRepo,
   AssignmentSubmissionRepo,
@@ -384,7 +389,7 @@ export class ClassroomService {
         'assignment_due',
         item.title,
         `Bài tập mới: ${item.title}`,
-        `/classroom/${classroom.id}`,
+        `/classes/${classroom.id}`,
       );
     }
     await this.writeLog(
@@ -406,7 +411,24 @@ export class ClassroomService {
     const taught = await this.classroomRepo.find({
       where: { teacherUserId: user.id, isDeleted: false },
     });
-    return { data: transformKeys({ memberships, taught }) };
+    return {
+      data: transformKeys({
+        memberships: await Promise.all(
+          memberships
+            .filter(row => row.classroom && !row.classroom.isDeleted)
+            .map(async row => ({
+              ...row,
+              classroom: {
+                ...row.classroom,
+                ...(await this.teach.summary(row.classroomId, user)),
+              },
+            })),
+        ),
+        taught: await Promise.all(
+          taught.map(async row => ({ ...row, ...(await this.teach.summary(row.id, user)) })),
+        ),
+      }),
+    };
   }
 
   async userFindOne(id: string, user: UserDto) {
@@ -528,6 +550,14 @@ export class ClassroomService {
     }
     await this.assignmentSubmissionRepo.save(submission);
     if (dto.mediaAssetIds?.length) {
+      const owned = await this.mediaAttachmentRepo.manager.countBy(MediaAssetEntity, {
+        id: In(dto.mediaAssetIds),
+        ownerId: user.id,
+        isDeleted: false,
+      });
+      if (owned !== new Set(dto.mediaAssetIds).size) {
+        throw new BusinessException('Tệp đính kèm không hợp lệ');
+      }
       await this.mediaAttachmentRepo.delete({
         ownerType: 'AssignmentSubmissionEntity',
         ownerId: submission.id,

@@ -287,3 +287,9 @@ export class RemindDto {
   @MaxLength(500)
   message?: string;
 }
+
+export class ClassroomSettingsDto {
+  @ApiProperty({ description: 'Cho học viên xem bảng xếp hạng của lớp' })
+  @IsBoolean()
+  showRanking: boolean;
+}

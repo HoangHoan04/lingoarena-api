@@ -1,11 +1,22 @@
-import { Body, Param, ParseUUIDPipe, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Param,
+  ParseUUIDPipe,
+  Query,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost, DefPut } from '~/common/core/decorator';
 import { GradeAttemptAnswerDto } from '../../assessment/dto';
 import { JwtAuthGuard } from '~/common/guards';
 import { UserDto } from '~/dto';
+import { UPLOAD_OPTIONS } from '../../upload-file/upload-file.controller';
 import {
   AnnouncementDto,
+  ClassroomSettingsDto,
   GradeSubmissionDto,
   JoinClassroomDto,
   RemindDto,
@@ -44,6 +55,17 @@ export class UserClassroomController {
     @CurrentUser() user: UserDto,
   ) {
     return this.service.submitAssignment(id, dto, user);
+  }
+
+  @DefPost('assignments/:id/files')
+  @ApiOperation({ summary: 'Tải lên một tệp để nộp bài' })
+  @UseInterceptors(FileInterceptor('file', UPLOAD_OPTIONS))
+  async uploadFile(
+    @Param('id', ParseUUIDPipe) id: string,
+    @UploadedFile() file: Express.Multer.File,
+    @CurrentUser() user: UserDto,
+  ) {
+    return { data: await this.teach.uploadFile(id, file, user) };
   }
 
   @DefGet('assignments/:id')
@@ -96,6 +118,22 @@ export class UserClassroomController {
   async leave(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
     await this.teach.leave(id, user);
     return { message: 'Bạn đã rời lớp' };
+  }
+
+  @DefGet(':id/ranking')
+  @ApiOperation({ summary: 'Bảng xếp hạng tuần này của lớp' })
+  async ranking(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return { data: await this.teach.ranking(id, user) };
+  }
+
+  @DefPut(':id/teach/settings')
+  @ApiOperation({ summary: 'Giáo viên: cài đặt của lớp' })
+  async updateSettings(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ClassroomSettingsDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return { data: await this.teach.updateSettings(id, dto, user) };
   }
 
   @DefGet(':id/announcements')

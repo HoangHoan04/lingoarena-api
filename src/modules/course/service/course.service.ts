@@ -1,5 +1,5 @@
 import { countById } from '~/common/helpers/admin-read.helper';
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
@@ -14,7 +14,7 @@ import {
   slugifyText,
   transformKeys,
 } from '~/common/helpers';
-import { BusinessException } from '~/common/systems/exceptions';
+import { ApiException, BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
 import { CourseEntity } from '~/entities';
 import {
@@ -29,6 +29,7 @@ import {
 } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
+import { PeopleService } from '../../engagement/service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
 import {
   CreateCourseDto,
@@ -59,6 +60,7 @@ export class CourseService {
     private readonly lessonProgressRepo: LessonProgressRepo,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly people: PeopleService,
     private readonly examTypeRepo: ExamTypeRepo,
   ) {}
 
@@ -573,7 +575,8 @@ export class CourseService {
     });
   }
 
-  async findBySlug(slug: string) {
+  /** Bài chưa mở khóa chỉ có thông tin mục lục, không có nội dung. */
+  async findBySlug(slug: string, userId?: string) {
     const course = await this.courseRepo.findOne({
       where: {
         slug,
@@ -585,17 +588,83 @@ export class CourseService {
     });
     if (!course) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.course'));
     this.sortCourseTree(course);
-    course.sections?.forEach(section => {
-      section.lessons = (section.lessons || []).filter(lesson => lesson.isDeleted === false);
-    });
-    const reviews = await this.courseReviewRepo.find({
-      where: { courseId: course.id, isDeleted: false },
-      order: { createdAt: 'DESC' },
-    });
+    const lessons = course.sections.flatMap(section => section.lessons);
+    const [enrollment, progress, reviews] = await Promise.all([
+      userId ? this.activeEnrollment(userId, course.id) : null,
+      userId && lessons.length
+        ? this.lessonProgressRepo.findBy({
+            userId,
+            lessonId: In(lessons.map(lesson => lesson.id)),
+            isDeleted: false,
+          })
+        : [],
+      this.courseReviewRepo.find({
+        where: { courseId: course.id, isDeleted: false },
+        order: { createdAt: 'DESC' },
+      }),
+    ]);
+    const people = await this.people.map(reviews.map(review => review.userId));
+    const percent = this.coursePercent(progress, lessons.length);
     return {
       message: this.i18n.commonTranslate('find_success'),
-      data: transformKeys({ ...course, reviews }),
+      data: transformKeys({
+        ...course,
+        sections: course.sections.map(section => ({
+          ...section,
+          lessons: section.lessons.map(({ blocks, ...lesson }) => {
+            const isLocked = !lesson.isPreview && !enrollment;
+            return {
+              ...lesson,
+              isLocked,
+              blockTypes: [...new Set(blocks.map(block => block.blockType))],
+              blocks: isLocked ? [] : blocks,
+            };
+          }),
+        })),
+        lessonCount: lessons.length,
+        enrollment: enrollment ? { ...enrollment, progressPercent: percent } : null,
+        progress: progress.map(row => ({
+          lessonId: row.lessonId,
+          status: row.status,
+          progressPercent: Number(row.progressPercent),
+          lastPositionJson: row.lastPositionJson || null,
+        })),
+        reviews: reviews.map(review => ({
+          ...review,
+          person: people.get(review.userId) || { userId: review.userId, name: 'Người học' },
+        })),
+      }),
     };
+  }
+
+  private activeEnrollment(userId: string, courseId: string) {
+    return this.courseEnrollmentRepo.findOne({
+      where: { userId, courseId, status: In(this.enrolledStatuses()), isDeleted: false },
+    });
+  }
+
+  private coursePercent(progress: { status: string }[], lessonCount: number) {
+    const done = progress.filter(row => row.status === enumData.PROGRESS_STATUS.COMPLETED.code);
+    return lessonCount ? Math.round((done.length / lessonCount) * 100) : 0;
+  }
+
+  /** Khóa có giá chỉ mở cho người đã được cấp trước đó hoặc học trong lớp gắn với khóa. */
+  private async assertCanEnroll(course: CourseEntity, userId: string) {
+    if (!(Number(course.price) > 0)) return;
+    const [allowed] = await this.courseRepo.query(
+      `SELECT 1 FROM course_enrollments WHERE "userId" = $1 AND "courseId" = $2 AND "isDeleted" = false
+       UNION ALL
+       SELECT 1 FROM classrooms c JOIN classroom_members m ON m."classroomId" = c.id
+       WHERE c."courseId" = $2 AND c."isDeleted" = false AND m."userId" = $1 AND m."isDeleted" = false AND m.status = 'active'
+       LIMIT 1`,
+      [userId, course.id],
+    );
+    if (!allowed) {
+      throw new ApiException('Khóa học này cần mua trước khi học', HttpStatus.FORBIDDEN, {
+        code: 'COURSE_NOT_PURCHASED',
+        price: Number(course.price),
+      });
+    }
   }
 
   @DefTransaction()
@@ -610,6 +679,7 @@ export class CourseService {
       },
     });
     if (!course) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.course'));
+    await this.assertCanEnroll(course, userId);
     let enrollment = await this.courseEnrollmentRepo.findOne({ where: { userId, courseId } });
     const isNew = !enrollment;
     if (!enrollment) {
@@ -642,7 +712,34 @@ export class CourseService {
       relations: { course: { examType: true } },
       order: { enrolledAt: 'DESC' },
     });
-    return { data: transformKeys(data), total: data.length };
+    const stats: {
+      courseId: string;
+      lessonCount: number;
+      completedLessons: number;
+      lastLessonId: string | null;
+    }[] = data.length
+      ? await this.courseRepo.query(
+          `SELECT s."courseId", count(*)::int AS "lessonCount",
+             count(*) FILTER (WHERE p.status = $3)::int AS "completedLessons",
+             (array_agg(l.id ORDER BY COALESCE(p."updatedAt", p."createdAt") DESC) FILTER (WHERE p.id IS NOT NULL))[1] AS "lastLessonId"
+           FROM lessons l JOIN course_sections s ON s.id = l."courseSectionId" AND s."isDeleted" = false
+           LEFT JOIN lesson_progress p ON p."lessonId" = l.id AND p."userId" = $2 AND p."isDeleted" = false
+           WHERE s."courseId" = ANY($1) AND l."isDeleted" = false GROUP BY 1`,
+          [data.map(row => row.courseId), userId, enumData.PROGRESS_STATUS.COMPLETED.code],
+        )
+      : [];
+    const rows = data.map(row => {
+      const own = stats.find(item => item.courseId === row.courseId);
+      const { lessonCount = 0, completedLessons = 0, lastLessonId = null } = own || {};
+      return {
+        ...row,
+        lessonCount,
+        completedLessons,
+        lastLessonId,
+        progressPercent: lessonCount ? Math.round((completedLessons / lessonCount) * 100) : 0,
+      };
+    });
+    return { data: transformKeys(rows), total: rows.length };
   }
 
   private async lessonCourse(lessonId: string) {
@@ -753,7 +850,23 @@ export class CourseService {
           : progress.completedAt;
     }
     await this.lessonProgressRepo.save(progress);
+    if (nextStatus === enumData.PROGRESS_STATUS.COMPLETED.code) {
+      await this.completeEnrollment(userId, course.id);
+    }
     return { message: this.i18n.commonTranslate('save_success'), data: transformKeys(progress) };
+  }
+
+  /** Học xong mọi bài thì khóa chuyển sang hoàn thành. */
+  private async completeEnrollment(userId: string, courseId: string) {
+    const { COMPLETED } = enumData.ENROLLMENT_STATUS;
+    await this.courseEnrollmentRepo.query(
+      `UPDATE course_enrollments e SET status = $3, "progressPercent" = 100, "completedAt" = COALESCE(e."completedAt", now())
+       WHERE e."userId" = $1 AND e."courseId" = $2 AND e."isDeleted" = false AND NOT EXISTS (
+         SELECT 1 FROM lessons l JOIN course_sections s ON s.id = l."courseSectionId" AND s."isDeleted" = false
+         LEFT JOIN lesson_progress p ON p."lessonId" = l.id AND p."userId" = $1 AND p."isDeleted" = false AND p.status = $4
+         WHERE s."courseId" = $2 AND l."isDeleted" = false AND p.id IS NULL)`,
+      [userId, courseId, COMPLETED.code, enumData.PROGRESS_STATUS.COMPLETED.code],
+    );
   }
 
   async listInstructors(courseId: string) {
