@@ -1,6 +1,13 @@
-import { Body, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Param, ParseUUIDPipe, Query, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CurrentUser, DefController, DefGet, DefPatch, DefPost } from '~/common/core/decorator';
+import {
+  CurrentUser,
+  DefController,
+  DefDelete,
+  DefGet,
+  DefPatch,
+  DefPost,
+} from '~/common/core/decorator';
 import { JwtAuthGuard } from '~/common/guards';
 import { UserDto } from '~/dto';
 import {
@@ -169,6 +176,54 @@ export class UserAuthController {
   @DefPost('delete-account')
   async deleteAccount(@Body() dto: DeleteAccountDto, @CurrentUser() user: UserDto) {
     return await this.service.deleteAccount(dto, user);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Các thiết bị đang đăng nhập' })
+  @DefGet('sessions')
+  async sessions(@CurrentUser() user: UserDto) {
+    return { data: await this.service.listSessions(user) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Đăng xuất một thiết bị' })
+  @DefDelete('sessions/:id')
+  async revokeSession(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return { data: await this.service.revokeSession(id, user) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Tài khoản Google, Facebook đã liên kết' })
+  @DefGet('identities')
+  async identities(@CurrentUser() user: UserDto) {
+    return { data: await this.service.listIdentities(user.id) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Liên kết Google' })
+  @DefPost('identities/google')
+  async linkGoogle(@Body() dto: GoogleLoginDto, @CurrentUser() user: UserDto) {
+    return { data: await this.service.linkGoogle(dto.idToken, user.id) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Liên kết Facebook' })
+  @DefPost('identities/facebook')
+  async linkFacebook(@Body() dto: FacebookLoginDto, @CurrentUser() user: UserDto) {
+    return { data: await this.service.linkFacebook(dto.accessToken, user.id) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Hủy liên kết' })
+  @DefDelete('identities/:provider')
+  async unlinkIdentity(@Param('provider') provider: string, @CurrentUser() user: UserDto) {
+    return { data: await this.service.unlinkIdentity(provider, user.id) };
   }
 
   @DefGet('get-token-id')

@@ -5,7 +5,6 @@ import {
   AssignmentSubmissionRepo,
   ClassroomMemberRepo,
   ClassroomRepo,
-  MediaAttachmentRepo,
   RoleRepo,
   UserRepo,
 } from '~/repositories';
@@ -28,7 +27,6 @@ import { ClassroomService, TeachService } from './service';
       AssignmentSubmissionRepo,
       RoleRepo,
       UserRepo,
-      MediaAttachmentRepo,
     ]),
     ActionLogModule,
     AiModule,

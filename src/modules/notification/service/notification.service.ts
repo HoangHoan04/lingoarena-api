@@ -1,14 +1,16 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { FindOptionsWhere, IsNull } from 'typeorm';
-import { v4 as uuidv4 } from 'uuid';
+import { FindOptionsWhere, In, IsNull } from 'typeorm';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums/base.enum';
 import { transformKeys } from '~/common/helpers';
+import { BusinessException } from '~/common/systems/exceptions';
 import { PaginationDto, UserDto } from '~/dto';
 import { NotificationEntity } from '~/entities';
 import { NotificationRepo, UserProfileRepo } from '~/repositories';
 import { ActionLogService } from '../../action-log/action-log.service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
+import { PlatformService } from '../../platform/service';
+import { NOTIFICATION_GROUPS, notificationGroup } from '../helpers';
 import { FilterNotificationDto, UpsertNotificationPreferenceDto } from '../dto';
 
 @Injectable()
@@ -18,21 +20,11 @@ export class NotificationService {
     private readonly userProfileRepo: UserProfileRepo,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly platform: PlatformService,
   ) {}
 
   async notify(userId: string, type: string, title: string, body: string, actionUrl?: string) {
-    const item = await this.notificationRepo.save(
-      this.notificationRepo.create({
-        id: uuidv4(),
-        userId,
-        type,
-        title,
-        body,
-        actionUrl,
-        createdBy: userId,
-      }),
-    );
-    return item;
+    await this.platform.notify(userId, type, title, body, actionUrl);
   }
 
   async paginationMe(body: PaginationDto<FilterNotificationDto>, user: UserDto) {
@@ -41,14 +33,22 @@ export class NotificationService {
       userId: user.id,
       isDeleted: where.isDeleted ?? false,
     };
-    if (where.unreadOnly) whereCon.readAt = IsNull();
+    if (where.unreadOnly || where.isUnread) whereCon.readAt = IsNull();
+    if (where.group) {
+      // `where` của PaginationDto không được kiểm tra theo DTO nên phải tự chặn giá trị lạ.
+      if (!Object.keys(NOTIFICATION_GROUPS).includes(where.group)) {
+        throw new BusinessException('Nhóm thông báo không hợp lệ');
+      }
+      whereCon.type = In(NOTIFICATION_GROUPS[where.group]);
+    }
     const [data, total] = await this.notificationRepo.findAndCount({
       where: whereCon,
       skip,
       take: take || 20,
       order: { createdAt: 'DESC' },
     });
-    return { data: transformKeys(data), total };
+    const rows = data.map(item => ({ ...item, group: notificationGroup(item.type) }));
+    return { data: transformKeys(rows), total };
   }
 
   @DefTransaction()

@@ -613,6 +613,7 @@ export const enumData = {
   /** Loại luồng hội thoại. Ticket hỗ trợ KHÔNG dùng bảng này. */
   CONVERSATION_TYPE: {
     AI_TUTOR: { code: 'AI_TUTOR', name: 'Hội thoại AI' },
+    ASSISTANT: { code: 'ASSISTANT', name: 'Trợ lý AI trong app' },
     SPEAKING_ROOM: { code: 'SPEAKING_ROOM', name: 'Phòng luyện nói' },
     CLASSROOM: { code: 'CLASSROOM', name: 'Thông báo lớp học' },
   },

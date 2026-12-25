@@ -3,6 +3,7 @@ import { ChildModule } from '~/common/core/decorator';
 import { SupportTicketMessageRepo, SupportTicketRepo, UserRepo } from '~/repositories';
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
+import { UploadFileModule } from '../upload-file';
 import { SupportService } from './service';
 
 @ChildModule({
@@ -11,6 +12,7 @@ import { SupportService } from './service';
   imports: [
     TypeOrmExModule.forCustomRepository([SupportTicketRepo, SupportTicketMessageRepo, UserRepo]),
     ActionLogModule,
+    UploadFileModule,
   ],
   exports: [SupportService],
 })

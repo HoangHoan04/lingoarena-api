@@ -1,5 +1,14 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEmail, IsNotEmpty, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+} from 'class-validator';
 
 export class CreateContactDto {
   @ApiProperty()
@@ -52,6 +61,18 @@ export class CreateSupportTicketDto {
   @IsOptional()
   @IsString()
   priority?: string;
+
+  @ApiPropertyOptional({ description: 'Đơn hàng của mình cần hỗ trợ' })
+  @IsOptional()
+  @IsUUID()
+  relatedOrderId?: string;
+
+  @ApiPropertyOptional({ description: 'Ảnh đã tải lên bằng support/files, tối đa 5' })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(5)
+  @IsUUID(undefined, { each: true })
+  mediaAssetIds?: string[];
 }
 
 export class UpdateSupportTicketDto {
@@ -119,4 +140,11 @@ export class CreateTicketMessageDto {
   @ApiPropertyOptional({ default: false })
   @IsOptional()
   isInternal?: boolean;
+
+  @ApiPropertyOptional({ description: 'Ảnh đã tải lên bằng support/files, tối đa 5' })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(5)
+  @IsUUID(undefined, { each: true })
+  mediaAssetIds?: string[];
 }

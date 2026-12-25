@@ -5,12 +5,14 @@ import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums/base.enum';
 import { transformKeys } from '~/common/helpers';
+import { attachmentsOf, attachOwnedMedia } from '~/common/helpers/attachment.helper';
 import { PaginationDto, UserDto } from '~/dto';
 import { SupportTicketEntity } from '~/entities';
 import { SupportTicketMessageRepo, SupportTicketRepo, UserRepo } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
+import { UploadFileService } from '../../upload-file/upload-file.service';
 import {
   CreateContactDto,
   CreateSupportTicketDto,
@@ -20,6 +22,8 @@ import {
   UpdateSupportTicketDto,
 } from '../dto';
 
+const MESSAGE_OWNER = 'SupportTicketMessageEntity';
+
 @Injectable()
 export class SupportService {
   constructor(
@@ -28,6 +32,7 @@ export class SupportService {
     private readonly userRepo: UserRepo,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly uploads: UploadFileService,
   ) {}
 
   private actorName(user?: UserDto) {
@@ -157,12 +162,13 @@ export class SupportService {
     return new Map(rows.map((row: any) => [row.id, row]));
   }
 
-  private async relatedOrder(id?: string) {
+  /** Có `userId` thì chỉ nhận đơn của chính người đó. */
+  private async relatedOrder(id?: string, userId?: string) {
     if (!id) return null;
     const [row] = await this.supportTicketRepo.manager.query(
-      `SELECT id, code, status FROM billing_orders WHERE id = $1
-       UNION ALL SELECT id, "orderNumber", status FROM orders WHERE id = $1`,
-      [id],
+      `SELECT id, code, status FROM billing_orders WHERE id = $1 AND ($2::uuid IS NULL OR "userId" = $2)
+       UNION ALL SELECT id, "orderNumber", status FROM orders WHERE id = $1 AND ($2::uuid IS NULL OR "userId" = $2)`,
+      [id, userId || null],
     );
     return row || null;
   }
@@ -178,12 +184,19 @@ export class SupportService {
     item.messages = (item.messages || []).filter(
       message => !message.isDeleted && (!userId || !message.isInternalNote),
     );
-    const extra = userId
-      ? {}
-      : {
-          user: (await this.requesters([item.userId])).get(item.userId) || null,
-          order: await this.relatedOrder(item.relatedOrderId),
-        };
+    const files = await attachmentsOf(
+      this.supportTicketRepo.manager,
+      MESSAGE_OWNER,
+      item.messages.map(message => message.id),
+    );
+    const extra = {
+      ...(userId ? {} : { user: (await this.requesters([item.userId])).get(item.userId) || null }),
+      order: await this.relatedOrder(item.relatedOrderId),
+      messages: item.messages.map(message => ({
+        ...message,
+        attachments: files.get(message.id) || [],
+      })),
+    };
     return {
       message: this.i18n.commonTranslate('find_success'),
       data: transformKeys({ ...item, ...extra }),
@@ -192,6 +205,9 @@ export class SupportService {
 
   @DefTransaction()
   async createTicket(dto: CreateSupportTicketDto, user: UserDto) {
+    if (dto.relatedOrderId && !(await this.relatedOrder(dto.relatedOrderId, user.id))) {
+      throw new BusinessException('Không tìm thấy đơn hàng');
+    }
     const ticket = await this.supportTicketRepo.save(
       this.supportTicketRepo.create({
         id: uuidv4(),
@@ -201,10 +217,11 @@ export class SupportService {
         subject: dto.subject,
         description: dto.message,
         priority: dto.priority || enumData.TICKET_PRIORITY.MEDIUM.code,
+        relatedOrderId: dto.relatedOrderId,
         createdBy: user.id,
       }),
     );
-    await this.supportTicketMessageRepo.save(
+    const message = await this.supportTicketMessageRepo.save(
       this.supportTicketMessageRepo.create({
         id: uuidv4(),
         supportTicketId: ticket.id,
@@ -216,6 +233,7 @@ export class SupportService {
         createdBy: user.id,
       }),
     );
+    await this.attach(message.id, dto.mediaAssetIds, user);
     await this.writeLog(
       user,
       enumData.ACTION_LOG.CREATE.code,
@@ -271,13 +289,19 @@ export class SupportService {
         createdBy: user.id,
       }),
     );
+    await this.attach(message.id, dto.mediaAssetIds, user);
     if (!message.isInternalNote) {
-      const { OPEN, IN_PROGRESS, WAITING_CUSTOMER, RESOLVED } = enumData.TICKET_STATUS;
+      const { OPEN, IN_PROGRESS, WAITING_CUSTOMER, RESOLVED, CLOSED } = enumData.TICKET_STATUS;
       if (asAdmin) {
         ticket.firstRespondedAt ??= new Date();
         if (ticket.status === OPEN.code) ticket.status = IN_PROGRESS.code;
-      } else if ([WAITING_CUSTOMER.code, RESOLVED.code].includes(ticket.status as any)) {
+      } else if (
+        [WAITING_CUSTOMER.code, RESOLVED.code, CLOSED.code].includes(ticket.status as any)
+      ) {
+        // Nhắn vào phiếu đã đóng thì mở lại, để tin không bị bỏ sót.
         ticket.status = OPEN.code;
+        ticket.resolvedAt = null;
+        ticket.closedAt = null;
       }
       ticket.lastMessageAt = message.sentAt;
       ticket.updatedBy = user.id;
@@ -291,6 +315,30 @@ export class SupportService {
       'Gửi tin nhắn hỗ trợ',
     );
     return this.findTicket(ticketId, asAdmin ? undefined : user.id);
+  }
+
+  private attach(messageId: string, mediaAssetIds: string[] | undefined, user: UserDto) {
+    return attachOwnedMedia(this.supportTicketRepo.manager, {
+      ownerType: MESSAGE_OWNER,
+      ownerId: messageId,
+      purpose: enumData.MEDIA_PURPOSE.IMAGE.code,
+      mediaAssetIds,
+      userId: user.id,
+    });
+  }
+
+  uploadFile(file: Express.Multer.File, user: UserDto) {
+    return this.uploads.saveAsset(file, user.id);
+  }
+
+  /** Người học tự đóng phiếu của mình. */
+  async closeOwn(id: string, user: UserDto) {
+    const { data: ticket } = await this.findTicket(id, user.id);
+    const { CLOSED } = enumData.TICKET_STATUS;
+    if ((ticket as any).status !== CLOSED.code) {
+      await this.patchStatus(id, { status: CLOSED.code }, user);
+    }
+    return this.findTicket(id, user.id);
   }
 
   @DefTransaction()

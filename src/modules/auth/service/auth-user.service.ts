@@ -2,7 +2,9 @@ import { HttpService } from '@nestjs/axios';
 import {
   BadRequestException,
   ForbiddenException,
+  HttpStatus,
   Injectable,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
@@ -11,7 +13,9 @@ import { lastValueFrom } from 'rxjs';
 import { ILike, LessThan, MoreThan } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { enumData } from '~/common/enums/base.enum';
+import { ApiException } from '~/common/systems/exceptions';
 import { configEnv } from '~/config/env';
+import { UserDto } from '~/dto';
 import { UserEntity, UserProfileEntity } from '~/entities';
 import {
   OauthAccountRepo,
@@ -38,6 +42,7 @@ import { EmailService } from '../../email/email.service';
 import { PlatformService } from '../../platform/service';
 import {
   buildPublicUser,
+  describeUserAgent,
   googleClaimsError,
   isFacebookTokenForApp,
   isJwtLike,
@@ -101,8 +106,9 @@ export class AuthUserService {
   }
 
   /** Tạo access token JWT */
-  private generateAccessToken(user: UserEntity, roles: string[]): string {
+  private generateAccessToken(user: UserEntity, roles: string[], sessionId: string): string {
     const payload = {
+      sid: sessionId,
       userId: user.id,
       email: user.email,
       phone: user.phone,
@@ -141,10 +147,10 @@ export class AuthUserService {
   ) {
     if (user.suspendedAt) throw new ForbiddenException('Tài khoản đang bị tạm khóa');
     const roles = await this.getUserRoles(user.id);
-    const accessToken = this.generateAccessToken(user, roles);
+    const resolvedFamilyId = familyId || uuidv4();
+    const accessToken = this.generateAccessToken(user, roles, resolvedFamilyId);
     const refreshTokenValue = this.generateRefreshTokenValue();
     const refreshTokenHash = this.hashToken(refreshTokenValue);
-    const resolvedFamilyId = familyId || uuidv4();
 
     const rtExpiresAt = new Date();
     rtExpiresAt.setDate(rtExpiresAt.getDate() + REFRESH_TOKEN_TTL_DAYS);
@@ -277,9 +283,123 @@ export class AuthUserService {
       return;
     }
 
-    oauthAccount.providerUserId = providerUserId;
+    // Đã tự liên kết một tài khoản khác cùng nhà cung cấp thì giữ nguyên liên kết đó.
+    if (oauthAccount.providerUserId !== providerUserId) return;
     oauthAccount.profileJson = profileData;
     await this.oauthAccountRepo.save(oauthAccount);
+  }
+
+  /** Người đã liên kết tài khoản này, kể cả khi email hai bên khác nhau. */
+  private async linkedUser(provider: string, providerUserId?: string): Promise<UserEntity | null> {
+    if (!providerUserId) return null;
+    const link = await this.oauthAccountRepo.findOne({
+      where: { provider, providerUserId, isDeleted: false },
+    });
+    return link ? this.userRepo.findOne({ where: { id: link.userId, isDeleted: false } }) : null;
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // BẢO MẬT: PHIÊN ĐĂNG NHẬP, LIÊN KẾT
+  // ─────────────────────────────────────────────────────────────
+
+  /** Mỗi lần đăng nhập là một phiên; làm mới token vẫn thuộc phiên cũ (`familyId`). */
+  async listSessions(user: UserDto) {
+    const rows = await this.userSessionRepo.find({
+      where: {
+        userId: user.id,
+        isRevoked: false,
+        isDeleted: false,
+        expiresAt: MoreThan(new Date()),
+      },
+      order: { lastActivityAt: 'DESC' },
+    });
+    const latest = rows.filter(
+      (row, index) => rows.findIndex(item => item.familyId === row.familyId) === index,
+    );
+    return latest.map(row => ({
+      id: row.familyId,
+      ...describeUserAgent(row.userAgent),
+      lastActiveAt: row.lastActivityAt,
+      isCurrent: row.familyId === user.sessionId,
+    }));
+  }
+
+  async revokeSession(id: string, user: UserDto) {
+    const result = await this.userSessionRepo.update(
+      { familyId: id, userId: user.id, isRevoked: false },
+      { isRevoked: true, updatedBy: user.id },
+    );
+    if (!result.affected) throw new NotFoundException('Không tìm thấy phiên đăng nhập');
+    return { id };
+  }
+
+  async listIdentities(userId: string) {
+    const rows = await this.oauthAccountRepo.find({
+      where: { userId, isDeleted: false },
+      order: { createdAt: 'ASC' },
+    });
+    return rows.map(row => ({
+      provider: row.provider,
+      email: row.profileJson?.email || null,
+      linkedAt: row.createdAt,
+    }));
+  }
+
+  async linkGoogle(idToken: string, userId: string) {
+    const profile = await this.verifyGoogleToken(idToken);
+    return this.linkIdentity(userId, 'google', profile.sub || profile.id, profile);
+  }
+
+  async linkFacebook(accessToken: string, userId: string) {
+    await this.assertFacebookToken(accessToken);
+    const profile = await this.getFacebookUserInfo(accessToken);
+    return this.linkIdentity(userId, 'facebook', profile.id, profile);
+  }
+
+  private async linkIdentity(
+    userId: string,
+    provider: 'google' | 'facebook',
+    providerUserId: string | undefined,
+    profile: Record<string, unknown>,
+  ) {
+    if (!providerUserId) throw new BadRequestException('Không đọc được tài khoản cần liên kết');
+    const taken = await this.oauthAccountRepo.findOne({
+      where: { provider, providerUserId, isDeleted: false },
+    });
+    if (taken && taken.userId !== userId) {
+      throw new ApiException(
+        'Tài khoản này đã liên kết với một người dùng khác',
+        HttpStatus.CONFLICT,
+        { code: 'IDENTITY_TAKEN' },
+      );
+    }
+    const current = await this.oauthAccountRepo.findOne({
+      where: { userId, provider, isDeleted: false },
+    });
+    if (current && !taken) {
+      throw new ApiException('Bạn hãy hủy liên kết tài khoản cũ trước', HttpStatus.CONFLICT, {
+        code: 'IDENTITY_EXISTS',
+      });
+    }
+    if (!current) await this.upsertOauthAccount(userId, provider, providerUserId, profile);
+    return this.listIdentities(userId);
+  }
+
+  async unlinkIdentity(provider: string, userId: string) {
+    const rows = await this.oauthAccountRepo.find({ where: { userId, isDeleted: false } });
+    if (!rows.some(row => row.provider === provider)) {
+      throw new NotFoundException('Tài khoản chưa liên kết');
+    }
+    const user = await this.userRepo.findOneByOrFail({ id: userId });
+    if (!user.passwordHash && rows.length === 1) {
+      throw new ApiException(
+        'Đây là cách đăng nhập duy nhất của bạn. Hãy đặt mật khẩu trước khi hủy liên kết',
+        HttpStatus.BAD_REQUEST,
+        { code: 'LAST_LOGIN_METHOD' },
+      );
+    }
+    await this.oauthAccountRepo.delete({ userId, provider });
+    return this.listIdentities(userId);
   }
 
   /** Build response user object */
@@ -502,16 +622,17 @@ export class AuthUserService {
       throw new UnauthorizedException('Tài khoản không hợp lệ');
     }
 
-    tokenRecord.isRevoked = true;
-    tokenRecord.updatedBy = user.id;
-    await this.userSessionRepo.save(tokenRecord);
-
     const tokens = await this.generateAuthTokens(
       user,
       tokenRecord.userAgent,
       tokenRecord.ipAddress,
       tokenRecord.deviceType,
       tokenRecord.familyId,
+    );
+    // Thu hồi sau khi đã có phiên mới, để nhóm phiên không có lúc nào trống và bị coi là đã đăng xuất.
+    await this.userSessionRepo.update(
+      { id: tokenRecord.id },
+      { isRevoked: true, updatedBy: user.id },
     );
 
     return {
@@ -778,7 +899,7 @@ export class AuthUserService {
 
     return {
       message: 'Cập nhật thông tin thành công',
-      data: { ...user, profile },
+      data: { ...buildPublicUser(user, profile, await this.getUserRoles(user.id)), profile },
     };
   }
 
@@ -973,7 +1094,9 @@ export class AuthUserService {
     const email = normalizeEmail(googleUser.email || '');
     if (!email) throw new BadRequestException('Không lấy được email từ Google');
 
-    let user = await this.userRepo.findOne({ where: { email, isDeleted: false } });
+    let user =
+      (await this.linkedUser('google', googleUser.sub || googleUser.id)) ||
+      (await this.userRepo.findOne({ where: { email, isDeleted: false } }));
 
     if (!user) {
       await this.assertSignupOpen();
@@ -983,7 +1106,7 @@ export class AuthUserService {
         emailVerifiedAt: new Date(),
       });
       await this.userRepo.save(user);
-    } else if (!user.emailVerifiedAt) {
+    } else if (!user.emailVerifiedAt && user.email === email) {
       await this.userRepo.update(user.id, {
         emailVerifiedAt: new Date(),
       });
@@ -1114,7 +1237,9 @@ export class AuthUserService {
   private async handleFacebookUser(fbUser: any, ipAddress?: string, userAgent?: string) {
     const email = normalizeEmail(this.resolveFacebookEmail(fbUser));
 
-    let user = await this.userRepo.findOne({ where: { email, isDeleted: false } });
+    let user =
+      (await this.linkedUser('facebook', fbUser.id)) ||
+      (await this.userRepo.findOne({ where: { email, isDeleted: false } }));
 
     if (!user) {
       await this.assertSignupOpen();

@@ -1,8 +1,17 @@
-import { BadRequestException, Injectable, InternalServerErrorException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { UploadApiOptions, UploadApiResponse, v2 as cloudinary } from 'cloudinary';
 import { randomBytes } from 'crypto';
 import { createReadStream, existsSync } from 'fs';
+import { DataSource } from 'typeorm';
+import { DATA_SOURCE } from '~/common/constants/typeorm';
+import { enumData } from '~/common/enums/base.enum';
+import { MediaAssetEntity } from '~/entities';
 
 const IMAGE_MIMES = [
   'image/jpeg',
@@ -38,7 +47,10 @@ export class UploadFileService {
   private readonly catboxApiUrl = 'https://catbox.moe/user/api.php';
   private readonly catboxUserhash: string;
 
-  constructor(private readonly configService: ConfigService) {
+  constructor(
+    private readonly configService: ConfigService,
+    @Inject(DATA_SOURCE) private readonly ds: DataSource,
+  ) {
     this.catboxUserhash = this.configService.get<string>('CATBOX_USERHASH') || '';
 
     const cloudName = this.configService.get<string>('CLOUDINARY_CLOUD_NAME');
@@ -329,6 +341,30 @@ export class UploadFileService {
       default:
         return this.uploadDocument(file);
     }
+  }
+
+  /** Tải lên và ghi vào kho tệp với chủ là người tải, để đính kèm vào bài nộp hoặc phiếu hỗ trợ. */
+  async saveAsset(file: Express.Multer.File, userId: string) {
+    if (!file) throw new BadRequestException('Chưa chọn tệp');
+    const uploaded = await this.uploadSingle(file);
+    // Trình duyệt gửi tên tệp bằng UTF-8 nhưng thư viện đọc thành latin1.
+    const name = Buffer.from(file.originalname, 'latin1').toString('utf8').slice(0, 255);
+    const kind = file.mimetype.split('/')[0].toUpperCase();
+    const { AUDIO, VIDEO, IMAGE, DOCUMENT } = enumData.MEDIA_ASSET_TYPE;
+    const types: string[] = [AUDIO.code, VIDEO.code, IMAGE.code];
+    const asset = await this.ds.getRepository(MediaAssetEntity).save({
+      ownerId: userId,
+      assetType: types.includes(kind) ? kind : DOCUMENT.code,
+      storageProvider: uploaded.storage,
+      storageKey: uploaded.fileName,
+      publicUrl: uploaded.fileUrl,
+      originalFilename: name,
+      mimeType: file.mimetype,
+      sizeBytes: file.size,
+      visibility: enumData.VISIBILITY.PRIVATE.code,
+      createdBy: userId,
+    });
+    return { id: asset.id, name, url: uploaded.fileUrl };
   }
 
   async uploadMulti(

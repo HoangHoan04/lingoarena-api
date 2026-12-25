@@ -1,4 +1,13 @@
-import { Body, Param, UseGuards } from '@nestjs/common';
+import {
+  BadRequestException,
+  Body,
+  Param,
+  ParseUUIDPipe,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPatch, DefPost } from '~/common/core/decorator';
 import { JwtAuthGuard, JwtOptionalGuard } from '~/common/guards';
@@ -11,6 +20,18 @@ import {
   UpdateSupportTicketDto,
 } from '../dto';
 import { SupportService } from '../service/support.service';
+
+const IMAGE_OPTIONS = {
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
+  fileFilter: (
+    _req: unknown,
+    file: { mimetype: string },
+    cb: (error: Error | null, accept: boolean) => void,
+  ) => {
+    if (/^image\/(jpeg|png|gif|webp)$/.test(file.mimetype)) return cb(null, true);
+    cb(new BadRequestException('Chỉ nhận ảnh JPG, PNG, GIF hoặc WebP'), false);
+  },
+};
 
 @ApiTags('User - Support')
 @DefController('support')
@@ -70,5 +91,22 @@ export class UserSupportController {
     @CurrentUser() user: UserDto,
   ) {
     return this.service.addMessage(id, dto, user);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefPost('tickets/:id/close')
+  @ApiOperation({ summary: 'Đóng phiếu hỗ trợ của mình' })
+  close(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return this.service.closeOwn(id, user);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefPost('files')
+  @ApiOperation({ summary: 'Tải ảnh lên để gửi kèm phiếu' })
+  @UseInterceptors(FileInterceptor('file', IMAGE_OPTIONS))
+  async uploadFile(@UploadedFile() file: Express.Multer.File, @CurrentUser() user: UserDto) {
+    return { data: await this.service.uploadFile(file, user) };
   }
 }

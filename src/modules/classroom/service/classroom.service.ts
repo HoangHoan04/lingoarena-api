@@ -1,6 +1,7 @@
+import { attachOwnedMedia } from '~/common/helpers/attachment.helper';
 import { countById, usersById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { FindOptionsWhere, In } from 'typeorm';
+import { FindOptionsWhere } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums/base.enum';
@@ -15,18 +16,12 @@ import {
 } from '~/common/helpers';
 import { BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import {
-  AssignmentEntity,
-  ClassroomEntity,
-  ClassroomMemberEntity,
-  MediaAssetEntity,
-} from '~/entities';
+import { AssignmentEntity, ClassroomEntity, ClassroomMemberEntity } from '~/entities';
 import {
   AssignmentRepo,
   AssignmentSubmissionRepo,
   ClassroomMemberRepo,
   ClassroomRepo,
-  MediaAttachmentRepo,
   UserRepo,
 } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
@@ -52,7 +47,6 @@ export class ClassroomService {
     private readonly classroomMemberRepo: ClassroomMemberRepo,
     private readonly assignmentRepo: AssignmentRepo,
     private readonly assignmentSubmissionRepo: AssignmentSubmissionRepo,
-    private readonly mediaAttachmentRepo: MediaAttachmentRepo,
     private readonly notificationService: NotificationService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
@@ -550,33 +544,13 @@ export class ClassroomService {
       submission.updatedBy = user.id;
     }
     await this.assignmentSubmissionRepo.save(submission);
-    if (dto.mediaAssetIds?.length) {
-      const owned = await this.mediaAttachmentRepo.manager.countBy(MediaAssetEntity, {
-        id: In(dto.mediaAssetIds),
-        ownerId: user.id,
-        isDeleted: false,
-      });
-      if (owned !== new Set(dto.mediaAssetIds).size) {
-        throw new BusinessException('Tệp đính kèm không hợp lệ');
-      }
-      await this.mediaAttachmentRepo.delete({
-        ownerType: 'AssignmentSubmissionEntity',
-        ownerId: submission.id,
-      });
-      await this.mediaAttachmentRepo.save(
-        dto.mediaAssetIds.map((mediaAssetId, index) =>
-          this.mediaAttachmentRepo.create({
-            id: uuidv4(),
-            ownerType: 'AssignmentSubmissionEntity',
-            ownerId: submission.id,
-            purpose: enumData.MEDIA_PURPOSE.SUBMISSION.code,
-            mediaAssetId,
-            sortOrder: index,
-            createdBy: user.id,
-          }),
-        ),
-      );
-    }
+    await attachOwnedMedia(this.assignmentSubmissionRepo.manager, {
+      ownerType: 'AssignmentSubmissionEntity',
+      ownerId: submission.id,
+      purpose: enumData.MEDIA_PURPOSE.SUBMISSION.code,
+      mediaAssetIds: dto.mediaAssetIds,
+      userId: user.id,
+    });
     await this.writeLog(
       user,
       enumData.ACTION_LOG.CREATE.code,

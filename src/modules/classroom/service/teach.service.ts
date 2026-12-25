@@ -1,7 +1,7 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { DataSource, In } from 'typeorm';
 import { DATA_SOURCE } from '~/common/constants/typeorm';
-import { enumData } from '~/common/enums/base.enum';
+import { attachmentsOf } from '~/common/helpers/attachment.helper';
 import { BusinessException } from '~/common/systems/exceptions';
 import { UserDto } from '~/dto';
 import {
@@ -10,7 +10,6 @@ import {
   ClassroomAnnouncementEntity,
   ClassroomEntity,
   ClassroomMemberEntity,
-  MediaAssetEntity,
 } from '~/entities';
 import { AiService } from '../../ai/service';
 import { GradeAttemptAnswerDto } from '../../assessment/dto';
@@ -255,18 +254,8 @@ export class TeachService {
     return (await this.teachAssignments(id, user)).find(item => item.id === row.id);
   }
 
-  private async attachments(submissionIds: string[]) {
-    if (!submissionIds.length) return new Map<string, any[]>();
-    const rows = await this.ds.query(
-      `SELECT t."ownerId", m.id, m."originalFilename" AS name, m."publicUrl" AS url, m."mimeType"
-       FROM media_attachments t JOIN media_assets m ON m.id = t."mediaAssetId"
-       WHERE t."ownerType" = 'AssignmentSubmissionEntity' AND t."ownerId" = ANY($1)
-         AND t."isDeleted" = false AND m."isDeleted" = false ORDER BY t."sortOrder"`,
-      [submissionIds],
-    );
-    const map = new Map<string, any[]>();
-    for (const { ownerId, ...file } of rows) map.set(ownerId, [...(map.get(ownerId) || []), file]);
-    return map;
+  private attachments(submissionIds: string[]) {
+    return attachmentsOf(this.ds, 'AssignmentSubmissionEntity', submissionIds);
   }
 
   private submissionView(row: AssignmentSubmissionEntity, files: Map<string, any[]>) {
@@ -697,25 +686,7 @@ export class TeachService {
     if (assignment.dueAt < new Date() && !assignment.allowLate) {
       throw new BusinessException('Đã quá hạn nộp bài');
     }
-    const uploaded = await this.uploads.uploadSingle(file);
-    // Trình duyệt gửi tên tệp bằng UTF-8 nhưng thư viện đọc thành latin1.
-    const name = Buffer.from(file.originalname, 'latin1').toString('utf8').slice(0, 255);
-    const kind = file.mimetype.split('/')[0].toUpperCase();
-    const { AUDIO, VIDEO, IMAGE, DOCUMENT } = enumData.MEDIA_ASSET_TYPE;
-    const types: string[] = [AUDIO.code, VIDEO.code, IMAGE.code];
-    const asset = await this.ds.getRepository(MediaAssetEntity).save({
-      ownerId: user.id,
-      assetType: types.includes(kind) ? kind : DOCUMENT.code,
-      storageProvider: uploaded.storage,
-      storageKey: uploaded.fileName,
-      publicUrl: uploaded.fileUrl,
-      originalFilename: name,
-      mimeType: file.mimetype,
-      sizeBytes: file.size,
-      visibility: enumData.VISIBILITY.PRIVATE.code,
-      createdBy: user.id,
-    });
-    return { id: asset.id, name, url: uploaded.fileUrl };
+    return this.uploads.saveAsset(file, user.id);
   }
 
   /** Tên học viên và giáo viên cho trang lớp; học viên chỉ thấy số người. */

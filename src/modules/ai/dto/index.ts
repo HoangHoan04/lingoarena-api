@@ -10,8 +10,12 @@ import {
   IsUUID,
   Max,
   MaxLength,
+  Matches,
   Min,
+  ValidateIf,
+  ValidateNested,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 
 /** 4 MB base64, khoảng 90 giây WAV 16 kHz. */
 const MAX_AUDIO = 4 * 1024 * 1024;
@@ -142,4 +146,34 @@ export class SentenceCheckDto {
 
   @IsIn(['en', 'zh-Hans'])
   language: string;
+}
+
+class PageContextDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  path?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  title?: string;
+}
+
+export class AssistantMessageDto {
+  @IsString()
+  @Matches(/\S/, { message: 'Nội dung không được để trống' })
+  @MaxLength(2000)
+  content: string;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => PageContextDto)
+  context?: PageContextDto;
+}
+
+export class RateMessageDto {
+  @ValidateIf((dto: RateMessageDto) => dto.rating !== null)
+  @IsIn(['UP', 'DOWN'])
+  rating: 'UP' | 'DOWN' | null;
 }

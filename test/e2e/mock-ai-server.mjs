@@ -13,6 +13,10 @@ function teacherReply(prompt) {
   if (prompt.includes('Giải thích ngắn gọn')) {
     return { explanation: 'Vì nghĩa của câu là như vậy.', examples: [{ text: 'Hello', translation: 'Xin chào' }], followUps: ['Khi nào dùng?'] };
   }
+  if (prompt.includes('trợ lý học tập của LingoArena')) {
+    if (prompt.includes('làm hỏng')) return {};
+    return { reply: prompt.includes('Người học: Câu một') ? 'Trả lời tiếp' : 'Trả lời đầu' };
+  }
   if (prompt.includes('chấm bài viết')) {
     return {
       overall: 6,

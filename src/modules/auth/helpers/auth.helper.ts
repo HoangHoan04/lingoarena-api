@@ -18,6 +18,8 @@ export type PublicAuthUser = {
   timezone?: string;
   profile: UserProfileEntity | null;
   permissions?: string[];
+  /** false với tài khoản chỉ đăng nhập bằng Google/Facebook. */
+  hasPassword: boolean;
 };
 
 export function normalizeLoginIdentifier(raw: string): string {
@@ -64,6 +66,7 @@ export function buildPublicUser(
     timezone: user.timezone || 'Asia/Ho_Chi_Minh',
     profile: profile || null,
     permissions,
+    hasPassword: Boolean(user.passwordHash),
   };
 }
 

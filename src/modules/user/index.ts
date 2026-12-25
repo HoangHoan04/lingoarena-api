@@ -4,6 +4,7 @@ import { AccountModule } from '../account';
 import { UserAccountController } from '../account/controllers/user-account.controller';
 import { AiModule } from '../ai';
 import { UserAiController } from '../ai/controllers/user-ai.controller';
+import { UserAssistantController } from '../ai/controllers/user-assistant.controller';
 import { ArenaModule } from '../arena';
 import { UserArenaController } from '../arena/controllers/user-arena.controller';
 import { AssessmentModule } from '../assessment';
@@ -64,6 +65,7 @@ import { ZaloModule } from '../zalo';
     UserReviewController,
     UserLearnController,
     UserAiController,
+    UserAssistantController,
     UserBillingController,
     UserAuthController,
     UserExamController,

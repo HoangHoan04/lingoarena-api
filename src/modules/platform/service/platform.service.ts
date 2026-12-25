@@ -10,6 +10,7 @@ import {
   ProductEventEntity,
   SystemSettingEntity,
   UserEntity,
+  UserProfileEntity,
   UserSettingEntity,
 } from '~/entities';
 import { isLlmConfigured } from '~/common/helpers/llm.helper';
@@ -22,6 +23,7 @@ import {
   SystemSettings,
   UserSettings,
 } from '../helpers';
+import { isChannelOn } from '../../notification/helpers';
 import { PushService } from './push.service';
 
 const CACHE_MS = 15000;
@@ -134,12 +136,19 @@ export class PlatformService {
     return localDate(new Date(), await this.timezone(userId));
   }
 
-  /** Tạo thông báo trong app và đẩy tới các trình duyệt đã đăng ký. */
+  /**
+   * Tạo thông báo trong app và đẩy tới các trình duyệt đã đăng ký, theo tùy chọn của người nhận.
+   * Tín hiệu đẩy không kèm nội dung (trình duyệt tự đọc thông báo mới nhất), nên tắt trong app thì
+   * cũng không đẩy.
+   */
   async notify(userId: string, type: string, title: string, body: string, actionUrl?: string) {
+    const profile = await this.ds.getRepository(UserProfileEntity).findOneBy({ userId });
+    const prefs = profile?.notificationPrefsJson;
+    if (!isChannelOn(prefs, 'in_app', type)) return;
     await this.ds
       .getRepository(NotificationEntity)
       .insert({ userId, type, title, body, actionUrl, createdBy: userId });
-    void this.push.sendToUser(userId);
+    if (isChannelOn(prefs, 'push', type)) void this.push.sendToUser(userId);
   }
 
   async track(

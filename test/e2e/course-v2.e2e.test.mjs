@@ -141,8 +141,8 @@ describe('Lớp học của tôi', () => {
   });
 
   test('thông báo bài tập mở đúng trang lớp', async () => {
-    const res = JSON.stringify(await call('GET', '/user/notifications', undefined, learner.token));
-    if (res.includes(classroom.id)) assert.ok(res.includes(`/classes/${classroom.id}`));
+    const rows = await done('POST', '/user/notification/me/pagination', { skip: 0, take: 20, where: { group: 'classroom', isUnread: true } }, learner.token);
+    assert.ok(rows.some(row => row.actionUrl === `/classes/${classroom.id}` && row.group === 'classroom'));
   });
 
   test('xếp hạng trong lớp, giáo viên tắt được', async () => {

@@ -1,6 +1,15 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsArray, IsBoolean, IsOptional, IsString, ValidateNested } from 'class-validator';
+import {
+  IsArray,
+  IsBoolean,
+  IsIn,
+  IsOptional,
+  IsString,
+  Matches,
+  ValidateNested,
+} from 'class-validator';
+import { NOTIFICATION_CHANNELS, NOTIFICATION_GROUPS } from '../helpers';
 
 export class FilterNotificationDto {
   @ApiPropertyOptional({ description: 'Trạng thái đã xóa' })
@@ -10,15 +19,26 @@ export class FilterNotificationDto {
   @ApiPropertyOptional()
   @IsOptional()
   unreadOnly?: boolean;
+
+  @ApiPropertyOptional({ description: 'Chỉ thông báo chưa đọc' })
+  @IsOptional()
+  @IsBoolean()
+  isUnread?: boolean;
+
+  @ApiPropertyOptional({ enum: Object.keys(NOTIFICATION_GROUPS) })
+  @IsOptional()
+  @IsIn(Object.keys(NOTIFICATION_GROUPS))
+  group?: string;
 }
 
 export class UpsertNotificationPreferenceDto {
-  @ApiProperty({ example: 'in_app' })
-  @IsString()
+  @ApiProperty({ enum: NOTIFICATION_CHANNELS })
+  @IsIn(NOTIFICATION_CHANNELS)
   channel: string;
 
-  @ApiProperty({ example: 'grading_ready' })
+  @ApiProperty({ example: 'grading', description: 'Nhóm hoặc loại thông báo' })
   @IsString()
+  @Matches(/^[a-z][a-z_]{1,49}$/i)
   eventType: string;
 
   @ApiPropertyOptional({ default: true })
