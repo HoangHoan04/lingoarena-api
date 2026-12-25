@@ -59,6 +59,10 @@ export class AssignmentSubmissionEntity extends PrimaryBaseEntity {
   @Column({ type: 'timestamptz', nullable: true })
   gradedAt?: Date;
 
+  @ApiPropertyOptional({ description: 'Điểm theo tiêu chí `[{ name, score, max }]`' })
+  @Column({ type: 'jsonb', nullable: true })
+  criteriaJson?: { name: string; score: number; max: number }[];
+
   @ManyToOne(() => AssignmentEntity, assignment => assignment.submissions, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'assignmentId' })
   assignment?: AssignmentEntity;

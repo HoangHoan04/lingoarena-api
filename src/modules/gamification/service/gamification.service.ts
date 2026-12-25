@@ -21,13 +21,15 @@ import {
   DailyChallengeRepo,
   PointLedgerEntryRepo,
   UserAchievementRepo,
-  UserDailyActivityRepo,
   UserDailyChallengeProgressRepo,
   UserGamificationStatRepo,
 } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
+import { EngagementService } from '../../engagement/service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
+import { localDate, startOfLocalDay } from '../../platform/helpers';
+import { PlatformService } from '../../platform/service';
 import {
   ChallengeProgressDto,
   CreateAchievementDto,
@@ -47,20 +49,11 @@ export class GamificationService {
     private readonly pointLedgerEntryRepo: PointLedgerEntryRepo,
     private readonly dailyChallengeRepo: DailyChallengeRepo,
     private readonly userDailyChallengeProgressRepo: UserDailyChallengeProgressRepo,
-    private readonly userDailyActivityRepo: UserDailyActivityRepo,
+    private readonly engagementService: EngagementService,
+    private readonly platformService: PlatformService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
   ) {}
-
-  private today() {
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  private yesterday() {
-    const date = new Date();
-    date.setDate(date.getDate() - 1);
-    return date.toISOString().slice(0, 10);
-  }
 
   private async getOrCreateStats(userId: string) {
     let stats = await this.userGamificationStatRepo.findOne({ where: { userId } });
@@ -80,112 +73,32 @@ export class GamificationService {
     return stats;
   }
 
-  private async bumpDailyPoints(userId: string, amount: number) {
-    const today = this.today();
-    let activity = await this.userDailyActivityRepo.findOne({
-      where: { userId, activityDate: today },
-    });
-    if (!activity) {
-      activity = await this.userDailyActivityRepo.save(
-        this.userDailyActivityRepo.create({
-          id: uuidv4(),
-          userId,
-          activityDate: today,
-          studyMinutes: 0,
-          lessonsCompleted: 0,
-          questionsAnswered: 0,
-          vocabReviewed: 0,
-          arenaMatches: 0,
-          pointsEarned: 0,
-          streakCount: 0,
-          goalMet: false,
-          createdBy: userId,
-        }),
-      );
-    }
-    activity.pointsEarned += amount;
-    return this.userDailyActivityRepo.save(activity);
-  }
-
+  /** Cộng XP cho hoạt động ngoài đường học. Chuỗi ngày, giải đấu, huy hiệu do EngagementService lo. */
   async awardPoints(
     userId: string,
     amount: number,
     reason: string,
     refType?: string,
     refId?: string,
-    description?: string,
+    _description?: string,
   ) {
     if (!amount) return this.getOrCreateStats(userId);
-    const stats = await this.getOrCreateStats(userId);
-    const today = this.today();
-    if (stats.lastActivityDate !== today) {
-      stats.currentStreakDays =
-        stats.lastActivityDate === this.yesterday() ? stats.currentStreakDays + 1 : 1;
-      stats.longestStreakDays = Math.max(stats.longestStreakDays || 0, stats.currentStreakDays);
-      stats.lastActivityDate = today;
-    }
-    stats.totalPoints += amount;
-    const saved = await this.userGamificationStatRepo.save(stats);
-    await this.pointLedgerEntryRepo.save(
-      this.pointLedgerEntryRepo.create({
-        id: uuidv4(),
-        userId,
-        points: amount,
-        reason,
-        sourceType: refType,
-        sourceId: refId,
-        earnedAt: new Date(),
-        createdBy: userId,
-      }),
-    );
-    await this.bumpDailyPoints(userId, amount);
-    await this.unlockAchievements(userId, saved);
-    return saved;
-  }
-
-  private achievementThreshold(condition: Record<string, unknown>) {
-    const pointsRequired = Number(
-      condition.pointsRequired ?? condition.points ?? condition.value ?? 0,
-    );
-    const type = String(condition.type || 'points');
-    return { type, value: pointsRequired };
-  }
-
-  private async unlockAchievements(
-    userId: string,
-    stats: { totalPoints: number; currentStreakDays: number },
-  ) {
-    const achievements = await this.achievementRepo.find({ where: { isDeleted: false } });
-    for (const achievement of achievements) {
-      const existing = await this.userAchievementRepo.findOne({
-        where: { userId, achievementId: achievement.id },
-      });
-      if (existing) continue;
-      const { type, value } = this.achievementThreshold(achievement.criteriaJson || {});
-      const met =
-        type === 'streak'
-          ? Number(stats.currentStreakDays || 0) >= value
-          : Number(stats.totalPoints || 0) >= value;
-      if (!met || !value) continue;
-      await this.userAchievementRepo.save(
-        this.userAchievementRepo.create({
-          id: uuidv4(),
-          userId,
-          achievementId: achievement.id,
-          earnedAt: new Date(),
-          createdBy: userId,
-        }),
-      );
-    }
+    const { stats } = await this.engagementService.study(userId, {
+      xp: amount,
+      reason,
+      sourceType: refType,
+      sourceId: refId,
+    });
+    return stats;
   }
 
   async getMyStats(user: UserDto) {
-    const stats = await this.getOrCreateStats(user.id);
+    const stats = await this.engagementService.syncStreak(user.id);
     return { data: transformKeys(stats) };
   }
 
   async getTodayChallenges(user: UserDto) {
-    const today = this.today();
+    const today = await this.platformService.today(user.id);
     const challenges = await this.dailyChallengeRepo.find({
       where: { isDeleted: false, activeDate: today },
       order: { createdAt: 'ASC' },
@@ -242,12 +155,13 @@ export class GamificationService {
   }
 
   async awardPracticePoints(dto: PracticePointsDto, user: UserDto) {
-    const today = this.today();
+    const today = await this.platformService.today(user.id);
+    const timezone = await this.platformService.timezone(user.id);
     const todayReviewPoints = await this.pointLedgerEntryRepo.find({
       where: {
         userId: user.id,
         reason: enumData.POINT_REASON.REVIEW.code,
-        createdAt: MoreThanOrEqual(new Date(`${today}T00:00:00.000Z`)),
+        createdAt: MoreThanOrEqual(startOfLocalDay(today, timezone)),
       },
     });
     const alreadyAwarded = todayReviewPoints.reduce(
@@ -261,7 +175,7 @@ export class GamificationService {
         amount,
         enumData.POINT_REASON.REVIEW.code,
         'practice',
-        today,
+        undefined,
         'Điểm luyện tập hằng ngày',
       );
     }
@@ -448,7 +362,7 @@ export class GamificationService {
 
   @DefTransaction()
   async createDailyChallenge(dto: CreateDailyChallengeAdminDto, user: UserDto) {
-    const activeDate = dto.activeDate || this.today();
+    const activeDate = dto.activeDate || localDate();
     const exist = await this.dailyChallengeRepo.findOne({ where: { code: dto.code, activeDate } });
     if (exist) throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     const item = await this.dailyChallengeRepo.save(

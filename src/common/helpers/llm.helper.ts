@@ -29,12 +29,14 @@ export async function chatCompletion(input: {
   maxTokens?: number;
   json?: boolean;
   timeoutMs?: number;
+  /** Đổi model cho riêng lượt gọi này (không áp dụng với Azure, vì model gắn với deployment). */
+  model?: string;
 }): Promise<LlmResult | null> {
   const env = configEnv();
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
   // OPENAI_BASE_URL cho phép dùng dịch vụ tương thích OpenAI (OpenRouter, Groq, máy chủ nội bộ...)
   let url = `${(process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '')}/chat/completions`;
-  let model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+  let model = input.model || process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
   if (env.AZURE_OPENAI_KEY && env.AZURE_OPENAI_ENDPOINT && env.AZURE_OPENAI_DEPLOYMENT) {
     const base = env.AZURE_OPENAI_ENDPOINT.replace(/\/$/, '');

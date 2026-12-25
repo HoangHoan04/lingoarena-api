@@ -22,6 +22,7 @@ import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
 import { GamificationService } from '../../gamification/service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
+import { PlatformService } from '../../platform/service';
 import {
   CompleteLearningPathItemDto,
   CreateLearningGoalDto,
@@ -43,13 +44,10 @@ export class LearningService {
     private readonly userErrorItemRepo: UserErrorItemRepo,
     private readonly userDailyActivityRepo: UserDailyActivityRepo,
     private readonly gamificationService: GamificationService,
+    private readonly platformService: PlatformService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
   ) {}
-
-  private today() {
-    return new Date().toISOString().slice(0, 10);
-  }
 
   private addDays(days: number) {
     const date = new Date();
@@ -372,7 +370,7 @@ export class LearningService {
   }
 
   private async getOrCreateDailyActivity(userId: string) {
-    const today = this.today();
+    const today = await this.platformService.today(userId);
     let activity = await this.userDailyActivityRepo.findOne({
       where: { userId, activityDate: today },
     });

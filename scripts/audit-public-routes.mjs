@@ -22,6 +22,14 @@ const PUBLIC = [
   /^(GET|POST) \/api\/user\/(vocabulary|grammar|question|course|exam|leaderboard|media|assessment|cms|content-pages?)\//,
   /^(GET|POST) \/api\/user\/(support|translate)(\/|$)/,
   /^(GET|POST) \/api\/user\/notify\//,
+  // 2.0: cấu hình ứng dụng, danh mục khóa, từ điển, tìm kiếm, truyện, bảng giá
+  /^GET \/api\/user\/(app-config|sources|search)$/,
+  /^POST \/api\/user\/events$/,
+  /^GET \/api\/user\/learn\/(courses|pinyin)$/,
+  /^GET \/api\/user\/(dictionary|hanzi)\//,
+  /^(GET \/api\/user\/stories\/\{id\}|POST \/api\/user\/stories\/pagination)$/,
+  /^GET \/api\/user\/pronunciation\/ipa$/,
+  /^GET \/api\/user\/billing\/plans$/,
 ];
 
 const res = await fetch(`${base}/swagger-json`, { headers: { authorization: auth } });

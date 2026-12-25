@@ -67,7 +67,7 @@ export class AuthAdminService {
       throw new UnauthorizedException('Tài khoản hoặc mật khẩu không chính xác');
     }
 
-    if (user.isDeleted == true) {
+    if (user.isDeleted == true || user.suspendedAt) {
       throw new UnauthorizedException('Tài khoản đã bị tạm khóa');
     }
 

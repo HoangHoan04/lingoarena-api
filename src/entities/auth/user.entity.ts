@@ -62,6 +62,14 @@ export class UserEntity extends PrimaryBaseEntity {
   @Column({ type: 'varchar', length: 50, default: 'Asia/Ho_Chi_Minh' })
   timezone?: string;
 
+  @ApiPropertyOptional({ description: 'Thời điểm tài khoản bị quản trị viên tạm khóa' })
+  @Column({ type: 'timestamptz', nullable: true })
+  suspendedAt?: Date;
+
+  @ApiPropertyOptional({ description: 'Lý do tạm khóa' })
+  @Column({ type: 'text', nullable: true })
+  suspendedReason?: string;
+
   @OneToOne(() => UserProfileEntity, profile => profile.user)
   profile?: UserProfileEntity;
 

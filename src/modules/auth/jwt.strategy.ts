@@ -37,7 +37,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       throw new UnauthorizedException('Không có quyền truy cập');
     }
 
-    if (user.isDeleted === true) {
+    if (user.isDeleted === true || user.suspendedAt) {
       throw new UnauthorizedException('Tài khoản đã bị tạm khóa, vui lòng liên hệ bộ phận hỗ trợ');
     }
 

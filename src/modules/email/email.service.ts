@@ -88,6 +88,36 @@ export class EmailService {
     return true;
   }
 
+  /** Nhắc học hằng ngày, chỉ gửi cho người đã bật kênh email trong Cài đặt. */
+  public async sendStudyReminder(data: { email: string; body: string }) {
+    const appUrl = (process.env.CUSTOMER_URL || '').replace(/\/$/, '');
+    try {
+      await this.sendMailQueued({
+        from: `"LingoArena" <${this.senderAddress}>`,
+        to: data.email,
+        subject: '[LingoArena] Đến giờ học rồi',
+        text: `${data.body}\n\nVào học: ${appUrl}/learn\nTắt nhắc nhở: ${appUrl}/settings`,
+      });
+    } catch (err) {
+      console.warn('Could not send study reminder via SMTP:', err);
+    }
+  }
+
+  /** Báo quản trị viên (ADMIN_EMAIL) về chi phí AI hoặc sự cố vận hành. */
+  public async sendAdminAlert(data: { subject: string; body: string }) {
+    if (!process.env.ADMIN_EMAIL) return;
+    try {
+      await this.sendMailQueued({
+        from: `"LingoArena" <${this.senderAddress}>`,
+        to: process.env.ADMIN_EMAIL,
+        subject: `[LingoArena] ${data.subject}`,
+        text: data.body,
+      });
+    } catch (err) {
+      console.warn('Could not send admin alert via SMTP:', err);
+    }
+  }
+
   /** Gửi email nhắc nhở thanh toán trước ngày thi đấu (3 ngày) */
   async sendReminderPaymentBeforeTournament3Days(data: {
     email: string;

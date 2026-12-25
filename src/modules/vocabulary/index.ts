@@ -14,6 +14,7 @@ import {
   VocabularyRepo,
 } from '~/repositories';
 import { TypeOrmExModule } from '~/typeorm';
+import { MemoryModule } from '../memory';
 import { ActionLogModule } from '../action-log';
 import { UploadFileModule } from '../upload-file';
 import { VocabularyService } from './service';
@@ -22,6 +23,7 @@ import { VocabularyService } from './service';
   providers: [VocabularyService],
   controllers: [],
   imports: [
+    MemoryModule,
     TypeOrmExModule.forCustomRepository([
       VocabularyRepo,
       VocabularyRelationRepo,

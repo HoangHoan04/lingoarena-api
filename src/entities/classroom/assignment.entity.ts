@@ -47,6 +47,14 @@ export class AssignmentEntity extends PrimaryBaseEntity {
   @Column({ type: 'uuid' })
   createdByUserId: string;
 
+  @ApiProperty({ description: 'Cho nộp sau hạn' })
+  @Column({ type: 'boolean', default: true })
+  allowLate: boolean;
+
+  @ApiPropertyOptional({ description: 'Chỉ giao cho các học viên này; null = cả lớp' })
+  @Column({ type: 'jsonb', nullable: true })
+  targetUserIds?: string[];
+
   @ManyToOne(() => ClassroomEntity, classroom => classroom.assignments, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'classroomId' })
   classroom?: ClassroomEntity;

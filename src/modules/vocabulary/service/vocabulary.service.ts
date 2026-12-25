@@ -32,6 +32,7 @@ import {
 } from '~/repositories';
 import { ActionLogService } from '../../action-log/action-log.service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
+import { MemoryService, RatingCode } from '../../memory/service';
 import { UploadFileService } from '../../upload-file/upload-file.service';
 import {
   AnswerSessionDto,
@@ -83,6 +84,7 @@ export class VocabularyService {
     private readonly uploadFileService: UploadFileService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly memoryService: MemoryService,
   ) {}
 
   private wordRelations() {
@@ -1455,6 +1457,14 @@ export class VocabularyService {
       });
     }
     await this.userVocabularyStateRepo.save(state);
+    // Lịch ôn thống nhất với 2.0: hạn ôn thật lấy từ FSRS.
+    const card = await this.memoryService.rateVocabulary(
+      user.id,
+      word.id,
+      rating as RatingCode,
+      dto.responseTimeMs,
+    );
+    if (card) snapshot.nextReviewAt = card.due;
 
     let sessionItem = await this.studySessionItemRepo.findOne({
       where: {

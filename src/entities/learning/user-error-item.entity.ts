@@ -69,4 +69,8 @@ export class UserErrorItemEntity extends PrimaryBaseEntity {
   @ApiPropertyOptional({ description: 'Thời điểm đánh dấu đã khắc phục' })
   @Column({ type: 'timestamptz', nullable: true })
   resolvedAt?: Date;
+
+  @ApiProperty({ description: 'Các ngày luyện đúng liên tiếp; đủ 3 ngày khác nhau thì khắc phục' })
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  correctDays: string[];
 }

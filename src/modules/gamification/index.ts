@@ -7,7 +7,6 @@ import {
   PointLedgerEntryRepo,
   DailyChallengeRepo,
   UserDailyChallengeProgressRepo,
-  UserDailyActivityRepo,
 } from '~/repositories';
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
@@ -24,7 +23,6 @@ import { GamificationService } from './service';
       PointLedgerEntryRepo,
       DailyChallengeRepo,
       UserDailyChallengeProgressRepo,
-      UserDailyActivityRepo,
     ]),
     ActionLogModule,
   ],

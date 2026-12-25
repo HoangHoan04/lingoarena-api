@@ -1,5 +1,10 @@
 import { HttpService } from '@nestjs/axios';
-import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { createHash, randomBytes } from 'crypto';
 import { lastValueFrom } from 'rxjs';
@@ -30,6 +35,7 @@ import {
   VerifyOtpDto,
 } from '../dto';
 import { EmailService } from '../../email/email.service';
+import { PlatformService } from '../../platform/service';
 import { buildPublicUser, isJwtLike, normalizeEmail, normalizeLoginIdentifier } from '../helpers';
 
 const {
@@ -49,6 +55,12 @@ const ACCESS_TOKEN_EXPIRY = JWT_EXPIRY || '1d';
 // Max số lần thử OTP
 const OTP_MAX_ATTEMPTS = 5;
 
+/**
+ * Token giả `mock-<email>` cho phép vào bất kỳ tài khoản nào nên chỉ được nhận khi chạy thử,
+ * tuyệt đối không ở production.
+ */
+const MOCK_OAUTH_ALLOWED = ['development', 'test'].includes(configEnv().NODE_ENV);
+
 @Injectable()
 export class AuthUserService {
   constructor(
@@ -62,7 +74,14 @@ export class AuthUserService {
     private readonly jwtService: JwtService,
     private readonly httpService: HttpService,
     private readonly emailService: EmailService,
+    private readonly platform: PlatformService,
   ) {}
+
+  private async assertSignupOpen() {
+    if (!(await this.platform.settings()).allowSignup) {
+      throw new ForbiddenException('Hệ thống đang tạm đóng đăng ký tài khoản mới');
+    }
+  }
 
   // ─────────────────────────────────────────────────────────────
   // PRIVATE HELPERS
@@ -112,6 +131,7 @@ export class AuthUserService {
     deviceType?: string,
     familyId?: string,
   ) {
+    if (user.suspendedAt) throw new ForbiddenException('Tài khoản đang bị tạm khóa');
     const roles = await this.getUserRoles(user.id);
     const accessToken = this.generateAccessToken(user, roles);
     const refreshTokenValue = this.generateRefreshTokenValue();
@@ -393,6 +413,7 @@ export class AuthUserService {
    * Đăng ký tài khoản mới (với OTP xác thực email)
    */
   async register(data: UserRegisterDto, ipAddress?: string, userAgent?: string) {
+    await this.assertSignupOpen();
     // Kiểm tra OTP nếu có (flow mới)
     if (data.otpCode) {
       await this.verifyOtpCode(data.email, data.otpCode, 'EMAIL_VERIFICATION');
@@ -902,7 +923,7 @@ export class AuthUserService {
   }
 
   private async verifyGoogleToken(token: string) {
-    if (token.startsWith('mock-')) {
+    if (MOCK_OAUTH_ALLOWED && token.startsWith('mock-')) {
       const email = token.replace('mock-', '');
       return { email, email_verified: true, name: email, sub: `mock_${email}` };
     }
@@ -929,6 +950,7 @@ export class AuthUserService {
     let user = await this.userRepo.findOne({ where: { email, isDeleted: false } });
 
     if (!user) {
+      await this.assertSignupOpen();
       user = this.userRepo.create({
         email,
         passwordHash: undefined,
@@ -1020,7 +1042,7 @@ export class AuthUserService {
   }
 
   private async getFacebookUserInfo(accessToken: string) {
-    if (accessToken.startsWith('mock-')) {
+    if (MOCK_OAUTH_ALLOWED && accessToken.startsWith('mock-')) {
       const email = accessToken.replace('mock-', '');
       return { email, name: email, id: `mock_${email}` };
     }
@@ -1047,6 +1069,7 @@ export class AuthUserService {
     let user = await this.userRepo.findOne({ where: { email, isDeleted: false } });
 
     if (!user) {
+      await this.assertSignupOpen();
       user = this.userRepo.create({
         email,
         passwordHash: undefined,

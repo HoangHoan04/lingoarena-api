@@ -58,4 +58,8 @@ export class UserDailyActivityEntity extends PrimaryBaseEntity {
   @ApiProperty({ description: 'Ngày này có đạt mục tiêu học hay không' })
   @Column({ type: 'boolean', default: false })
   goalMet: boolean;
+
+  @ApiProperty({ description: 'Ngày nghỉ được lượt đóng băng giữ chuỗi' })
+  @Column({ type: 'boolean', default: false })
+  isFrozen: boolean;
 }
