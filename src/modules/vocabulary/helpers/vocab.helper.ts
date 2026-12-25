@@ -59,6 +59,7 @@ export function buildPublicDeck(deck: VocabularyDeckEntity, extra?: Record<strin
     titleEn: deck.titleEn || null,
     slug: deck.slug,
     description: deck.description || null,
+    descriptionEn: deck.descriptionEn || null,
     thumbnailUrl: deck.thumbnailUrl || null,
     visibility: deck.visibility,
     ownerType: deck.ownerType,

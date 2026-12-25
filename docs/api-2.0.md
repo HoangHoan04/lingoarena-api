@@ -403,6 +403,8 @@ Quản trị
 - `GET /users/:id` thêm `planValidUntil`, `suspendedReason`. Không khóa hoặc xóa được tài khoản `isAdmin`. `GET /system/settings` thêm `bankConfigured`.
 
 Trường thêm cho API v1 của quản trị
+- `exam/skills`, `exam/sections` lưu đủ `durationSeconds`, `questionCount`, `instructions`, `instructionsEn`; gửi `null` thì xóa, không gửi thì giữ. Sửa một PART ở `exam/sections` vẫn giữ cấp PART.
+- Trường tiếng Anh mới: chủ đề `descriptionEn`; đề thi `titleEn`, `descriptionEn`; huy hiệu `nameEn`, `descriptionEn`; nhóm câu và câu hỏi `instructionsEn`; bộ từ `descriptionEn`.
 - `exam/{skills,sections,structures}`: `durationSeconds`, `questionCount`, `instructions`, `instructionsEn`. `exam/types/pagination`: `skillCount`. `exam/types` có `scoreSchema { sourceUrl, isApproximate, sections: { [mã kỹ năng]: { questionCount, marks: [[số câu đúng tối thiểu, điểm]] } } }`; mã kỹ năng phải trùng mã node SKILL của đề. IELTS đã điền cho `LISTENING`, `READING_ACADEMIC`, `READING_GENERAL`, nên kỹ năng Đọc của IELTS cần tạo với một trong hai mã sau.
 - `question/topics`: `examTypeId`, `examType`, lọc `examTypeId`; chủ đề và nhãn có `questionCount`. `question/questions/:id`: `usages[]`, `stats{attempts,correctRate}`.
 - Câu `FILL_BLANK`: `correctAnswerJson { blanks: string[], accepted: string[][] }`; dữ liệu cũ `acceptedAnswers[]` là danh sách cho ô đầu.

@@ -43,6 +43,10 @@ export class TaxonomyEntity extends PrimaryBaseEntity {
   @Column({ type: 'text', nullable: true })
   description?: string;
 
+  @ApiPropertyOptional({ description: 'Mô tả tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  descriptionEn?: string;
+
   @ApiProperty({ description: 'Thứ tự hiển thị' })
   @Column({ type: 'int', default: 0 })
   sortOrder: number;

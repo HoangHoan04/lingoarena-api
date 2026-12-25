@@ -413,6 +413,7 @@ export class QuestionService {
         name: dto.name.trim(),
         nameEn: dto.nameEn?.trim() || dto.name.trim(),
         description: dto.description,
+        descriptionEn: dto.descriptionEn,
         parentId: dto.parentId,
         examTypeId: dto.examTypeId,
         sortOrder: dto.sortOrder || 0,
@@ -443,6 +444,7 @@ export class QuestionService {
       name: dto.name.trim(),
       nameEn: dto.nameEn?.trim() || dto.name.trim(),
       description: dto.description,
+      descriptionEn: dto.descriptionEn,
       parentId: dto.parentId,
       examTypeId: dto.examTypeId ?? item.examTypeId,
       sortOrder: dto.sortOrder ?? item.sortOrder,
@@ -819,12 +821,8 @@ export class QuestionService {
       stimulusType: dto.stimulusType || enumData.STIMULUS_TYPE.PASSAGE.code,
       title: dto.title?.trim() || 'Nhóm câu hỏi',
       titleEn: dto.titleEn !== undefined ? dto.titleEn : undefined,
-      instructions:
-        dto.instructions !== undefined
-          ? dto.instructions
-          : dto.instructionsEn !== undefined
-            ? dto.instructionsEn
-            : undefined,
+      instructions: dto.instructions,
+      instructionsEn: dto.instructionsEn,
       passageText: dto.passageText !== undefined ? dto.passageText : undefined,
       summaryVi: dto.summaryVi !== undefined ? dto.summaryVi : undefined,
       wordCount: dto.wordCount !== undefined ? dto.wordCount : undefined,
@@ -1077,6 +1075,7 @@ export class QuestionService {
         timeLimitMin: dto.timeLimitMin,
         prompt: dto.prompt.trim(),
         instructions: dto.instructions,
+        instructionsEn: dto.instructionsEn,
         explanation: dto.explanation,
         explanationEn: dto.explanationEn,
         sampleAnswer: dto.sampleAnswer,
@@ -1135,6 +1134,8 @@ export class QuestionService {
       timeLimitMin: dto.timeLimitMin,
       prompt: dto.prompt.trim(),
       instructions: dto.instructions !== undefined ? dto.instructions : question.instructions,
+      instructionsEn:
+        dto.instructionsEn !== undefined ? dto.instructionsEn : question.instructionsEn,
       explanation: dto.explanation !== undefined ? dto.explanation : question.explanation,
       explanationEn: dto.explanationEn !== undefined ? dto.explanationEn : question.explanationEn,
       sampleAnswer: dto.sampleAnswer,
@@ -1156,6 +1157,7 @@ export class QuestionService {
     }
     if (dto.cefrLevel === null) question.cefrLevel = null;
     if (dto.instructions === null) question.instructions = null;
+    if (dto.instructionsEn === null) question.instructionsEn = null;
     if (dto.explanation === null) question.explanation = null;
     if (dto.explanationEn === null) question.explanationEn = null;
     await this.questionRepo.save(question);
@@ -1425,6 +1427,7 @@ export class QuestionService {
           nameEn: optionalText(item.nameEn),
           slug: optionalText(item.slug),
           description: optionalText(item.description),
+          descriptionEn: optionalText(item.descriptionEn),
           sortOrder: optionalNumber(item.sortOrder, 0),
         },
         user,

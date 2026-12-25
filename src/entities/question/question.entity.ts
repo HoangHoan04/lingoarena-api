@@ -93,6 +93,10 @@ export class QuestionEntity extends PrimaryBaseEntity {
   @Column({ type: 'text', nullable: true })
   instructions?: string;
 
+  @ApiPropertyOptional({ description: 'Hướng dẫn bằng tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  instructionsEn?: string;
+
   @ApiPropertyOptional({ description: 'Cấu trúc nội dung phức tạp (matching, drag-drop)' })
   @Column({ type: 'jsonb', nullable: true })
   contentJson?: Record<string, unknown>;

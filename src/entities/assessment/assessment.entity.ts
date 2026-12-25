@@ -47,9 +47,17 @@ export class AssessmentEntity extends PrimaryBaseEntity {
   @Column({ type: 'varchar', length: 255 })
   title: string;
 
+  @ApiPropertyOptional({ description: 'Tiêu đề tiếng Anh' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  titleEn?: string;
+
   @ApiPropertyOptional({ description: 'Mô tả' })
   @Column({ type: 'text', nullable: true })
   description?: string;
+
+  @ApiPropertyOptional({ description: 'Mô tả tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  descriptionEn?: string;
 
   @ApiProperty({ description: 'Thời lượng làm bài (giây)' })
   @Column({ type: 'int' })

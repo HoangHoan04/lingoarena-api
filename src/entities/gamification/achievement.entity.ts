@@ -16,9 +16,17 @@ export class AchievementEntity extends PrimaryBaseEntity {
   @Column({ type: 'varchar', length: 255 })
   title: string;
 
+  @ApiPropertyOptional({ description: 'Tên tiếng Anh' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  nameEn?: string;
+
   @ApiPropertyOptional({ description: 'Mô tả điều kiện đạt được' })
   @Column({ type: 'text', nullable: true })
   description?: string;
+
+  @ApiPropertyOptional({ description: 'Mô tả tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  descriptionEn?: string;
 
   @ApiProperty({ enum: enumData.ACHIEVEMENT_CATEGORY, description: 'Nhóm huy hiệu' })
   @Column({ type: 'varchar', length: 30 })

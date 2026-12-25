@@ -473,3 +473,46 @@ describe('Trường bổ sung cho màn quản trị cũ', () => {
     assert.equal(grammar.json.data[0].masteryPercent, null);
   });
 });
+
+describe('Form quản trị lưu đủ trường', () => {
+  /** Tạo, đọc lại, sửa, rồi gửi null để xóa; mỗi bước đọc từ máy chủ. */
+  async function roundTrip({ create, detail, base, fields, method = 'PATCH' }) {
+    const created = await made(create, { ...base, ...fields });
+    const path = detail(created.id);
+    const read = async () => {
+      const row = await ok('GET', path, undefined, admin);
+      return Object.fromEntries(Object.keys(fields).map(key => [key, row[key] ?? null]));
+    };
+    assert.deepEqual(await read(), fields, `${create}: tạo`);
+    const changed = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, typeof value === 'number' ? value + 1 : `${value} 2`]));
+    await made(path, { ...base, ...changed }, method);
+    assert.deepEqual(await read(), changed, `${create}: sửa`);
+    await made(path, base, method);
+    assert.deepEqual(await read(), changed, `${create}: không gửi thì giữ nguyên`);
+    const cleared = Object.fromEntries(Object.keys(fields).map(key => [key, null]));
+    await made(path, { ...base, ...cleared }, method);
+    assert.deepEqual(await read(), cleared, `${create}: gửi null thì xóa`);
+    return created;
+  }
+  const structure = { durationSeconds: 600, questionCount: 12, instructions: 'Nghe kỹ', instructionsEn: 'Listen carefully' };
+
+  test('kỹ năng và phần thi', async () => {
+    const type = await made('/admin/exam/types', { code: `EN${uid}`.slice(0, 20), name: 'Kỳ thi', scoreMin: 0, scoreMax: 10 });
+    const skill = await roundTrip({ create: '/admin/exam/skills', detail: id => `/admin/exam/skills/${id}`, base: { examTypeId: type.id, code: 'NGHE', name: 'Nghe' }, fields: structure });
+    await roundTrip({ create: '/admin/exam/sections', detail: id => `/admin/exam/sections/${id}`, base: { examSkillId: skill.id, code: 'PHAN1', name: 'Phần 1' }, fields: structure });
+    const part = await made('/admin/exam/structures', { examTypeId: type.id, parentId: skill.id, nodeType: 'PART', code: 'P1', name: 'Part 1' });
+    await made(`/admin/exam/sections/${part.id}`, { examSkillId: skill.id, code: 'P1', name: 'Part 1 mới' }, 'PATCH');
+    const after = await ok('GET', `/admin/exam/sections/${part.id}`, undefined, admin);
+    assert.deepEqual([after.name, after.nodeType], ['Part 1 mới', 'PART']);
+  });
+
+  test('các trường tiếng Anh', async () => {
+    const descriptionEn = 'English description';
+    await roundTrip({ create: '/admin/question/topics', detail: id => `/admin/question/topics/${id}`, base: { code: `EN${uid}`, name: 'Chủ đề' }, fields: { descriptionEn } });
+    await roundTrip({ create: '/admin/assessment', detail: id => `/admin/assessment/${id}`, base: { examTypeId: exam.id, assessmentType: 'full_test', title: 'Đề', slug: `en-${uid}`, durationSeconds: 600 }, fields: { titleEn: 'Test', descriptionEn } });
+    await roundTrip({ create: '/admin/gamification/achievements', detail: id => `/admin/gamification/achievements/${id}`, base: { code: `EN${uid}`, name: 'Huy hiệu', category: 'streak', conditionJson: { type: 'streak', value: 1 } }, fields: { nameEn: 'Badge', descriptionEn } });
+    await roundTrip({ create: '/admin/question/groups', detail: id => `/admin/question/groups/${id}`, base: { title: 'Nhóm' }, fields: { instructions: 'Đọc đoạn văn', instructionsEn: 'Read the text' } });
+    await roundTrip({ create: '/admin/question/questions', detail: id => `/admin/question/questions/${id}`, base: { examTypeId: exam.id, questionType: 'ESSAY', prompt: `Viết ${uid}` }, fields: { instructions: 'Viết 100 từ', instructionsEn: 'Write 100 words' } });
+    await roundTrip({ create: '/admin/vocabulary/decks', detail: id => `/admin/vocabulary/decks/${id}`, base: { title: `Bộ ${uid}` }, fields: { descriptionEn } });
+  });
+});

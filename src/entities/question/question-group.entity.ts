@@ -43,6 +43,10 @@ export class QuestionGroupEntity extends PrimaryBaseEntity {
   @Column({ type: 'text', nullable: true })
   instructions?: string;
 
+  @ApiPropertyOptional({ description: 'Hướng dẫn bằng tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  instructionsEn?: string;
+
   @ApiPropertyOptional({ description: 'Toàn văn đoạn đọc (Reading)' })
   @Column({ type: 'text', nullable: true })
   passageText?: string;

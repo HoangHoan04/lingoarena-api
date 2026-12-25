@@ -42,6 +42,10 @@ export class VocabularyDeckEntity extends PrimaryBaseEntity {
   @Column({ type: 'text', nullable: true })
   description?: string;
 
+  @ApiPropertyOptional({ description: 'Mô tả tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  descriptionEn?: string;
+
   @ApiPropertyOptional({ description: 'Ảnh bìa (1 ảnh nên lưu URL thẳng)' })
   @Column({ type: 'text', nullable: true })
   thumbnailUrl?: string;

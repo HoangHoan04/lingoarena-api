@@ -390,11 +390,12 @@ export class ExamService {
       code: dto.code.trim(),
       name: dto.name.trim(),
       nameEn: dto.nameEn?.trim() || dto.name.trim(),
-      partNumber: dto.partNumber ?? item.partNumber,
-      durationSeconds: dto.durationSeconds ?? item.durationSeconds,
-      questionCount: dto.questionCount ?? item.questionCount,
-      instructions: dto.instructions ?? item.instructions,
-      instructionsEn: dto.instructionsEn ?? item.instructionsEn,
+      partNumber: dto.partNumber !== undefined ? dto.partNumber : item.partNumber,
+      durationSeconds:
+        dto.durationSeconds !== undefined ? dto.durationSeconds : item.durationSeconds,
+      questionCount: dto.questionCount !== undefined ? dto.questionCount : item.questionCount,
+      instructions: dto.instructions !== undefined ? dto.instructions : item.instructions,
+      instructionsEn: dto.instructionsEn !== undefined ? dto.instructionsEn : item.instructionsEn,
       sortOrder: dto.sortOrder ?? item.sortOrder,
       updatedBy: user.id,
     });
@@ -470,6 +471,10 @@ export class ExamService {
         code: dto.code,
         name: dto.name,
         nameEn: dto.nameEn,
+        durationSeconds: dto.durationSeconds,
+        questionCount: dto.questionCount,
+        instructions: dto.instructions,
+        instructionsEn: dto.instructionsEn,
         sortOrder: dto.sortOrder,
       },
       user,
@@ -485,6 +490,10 @@ export class ExamService {
         code: dto.code,
         name: dto.name,
         nameEn: dto.nameEn,
+        durationSeconds: dto.durationSeconds,
+        questionCount: dto.questionCount,
+        instructions: dto.instructions,
+        instructionsEn: dto.instructionsEn,
         sortOrder: dto.sortOrder,
       },
       user,
@@ -537,6 +546,10 @@ export class ExamService {
         code: dto.code,
         name: dto.name,
         nameEn: dto.nameEn,
+        durationSeconds: dto.durationSeconds,
+        questionCount: dto.questionCount,
+        instructions: dto.instructions,
+        instructionsEn: dto.instructionsEn,
         sortOrder: dto.sortOrder,
       },
       user,
@@ -545,15 +558,21 @@ export class ExamService {
 
   async updateSection(id: string, dto: UpdateExamSectionDto, user: UserDto) {
     const parent = await this.requireStructure(dto.examSkillId);
+    const { nodeType } = await this.requireStructure(id);
     return this.updateStructure(
       id,
       {
         examTypeId: parent.examTypeId,
         parentId: dto.examSkillId,
-        nodeType: enumData.EXAM_NODE_TYPE.SECTION.code,
+        // Danh sách này gồm cả PHẦN và PART, sửa không được đổi cấp của node.
+        nodeType,
         code: dto.code,
         name: dto.name,
         nameEn: dto.nameEn,
+        durationSeconds: dto.durationSeconds,
+        questionCount: dto.questionCount,
+        instructions: dto.instructions,
+        instructionsEn: dto.instructionsEn,
         sortOrder: dto.sortOrder,
       },
       user,
