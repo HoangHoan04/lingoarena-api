@@ -521,6 +521,7 @@ export class TeachService {
         code: classroom.code,
         status: classroom.status,
         showRanking: classroom.showRanking,
+        ...this.info(classroom),
       },
       memberCount: members.length,
       activeThisWeek: active.filter((row: any) => row.last >= weekAgo).length,
@@ -598,7 +599,7 @@ export class TeachService {
   /** Số liệu mỗi lớp cho trang "Lớp của tôi". Giáo viên không có tỉ lệ nộp đúng hạn của riêng mình. */
   async summary(classroomId: string, user: UserDto) {
     await this.sync(classroomId);
-    const [{ teacher, count }, due, [open]] = await Promise.all([
+    const [{ teacher, count, info }, due, [open]] = await Promise.all([
       this.describe(classroomId),
       this.dueRows(classroomId, null, new Date()),
       this.ds.query(
@@ -614,6 +615,7 @@ export class TeachService {
     ]);
     const own = due.find(row => row.userId === user.id);
     return {
+      ...info,
       teacher,
       memberCount: count,
       openAssignments: open.n,
@@ -654,11 +656,31 @@ export class TeachService {
   }
 
   async updateSettings(id: string, dto: ClassroomSettingsDto, user: UserDto) {
-    await this.taught(id, user);
-    await this.ds
-      .getRepository(ClassroomEntity)
-      .update({ id }, { showRanking: dto.showRanking, updatedBy: user.id });
-    return { showRanking: dto.showRanking };
+    const classroom = await this.taught(id, user);
+    if (dto.showRanking != null) classroom.showRanking = dto.showRanking;
+    if (dto.meetingLink !== undefined) classroom.meetingLink = dto.meetingLink;
+    if (dto.schedule !== undefined) {
+      const text = dto.schedule?.trim();
+      classroom.scheduleJson = text ? [{ text }] : null;
+    }
+    if (dto.syllabus !== undefined) {
+      classroom.syllabusJson =
+        dto.syllabus?.map(({ week, topic, status }) => ({ week, topic: topic.trim(), status })) ||
+        null;
+    }
+    classroom.updatedBy = user.id;
+    await this.ds.getRepository(ClassroomEntity).save(classroom);
+    return { showRanking: classroom.showRanking, ...this.info(classroom) };
+  }
+
+  /** Phần giáo viên tự khai cho lớp. `scheduleJson` là mảng, lịch dạng chữ nằm ở `text`. */
+  private info(classroom: ClassroomEntity) {
+    const lines = (classroom.scheduleJson || []).map(item => item.text).filter(Boolean);
+    return {
+      meetingLink: classroom.meetingLink || null,
+      schedule: lines.join(', ') || null,
+      syllabus: classroom.syllabusJson || [],
+    };
   }
 
   /** Nhận tệp cho bài sắp nộp; tệp chỉ gắn vào bài khi gọi nộp bài với id này. */
@@ -706,7 +728,12 @@ export class TeachService {
       classroom.teacherUserId,
       ...members.map(row => row.userId),
     ]);
-    return { teacher: people.get(classroom.teacherUserId) || null, people, count: members.length };
+    return {
+      teacher: people.get(classroom.teacherUserId) || null,
+      people,
+      count: members.length,
+      info: this.info(classroom),
+    };
   }
 
   mySubmissions(assignmentIds: string[], userId: string) {

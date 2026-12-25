@@ -158,6 +158,28 @@ describe('Lớp học của tôi', () => {
     assert.equal((await ok('GET', path, undefined, teacher.token)).length, 2);
   });
 
+  test('giáo viên khai lịch học, phòng trực tuyến, giáo trình', async () => {
+    const settings = `/user/classroom/${classroom.id}/teach/settings`;
+    const info = {
+      meetingLink: 'https://meet.google.com/abc-defg-hij',
+      schedule: 'Thứ Ba và thứ Năm, 19:30',
+      syllabus: [{ week: 1, topic: 'Chào hỏi', status: 'current' }],
+    };
+    for (const bad of [{ meetingLink: 'http://a.com' }, { meetingLink: 'javascript:alert(1)' }, { syllabus: [{ week: 1, topic: 'x', status: 'la' }] }]) {
+      await refused(400, null, 'PUT', settings, bad, teacher.token);
+    }
+    await ok('PUT', settings, info, teacher.token);
+    const pick = ({ meetingLink, schedule, syllabus }) => ({ meetingLink, schedule, syllabus });
+    assert.deepEqual(pick(await ok('GET', `/user/classroom/${classroom.id}`, undefined, learner.token)), info);
+    const { memberships } = await ok('GET', '/user/classroom/me/classes', undefined, learner.token);
+    assert.deepEqual(pick(memberships.find(row => row.classroomId === classroom.id).classroom), info);
+    const { classroom: own } = await ok('GET', `/user/classroom/${classroom.id}/teach/overview`, undefined, teacher.token);
+    assert.deepEqual(pick(own), info);
+    assert.equal(own.showRanking, false, 'trường không gửi thì giữ nguyên');
+    const cleared = await ok('PUT', settings, { meetingLink: null, schedule: null }, teacher.token);
+    assert.deepEqual(pick(cleared), { meetingLink: null, schedule: null, syllabus: info.syllabus });
+  });
+
   test('tệp nộp: chỉ người được giao tải lên, chỉ đính kèm tệp của mình', async () => {
     const files = `/user/classroom/assignments/${task.id}/files`;
     await refused(404, null, 'POST', files, {}, friend.token);

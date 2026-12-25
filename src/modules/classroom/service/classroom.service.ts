@@ -444,7 +444,7 @@ export class ClassroomService {
     );
     if (!isTeacher && !isMember)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
-    const { teacher, people, count } = await this.teach.describe(id);
+    const { teacher, people, count, info } = await this.teach.describe(id);
     const assignments = (classroom.assignments || []).filter(
       item =>
         !item.isDeleted &&
@@ -459,6 +459,7 @@ export class ClassroomService {
       message: this.i18n.commonTranslate('find_success'),
       data: transformKeys({
         ...data,
+        ...info,
         isTeacher,
         teacher,
         memberCount: count,

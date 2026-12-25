@@ -1,15 +1,18 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
   IsArray,
   IsBoolean,
   IsDateString,
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsNumber,
   IsOptional,
   IsString,
   IsUUID,
+  IsUrl,
   Max,
   MaxLength,
   Min,
@@ -288,8 +291,48 @@ export class RemindDto {
   message?: string;
 }
 
+export class SyllabusItemDto {
+  @ApiProperty()
+  @IsInt()
+  @Min(1)
+  @Max(200)
+  week: number;
+
+  @ApiProperty()
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(300)
+  topic: string;
+
+  @ApiProperty({ enum: ['done', 'current', 'upcoming'] })
+  @IsIn(['done', 'current', 'upcoming'])
+  status: 'done' | 'current' | 'upcoming';
+}
+
+/** Trường không gửi thì giữ nguyên; gửi null để xóa. */
 export class ClassroomSettingsDto {
-  @ApiProperty({ description: 'Cho học viên xem bảng xếp hạng của lớp' })
+  @ApiPropertyOptional({ description: 'Cho học viên xem bảng xếp hạng của lớp' })
+  @IsOptional()
   @IsBoolean()
-  showRanking: boolean;
+  showRanking?: boolean;
+
+  @ApiPropertyOptional({ description: 'Link phòng học trực tuyến, bắt buộc https' })
+  @IsOptional()
+  @IsUrl({ protocols: ['https'], require_protocol: true })
+  @MaxLength(1000)
+  meetingLink?: string | null;
+
+  @ApiPropertyOptional({ description: 'Lịch học, ví dụ "Thứ Ba và thứ Năm, 19:30"' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  schedule?: string | null;
+
+  @ApiPropertyOptional({ type: [SyllabusItemDto] })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(200)
+  @ValidateNested({ each: true })
+  @Type(() => SyllabusItemDto)
+  syllabus?: SyllabusItemDto[] | null;
 }

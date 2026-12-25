@@ -388,7 +388,8 @@ Người học
 - `GET /user/course/me/enrollments` thêm `lessonCount`, `completedLessons`, `lastLessonId|null`; `progressPercent` tính theo số bài đã xong. Học hết bài thì `status` thành `COMPLETED`.
 - `GET|POST /user/course/lessons/:id/questions` (POST `{content, parentId?}`) → `[{id,person,content,createdAt,isMine,replies[]}]`, mới nhất trước, trả lời một cấp. `DELETE /user/course/lesson-questions/:id` xóa câu của mình. Chưa mở khóa bài thì nhận 404.
 - `GET /user/classroom/me/classes`: `memberships[].classroom` và `taught[]` thêm `teacher`, `memberCount`, `openAssignments`, `nextDueAt`, `onTimeRate` (0–1, `null` khi chưa bài nào tới hạn). `openAssignments` của học viên chỉ tính bài được giao mà chưa nộp.
-- `GET /user/classroom/:id/ranking` → `[{person,xp,onTimeRate,isMe}]` theo XP tuần này; `null` khi giáo viên tắt (giáo viên vẫn xem được). Người ẩn mình khỏi bảng xếp hạng thì bạn cùng lớp không thấy. Bật tắt: `PUT /user/classroom/:id/teach/settings {showRanking}`.
+- `GET /user/classroom/:id/ranking` → `[{person,xp,onTimeRate,isMe}]` theo XP tuần này; `null` khi giáo viên tắt (giáo viên vẫn xem được). Người ẩn mình khỏi bảng xếp hạng thì bạn cùng lớp không thấy. Bật tắt: `PUT /user/classroom/:id/teach/settings`.
+- `PUT /user/classroom/:id/teach/settings` nhận tùy chọn `{showRanking, meetingLink (https), schedule (chuỗi ≤200), syllabus:[{week,topic,status:'done'|'current'|'upcoming'}]}`; không gửi thì giữ nguyên, `null` để xóa. `GET /user/classroom/:id`, `me/classes` và `teach/overview` (trong `classroom`) trả `meetingLink|null`, `schedule|null`, `syllabus[]`.
 - `POST /user/classroom/assignments/:id/files` (multipart `file`, tối đa `MAX_UPLOAD_MB`, mặc định 25) → `{id,name,url}`. Nộp bài chỉ nhận tệp do chính mình tải lên.
 - Thông báo của lớp dẫn tới `/classes/:id`.
 - `GET /user/classroom/:id` thêm `teacher`, `memberCount`, `isTeacher`, `assignments[].mySubmission`, `members[].person`.
