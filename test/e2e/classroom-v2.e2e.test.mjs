@@ -185,6 +185,80 @@ describe('Bài nói và hết giờ', () => {
     await refused(404, null, 'GET', `${path}/${question.id}`, undefined, learner.token);
   });
 
+  test('chấm tay bài nói, bài viết: quản trị và giáo viên của lớp', async () => {
+    const classroom = await made('/admin/classroom', { code: `CH${uid}`, name: `Lớp chấm ${uid}`, teacherUserId: teacher.id });
+    await call('POST', '/user/classroom/join', { code: `CH${uid}` }, learner.token);
+    const { assessment, attempt } = await speakingTest('chamtay', 600);
+    const task = await ok('POST', `/user/classroom/${classroom.id}/teach/assignments`, { title: 'Làm đề', assignmentType: 'assessment', resourceId: assessment.id, dueAt: inDays(2), maxScore: 10 }, teacher.token);
+    const [spoken, written] = attempt.attemptQuestions;
+    const answer = (id, text) => learnerPost(`/user/assessment/attempts/${attempt.id}/answers`, { attemptQuestionId: id, answerJson: { text } });
+    await answer(spoken.id, '我是学生');
+    await answer(written.id, 'Bài viết của tôi');
+    const gradePath = id => `/admin/assessment/attempts/${attempt.id}/answers/${id}/grade`;
+    await refused(400, null, 'PUT', gradePath(spoken.id), { score: 5 }, admin);
+    await learnerPost(`/user/assessment/attempts/${attempt.id}/submit`, {});
+
+    await refused(403, null, 'PUT', gradePath(spoken.id), { score: 5 }, learner.token);
+    await refused(400, null, 'PUT', gradePath(spoken.id), { score: 11 }, admin);
+    await refused(400, null, 'PUT', gradePath(spoken.id), { score: -1 }, admin);
+    const first = await ok('PUT', gradePath(spoken.id), { score: 7.5, feedback: 'Phát âm rõ', criteria: [{ name: 'Phát âm', score: 4, max: 5 }] }, admin);
+    assert.deepEqual([first.score, first.totalScore, first.isGraded], [7.5, 7.5, false]);
+    const waiting = await list('/admin/assessment/attempts/pagination', { assessmentId: assessment.id, status: 'SUBMITTED' });
+    assert.equal(waiting.length, 1);
+    const review = await ok('GET', `/admin/assessment/attempts/${attempt.id}`, undefined, admin);
+    assert.equal(review.answers[0].grading.graderType, 'TEACHER');
+    assert.equal(review.answers[0].grading.criteria[0].name, 'Phát âm');
+    assert.equal(review.answers[1].grading.graderType, null);
+
+    const rows = await ok('GET', `/user/classroom/teach/assignments/${task.id}/submissions`, undefined, teacher.token);
+    const submission = rows.find(row => row.person.userId === learner.id);
+    assert.ok(submission.assessmentAttemptId, JSON.stringify(submission));
+    const teachPath = `/user/classroom/teach/submissions/${submission.id}/attempt`;
+    const before = await ok('GET', teachPath, undefined, teacher.token);
+    assert.equal(before.answers.length, 2);
+    assert.equal(before.suggestedScore, null);
+    assert.ok(!('correctText' in before.answers[0]));
+    await refused(404, null, 'GET', teachPath, undefined, outsider.token);
+    await refused(404, null, 'PUT', `${teachPath}/answers/${written.id}/grade`, { score: 1 }, learner.token);
+    const after = await ok('PUT', `${teachPath}/answers/${written.id}/grade`, { score: 5, feedback: 'Cần thêm ví dụ' }, teacher.token);
+    assert.equal(after.totalScore, 12.5);
+    assert.equal(after.suggestedScore, 6.25);
+    const queue = await made(`/admin/assessment/${assessment.id}/grade-pending`, {});
+    assert.equal(queue.queued, 0, 'AI không chấm đè điểm của giáo viên');
+
+    const result = await call('GET', `/user/assessment/attempts/${attempt.id}/result`, undefined, learner.token);
+    assert.equal(result.json.data.status, 'GRADED');
+    assert.equal(result.json.data.attemptQuestions[1].grading.feedback, 'Cần thêm ví dụ');
+    assert.deepEqual(result.json.data.sectionScores, []);
+  });
+
+  test('điểm quy đổi từng phần chỉ có khi đủ số câu như bảng của kỳ thi', async () => {
+    const type = await made('/admin/exam/types', { code: `QD${uid}`.slice(0, 20), name: 'Quy đổi', scoreMin: 0, scoreMax: 9, scoreSchema: { sourceUrl: 'https://example.org/bang-diem', sections: { NGHE: { questionCount: 2, marks: [[1, 5], [2, 6]] } } } });
+    const node = await made('/admin/exam/structures', { examTypeId: type.id, code: 'NGHE', name: 'Nghe', nodeType: 'SKILL' });
+    const assessment = await made('/admin/assessment', { examTypeId: type.id, assessmentType: 'full_test', title: 'Quy đổi', slug: `quydoi-${uid}`, durationSeconds: 600, status: 'PUBLISHED', isFree: true });
+    await made('/admin/assessment/sections', { assessmentId: assessment.id, examStructureId: node.id, title: 'Nghe' });
+    const detail = await ok('GET', `/admin/assessment/${assessment.id}`, undefined, admin);
+    for (const sortOrder of [0, 1]) {
+      const question = await made('/admin/question/questions', { examTypeId: type.id, questionType: 'SINGLE_CHOICE', prompt: `Câu ${sortOrder} ${uid}`, options: [{ optionKey: 'A', content: 'đúng', isCorrect: true }, { optionKey: 'B', content: 'sai', isCorrect: false }], correctAnswerJson: { optionKey: 'A' } });
+      await made('/admin/assessment/items', { assessmentSectionId: detail.sections[0].id, questionId: question.id, points: 1, sortOrder });
+    }
+    const { json } = await learnerPost('/user/assessment/start', { assessmentId: assessment.id });
+    await learnerPost(`/user/assessment/attempts/${json.data.id}/answers`, { attemptQuestionId: json.data.attemptQuestions[0].id, answerJson: { optionKey: 'A' } });
+    const done = await learnerPost(`/user/assessment/attempts/${json.data.id}/submit`, {});
+    assert.deepEqual(done.json.data.sectionScores, [
+      { skillCode: 'NGHE', correct: 1, total: 2, score: 5, nextScore: 6, nextCorrect: 2, isApproximate: true, sourceUrl: 'https://example.org/bang-diem' },
+    ]);
+  });
+
+  test('HSK 2 đến 6 có đủ phần, tổng số câu khớp', async () => {
+    for (const [code, total] of [['HSK2', 60], ['HSK4', 70], ['HSK5', 72], ['HSK6', 82]]) {
+      const [type] = await list('/admin/exam/types/pagination', { code });
+      const res = await call('POST', '/admin/exam/structures/pagination', { skip: 0, take: 50, where: { examTypeId: type.id } }, admin);
+      const sum = nodeType => res.json.data.filter(row => row.nodeType === nodeType).reduce((n, row) => n + row.questionCount, 0);
+      assert.deepEqual([sum('SKILL'), sum('PART')], [total, total], code);
+    }
+  });
+
   test('hết giờ thì bài tự nộp', async () => {
     const { attempt } = await speakingTest('hetgio', 1);
     await new Promise(resolve => setTimeout(resolve, 1200));

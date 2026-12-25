@@ -385,8 +385,13 @@ Người học
 - Lớp học: người không thuộc lớp nhận 404. `teach/submissions` trả `status: pending` (chưa nộp, còn hạn), `missing` (quá hạn), `submitted`, `late`, `graded`. Bài `learn_unit` và `assessment` tự ghi nhận khi người học làm xong. Bài đã chấm không nộp lại được. Nhắc một người tối đa 12 giờ một lần.
 - `GET /user/classroom/:id` thêm `teacher`, `memberCount`, `isTeacher`, `assignments[].mySubmission`, `members[].person`.
 - `POST /user/learning/errors/:id/practice` trả thêm `remainingDays`.
-- Thi: hết giờ thì bài tự nộp khi có lần gọi kế tiếp; `answers`/`heartbeat` trả 400 rồi đọc `GET /user/assessment/attempts/:id/result`. `convertedScore` là `null` vì chưa có bảng quy đổi. Bài viết, bài nói bỏ trống được 0 điểm.
+- Thi: hết giờ thì bài tự nộp khi có lần gọi kế tiếp; `answers`/`heartbeat` trả 400 rồi đọc `GET /user/assessment/attempts/:id/result`. `convertedScore` là `null` vì chưa kỳ thi nào công bố đủ cách đổi ra điểm toàn bài. Bài viết, bài nói bỏ trống được 0 điểm.
 - Bài nói: `POST /user/assessment/attempts/:id/audio { attemptQuestionId, audioBase64, mimeType?, transcript? }` → `{ audioAssetId, transcript }` (tối đa 4 MB base64, cần `voiceConsent`). Nghe lại: `GET /user/assessment/attempts/:id/audio/:attemptQuestionId`. AI chấm theo phần chép lời; không có chép lời thì bài chờ người chấm.
+- Kết quả thi (`GET .../result`, trả lời của `submit`) thêm:
+  - `sectionScores[] { skillCode, correct, total, score|null, nextScore|null, nextCorrect|null, isApproximate, sourceUrl }`. Danh sách rỗng khi kỳ thi không có bảng hoặc phần thi không đủ số câu như đề thật. `score` là mức cao nhất đã đạt đủ số câu, `null` khi dưới mức thấp nhất nguồn công bố. Khi `isApproximate`, hiển thị là "khoảng band 6 trở lên", kèm nguồn, không hiển thị như điểm chính thức.
+  - `attemptQuestions[].grading { status, graderType: 'AI'|'TEACHER'|null, feedback, criteria: [{ code?, name, score, max, comment? }], evaluatedAt } | null`.
+- Lớp học, chấm bài làm đề: `GET /user/classroom/teach/submissions/:id/attempt` → `{ attemptId, status, submittedAt, objectiveScore, totalScore, maxTotal, suggestedScore|null, answers[] }` (chỉ câu nói và viết, có phần chép lời, không có đường dẫn ghi âm); `PUT .../attempt/answers/:attemptQuestionId/grade { score, feedback?, criteria? }` trả về cùng dạng. `suggestedScore` có khi đã chấm hết, theo thang điểm của bài tập; trả điểm bài tập vẫn dùng `PUT teach/submissions/:id/grade`.
+- Đăng nhập Google, Facebook chỉ nhận token cấp cho đúng ứng dụng của LingoArena. Thiếu `GOOGLE_CLIENT_ID` (nhiều mã cách nhau bằng dấu phẩy, mã đầu là web) hoặc `FACEBOOK_APP_ID`, `FACEBOOK_APP_SECRET` thì nhận lỗi 400 "chưa được cấu hình".
 - Bộ thẻ: lọc `examTypeId` hoặc `examCode`; `progress` có khi gửi kèm token. Chủ đề ngữ pháp có `masteryPercent` (null nếu chưa luyện) khi gửi kèm token.
 - Phòng nói: `participants[].person { userId, name, username, avatarUrl }`. Chủ phòng và người đã vào không phải nhập lại mật khẩu.
 - Trò chuyện AI bằng tiếng Trung: tin nhắn của AI có `feedbackJson.reading` (pinyin).
@@ -398,14 +403,14 @@ Quản trị
 - `GET /users/:id` thêm `planValidUntil`, `suspendedReason`. Không khóa hoặc xóa được tài khoản `isAdmin`. `GET /system/settings` thêm `bankConfigured`.
 
 Trường thêm cho API v1 của quản trị
-- `exam/{skills,sections,structures}`: `durationSeconds`, `questionCount`, `instructions`, `instructionsEn`. `exam/types/pagination`: `skillCount`.
+- `exam/{skills,sections,structures}`: `durationSeconds`, `questionCount`, `instructions`, `instructionsEn`. `exam/types/pagination`: `skillCount`. `exam/types` có `scoreSchema { sourceUrl, isApproximate, sections: { [mã kỹ năng]: { questionCount, marks: [[số câu đúng tối thiểu, điểm]] } } }`; mã kỹ năng phải trùng mã node SKILL của đề. IELTS đã điền cho `LISTENING`, `READING_ACADEMIC`, `READING_GENERAL`, nên kỹ năng Đọc của IELTS cần tạo với một trong hai mã sau.
 - `question/topics`: `examTypeId`, `examType`, lọc `examTypeId`; chủ đề và nhãn có `questionCount`. `question/questions/:id`: `usages[]`, `stats{attempts,correctRate}`.
 - Câu `FILL_BLANK`: `correctAnswerJson { blanks: string[], accepted: string[][] }`; dữ liệu cũ `acceptedAnswers[]` là danh sách cho ô đầu.
 - `organization`: `seatLimit`, `seatUsed`, `billingAddress`, `members[].user`, `DELETE /organization/members/:id`.
 - `classroom`: `organizationId`, `memberCount`, `teacher`, `organization`, `course`, `members[].user`, `assignments[].submittedCount`, `DELETE /classroom/members/:id`. Giao bài nhận `unit` và lưu thành `learn_unit`.
 - `course`: `price` (null là chưa định giá), `instructorName`, `lessonCount`, `PUT /course/lessons/deactivate/:id`; khối nhận mọi mã của `LESSON_BLOCK_TYPE` cùng `DOCUMENT`, `QUIZ`.
 - `vocabulary`: `examTypeIds`, `examTypes`, `deckCount`, `decks`, `questionCount` (số câu hỏi có từ này trong đề bài), ghi chú `words[].note` trong bộ thẻ.
-- `assessment`: `attempts/pagination` có `user`; `GET /assessment/attempts/:id`; `POST /assessment/:id/grade-pending` → `{ queued }` (tối đa 200 bài một lần); rubric có `titleEn`, `description`, `descriptionEn`, `examSkillId`.
+- `assessment`: `attempts/pagination` có `user`; `GET /assessment/attempts/:id`; `POST /assessment/:id/grade-pending` → `{ queued }` (tối đa 200 bài một lần); `PUT /assessment/attempts/:id/answers/:attemptQuestionId/grade { score, feedback?, criteria?: [{ code?, name, score, max, comment? }] }` → `{ attemptQuestionId, score, maxScore, totalScore, isGraded }`, `score` từ 0 đến điểm của câu, chấm lại được, AI không ghi đè; lượt chờ chấm lọc `where.status = 'SUBMITTED'`; `answers[]` thêm `attemptQuestionId`, `isSubjective`, `hasAudio`, `grading`, `rubric { id, name, criteria[] }`, chi tiết thêm `sectionScores`; rubric có `titleEn`, `description`, `descriptionEn`, `examSkillId`.
 - `gamification/achievements`: `earnedCount`, `icon`, `color`; `conditionJson.type`: `points`, `streak`, `lessons`, `units`, `words`, `reviews`, `exams`, `arena_wins`, `league_tier`, `level`.
 - `roles/pagination`: `userCount`. `PUT /roles/users/:userId { roleIds[] }` thay toàn bộ vai trò. `users/pagination`: `roles[]`.
 - `arena/matches`: lọc `matchMode`, `examTypeId`; chi tiết có `questions[].answers[]`.

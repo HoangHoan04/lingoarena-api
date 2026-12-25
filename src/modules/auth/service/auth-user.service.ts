@@ -36,7 +36,15 @@ import {
 } from '../dto';
 import { EmailService } from '../../email/email.service';
 import { PlatformService } from '../../platform/service';
-import { buildPublicUser, isJwtLike, normalizeEmail, normalizeLoginIdentifier } from '../helpers';
+import {
+  buildPublicUser,
+  googleClaimsError,
+  isFacebookTokenForApp,
+  isJwtLike,
+  normalizeEmail,
+  normalizeLoginIdentifier,
+  parseClientIds,
+} from '../helpers';
 
 const {
   JWT_SECRET,
@@ -878,7 +886,7 @@ export class AuthUserService {
 
   /** URL để redirect tới Google OAuth */
   getGoogleAuthUrl(): string {
-    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const [clientId] = parseClientIds(process.env.GOOGLE_CLIENT_ID);
     const redirectUri = process.env.GOOGLE_CALLBACK_URL;
 
     if (!clientId || !redirectUri) {
@@ -918,7 +926,7 @@ export class AuthUserService {
   private async exchangeGoogleCode(code: string) {
     const { data } = await lastValueFrom(
       this.httpService.post('https://oauth2.googleapis.com/token', {
-        client_id: process.env.GOOGLE_CLIENT_ID,
+        client_id: parseClientIds(process.env.GOOGLE_CLIENT_ID)[0],
         client_secret: process.env.GOOGLE_CLIENT_SECRET,
         redirect_uri: process.env.GOOGLE_CALLBACK_URL,
         grant_type: 'authorization_code',
@@ -943,16 +951,19 @@ export class AuthUserService {
       return { email, email_verified: true, name: email, sub: `mock_${email}` };
     }
 
+    const clientIds = parseClientIds(process.env.GOOGLE_CLIENT_ID);
+    if (!clientIds.length) throw new BadRequestException('Đăng nhập Google chưa được cấu hình');
+
+    const isIdToken = isJwtLike(token);
     try {
-      if (isJwtLike(token)) {
-        const { data } = await lastValueFrom(
-          this.httpService.get('https://oauth2.googleapis.com/tokeninfo', {
-            params: { id_token: token },
-          }),
-        );
-        return data;
-      }
-      return await this.getGoogleUserInfo(token);
+      const { data } = await lastValueFrom(
+        this.httpService.get('https://oauth2.googleapis.com/tokeninfo', {
+          params: isIdToken ? { id_token: token } : { access_token: token },
+        }),
+      );
+      const reason = googleClaimsError(data, clientIds);
+      if (reason) throw new Error(reason);
+      return isIdToken ? data : await this.getGoogleUserInfo(token);
     } catch {
       throw new BadRequestException('Token Google không hợp lệ hoặc đã hết hạn');
     }
@@ -1033,6 +1044,7 @@ export class AuthUserService {
 
   /** Đăng nhập qua Facebook access token (mobile/SDK) */
   async facebookLogin(data: FacebookLoginDto, ipAddress?: string, userAgent?: string) {
+    await this.assertFacebookToken(data.accessToken);
     const fbUser = await this.getFacebookUserInfo(data.accessToken);
     return this.handleFacebookUser(fbUser, ipAddress, userAgent);
   }
@@ -1056,14 +1068,35 @@ export class AuthUserService {
     return data;
   }
 
+  /** Token do máy khách gửi lên có thể thuộc ứng dụng Facebook khác, phải hỏi lại Facebook. */
+  private async assertFacebookToken(token: string) {
+    if (MOCK_OAUTH_ALLOWED && token.startsWith('mock-')) return;
+    const { FACEBOOK_APP_ID: appId, FACEBOOK_APP_SECRET: secret } = process.env;
+    if (!appId || !secret) throw new BadRequestException('Đăng nhập Facebook chưa được cấu hình');
+    const debug = await lastValueFrom(
+      this.httpService.get('https://graph.facebook.com/debug_token', {
+        params: { input_token: token, access_token: `${appId}|${secret}` },
+      }),
+    ).then(
+      res => res.data?.data,
+      (): null => null,
+    );
+    if (!isFacebookTokenForApp(debug, appId)) {
+      throw new BadRequestException('Token Facebook không hợp lệ hoặc đã hết hạn');
+    }
+  }
+
   private async getFacebookUserInfo(accessToken: string) {
     if (MOCK_OAUTH_ALLOWED && accessToken.startsWith('mock-')) {
       const email = accessToken.replace('mock-', '');
       return { email, name: email, id: `mock_${email}` };
     }
     try {
-      const url = `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${accessToken}`;
-      const { data } = await lastValueFrom(this.httpService.get(url));
+      const { data } = await lastValueFrom(
+        this.httpService.get('https://graph.facebook.com/me', {
+          params: { fields: 'id,name,email,picture.type(large)', access_token: accessToken },
+        }),
+      );
       return data;
     } catch {
       throw new BadRequestException('Token Facebook không hợp lệ hoặc đã hết hạn');

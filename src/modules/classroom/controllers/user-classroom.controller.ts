@@ -1,6 +1,7 @@
 import { Body, Param, ParseUUIDPipe, Query, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost, DefPut } from '~/common/core/decorator';
+import { GradeAttemptAnswerDto } from '../../assessment/dto';
 import { JwtAuthGuard } from '~/common/guards';
 import { UserDto } from '~/dto';
 import {
@@ -71,6 +72,23 @@ export class UserClassroomController {
     @CurrentUser() user: UserDto,
   ) {
     return { data: await this.teach.grade(id, dto, user) };
+  }
+
+  @DefGet('teach/submissions/:id/attempt')
+  @ApiOperation({ summary: 'Giáo viên: câu nói, câu viết trong bài làm đề' })
+  async attemptAnswers(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return { data: await this.teach.attemptAnswers(id, user) };
+  }
+
+  @DefPut('teach/submissions/:id/attempt/answers/:attemptQuestionId/grade')
+  @ApiOperation({ summary: 'Giáo viên: chấm một câu nói hoặc viết trong bài làm đề' })
+  async gradeAttemptAnswer(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('attemptQuestionId', ParseUUIDPipe) attemptQuestionId: string,
+    @Body() dto: GradeAttemptAnswerDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return { data: await this.teach.gradeAttemptAnswer(id, attemptQuestionId, dto, user) };
   }
 
   @DefPost(':id/leave')

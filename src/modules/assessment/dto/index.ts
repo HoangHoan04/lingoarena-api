@@ -1,5 +1,8 @@
 import { ApiProperty, ApiPropertyOptional, PartialType } from '@nestjs/swagger';
+import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsBoolean,
   IsInt,
   IsNotEmpty,
@@ -11,6 +14,7 @@ import {
   Matches,
   MaxLength,
   Min,
+  ValidateNested,
 } from 'class-validator';
 
 export class CreateAssessmentDto {
@@ -495,6 +499,56 @@ export class FilterCertificateTemplateDto {
   @IsOptional()
   @IsUUID()
   examTypeId?: string;
+}
+
+export class GradeAttemptCriterionDto {
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  code?: string;
+
+  @ApiProperty()
+  @IsString()
+  @MaxLength(150)
+  name: string;
+
+  @ApiProperty()
+  @IsNumber()
+  @Min(0)
+  score: number;
+
+  @ApiProperty()
+  @IsNumber()
+  @Min(0)
+  max: number;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(1000)
+  comment?: string;
+}
+
+export class GradeAttemptAnswerDto {
+  @ApiProperty({ description: 'Điểm của câu, từ 0 đến điểm tối đa của câu' })
+  @IsNumber({ maxDecimalPlaces: 2 })
+  @Min(0)
+  score: number;
+
+  @ApiPropertyOptional({ description: 'Nhận xét gửi người học' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(5000)
+  feedback?: string;
+
+  @ApiPropertyOptional({ type: [GradeAttemptCriterionDto] })
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(20)
+  @ValidateNested({ each: true })
+  @Type(() => GradeAttemptCriterionDto)
+  criteria?: GradeAttemptCriterionDto[];
 }
 
 export class FilterMyAttemptsDto {

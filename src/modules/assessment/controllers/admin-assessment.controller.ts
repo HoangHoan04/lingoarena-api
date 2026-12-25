@@ -21,6 +21,7 @@ import {
   FilterAssessmentDto,
   FilterCertificateTemplateDto,
   FilterRubricDto,
+  GradeAttemptAnswerDto,
   UpdateAssessmentDto,
   UpdateAssessmentItemDto,
   UpdateAssessmentSectionDto,
@@ -124,6 +125,16 @@ export class AdminAssessmentController {
   @DefGet('attempts/:id')
   reviewAttempt(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
     return this.service.reviewAttempt(id, user);
+  }
+
+  @DefPut('attempts/:id/answers/:attemptQuestionId/grade')
+  gradeAnswer(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Param('attemptQuestionId', ParseUUIDPipe) attemptQuestionId: string,
+    @Body() dto: GradeAttemptAnswerDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return this.service.gradeAnswer(id, attemptQuestionId, dto, user);
   }
 
   @DefPost(':id/grade-pending')

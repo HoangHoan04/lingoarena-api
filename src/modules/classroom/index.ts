@@ -12,6 +12,7 @@ import {
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
 import { AiModule } from '../ai';
+import { AssessmentModule } from '../assessment';
 import { NotificationModule } from '../notification';
 import { ClassroomService, TeachService } from './service';
 
@@ -30,6 +31,7 @@ import { ClassroomService, TeachService } from './service';
     ]),
     ActionLogModule,
     AiModule,
+    AssessmentModule,
     NotificationModule,
   ],
   exports: [ClassroomService, TeachService],

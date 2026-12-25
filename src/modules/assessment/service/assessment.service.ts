@@ -7,7 +7,7 @@ import {
   Logger,
   HttpStatus,
 } from '@nestjs/common';
-import { FindOptionsWhere, In, MoreThan } from 'typeorm';
+import { FindOptionsWhere, In, MoreThan, Not } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums/base.enum';
@@ -23,7 +23,7 @@ import {
 } from '~/common/helpers';
 import { ApiException, BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { RubricEntity } from '~/entities';
+import { AnswerEvaluationEntity, AssessmentAttemptEntity, RubricEntity } from '~/entities';
 import {
   AnswerEvaluationRepo,
   AssessmentAttemptRepo,
@@ -58,6 +58,7 @@ import {
   CreateRubricCriterionDto,
   CreateRubricDto,
   FilterAssessmentDto,
+  GradeAttemptAnswerDto,
   FilterCertificateTemplateDto,
   FilterMyAttemptsDto,
   FilterRubricDto,
@@ -72,8 +73,18 @@ import {
   UpdateRubricCriterionDto,
   UpdateRubricDto,
 } from '../dto';
+import {
+  clamp,
+  convertSection,
+  rubricToPoints,
+  ScoreSchema,
+  SectionScore,
+} from '../helpers/attempt-score';
 import { describeAnswer } from '../helpers/describe-answer';
 import { gradeWithChatCompletion } from '../helpers/ai-grade';
+
+/** Thang điểm dùng khi rubric chưa khai báo điểm tối đa. */
+const DEFAULT_RUBRIC_SCALE = 10;
 
 type RubricCriterionJson = {
   id: string;
@@ -627,20 +638,8 @@ export class AssessmentService {
 
   /** Quản trị xem bài làm của một lượt. Chỉ nói có bản ghi giọng nói, không đưa đường dẫn. */
   async reviewAttempt(id: string, user: UserDto) {
-    const { attemptQuestions, ...attempt } = await this.loadAttemptOrFail(id);
+    const attempt = await this.loadAttemptOrFail(id);
     const users = await usersById(this.assessmentAttemptRepo.manager, [attempt.userId]);
-    const sections: { id: string; title: string }[] =
-      await this.assessmentAttemptRepo.manager.query(
-        `SELECT id, title FROM assessment_sections WHERE "assessmentId" = $1`,
-        [attempt.assessmentId],
-      );
-    const answerIds = attemptQuestions.map(item => item.answer?.id).filter(Boolean);
-    const evaluations = answerIds.length
-      ? await this.answerEvaluationRepo.findBy({
-          attemptAnswerId: In(answerIds),
-          isDeleted: false,
-        })
-      : [];
     await this.writeLog(
       user,
       enumData.ACTION_LOG.VIEW.code,
@@ -648,9 +647,50 @@ export class AssessmentService {
       id,
       'Xem bài làm của người học',
     );
-    const answers = attemptQuestions.map((item, index) => {
+    const { attemptQuestions: _questions, ...rest } = attempt;
+    return {
+      data: transformKeys({
+        ...rest,
+        user: users.get(attempt.userId) || null,
+        answers: await this.reviewAnswers(attempt),
+        sectionScores: await this.sectionScores(attempt),
+      }),
+    };
+  }
+
+  /** Các câu nói, viết của một lượt để giáo viên của lớp chấm; không kèm đáp án phần trắc nghiệm. */
+  async subjectiveAnswers(attemptId: string) {
+    const attempt = await this.loadAttemptOrFail(attemptId);
+    const answers = await this.reviewAnswers(attempt);
+    const maxTotal = answers.reduce((sum, row) => sum + row.maxScore, 0);
+    const isGraded = attempt.status === enumData.ATTEMPT_STATUS.GRADED.code;
+    return {
+      attemptId,
+      status: attempt.status,
+      submittedAt: attempt.submittedAt || null,
+      objectiveScore: Number(attempt.objectiveScore || 0),
+      totalScore: Number(attempt.totalScore || 0),
+      maxTotal,
+      isGraded,
+      answers: answers
+        .filter(row => row.isSubjective)
+        .map(({ correctText: _correctText, isCorrect: _isCorrect, ...row }) => row),
+    };
+  }
+
+  private async reviewAnswers(attempt: AssessmentAttemptEntity) {
+    const { manager } = this.assessmentAttemptRepo;
+    const sections: { id: string; title: string }[] = await manager.query(
+      `SELECT id, title FROM assessment_sections WHERE "assessmentId" = $1`,
+      [attempt.assessmentId],
+    );
+    const evaluations = await this.evaluationsOf(attempt);
+    return attempt.attemptQuestions.map((item, index) => {
       const snapshot = (item.questionSnapshotJson || {}) as Record<string, any>;
+      const evaluation = evaluations.get(item.answer?.id);
+      const isSubjective = this.subjectiveType(this.typeCodeOf(snapshot));
       return {
+        attemptQuestionId: item.id,
         questionId: item.questionId,
         questionNumber: index + 1,
         sectionTitle:
@@ -662,13 +702,184 @@ export class AssessmentService {
         isCorrect: item.answer?.isCorrect ?? null,
         score: item.answer?.scoreAwarded == null ? null : Number(item.answer.scoreAwarded),
         maxScore: Number(item.points || 0),
-        feedback:
-          evaluations.find(row => row.attemptAnswerId === item.answer?.id)?.generalFeedback || null,
+        feedback: evaluation?.generalFeedback || null,
+        isSubjective,
+        hasAudio: Boolean(item.answer?.hasAudio),
+        grading: this.gradingView(evaluation),
+        rubric: evaluation?.rubric
+          ? {
+              id: evaluation.rubric.id,
+              name: evaluation.rubric.name,
+              criteria: this.rubricCriteria(evaluation.rubric).map(row => ({
+                code: row.code,
+                name: row.name,
+                maxScore: Number(row.maxScore || 0),
+              })),
+            }
+          : null,
       };
     });
+  }
+
+  private async evaluationsOf(attempt: AssessmentAttemptEntity) {
+    const answerIds = attempt.attemptQuestions.map(item => item.answer?.id).filter(Boolean);
+    const rows = answerIds.length
+      ? await this.answerEvaluationRepo.find({
+          where: { attemptAnswerId: In(answerIds), isDeleted: false },
+          relations: { rubric: true },
+        })
+      : [];
+    return new Map(rows.map(row => [row.attemptAnswerId, row]));
+  }
+
+  private gradingView(evaluation?: AnswerEvaluationEntity) {
+    if (!evaluation) return null;
+    const isDone = evaluation.status === enumData.AI_JOB_STATUS.COMPLETED.code;
     return {
-      data: transformKeys({ ...attempt, user: users.get(attempt.userId) || null, answers }),
+      status: evaluation.status,
+      graderType: isDone ? evaluation.graderType : null,
+      feedback: evaluation.generalFeedback || null,
+      criteria: (evaluation.criteriaScoresJson as any)?.items || [],
+      evaluatedAt: evaluation.evaluatedAt || null,
     };
+  }
+
+  /** Điểm quy đổi từng phần theo nguồn chính thức; phần không có bảng thì không có trong danh sách. */
+  private async sectionScores(attempt: AssessmentAttemptEntity): Promise<SectionScore[]> {
+    if (!attempt.submittedAt) return [];
+    const { manager } = this.assessmentAttemptRepo;
+    const sections: { id: string; code: string; schema: ScoreSchema | null }[] =
+      await manager.query(
+        `SELECT s.id, x.code, t."scoreSchema" AS schema
+         FROM assessment_sections s
+         JOIN exam_structures x ON x.id = s."examStructureId"
+         JOIN exam_types t ON t.id = x."examTypeId"
+         WHERE s."assessmentId" = $1 AND s."isDeleted" = false ORDER BY s."sortOrder"`,
+        [attempt.assessmentId],
+      );
+    // Một kỹ năng có thể chia thành nhiều phần trong đề nên cộng lại rồi mới đổi.
+    const bySkill = new Map<string, { schema: ScoreSchema | null; ids: string[] }>();
+    for (const { id, code, schema } of sections) {
+      const group = bySkill.get(code) || { schema, ids: [] };
+      group.ids.push(id);
+      bySkill.set(code, group);
+    }
+    return [...bySkill].flatMap(([code, { schema, ids }]) => {
+      const rows = attempt.attemptQuestions.filter(row => ids.includes(row.assessmentSectionId));
+      const correct = rows.filter(row => row.answer?.isCorrect === true).length;
+      return convertSection(schema, code, correct, rows.length) || [];
+    });
+  }
+
+  /** Người chấm nhập điểm một câu nói hoặc viết, kể cả khi AI đã chấm. */
+  @DefTransaction()
+  async gradeAnswer(
+    attemptId: string,
+    attemptQuestionId: string,
+    dto: GradeAttemptAnswerDto,
+    user: UserDto,
+  ) {
+    const question = await this.attemptQuestionRepo.findOne({
+      where: { id: attemptQuestionId, attemptId, isDeleted: false },
+      relations: { answer: true, attempt: true },
+    });
+    if (!question) throw new NotFoundException('Không tìm thấy câu trả lời');
+    const { answer, attempt } = question;
+    if (!attempt.submittedAt || !answer) throw new BusinessException('Bài này chưa nộp');
+    if (!this.subjectiveType(this.typeCodeOf(question.questionSnapshotJson))) {
+      throw new BusinessException('Câu này được chấm tự động');
+    }
+    const points = Number(question.points || 0);
+    if (dto.score > points) throw new BusinessException(`Điểm tối đa của câu là ${points}`);
+
+    await this.createAnswerEvaluation(answer.id, question, user);
+    await this.answerEvaluationRepo.update(
+      { attemptAnswerId: answer.id, isDeleted: false },
+      {
+        status: enumData.AI_JOB_STATUS.COMPLETED.code,
+        graderType: enumData.GRADER_TYPE.TEACHER.code,
+        graderUserId: user.id,
+        overallScore: dto.score,
+        scoreLabel: `${dto.score}/${points}`,
+        generalFeedback: dto.feedback?.trim() || null,
+        criteriaScoresJson: { items: dto.criteria || [] } as any,
+        evaluatedAt: new Date(),
+        updatedBy: user.id,
+      },
+    );
+    await this.attemptAnswerRepo.update(
+      { id: answer.id },
+      {
+        scoreAwarded: dto.score,
+        gradingStatus: enumData.GRADING_STATUS.COMPLETED.code,
+        updatedBy: user.id,
+      },
+    );
+    const isGraded = await this.refreshAttemptScore(attempt);
+    if (isGraded) {
+      await this.notificationService.notify(
+        attempt.userId,
+        'grading_ready',
+        'Bài đã được chấm',
+        dto.feedback?.trim().slice(0, 200) || 'Giáo viên đã chấm xong bài của bạn',
+        `/practice/${attempt.assessmentId}`,
+      );
+    }
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.UPDATE.code,
+      'AttemptAnswerEntity',
+      answer.id,
+      `Chấm tay ${dto.score}/${points}`,
+    );
+    return {
+      data: {
+        attemptQuestionId,
+        score: dto.score,
+        maxScore: points,
+        totalScore: Number(attempt.totalScore),
+        isGraded,
+      },
+    };
+  }
+
+  /** Tính lại điểm của lượt; trả true khi không còn câu nào chờ chấm. */
+  private async refreshAttemptScore(attempt: AssessmentAttemptEntity): Promise<boolean> {
+    const questions = await this.attemptQuestionRepo.find({
+      where: { attemptId: attempt.id, isDeleted: false },
+      relations: { answer: true },
+    });
+    attempt.subjectiveScore = questions.reduce((sum, question) => {
+      const typeCode = this.typeCodeOf(question.questionSnapshotJson);
+      if ((AUTO_GRADE_TYPES as string[]).includes(typeCode)) return sum;
+      return sum + Number(question.answer?.scoreAwarded || 0);
+    }, 0);
+    attempt.totalScore = Number(attempt.objectiveScore || 0) + attempt.subjectiveScore;
+    const answerIds = questions.map(question => question.answer?.id).filter(Boolean);
+    // Câu AI chấm lỗi vẫn là câu chưa có điểm, nên bài còn chờ người chấm.
+    const waiting = answerIds.length
+      ? await this.answerEvaluationRepo.count({
+          where: {
+            attemptAnswerId: In(answerIds),
+            status: Not(enumData.AI_JOB_STATUS.COMPLETED.code),
+            isDeleted: false,
+          },
+        })
+      : 0;
+    if (!waiting) {
+      attempt.status = enumData.ATTEMPT_STATUS.GRADED.code;
+      attempt.gradingStatus = enumData.GRADING_STATUS.COMPLETED.code;
+    }
+    await this.assessmentAttemptRepo.update(
+      { id: attempt.id },
+      {
+        subjectiveScore: attempt.subjectiveScore,
+        totalScore: attempt.totalScore,
+        status: attempt.status,
+        gradingStatus: attempt.gradingStatus,
+      },
+    );
+    return !waiting;
   }
 
   /** Chấm lần lượt ở chế độ nền các bài viết, bài nói còn chờ của một đề. */
@@ -1169,7 +1380,7 @@ export class AssessmentService {
     attempt.objectiveScore = objectiveScore;
     attempt.subjectiveScore = pendingSubjective > 0 ? undefined : 0;
     attempt.totalScore = totalScore;
-    // Chưa có bảng quy đổi chính thức của từng kỳ thi nên không ghi điểm quy đổi.
+    // Chưa kỳ thi nào công bố đủ cách đổi ra điểm toàn bài; từng phần thì xem `sectionScores`.
     attempt.convertedScore = null;
     attempt.gradingStatus =
       pendingSubjective > 0
@@ -1197,9 +1408,20 @@ export class AssessmentService {
     ) {
       throw new BadRequestException('Chưa nộp bài');
     }
+    const evaluations = await this.evaluationsOf(attempt);
     return {
       message: this.i18n.commonTranslate('find_success'),
-      data: this.sanitizeAttempt(attempt, this.canShowAnswers(attempt.assessment, attempt.status)),
+      data: this.sanitizeAttempt(
+        {
+          ...attempt,
+          attemptQuestions: attempt.attemptQuestions.map(question => ({
+            ...question,
+            grading: this.gradingView(evaluations.get(question.answer?.id)),
+          })),
+          sectionScores: await this.sectionScores(attempt),
+        },
+        this.canShowAnswers(attempt.assessment, attempt.status),
+      ),
     };
   }
 
@@ -1460,22 +1682,14 @@ export class AssessmentService {
     if (asOwner && attempt.userId !== user.id) {
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.grading_task'));
     }
+    if (this.isTeacherGraded(evaluation)) {
+      throw new BusinessException('Giáo viên đã chấm bài này');
+    }
 
     const criteria = this.rubricCriteria(evaluation.rubric);
-    const passing = Number(attempt.assessment?.passingScore || 70);
-    const heuristicScore = Math.min(passing, 70);
+    const scale = Number(evaluation.rubric?.maxScore) || DEFAULT_RUBRIC_SCALE;
     const { text, transcript } = (answer.answerJson || {}) as Record<string, any>;
     const answerText = String(text || transcript || '').trim();
-    let overallScore = heuristicScore;
-    let generalFeedback = 'Heuristic grade: server-side score, not a claimed IELTS band.';
-    let criterionPayload = criteria.map(criterion => ({
-      code: criterion.code,
-      score: Math.min(heuristicScore, Number(criterion.maxScore || heuristicScore)),
-      comment: 'Heuristic',
-    }));
-    let modelUsed = 'heuristic';
-    let promptTokens = 0;
-    let completionTokens = 0;
     // Hết ngân sách AI thì để bài chờ chấm lại, không báo lỗi cho người nộp.
     const isAllowed =
       Boolean(answerText) &&
@@ -1487,9 +1701,14 @@ export class AssessmentService {
     const graded =
       isAllowed &&
       gradeWithChatCompletion({
-        prompt: `Rubric: ${evaluation.rubric?.name}\nCriteria: ${JSON.stringify(criteria.map(item => ({ code: item.code, name: item.name, maxScore: item.maxScore })))}\nAnswer:\n${answerText}`,
+        prompt: `overallScore must be from 0 to ${scale}.\nRubric: ${evaluation.rubric?.name || 'none'}\nCriteria: ${JSON.stringify(criteria.map(item => ({ code: item.code, name: item.name, maxScore: item.maxScore })))}\nAnswer:\n${answerText}`,
       }).catch((): null => null);
     const ai = (await graded) || null;
+    // AI chạy có thể mất cả phút, trong lúc đó giáo viên có thể đã nhập điểm.
+    const current = await this.answerEvaluationRepo.findOneBy({ id });
+    if (current && this.isTeacherGraded(current)) {
+      throw new BusinessException('Giáo viên đã chấm bài này');
+    }
     if (isAllowed && isLlmConfigured()) {
       await this.aiUsage.log({
         feature: 'exam_grading',
@@ -1514,77 +1733,48 @@ export class AssessmentService {
         data: transformKeys({ evaluation, overallScore: null, modelUsed: null, failed: true }),
       };
     }
-    if (ai) {
-      overallScore = Number(ai.overallScore || heuristicScore);
-      generalFeedback = ai.generalFeedback || generalFeedback;
-      if (ai.criterionScores.length) {
-        criterionPayload = criteria.map(criterion => {
-          const found = ai.criterionScores.find(item => item.code === criterion.code);
-          return {
-            code: criterion.code,
-            score: Number(
-              found?.score ?? Math.min(overallScore, Number(criterion.maxScore || overallScore)),
-            ),
-            comment: found?.comment,
-          };
-        });
-      }
-      modelUsed = ai.modelUsed;
-      promptTokens = ai.promptTokens;
-      completionTokens = ai.completionTokens;
-    }
+    const overallScore = clamp(ai.overallScore, scale);
+    const { generalFeedback, modelUsed } = ai;
+    const criterionPayload = criteria.flatMap(criterion => {
+      const found = ai.criterionScores.find(item => item.code === criterion.code);
+      if (!found) return [];
+      const max = Number(criterion.maxScore || scale);
+      return {
+        code: criterion.code,
+        name: criterion.name,
+        score: clamp(found.score, max),
+        max,
+        comment: found.comment,
+      };
+    });
 
     evaluation.status = enumData.AI_JOB_STATUS.COMPLETED.code;
     evaluation.overallScore = overallScore;
+    evaluation.scoreLabel = `${overallScore}/${scale}`;
     evaluation.criteriaScoresJson = { items: criterionPayload, provider: modelUsed };
     evaluation.generalFeedback = generalFeedback;
     evaluation.aiModel = modelUsed;
-    evaluation.aiPromptTokens = promptTokens;
-    evaluation.aiCompletionTokens = completionTokens;
-    evaluation.aiRawResponseJson = ai
-      ? {
-          content: ai.rawContent,
-          overallScore: ai.overallScore,
-          criterionScores: ai.criterionScores,
-        }
-      : { provider: 'heuristic' };
+    evaluation.aiPromptTokens = ai.promptTokens;
+    evaluation.aiCompletionTokens = ai.completionTokens;
+    evaluation.aiRawResponseJson = {
+      content: ai.rawContent,
+      overallScore: ai.overallScore,
+      criterionScores: ai.criterionScores,
+    };
     evaluation.evaluatedAt = new Date();
-    evaluation.graderType =
-      modelUsed === 'heuristic' ? enumData.GRADER_TYPE.SYSTEM.code : enumData.GRADER_TYPE.AI.code;
-    evaluation.graderUserId = modelUsed === 'heuristic' ? user.id : undefined;
+    evaluation.graderType = enumData.GRADER_TYPE.AI.code;
+    evaluation.graderUserId = null;
     evaluation.updatedBy = user.id;
     await this.answerEvaluationRepo.save(evaluation);
 
-    answer.scoreAwarded = overallScore;
+    answer.scoreAwarded = rubricToPoints(
+      overallScore,
+      scale,
+      Number(answer.attemptQuestion.points || 0),
+    );
     answer.gradingStatus = enumData.GRADING_STATUS.COMPLETED.code;
     await this.attemptAnswerRepo.save(answer);
-
-    const attemptQuestions = await this.attemptQuestionRepo.find({
-      where: { attemptId: attempt.id, isDeleted: false },
-      relations: { answer: true },
-    });
-    const subjectiveScore = attemptQuestions.reduce((sum, question) => {
-      const typeCode = this.typeCodeOf(question.questionSnapshotJson);
-      if ((AUTO_GRADE_TYPES as string[]).includes(typeCode)) return sum;
-      return sum + Number(question.answer?.scoreAwarded || 0);
-    }, 0);
-    attempt.subjectiveScore = subjectiveScore;
-    attempt.totalScore = Number(attempt.objectiveScore || 0) + subjectiveScore;
-    const answerIds = attemptQuestions.map(question => question.answer?.id).filter(Boolean);
-    const pendingForAttempt = answerIds.length
-      ? await this.answerEvaluationRepo.count({
-          where: {
-            attemptAnswerId: In(answerIds as string[]),
-            status: enumData.AI_JOB_STATUS.PENDING.code,
-            isDeleted: false,
-          },
-        })
-      : 0;
-    if (!pendingForAttempt) {
-      attempt.status = enumData.ATTEMPT_STATUS.GRADED.code;
-      attempt.gradingStatus = enumData.GRADING_STATUS.COMPLETED.code;
-    }
-    await this.assessmentAttemptRepo.save(attempt);
+    await this.refreshAttemptScore(attempt);
     await this.notificationService.notify(
       attempt.userId,
       'grading_ready',
@@ -1603,6 +1793,13 @@ export class AssessmentService {
       message: this.i18n.commonTranslate('save_success'),
       data: transformKeys({ evaluation, overallScore, modelUsed }),
     };
+  }
+
+  private isTeacherGraded({ graderType, status }: AnswerEvaluationEntity) {
+    return (
+      graderType === enumData.GRADER_TYPE.TEACHER.code &&
+      status === enumData.AI_JOB_STATUS.COMPLETED.code
+    );
   }
 
   private async findExamTypeByCode(code: string) {

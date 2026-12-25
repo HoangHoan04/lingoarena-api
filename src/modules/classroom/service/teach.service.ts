@@ -11,6 +11,8 @@ import {
   ClassroomMemberEntity,
 } from '~/entities';
 import { AiService } from '../../ai/service';
+import { GradeAttemptAnswerDto } from '../../assessment/dto';
+import { AssessmentService } from '../../assessment/service';
 import { PeopleService } from '../../engagement/service';
 import { SKILL_BY_TYPE } from '../../exercise/core';
 import { addDays, daysBetween, localDate, startOfLocalDay } from '../../platform/helpers';
@@ -37,6 +39,7 @@ export class TeachService {
     private readonly people: PeopleService,
     private readonly platform: PlatformService,
     private readonly ai: AiService,
+    private readonly assessment: AssessmentService,
   ) {}
 
   private assignments() {
@@ -404,6 +407,36 @@ export class TeachService {
     );
     const saved = await this.submissions().findOneBy({ id });
     return this.submissionView(saved, await this.attachments([id]));
+  }
+
+  private async submittedAttempt(id: string, user: UserDto) {
+    const { row, assignment } = await this.submission(id, user);
+    if (!row.assessmentAttemptId) throw new BusinessException('Bài nộp này không phải bài làm đề');
+    return { attemptId: row.assessmentAttemptId, assignment };
+  }
+
+  /** Câu nói, câu viết trong bài làm đề của học viên. `suggestedScore` theo thang điểm của bài tập. */
+  async attemptAnswers(id: string, user: UserDto) {
+    const { attemptId, assignment } = await this.submittedAttempt(id, user);
+    const { isGraded, ...attempt } = await this.assessment.subjectiveAnswers(attemptId);
+    const ratio = attempt.maxTotal ? attempt.totalScore / attempt.maxTotal : 0;
+    const maxScore = Number(assignment.maxScore || 10);
+    return {
+      ...attempt,
+      suggestedScore: isGraded ? Math.round(ratio * maxScore * 100) / 100 : null,
+    };
+  }
+
+  /** Chấm từng câu; điểm của bài tập vẫn do giáo viên trả riêng ở `grade`. */
+  async gradeAttemptAnswer(
+    id: string,
+    attemptQuestionId: string,
+    dto: GradeAttemptAnswerDto,
+    user: UserDto,
+  ) {
+    const { attemptId } = await this.submittedAttempt(id, user);
+    await this.assessment.gradeAnswer(attemptId, attemptQuestionId, dto, user);
+    return this.attemptAnswers(id, user);
   }
 
   // ---------- Theo dõi lớp ----------
