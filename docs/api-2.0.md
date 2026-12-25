@@ -293,94 +293,85 @@ Order = { id, code:'LA4M9X', plan, months, amount, status:'PENDING'|'REVIEW'|'PA
 
 ## PHẦN B. QUẢN TRỊ
 
-Trạng thái nội dung: `DRAFT → PENDING → APPROVED → PUBLISHED`, bị trả lại là `CHANGES`.
+Tiền tố `/api/admin`. Quyền kiểm bằng PermissionGuard theo đường dẫn. Bật/tắt giữ kiểu v1 `PUT .../activate/:id`, `PUT .../deactivate/:id`.
+Trạng thái nội dung: `DRAFT | PENDING | CHANGES_REQUESTED | APPROVED | PUBLISHED`.
 
-### B1. Trình soạn khóa học `/admin/learn`
-
-| Method | Đường dẫn | Ghi chú |
-|---|---|---|
-| GET / POST | `/admin/learn/courses` | danh sách (kèm `currentVersion`, `draftVersion`, `pendingCount`) / tạo |
-| PATCH | `/admin/learn/courses/:id` | |
-| GET | `/admin/learn/courses/:id/tree` | `{ course, currentVersion, draftVersion, stats: { units, lessons, exercises, pending }, sections: [{ id, order, levelCode, title, units: [{ id, order, title, reviewStatus, lessons: [{ id, order, title, lessonType, exerciseCount, reviewStatus }] }] }] }` |
-| POST / PATCH / DELETE | `/admin/learn/sections[/:id]` | `{ courseId, levelCode, title, description? }` |
-| GET / POST / PATCH / DELETE | `/admin/learn/units[/:id]` | `{ sectionId, title, canDo, tips: { blocks }, itemIds }`; GET kèm `items` |
-| GET | `/admin/learn/units/:id/checks` | `[{ code, level:'OK'\|'WARN'\|'ERROR', message, details? }]` |
-| POST | `/admin/learn/units/:id/submit` | gửi duyệt cả đơn vị (đơn vị + câu nháp) |
-| GET / POST / PATCH / DELETE | `/admin/learn/lessons[/:id]` | `{ unitId, title, lessonType, xpReward }`; GET kèm `exercises` có `errorRate` (từ 50 lượt) |
-| GET / POST / PATCH / DELETE | `/admin/learn/exercises[/:id]` | `{ lessonId, type, payload, itemIds, difficulty }`; sai schema trả 400 với `errors.issues: [{ path, message }]` |
-| POST | `/admin/learn/exercises/:id/submit` | gửi duyệt |
-| GET | `/admin/learn/exercise-types?language=` | `[{ code, name, group:'VOCAB'\|'LISTENING'\|'SPEAKING'\|'HANZI'\|'OTHER', languages, template }]` |
-| PUT | `/admin/learn/reorder` | `{ level:'section'\|'unit'\|'lesson'\|'exercise', parentId, ids: string[] }` |
-| GET | `/admin/learn/courses/:id/publish-preview` | `{ nextVersion, added, changed, removed, affectedUnits, blockers: [{ message, entityType, entityId }], warnings: string[] }` |
-| POST | `/admin/learn/courses/:id/publish` | `{ note, rolloutPercent?: 1..100 }` |
-| GET | `/admin/learn/courses/:id/versions` | |
-| PUT | `/admin/learn/versions/:id/rollout` | `{ rolloutPercent }` |
-| POST | `/admin/learn/versions/:id/restore` | tạo bản mới từ bản cũ |
-
-### B2. Nội dung `/admin/content`
-
-| Method | Đường dẫn | Ghi chú |
-|---|---|---|
-| POST | `/admin/content/reviews/pagination` | `where: { status, courseId?, source?, submittedBy?, keyword? }` → `[{ id, entityType:'exercise'\|'unit'\|'story', entityId, title, type, location, source:'EDITOR'\|'AI'\|'LEARNER', submittedAt, submittedByName }]`, kèm `counts: { PENDING, CHANGES, APPROVED, REPORTS }` |
-| GET | `/admin/content/reviews/:id` | `{ review, entity, published?, checks, comments, position, nextId? }` |
-| POST | `/admin/content/reviews/:id/approve` · `/reject` · `/comment` · `/native-approve` | `{ comment? }`; người soạn tự duyệt bài mình: 403 |
-| POST | `/admin/content/reports/pagination` | báo lỗi của người học |
-| POST | `/admin/content/reports/:id/resolve` | `{ action:'ACCEPT_ANSWER'\|'FIXED'\|'DISMISS' }` |
-| POST | `/admin/content/items/pagination` | `where: { language?, kind?, level?, keyword? }` |
-| GET / POST / PATCH / DELETE | `/admin/content/items[/:id]` | `source`, `license` bắt buộc; GET kèm `usedIn`, `retention7d` |
-| POST | `/admin/content/items/import` | `{ items: [...] }` |
-| POST | `/admin/content/hanzi/pagination` · PUT `/admin/content/hanzi/:char` | dữ liệu chữ Hán |
-| POST | `/admin/content/stories/pagination` · GET/POST/PATCH/DELETE `/admin/content/stories[/:id]` · POST `/:id/submit` | truyện phân cấp |
-| POST | `/admin/content/audio/pagination` | `where: { courseId?, status?:'MISSING'\|'PENDING'\|'OK'\|'BAD' }`, kèm `counts` |
-| POST | `/admin/content/audio/generate` | `{ courseId?, ids? }` chạy nền |
-| PATCH | `/admin/content/audio/:id` | `{ status?, url?, note? }` |
-| POST | `/admin/content/error-rates/pagination` | `where: { courseId?, unitId?, minAttempts?=50, keyword? }` |
-| GET | `/admin/content/error-rates/:exerciseId` | `{ exercise, attempts, errorRate, avgDurationMs, hintRate, answers: [{ answer, percent, correct }] }` |
-| POST | `/admin/content/error-rates/:exerciseId/requeue` | đưa về hàng duyệt |
-| POST | `/admin/content/ai-drafts` | `{ lessonId, counts: { E02: 3, ... }, note?, runAt?:'NOW'\|'TONIGHT' }` → job |
-| POST | `/admin/content/ai-drafts/pagination` · GET `/admin/content/ai-drafts/:id` | `{ status, error?, drafts: [{ index, type, payload, issues: string[], accepted? }] }` |
-| POST | `/admin/content/ai-drafts/:id/accept` | `{ indexes: number[] }` tạo câu và gửi duyệt |
-| POST | `/admin/content/ai-drafts/:id/discard` | |
-
-### B3. Thi đua
-
-| Method | Đường dẫn |
-|---|---|
-| GET | `/admin/leagues/overview` → `{ weekStart, weekEnd, participants, groups, tiers: [{ tier, name, participants, groups, promote, demote }], rules, nextRules?, suspicious: [{ userId, name, xp, window }], lastFinalizedAt? }` |
-| PUT | `/admin/leagues/rules` `{ groupSize, promoteCount, demoteCount }` áp dụng tuần sau |
-| POST | `/admin/leagues/groups/pagination` `where: { weekStart?, tier? }` |
-| GET | `/admin/leagues/groups/:id` · POST `/admin/leagues/groups/:id/recalculate` |
-| POST | `/admin/quests/pagination` · GET/POST/PATCH/DELETE `/admin/quests[/:id]` `{ code, title, titleEn?, kind, metric, targetCount, rewardGems, audience?:'ALL'\|'HAS_DUE'\|'ZH'\|'EN', activeFrom?, activeTo?, description? }` |
-
+**Payload soạn câu khác payload người học.** Trang quản trị gửi payload dạng soạn (dưới đây); lúc xuất bản server biên dịch sang payload ở mục A3. Trường tùy chọn thêm cho đủ 20 dạng:
+E08 `mode:'choice'|'type'` + `acceptedAnswers[]` khi gõ · E12 `dialogue:[{speaker,text,translation?,audioUrl?}]`, `options[].reaction` · E19 `mode:'stress'|'ipa'`, `syllables[]` · E17 `target`, `given:[{text,position}]` · E11 `maxSeconds` · E20 `points[]`, `minWords`, `maxWords` · E16 thêm `pinyin`, `meaningVi` (bỏ trống thì lấy từ bảng chữ). Mọi dạng: `reading?`, `ttsText?`.
+Sai schema: HTTP 400, `errors.issues: [{path,message}]`.
+`GET /course-builder/exercise-types?language=en|zh-Hans` → `[{code,name,group,languages,template}]`.
+`grammarTip` nhận chuỗi hoặc `{ blocks: TipBlock[] }` (mục A2).
+Truyện phân cấp: `POST /content/stories/pagination`, `GET|POST|PATCH|DELETE /content/stories[/:id]`; gửi duyệt bằng `POST /course-builder/submit {type:'story',id}`. Câu chuyện cần thêm `POST /content/review/:id/native-approve`.
+Đợt phát hành: `PUT /course-builder/versions/:id/rollout {rolloutPercent}`.
+Nhiệm vụ 2.0 (ngày, tháng, đôi) có bảng riêng: `POST /quests/pagination`, `GET|POST|PATCH|DELETE /quests[/:id]` `{code,title,titleEn?,description?,period:'DAILY'|'MONTHLY'|'FRIEND',metric,targetCount,rewardGems,audience:'ALL'|'HAS_DUE'|'ZH'|'EN',activeFrom?,activeTo?}`. `daily-challenges` v1 giữ nguyên.
 `metric`: `ACCURACY_90`, `REVIEW_CARDS`, `LISTENING`, `SPEAKING`, `LESSONS`, `XP`, `DAILY_QUESTS`.
+Cấu hình hệ thống nhận thêm `bank:{bankName,bankBin,accountNumber,accountName}` và `aiPricing:{inputPerMillion,outputPerMillion}`; chưa khai báo đơn giá thì mọi chi phí AI là `null`.
 
-### B4. Kinh doanh và AI
+### Đăng nhập
+- `POST /auth/forgot-password {email}` luôn trả ok; `POST /auth/reset-password {token,newPassword}`
 
-| Method | Đường dẫn |
-|---|---|
-| POST | `/admin/billing/orders/pagination` `where: { status?, planCode?, keyword?, from?, to? }` |
-| GET | `/admin/billing/stats` `{ paid30d, review, revenue30d }` |
-| GET | `/admin/billing/orders/:id` `{ order, person, timeline: [{ at, text }], transactions, unmatched: BankTx[] }` |
-| POST | `/admin/billing/orders/:id/match` `{ transactionId, reason }` · `/grant` `{ reason }` · `/refund` `{ reason }` (chỉ ghi nhận, tiền chuyển tay) |
-| GET | `/admin/billing/plans` · PATCH `/admin/billing/plans/:code` `{ priceMonthly, priceYearly, tagline?, quotas, effectiveFrom? }` |
-| GET | `/admin/ai/costs?days=7` `{ today, month, monthlyTokenLimit, monthTokens, cacheRate, daily: [{ date, calls, tokens, cost }], features: [{ feature, name, model, promptVersion, calls, avgLatencyMs, tokens, cost }] }`. `cost = null` khi chưa khai báo đơn giá |
-| GET | `/admin/ai/prompts` · GET `/admin/ai/prompts/:feature` (các bản) |
-| POST | `/admin/ai/prompts/:feature` `{ content, note? }` tạo bản nháp · PATCH `/admin/ai/prompts/versions/:id` |
-| POST | `/admin/ai/prompts/versions/:id/activate` `{ rolloutPercent }` · `/test` `{ variables }` |
+### Tổng quan, phân tích
+- `GET /dashboard/summary` → `{learnersToday, lessonsCompletedToday, retentionD7, aiCostToday, todo:{pendingReview, oldestPendingAt, highErrorExercises, missingAudio, newTickets, newBillingTickets}, recentReleases:[{id,courseId,courseName,version,publishedAt,changeCount,toLang}]}` (chưa có số liệu thì để null)
+- `GET /analytics?days=7|30|90` → `{cohorts:[{weekStart,newUsers,d1,d7,d14,d30}], funnel:[{step,label,count}], experiments:[{key,name,status,endsAt}]}` (d* là tỷ lệ 0..1, chưa đủ ngày là null)
 
-### B5. Hệ thống
+### Trình soạn khóa học
+- `GET /course-builder/courses` → `[{id,slug,name,fromLang,toLang,levelFramework,status,currentVersion,draftVersion}]`; `POST /course-builder/courses`
+- `GET /course-builder/courses/:id/tree` → `{course, stats:{units,lessons,exercises,pending}, sections:[{id,name,levelCode,sortOrder,units:[{id,name,canDo,levelCode,status,sortOrder,lessons:[{id,name,lessonType,xpReward,exerciseCount,status,sortOrder}]}]}]}`
+- `PUT /course-builder/courses/:id/reorder {type:'section'|'unit'|'lesson', parentId, ids[]}`
+- `POST|PATCH|DELETE /course-builder/sections[/:id] {courseId,name,levelCode}`
+- `GET|POST|PATCH|DELETE /course-builder/units[/:id] {sectionId,name,levelCode,canDo,grammarTip,itemIds[]}` ; GET trả thêm `items[]`, `checks:[{key,ok,message}]`
+- `GET|POST|PATCH|DELETE /course-builder/lessons[/:id] {unitId,name,lessonType,xpReward}` ; GET trả thêm `exercises:[{id,type,title,status,errorRate,attempts,sortOrder}]`. lessonType: `NEW|PRACTICE|STORY|SPEAKING|TEST`
+- `PUT /course-builder/lessons/:id/reorder {ids[]}`
+- `GET|POST|PATCH|DELETE /course-builder/exercises[/:id] {lessonId,type:'E01'..'E20',payload,itemIds[],difficulty,hint,explanationVi}`; `POST /course-builder/exercises/:id/duplicate`
+- `POST /course-builder/submit {type:'unit'|'lesson'|'exercise', id}` gửi duyệt
 
-| Method | Đường dẫn |
-|---|---|
-| POST | `/admin/users/pagination` `where: { keyword?, roleCode?, plan?, status?:'ACTIVE'\|'SUSPENDED' }` (email che bớt) |
-| GET | `/admin/users/:id` · POST `/:id/suspend` `{ reason }` · `/:id/unsuspend` · `/:id/grant-plan` `{ planCode, days, reason }` · GET `/:id/export` · POST `/:id/delete` `{ reason }` |
-| GET / POST / PATCH / DELETE | `/admin/system/flags[/:key]` `{ key, name, enabled, audience:'EVERYONE'\|'PERCENT'\|'NEW_PERCENT'\|'INTERNAL'\|'NOBODY', percent, allowEmails: string[] }` |
-| GET / PUT | `/admin/system/settings` `{ registrationOpen, maintenance, banner, learning, voice: { recordingRetentionDays }, bank: { bankName, bankBin, accountNumber, accountName }, ai: { inputPricePerMillion, outputPricePerMillion } }` |
-| GET | `/admin/system/status` `{ email, storage, ai, speech, bank, queue: { pending } }` |
-| POST | `/admin/system/audit-log/pagination` `where: { keyword?, actionType?, from?, to? }` |
-| GET | `/admin/analytics/dashboard` `{ activeToday, lessonsToday, retention7d, aiCostToday, todo: { reviews, highErrorExercises, missingAudio, openTickets, paymentTickets }, recentVersions }` |
-| GET | `/admin/analytics/retention?days=30` `[{ cohort, size, d1, d7, d14, d30 }]` (null = chưa đủ ngày) |
-| GET | `/admin/analytics/funnel?days=30` `[{ step, count }]` |
+payload theo dạng: 
+ - chọn đáp án (E01 E02 E06 E08 E12 E14 E15 E18 E19): `{prompt, translation, imageUrl?, audioUrl?, options:[{text,imageUrl?,audioUrl?,correct}]}`
+ - ô chữ (E03 E04 E17): `{prompt, acceptedAnswers[], distractors[]}`
+ - gõ, nghe, nói (E05 E07 E10 E11 E20): `{prompt, audio:{url,voice,speed}, acceptedAnswers[], ignorePunctuation, allowTypo, aiFallback, passScore?, rubricId?}`
+ - ghép cặp E09: `{pairs:[{left,right}], timeLimitSec}`
+ - câu chuyện E13: `{title, lines:[{speaker,text,audioUrl?}], questions:[{afterLine,prompt,options:[{text,correct}]}]}`
+ - viết chữ E16: `{char, assist:'OUTLINE'|'FIRST_STROKE'|'NONE', hintAfterMisses}`
+- `GET /course-builder/characters/:char` → `{char,pinyin,hanViet,radical,strokeCount,hasStrokeData}`
+
+### Sinh nháp bằng AI
+- `GET /course-builder/ai-draft/estimate?lessonId=&count=` → `{model,promptVersion,estimatedCost,rules[]}`
+- `POST /course-builder/ai-draft {unitId,lessonId,counts:{E02:3,...},note,runTonight}` → `{jobId}`
+- `GET /course-builder/ai-draft/jobs/:id` → `{id,status:'QUEUED|RUNNING|DONE|FAILED',error,lessonName,items:[{id,type,title,subtitle,payload,warnings[],discarded}]}`
+- `POST /course-builder/ai-draft/jobs/:id/accept {itemIds[]}`; `POST /course-builder/ai-draft/items/:id/regenerate`; `DELETE /course-builder/ai-draft/items/:id`
+
+### Duyệt, xuất bản
+- `POST /content/review/pagination` where `{status:'PENDING|CHANGES_REQUESTED|APPROVED|REPORTED', courseId, source:'EDITOR|AI|LEARNER', submittedById}` → dòng `{id,title,targetType,targetId,exerciseType,location,source,submittedBy,submittedAt}`; `GET /content/review/counts`
+- `GET /content/review/:id` → dòng trên + `{current, published, checks[], comments:[{author,body,createdAt}], position,total,nextId,canApprove}`; `POST /content/review/:id/approve`, `/reject {comment}`, `/comments {body}`
+- `GET /course-builder/courses/:id/publish-preview` → `{nextVersion,added,updated,removed,affectedUnits[],blockers[],warnings[]}`; `POST /course-builder/courses/:id/publish {note,rolloutPercent}`
+- `POST /course-builder/versions/pagination` where `{courseId}` → `{id,version,publishedAt,publishedBy,summary,changeCount,status:'DRAFT|LIVE|SUPERSEDED|ROLLOUT',rolloutPercent}`; `POST /course-builder/versions/:id/restore`
+
+### Âm thanh, mục kiến thức, tỷ lệ sai
+- `POST /content/audio/pagination` where `{courseId,voice,status:'MISSING|REVIEW|OK|REJECTED'}` → `{id,text,voice,audioUrl,status,note}` ; `GET /content/audio/counts`; `POST /content/audio/generate {courseId,voice,ids?}`; `PUT /content/audio/:id/status {status,note}`
+- `POST /content/items/pagination` where `{keyword,language,kind:'word|char|grammar|sentence|sound',level}`; `GET|POST|PATCH /content/items[/:id]` `{language,kind,key,data:{pinyin,ipa,pos,hanViet,measureWord,confusables,strokes,radical,pattern,commonMistakes},level,translations:{vi,en},source,license,audioUrls[]}`; GET trả thêm `usages:[{label,type,errorRate}]`, `memory:{retention7d,average}`; `POST /content/items/:id/tts`; `POST /content/items/import`
+- `POST /content/error-rates/pagination` where `{courseId,unitId,minAttempts}` → `{exerciseId,title,type,attempts,errorRate,topWrongAnswer,topWrongShare}`; `GET /content/error-rates/:exerciseId` → `{...,avgDurationMs,hintRate,answers:[{text,share,correct}]}`; `POST /content/error-rates/:exerciseId/send-to-review`
+
+### Giải đấu, nhiệm vụ
+- `GET /leagues/current` → `{weekStart,weekEnd,participants,groups,closesAt,tiers:[{tier,name,members,groups,promote,demote}],rules:{groupSize,promoteCount,demoteCount},anomalies:[{userId,name,xp,windowMinutes}]}`; `PUT /leagues/rules`
+- `POST /leagues/groups/pagination` where `{weekStart,tier}` ; `GET /leagues/groups/:id` → `{tierName,groupNo,weekStart,weekEnd,status,members:[{userId,name,rank,weeklyXp,result:'PROMOTED|STAYED|DEMOTED',gems}]}`; `POST /leagues/groups/:id/recompute`
+- Nhiệm vụ: mở rộng `daily-challenges` thêm `period:'DAILY|MONTHLY|FRIEND'`, `rewardGems`, `audience`
+- `POST /arena/matches/:id/void {reason}` hoàn Elo
+
+### Kinh doanh
+- `POST /billing/orders/pagination` where `{status:'PENDING|REVIEW|PAID|EXPIRED|REFUNDED',planCode,from,to,keyword}` → `{id,code,userId,userName,planCode,planName,months,amount,status,createdAt}`; `GET /billing/orders/summary` → `{paid,review,revenue30d}`; `GET /billing/orders/:id` → `+ {timeline:[{at,text}],unmatchedTransactions:[{id,at,amount,content}]}`; `POST /billing/orders/:id/match {transactionId,reason}`, `/activate {reason}`, `/refund {reason}`
+- `GET /billing/plans` → `[{code,name,priceMonth|null,priceYear|null,yearDiscountPercent,effectiveFrom,limits:{aiExplainPerDay,aiChatPerDay,pronunciationPerDay,mockExamsPerMonth,ads,offline}}]` (null = không giới hạn ở limits, chưa đặt ở giá); `PATCH /billing/plans/:code`
+
+### AI
+- `GET /ai/costs?days=7` → `{today,month,monthBudget,cacheHitRate,daily:[{date,cost}],features:[{feature,name,model,promptVersion,calls,avgLatencyMs,cost}],guards:{emailAt80,cheapModelAt95,stopDraftAt100}}`; `PUT /ai/guards`
+- `GET /ai/prompts` ; `GET /ai/prompts/:feature` → `{feature,name,variables[],versions:[{id,version,content,status:'DRAFT|LIVE|ROLLOUT|SUPERSEDED',rolloutPercent,createdAt}]}`; `POST /ai/prompts/:feature/versions {content}`; `POST /ai/prompts/versions/:id/test {samples:20}`; `POST /ai/prompts/versions/:id/activate {rolloutPercent}`
+- `POST /assessment/rubrics/:id/try {text}` chấm thử, không lưu
+
+### Hệ thống
+- `POST /users/pagination` where `{keyword,role,plan,status}` → `{id,fullName,emailMasked,plan,lastActiveAt,status}`; `GET /users/:id` → `{...,createdAt,roles[],loginMethods[],organization,stats:{streak,xp,itemsLearned,accuracy},courses:[{name,toLang,position,progress}],orders[]}`; `POST /users/:id/suspend {reason}`, `/unsuspend`, `/grant-plan {planCode,days,reason}`, `/export-data`, `/delete {reason}`; `GET /users/:id/email` (ghi nhật ký)
+- `GET /system/flags` → `[{key,name,enabled,audience:'ALL|PERCENT|INTERNAL|GROUP|NONE',percent,allowEmails[]}]`; `POST|PATCH /system/flags[/:key]`
+- `GET|PUT /system/settings` → `{allowSignup,maintenanceMode,bannerText,minXpForStreakDay,maxStreakFreezes,maxDailyReviewCards,voiceRetentionDays|null}`; `GET /system/health` → `[{key,name,status:'OK|PENDING|DOWN|NOT_CONFIGURED',detail}]`
+- `POST /system/audit-log/pagination` where `{keyword,action,from,to}` → `{id,at,actorName,action,target}`
+- `GET /roles/permission-matrix` → `[{area,label,view,edit,review,publish}]` (mỗi ô là mã quyền hoặc null)
 
 ### Webhook ngân hàng
 
