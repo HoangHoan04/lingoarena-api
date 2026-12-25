@@ -103,6 +103,24 @@ export class EmailService {
     }
   }
 
+  public async sendAdminPasswordReset(data: { email: string; token: string }) {
+    const adminUrl = (process.env.WEB_FE_URL || '').replace(/\/$/, '');
+    if (!adminUrl) {
+      console.warn('WEB_FE_URL (địa chỉ trang quản trị) chưa khai báo nên không gửi được liên kết đặt lại mật khẩu');
+      return;
+    }
+    try {
+      await this.sendMailQueued({
+        from: `"LingoArena" <${this.senderAddress}>`,
+        to: data.email,
+        subject: '[LingoArena] Đặt lại mật khẩu trang quản trị',
+        text: `Mở liên kết này trong 30 phút để đặt mật khẩu mới:\n${adminUrl}/reset-password?token=${data.token}\n\nNếu bạn không yêu cầu, hãy bỏ qua thư này.`,
+      });
+    } catch (err) {
+      console.warn('Could not send admin reset email via SMTP:', err);
+    }
+  }
+
   /** Báo quản trị viên (ADMIN_EMAIL) về chi phí AI hoặc sự cố vận hành. */
   public async sendAdminAlert(data: { subject: string; body: string }) {
     if (!process.env.ADMIN_EMAIL) return;

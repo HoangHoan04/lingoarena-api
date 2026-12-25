@@ -1,9 +1,15 @@
 import { Body, Param, Req, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { CurrentUser, DefController, DefGet, DefPost } from '~/common/core/decorator';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
-import { AdminLoginDto, UpdatePasswordDto } from '../dto';
+import {
+  AdminForgotPasswordDto,
+  AdminLoginDto,
+  AdminResetPasswordDto,
+  UpdatePasswordDto,
+} from '../dto';
 import { AuthAdminService } from '../service/auth-admin.service';
 
 @ApiTags('Admin - Auth')
@@ -17,6 +23,20 @@ export class AdminAuthController {
     const ipAddress = req.ip || req.headers['x-forwarded-for'] || req.socket?.remoteAddress;
     const userAgent = req.headers['user-agent'];
     return await this.service.login(data, ipAddress, userAgent);
+  }
+
+  @ApiOperation({ summary: 'Gửi liên kết đặt lại mật khẩu quản trị' })
+  @Throttle({ long: { limit: 3, ttl: 60000 } })
+  @DefPost('forgot-password')
+  async forgotPassword(@Body() body: AdminForgotPasswordDto) {
+    return await this.service.forgotPassword(body.email);
+  }
+
+  @ApiOperation({ summary: 'Đặt lại mật khẩu quản trị bằng liên kết' })
+  @Throttle({ long: { limit: 5, ttl: 60000 } })
+  @DefPost('reset-password')
+  async resetPassword(@Body() body: AdminResetPasswordDto) {
+    return await this.service.resetPassword(body.token, body.newPassword);
   }
 
   @ApiBearerAuth()

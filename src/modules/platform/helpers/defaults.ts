@@ -15,6 +15,8 @@ export const DEFAULT_SYSTEM_SETTINGS = {
   aiMonthlyBudget: null as number | null,
   aiGuards: { emailAt80: true, cheapModelAt95: true, stopDraftAt100: true },
   league: { groupSize: 30, promoteCount: 7, demoteCount: 5 },
+  /** Luật đã lưu cho tuần sau; `from` trống nghĩa là chưa đổi gì. */
+  leagueNext: { from: '', groupSize: 30, promoteCount: 7, demoteCount: 5 },
   leagueRewards: [100, 60, 40],
   leaguePromoteReward: 30,
   shop: { streakFreeze: 200, xpBoost: 120, avatarFrame: 300, appIcon: 500 },
@@ -29,6 +31,12 @@ export const DEFAULT_SYSTEM_SETTINGS = {
   ],
 };
 export type SystemSettings = typeof DEFAULT_SYSTEM_SETTINGS;
+
+/** Luật giải đấu của tuần bắt đầu ngày `week`. */
+export function leagueRulesFor(settings: SystemSettings, week: string): SystemSettings['league'] {
+  const { from, ...next } = settings.leagueNext;
+  return from && from <= week ? next : settings.league;
+}
 
 export const DEFAULT_USER_SETTINGS = {
   learning: {

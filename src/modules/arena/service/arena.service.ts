@@ -501,6 +501,61 @@ export class ArenaService {
     await this.arenaMatchParticipantRepo.save(participant);
   }
 
+  /** Hủy một trận gian lận hoặc lỗi. Trận đã kết thúc thì trả lại Elo và số trận cho mọi người. */
+  @DefTransaction()
+  async voidMatch(id: string, reason: string, user: UserDto) {
+    if (!reason?.trim()) throw new BusinessException('Cần ghi lý do hủy trận');
+    const match = await this.arenaMatchRepo.findOne({ where: { id, isDeleted: false } });
+    if (!match) {
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.arena_match'));
+    }
+    const { FINISHED, CANCELLED } = enumData.ARENA_MATCH_STATUS;
+    // Đổi trạng thái có điều kiện: hai người bấm cùng lúc cũng chỉ hoàn Elo một lần.
+    const changed = await this.arenaMatchRepo.update(
+      { id, status: Not(CANCELLED.code) },
+      {
+        status: CANCELLED.code,
+        finishedAt: match.finishedAt || new Date(),
+        matchConfigJson: {
+          ...(match.matchConfigJson || {}),
+          voidReason: reason.trim(),
+          voidedAt: new Date().toISOString(),
+        } as any,
+        updatedBy: user.id,
+      },
+    );
+    if (!changed.affected) throw new BusinessException('Trận này đã bị hủy');
+    if (match.status === FINISHED.code) await this.refundElo(match);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.UPDATE.code,
+      'ArenaMatchEntity',
+      id,
+      `Hủy trận Arena: ${reason.trim()}`,
+    );
+    return (await this.findMatch(id, user, true)).data;
+  }
+
+  private async refundElo(match: ArenaMatchEntity) {
+    const { WIN, LOSS, DRAW } = enumData.ARENA_PARTICIPANT_RESULT;
+    const participants = await this.arenaMatchParticipantRepo.find({
+      where: { arenaMatchId: match.id, isDeleted: false },
+    });
+    for (const participant of participants) {
+      const rating = await this.getOrCreateRating(participant.userId, match.examStructureId);
+      const took = (code: string) => (participant.result === code ? 1 : 0);
+      rating.eloRating -= participant.eloChange;
+      rating.matchesPlayed = Math.max(0, rating.matchesPlayed - 1);
+      rating.wins = Math.max(0, rating.wins - took(WIN.code));
+      rating.losses = Math.max(0, rating.losses - took(LOSS.code));
+      rating.draws = Math.max(0, rating.draws - took(DRAW.code));
+      await this.arenaRatingRepo.save(rating);
+      participant.eloChange = 0;
+      participant.result = null;
+      await this.arenaMatchParticipantRepo.save(participant);
+    }
+  }
+
   private expectedScore(a: number, b: number) {
     return 1 / (1 + Math.pow(10, (b - a) / 400));
   }

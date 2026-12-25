@@ -1,11 +1,18 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { DataSource } from 'typeorm';
 import { DATA_SOURCE } from '~/common/constants/typeorm';
 import { DefTransaction } from '~/common/core/decorator';
+import { BusinessException } from '~/common/systems/exceptions';
 import { UserDto } from '~/dto';
 import { FriendActivityEntity, LeagueGroupEntity, LeagueMemberEntity } from '~/entities';
-import { addDays, localDate, mondayOf, startOfLocalDay } from '../../platform/helpers';
+import {
+  addDays,
+  leagueRulesFor,
+  localDate,
+  mondayOf,
+  startOfLocalDay,
+} from '../../platform/helpers';
 import { JobLockService, PlatformService } from '../../platform/service';
 import { rankGroup } from './league.rules';
 import { PeopleService } from './people.service';
@@ -55,7 +62,7 @@ export class LeagueService {
     // Khóa theo (tuần, hạng) để hai người vào cùng lúc không làm bảng vượt quá sức chứa.
     await this.ds.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`league:${week}:${tier}`]);
     if (await this.incrementXp(userId, week, xp)) return;
-    const { league } = await this.platform.settings();
+    const league = leagueRulesFor(await this.platform.settings(), week);
     const groups = this.ds.getRepository(LeagueGroupEntity);
     const last = await groups.findOne({
       where: { weekStart: week, tier },
@@ -120,9 +127,7 @@ export class LeagueService {
       [groupId],
     );
     if (!group || group.status !== 'OPEN') return;
-    const members = await this.members(groupId);
-    const settings = await this.platform.settings();
-    const ranked = rankGroup(members, group.tier, settings);
+    const ranked = await this.rank(groupId, group.tier, group.weekStart);
     for (const item of ranked) {
       await this.ds.getRepository(LeagueMemberEntity).update(item.id, {
         rank: item.rank,
@@ -147,6 +152,88 @@ export class LeagueService {
     await this.ds.getRepository(LeagueGroupEntity).update(groupId, { status: 'CLOSED' });
   }
 
+  /** Tài khoản bị khóa đứng cuối bảng, không lên xuống hạng và không nhận thưởng. */
+  private async rank(groupId: string, tier: number, week: string) {
+    const settings = await this.platform.settings();
+    const rules = { ...settings, league: leagueRulesFor(settings, week) };
+    const members = await this.members(groupId);
+    const suspended = await this.ds.query(
+      'SELECT id FROM users WHERE id = ANY($1) AND "suspendedAt" IS NOT NULL',
+      [members.map(row => row.userId)],
+    );
+    const out = new Set(suspended.map((row: any) => row.id));
+    const ranked = rankGroup(
+      members.filter(row => !out.has(row.userId)),
+      tier,
+      rules,
+    );
+    const rest = members
+      .filter(row => out.has(row.userId))
+      .map((row, index) =>
+        Object.assign({}, row, {
+          rank: ranked.length + index + 1,
+          result: 'STAY' as const,
+          toTier: tier,
+          gems: 0,
+        }),
+      );
+    return [...ranked, ...rest];
+  }
+
+  /** Bảng một nhóm cho trang quản trị: nhóm đã chốt trả đúng kết quả đã lưu. */
+  async standings(groupId: string) {
+    const [group] = await this.ds.query(
+      `SELECT tier, "groupNo", status, "weekStart"::text AS "weekStart" FROM league_groups WHERE id = $1`,
+      [groupId],
+    );
+    if (!group) return null;
+    const members =
+      group.status === 'CLOSED'
+        ? (await this.members(groupId)).sort((a, b) => a.rank - b.rank)
+        : await this.rank(groupId, group.tier, group.weekStart);
+    return { ...group, members } as {
+      tier: number;
+      groupNo: number;
+      status: string;
+      weekStart: string;
+      members: LeagueMemberEntity[];
+    };
+  }
+
+  /**
+   * Tính lại nhóm đã chốt, ví dụ sau khi khóa một tài khoản gian lận. Thưởng chỉ bù hoặc thu
+   * phần chênh; hạng hiện tại chỉ sửa khi người đó chưa đổi hạng thêm lần nào từ tuần ấy.
+   */
+  @DefTransaction()
+  async recomputeGroup(groupId: string) {
+    const [group] = await this.ds.query(
+      `SELECT tier, status, "weekStart"::text AS "weekStart" FROM league_groups WHERE id = $1 FOR UPDATE`,
+      [groupId],
+    );
+    if (!group) throw new NotFoundException('Không tìm thấy nhóm');
+    if (group.status !== 'CLOSED') throw new BusinessException('Nhóm này chưa chốt tuần');
+    const before = new Map((await this.members(groupId)).map(row => [row.id, row]));
+    for (const item of await this.rank(groupId, group.tier, group.weekStart)) {
+      const old = before.get(item.id);
+      await this.ds.getRepository(LeagueMemberEntity).update(item.id, {
+        rank: item.rank,
+        result: item.result,
+        toTier: item.toTier,
+        gems: item.gems,
+      });
+      if (item.toTier !== old.toTier) {
+        await this.ds.query(
+          `UPDATE user_engagements SET "leagueTier" = $2 WHERE "userId" = $1 AND "leagueTier" = $3
+           AND NOT EXISTS (SELECT 1 FROM league_members WHERE "userId" = $1 AND "weekStart" > $4)`,
+          [item.userId, item.toTier, old.toTier, group.weekStart],
+        );
+      }
+      const { gems: balance } = await this.wallet.ensure(item.userId);
+      const difference = Math.max(item.gems - old.gems, -balance);
+      if (difference) await this.wallet.add(item.userId, difference, 'LEAGUE_FIX');
+    }
+  }
+
   private members(groupId: string): Promise<LeagueMemberEntity[]> {
     return this.ds
       .getRepository(LeagueMemberEntity)
@@ -164,7 +251,8 @@ export class LeagueService {
       .findOneBy({ userId: user.id, weekStart: week });
     const rows = member ? await this.members(member.groupId) : [];
     const people = await this.people.map(rows.map(row => row.userId));
-    const ranked = rankGroup(rows, member?.tier || tier, settings);
+    const rules = leagueRulesFor(settings, week);
+    const ranked = member ? await this.rank(member.groupId, member.tier, week) : [];
     const members = ranked.map(row => ({
       ...people.get(row.userId),
       userId: row.userId,
@@ -189,8 +277,8 @@ export class LeagueService {
       nextTierName: tierName(shownTier + 1),
       weekStart: week,
       endsAt: startOfLocalDay(addDays(week, 7)),
-      promoteCount: shownTier < LEAGUE_TIERS.length ? settings.league.promoteCount : 0,
-      demoteCount: shownTier > 1 ? settings.league.demoteCount : 0,
+      promoteCount: shownTier < LEAGUE_TIERS.length ? rules.promoteCount : 0,
+      demoteCount: shownTier > 1 ? rules.demoteCount : 0,
       rewards: settings.leagueRewards,
       me: me ? { rank: me.rank, xp: me.xp } : undefined,
       members,

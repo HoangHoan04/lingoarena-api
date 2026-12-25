@@ -8,7 +8,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
 import { createHash, randomBytes } from 'crypto';
-import { ILike } from 'typeorm';
+import { ILike, MoreThan } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { enumData } from '~/common/enums/base.enum';
 import { transformKeys } from '~/common/helpers';
@@ -16,7 +16,15 @@ import { configEnv } from '~/config/env';
 import { PaginationDto, UserDto } from '~/dto';
 import { ActionLogService } from '~/modules/action-log/action-log.service';
 import { I18nCustomService } from '~/modules/i18n-custom-module/i18n.service';
-import { RoleRepo, UserProfileRepo, UserRepo, UserRoleRepo, UserSessionRepo } from '~/repositories';
+import {
+  RoleRepo,
+  UserProfileRepo,
+  UserRepo,
+  UserRoleRepo,
+  UserSessionRepo,
+  VerificationCodeRepo,
+} from '~/repositories';
+import { EmailService } from '../../email/email.service';
 import { AdminLoginDto, UpdatePasswordDto } from '../dto';
 import {
   buildPublicUser,
@@ -26,6 +34,9 @@ import {
 } from '../helpers';
 
 const { JWT_EXPIRY, JWT_SECRET } = configEnv();
+const RESET_PURPOSE = 'ADMIN_RESET';
+const RESET_TTL_MS = 30 * 60000;
+const RESET_COOLDOWN_MS = 60000;
 
 @Injectable()
 export class AuthAdminService {
@@ -38,6 +49,8 @@ export class AuthAdminService {
     private readonly jwtService: JwtService,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly codeRepo: VerificationCodeRepo,
+    private readonly emailService: EmailService,
   ) {}
 
   async login(dto: AdminLoginDto, ipAddress?: string, userAgent?: string) {
@@ -148,6 +161,67 @@ export class AuthAdminService {
         },
       },
     };
+  }
+
+  /** Gửi liên kết đặt lại mật khẩu. Luôn trả cùng một câu để không lộ email nào có tài khoản. */
+  async forgotPassword(rawEmail: string) {
+    const reply = {
+      message: 'Nếu email này thuộc một tài khoản quản trị, bạn sẽ nhận được liên kết đặt lại',
+    };
+    const email = normalizeEmail(String(rawEmail || ''));
+    const user = email
+      ? await this.userRepo.findOne({
+          where: { email: ILike(email.replace(/[\\%_]/g, '\\$&')), isDeleted: false },
+          relations: { userRoles: true },
+        })
+      : null;
+    if (!user || user.suspendedAt || (!user.isAdmin && !user.userRoles?.length)) return reply;
+    const recent = await this.codeRepo.existsBy({
+      userId: user.id,
+      purpose: RESET_PURPOSE,
+      createdAt: MoreThan(new Date(Date.now() - RESET_COOLDOWN_MS)),
+    });
+    if (recent) return reply;
+    const token = randomBytes(32).toString('hex');
+    await this.codeRepo.update(
+      { userId: user.id, purpose: RESET_PURPOSE, isUsed: false },
+      { isUsed: true, usedAt: new Date() },
+    );
+    await this.codeRepo.save(
+      this.codeRepo.create({
+        userId: user.id,
+        purpose: RESET_PURPOSE,
+        codeHash: createHash('sha256').update(token).digest('hex'),
+        channel: 'email',
+        destination: user.email,
+        expiresAt: new Date(Date.now() + RESET_TTL_MS),
+        createdBy: user.id,
+      }),
+    );
+    void this.emailService.sendAdminPasswordReset({ email: user.email, token });
+    return reply;
+  }
+
+  async resetPassword(token: string, newPassword: string) {
+    const code = await this.codeRepo.findOne({
+      where: {
+        purpose: RESET_PURPOSE,
+        codeHash: createHash('sha256')
+          .update(String(token || ''))
+          .digest('hex'),
+        isUsed: false,
+        expiresAt: MoreThan(new Date()),
+      },
+    });
+    if (!code) throw new BadRequestException('Liên kết đã hết hạn hoặc đã được dùng');
+    const used = await this.codeRepo.update(
+      { id: code.id, isUsed: false },
+      { isUsed: true, usedAt: new Date() },
+    );
+    if (!used.affected) throw new BadRequestException('Liên kết đã hết hạn hoặc đã được dùng');
+    await this.userRepo.update(code.userId, { passwordHash: await bcrypt.hash(newPassword, 10) });
+    await this.userSessionRepo.update({ userId: code.userId }, { isRevoked: true });
+    return { message: 'Đã đặt lại mật khẩu, bạn đăng nhập lại nhé' };
   }
 
   async getInfoUser(currentUser: UserDto) {

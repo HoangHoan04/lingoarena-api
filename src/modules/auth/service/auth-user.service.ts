@@ -807,6 +807,13 @@ export class AuthUserService {
       }
     }
 
+    await this.anonymizeAccount(user.id);
+    return { message: 'Tài khoản đã được xoá' };
+  }
+
+  /** Xoá mọi thông tin định danh, giữ dữ liệu học không còn gắn với ai. */
+  async anonymizeAccount(userId: string) {
+    const user = await this.userRepo.findOneByOrFail({ id: userId });
     const anonymousEmail = `deleted+${user.id}@deleted.lingoarena.invalid`;
     // update() không chạy hook hashPassword, nên passwordHash được xoá thật sự.
     await this.userRepo.update(
@@ -837,8 +844,6 @@ export class AuthUserService {
     await this.oauthAccountRepo.delete({ userId: user.id });
     await this.userSessionRepo.delete({ userId: user.id });
     await this.verificationCodeRepo.delete({ userId: user.id });
-
-    return { message: 'Tài khoản đã được xoá' };
   }
 
   /**

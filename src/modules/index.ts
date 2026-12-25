@@ -22,6 +22,7 @@ export * from './lexicon';
 export * from './media';
 export * from './memory';
 export * from './notification';
+export * from './operations';
 export * from './organization';
 export * from './platform';
 export * from './question';

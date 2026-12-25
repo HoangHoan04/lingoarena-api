@@ -35,6 +35,8 @@ import { NotificationModule } from '../notification';
 import { AdminNotificationController } from '../notification/controllers/admin-notification.controller';
 import { NotifyModule } from '../notify';
 import { NotifyAdminController } from '../notify/controllers/notify.admin.controller';
+import { OperationsModule } from '../operations';
+import { OPERATIONS_CONTROLLERS } from '../operations/controllers';
 import { OrganizationModule } from '../organization';
 import { AdminOrganizationController } from '../organization/controllers/admin-organization.controller';
 import { QuestionModule } from '../question';
@@ -56,6 +58,7 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
     AdminCourseBuilderController,
     AdminContentController,
     AdminBillingController,
+    ...OPERATIONS_CONTROLLERS,
     AdminAuthController,
     AdminActionLogController,
     NotifyAdminController,
@@ -80,6 +83,7 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
     PermissionModule,
     StudioModule,
     BillingModule,
+    OperationsModule,
     AuthModule,
     ActionLogModule,
     EmailModule,
