@@ -1,3 +1,4 @@
+import { countById, usersById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -13,7 +14,7 @@ import {
 } from '~/common/helpers';
 import { BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { OrganizationEntity } from '~/entities';
+import { OrganizationEntity, OrganizationMemberEntity } from '~/entities';
 import { OrganizationMemberRepo, OrganizationRepo } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
@@ -69,7 +70,27 @@ export class OrganizationService {
       take: take || 20,
       order: { createdAt: 'DESC' },
     });
-    return { data: transformKeys(data), total };
+    const used = await this.seatsUsed(data.map(item => item.id));
+    const rows = data.map(item => this.view(item, used.get(item.id)));
+    return { data: transformKeys(rows), total };
+  }
+
+  private seatsUsed(ids: string[]) {
+    return countById(
+      this.organizationRepo.manager,
+      `SELECT "organizationId" AS id, count(*) AS n FROM organization_members
+       WHERE "organizationId" = ANY($1) AND "isDeleted" = false GROUP BY 1`,
+      ids,
+    );
+  }
+
+  private view(item: OrganizationEntity, seatUsed = 0) {
+    return {
+      ...item,
+      seatLimit: item.seatLimit ?? null,
+      seatUsed,
+      billingAddress: item.address ?? null,
+    };
   }
 
   async findOne(id: string) {
@@ -79,8 +100,36 @@ export class OrganizationService {
     });
     if (!item)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
-    item.members = (item.members || []).filter(member => !member.isDeleted);
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
+    const members = await this.withUsers((item.members || []).filter(member => !member.isDeleted));
+    return {
+      message: this.i18n.commonTranslate('find_success'),
+      data: transformKeys({ ...this.view(item, members.length), members }),
+    };
+  }
+
+  private async withUsers(members: OrganizationMemberEntity[]) {
+    const users = await usersById(
+      this.organizationRepo.manager,
+      members.map(member => member.userId),
+    );
+    return members.map(member => ({ ...member, user: users.get(member.userId) || null }));
+  }
+
+  @DefTransaction()
+  async removeMember(id: string, user: UserDto) {
+    const member = await this.organizationMemberRepo.findOne({ where: { id, isDeleted: false } });
+    if (!member)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.organization'));
+    Object.assign(member, { isDeleted: true, deletedAt: new Date(), updatedBy: user.id });
+    await this.organizationMemberRepo.save(member);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.DEACTIVATE.code,
+      'OrganizationMemberEntity',
+      id,
+      'Gỡ thành viên khỏi tổ chức',
+    );
+    return this.findOne(member.organizationId);
   }
 
   @DefTransaction()
@@ -96,6 +145,7 @@ export class OrganizationService {
         contactEmail: dto.contactEmail,
         contactPhone: dto.contactPhone,
         address: dto.billingAddress,
+        seatLimit: dto.seatLimit,
         logoUrl: dto.logoUrl,
         status: dto.status || enumData.ORG_STATUS.ACTIVE.code,
         createdBy: user.id,
@@ -121,12 +171,17 @@ export class OrganizationService {
       if (exist && exist.id !== id)
         throw new BusinessException(this.i18n.commonTranslate('code_existing'));
     }
+    const used = (await this.seatsUsed([id])).get(id) || 0;
+    if (dto.seatLimit && dto.seatLimit < used) {
+      throw new BusinessException(`Tổ chức đang có ${used} thành viên, số chỗ không thể ít hơn`);
+    }
     Object.assign(item, {
       code: dto.code ?? item.code,
       name: dto.name ?? item.name,
       contactEmail: dto.contactEmail,
       contactPhone: dto.contactPhone,
       address: dto.billingAddress ?? item.address,
+      seatLimit: dto.seatLimit === undefined ? item.seatLimit : dto.seatLimit,
       logoUrl: dto.logoUrl,
       status: dto.status ?? item.status,
       updatedBy: user.id,
@@ -186,7 +241,7 @@ export class OrganizationService {
       where: { organizationId, isDeleted: false },
       order: { joinedAt: 'ASC' },
     });
-    return { data: transformKeys(data), total: data.length };
+    return { data: transformKeys(await this.withUsers(data)), total: data.length };
   }
 
   @DefTransaction()
@@ -202,6 +257,9 @@ export class OrganizationService {
     });
     if (member && !member.isDeleted)
       throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+    if (org.seatLimit && ((await this.seatsUsed([org.id])).get(org.id) || 0) >= org.seatLimit) {
+      throw new BusinessException('Tổ chức đã dùng hết số chỗ');
+    }
     if (!member) {
       member = this.organizationMemberRepo.create({
         id: uuidv4(),

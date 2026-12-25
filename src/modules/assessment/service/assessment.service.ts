@@ -1,5 +1,12 @@
+import { usersById } from '~/common/helpers/admin-read.helper';
 import { isLlmConfigured } from '~/common/helpers/llm.helper';
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+  Logger,
+  HttpStatus,
+} from '@nestjs/common';
 import { FindOptionsWhere, In, MoreThan } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
@@ -14,7 +21,7 @@ import {
   slugifyText,
   transformKeys,
 } from '~/common/helpers';
-import { BusinessException } from '~/common/systems/exceptions';
+import { ApiException, BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
 import { RubricEntity } from '~/entities';
 import {
@@ -33,8 +40,10 @@ import {
 } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../../action-log/action-log.service';
+import { AiService, PronunciationService } from '../../ai/service';
 import { I18nCustomService } from '../../i18n-custom-module/i18n.service';
 import { NotificationService } from '../../notification/service';
+import { AiUsageService, PlatformService, QuotaService } from '../../platform/service';
 import {
   AUTO_GRADE_TYPES,
   buildQuestionPayload,
@@ -50,9 +59,11 @@ import {
   CreateRubricDto,
   FilterAssessmentDto,
   FilterCertificateTemplateDto,
+  FilterMyAttemptsDto,
   FilterRubricDto,
   HeartbeatAssessmentAttemptDto,
   SaveAssessmentAnswerDto,
+  SaveAttemptAudioDto,
   StartAssessmentAttemptDto,
   UpdateAssessmentDto,
   UpdateAssessmentItemDto,
@@ -61,6 +72,7 @@ import {
   UpdateRubricCriterionDto,
   UpdateRubricDto,
 } from '../dto';
+import { describeAnswer } from '../helpers/describe-answer';
 import { gradeWithChatCompletion } from '../helpers/ai-grade';
 
 type RubricCriterionJson = {
@@ -77,6 +89,8 @@ type RubricCriterionJson = {
 
 @Injectable()
 export class AssessmentService {
+  private readonly logger = new Logger(AssessmentService.name);
+
   constructor(
     private readonly assessmentRepo: AssessmentRepo,
     private readonly assessmentSectionRepo: AssessmentSectionRepo,
@@ -93,6 +107,11 @@ export class AssessmentService {
     private readonly actionLogService: ActionLogService,
     private readonly examTypeRepo: ExamTypeRepo,
     private readonly examStructureRepo: ExamStructureRepo,
+    private readonly quota: QuotaService,
+    private readonly ai: AiService,
+    private readonly aiUsage: AiUsageService,
+    private readonly platform: PlatformService,
+    private readonly speech: PronunciationService,
   ) {}
 
   private actorName(user: UserDto) {
@@ -598,7 +617,130 @@ export class AssessmentService {
       order: { createdAt: 'DESC' },
       relations: { assessment: true },
     });
-    return { data: transformKeys(rows), total };
+    const users = await usersById(
+      this.assessmentAttemptRepo.manager,
+      rows.map(row => row.userId),
+    );
+    const data = rows.map(row => ({ ...row, user: users.get(row.userId) || null }));
+    return { data: transformKeys(data), total };
+  }
+
+  /** Quản trị xem bài làm của một lượt. Chỉ nói có bản ghi giọng nói, không đưa đường dẫn. */
+  async reviewAttempt(id: string, user: UserDto) {
+    const { attemptQuestions, ...attempt } = await this.loadAttemptOrFail(id);
+    const users = await usersById(this.assessmentAttemptRepo.manager, [attempt.userId]);
+    const sections: { id: string; title: string }[] =
+      await this.assessmentAttemptRepo.manager.query(
+        `SELECT id, title FROM assessment_sections WHERE "assessmentId" = $1`,
+        [attempt.assessmentId],
+      );
+    const answerIds = attemptQuestions.map(item => item.answer?.id).filter(Boolean);
+    const evaluations = answerIds.length
+      ? await this.answerEvaluationRepo.findBy({
+          attemptAnswerId: In(answerIds),
+          isDeleted: false,
+        })
+      : [];
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.VIEW.code,
+      'AssessmentAttemptEntity',
+      id,
+      'Xem bài làm của người học',
+    );
+    const answers = attemptQuestions.map((item, index) => {
+      const snapshot = (item.questionSnapshotJson || {}) as Record<string, any>;
+      return {
+        questionId: item.questionId,
+        questionNumber: index + 1,
+        sectionTitle:
+          sections.find(section => section.id === item.assessmentSectionId)?.title || null,
+        prompt: snapshot.prompt || null,
+        questionType: this.typeCodeOf(snapshot),
+        answerText: describeAnswer(item.answer?.answerJson, snapshot.options),
+        correctText: describeAnswer(item.correctAnswerSnapshotJson, snapshot.options),
+        isCorrect: item.answer?.isCorrect ?? null,
+        score: item.answer?.scoreAwarded == null ? null : Number(item.answer.scoreAwarded),
+        maxScore: Number(item.points || 0),
+        feedback:
+          evaluations.find(row => row.attemptAnswerId === item.answer?.id)?.generalFeedback || null,
+      };
+    });
+    return {
+      data: transformKeys({ ...attempt, user: users.get(attempt.userId) || null, answers }),
+    };
+  }
+
+  /** Chấm lần lượt ở chế độ nền các bài viết, bài nói còn chờ của một đề. */
+  async gradePending(assessmentId: string, user: UserDto) {
+    await this.findAssessmentOrFail(assessmentId);
+    const { PENDING, FAILED } = enumData.AI_JOB_STATUS;
+    const rows: { id: string }[] = await this.answerEvaluationRepo.manager.query(
+      `SELECT e.id FROM answer_evaluations e
+       JOIN attempt_answers n ON n.id = e."attemptAnswerId"
+       JOIN attempt_questions q ON q.id = n."attemptQuestionId"
+       JOIN assessment_attempts t ON t.id = q."attemptId" AND t."isDeleted" = false
+       WHERE t."assessmentId" = $1 AND e."isDeleted" = false AND e.status = ANY($2)
+       ORDER BY e."createdAt" LIMIT 200`,
+      [assessmentId, [PENDING.code, FAILED.code]],
+    );
+    if (rows.length && !isLlmConfigured()) {
+      throw new BusinessException('Máy chủ chưa cấu hình AI chấm bài');
+    }
+    const run = async () => {
+      for (const row of rows) {
+        await this.runGradingTask(row.id, user).catch(error =>
+          this.logger.warn(`Chấm bài ${row.id} lỗi: ${error?.message || error}`),
+        );
+      }
+    };
+    void run();
+    return { data: { queued: rows.length } };
+  }
+
+  /** Lịch sử thi của chính người học. */
+  async paginationMyAttempts(
+    { skip = 0, take = 20, where = {} as FilterMyAttemptsDto }: PaginationDto<FilterMyAttemptsDto>,
+    user: UserDto,
+  ) {
+    const query = this.assessmentAttemptRepo
+      .createQueryBuilder('t')
+      .innerJoinAndSelect('t.assessment', 'a')
+      .leftJoinAndSelect('a.examType', 'e')
+      .where('t.userId = :userId AND t.isDeleted = false', { userId: user.id });
+    if (where?.examCode) query.andWhere('UPPER(e.code) = UPPER(:exam)', { exam: where.examCode });
+    const { IN_PROGRESS, EXPIRED } = enumData.ATTEMPT_STATUS;
+    // Lượt quá giờ mà chưa nộp vẫn mang mã "đang làm" trong bảng cho tới lần chạm kế tiếp.
+    const isLate = '(t.status = :progress AND t.expiresAt < now())';
+    query.setParameter('progress', IN_PROGRESS.code);
+    if (where?.status === EXPIRED.code) {
+      query.andWhere(`(t.status = :expired OR ${isLate})`, { expired: EXPIRED.code });
+    } else if (where?.status) {
+      query.andWhere(`t.status = :status AND NOT ${isLate}`, { status: where.status });
+    }
+    const [rows, total] = await query
+      .orderBy('t.createdAt', 'DESC')
+      .skip(skip)
+      .take(Math.min(take || 20, 100))
+      .getManyAndCount();
+    const now = new Date();
+    return {
+      total,
+      data: rows.map(row => ({
+        id: row.id,
+        assessmentId: row.assessmentId,
+        slug: row.assessment.slug,
+        title: row.assessment.title,
+        examCode: row.assessment.examType?.code || null,
+        status: row.status === IN_PROGRESS.code && row.expiresAt < now ? EXPIRED.code : row.status,
+        gradingStatus: row.gradingStatus,
+        totalScore: row.submittedAt ? Number(row.totalScore || 0) : null,
+        convertedScore: row.convertedScore == null ? null : Number(row.convertedScore),
+        startedAt: row.startedAt,
+        submittedAt: row.submittedAt || null,
+        expiresAt: row.expiresAt,
+      })),
+    };
   }
 
   private async loadAttemptOrFail(id: string, userId?: string) {
@@ -661,6 +803,8 @@ export class AssessmentService {
     if (assessment.maxAttempts && attemptCount >= Number(assessment.maxAttempts)) {
       throw new BusinessException('Đã hết số lượt làm bài');
     }
+
+    if (!assessment.isFree) await this.quota.consume(user.id, 'exams');
 
     const now = new Date();
     const durationMs = (assessment.durationSeconds || 24 * 60 * 60) * 1000;
@@ -747,9 +891,9 @@ export class AssessmentService {
       throw new BadRequestException('Lượt làm bài đã kết thúc');
     }
     if (attempt.expiresAt && new Date(attempt.expiresAt) < new Date()) {
-      attempt.status = enumData.ATTEMPT_STATUS.EXPIRED.code;
-      await this.assessmentAttemptRepo.save(attempt);
-      throw new BadRequestException('Lượt làm bài đã hết hạn');
+      // Hết giờ thì nộp luôn phần đã làm, người học không mất bài.
+      await this.submitAttempt(id, user);
+      throw new BadRequestException('Đã hết giờ, bài của bạn đã được nộp');
     }
     attempt.lastHeartbeatAt = new Date();
     attempt.focusLossCount = dto.focusLossCount ?? attempt.focusLossCount ?? 0;
@@ -784,9 +928,9 @@ export class AssessmentService {
       throw new BadRequestException('Lượt làm bài đã kết thúc');
     }
     if (attempt.expiresAt && new Date(attempt.expiresAt) < new Date()) {
-      attempt.status = enumData.ATTEMPT_STATUS.EXPIRED.code;
-      await this.assessmentAttemptRepo.save(attempt);
-      throw new BadRequestException('Lượt làm bài đã hết hạn');
+      // Hết giờ thì nộp luôn phần đã làm, người học không mất bài.
+      await this.submitAttempt(id, user);
+      throw new BadRequestException('Đã hết giờ, bài của bạn đã được nộp');
     }
     const attemptQuestion = await this.attemptQuestionRepo.findOne({
       where: { id: dto.attemptQuestionId, attemptId: id, isDeleted: false },
@@ -844,6 +988,53 @@ export class AssessmentService {
     return { message: this.i18n.commonTranslate('update_success'), data: transformKeys(answer) };
   }
 
+  /**
+   * Bài nói trong đề thi. Âm thanh nằm trong DB, chỉ chính người học nghe lại được; phần chép lời
+   * dùng để AI chấm.
+   */
+  async saveAudio(id: string, dto: SaveAttemptAudioDto, user: UserDto) {
+    const { privacy } = await this.platform.userSettings(user.id);
+    if (!privacy.voiceConsent) {
+      throw new ApiException(
+        'Bạn cần đồng ý xử lý giọng nói trước khi ghi âm bài thi',
+        HttpStatus.FORBIDDEN,
+        { code: 'VOICE_CONSENT_REQUIRED' },
+      );
+    }
+    const attempt = await this.loadAttemptOrFail(id, user.id);
+    const question = attempt.attemptQuestions.find(item => item.id === dto.attemptQuestionId);
+    const { AUDIO_RECORD } = enumData.QUESTION_TYPE_CODE;
+    if (!question || this.typeCodeOf(question.questionSnapshotJson) !== AUDIO_RECORD.code) {
+      throw new BadRequestException('Câu này không phải câu ghi âm');
+    }
+    const audio = Buffer.from(dto.audioBase64.replace(/^data:[^,]*,/, ''), 'base64');
+    if (!audio.length) throw new BadRequestException('Bản ghi trống');
+    const exam = await this.examTypeRepo.findOneBy({ id: attempt.assessment?.examTypeId });
+    const lang = exam?.code?.startsWith('HSK') ? 'zh-Hans' : 'en';
+    const transcript = await this.speech.transcribe(user.id, lang, dto);
+    const { data } = await this.saveAnswer(
+      id,
+      { attemptQuestionId: question.id, answerJson: { hasAudio: true, transcript } },
+      user,
+    );
+    const answerId = (data as { id: string }).id;
+    await this.attemptAnswerRepo.update(
+      { id: answerId },
+      { audio, hasAudio: true, audioMimeType: dto.mimeType || 'audio/webm' },
+    );
+    return { data: { audioAssetId: answerId, transcript } };
+  }
+
+  async attemptAudio(id: string, attemptQuestionId: string, user: UserDto) {
+    await this.loadAttemptOrFail(id, user.id);
+    const row = await this.attemptAnswerRepo.findOne({
+      where: { attemptQuestionId, attemptQuestion: { attemptId: id }, hasAudio: true },
+      select: { id: true, audio: true, audioMimeType: true },
+    });
+    if (!row?.audio) throw new NotFoundException('Không tìm thấy bản ghi');
+    return row;
+  }
+
   private async upsertWrongItem(userId: string, questionId: string, attemptAnswerId: string) {
     const existing = await this.userErrorItemRepo.findOne({ where: { userId, questionId } });
     if (existing) {
@@ -852,6 +1043,8 @@ export class AssessmentService {
       existing.sourceType = 'attempt_answer';
       existing.sourceId = attemptAnswerId;
       existing.isResolved = false;
+      existing.resolvedAt = null;
+      existing.correctDays = [];
       await this.userErrorItemRepo.save(existing);
       return;
     }
@@ -909,7 +1102,8 @@ export class AssessmentService {
   @DefTransaction()
   async submitAttempt(id: string, user: UserDto) {
     const attempt = await this.loadAttemptOrFail(id, user.id);
-    if (attempt.status !== enumData.ATTEMPT_STATUS.IN_PROGRESS.code) {
+    const { IN_PROGRESS, EXPIRED } = enumData.ATTEMPT_STATUS;
+    if (attempt.submittedAt || ![IN_PROGRESS.code, EXPIRED.code].includes(attempt.status as any)) {
       return this.getResult(id, user);
     }
     const questions = await this.attemptQuestionRepo.find({
@@ -917,7 +1111,7 @@ export class AssessmentService {
       relations: { answer: true },
       order: { sortOrder: 'ASC' },
     });
-    const objectiveScore = 0;
+    let objectiveScore = 0;
     let pendingSubjective = 0;
     const results: Array<{
       attemptQuestionId?: string;
@@ -938,16 +1132,24 @@ export class AssessmentService {
             createdBy: user.id,
           }),
         ));
-      const grade = this.gradeAttemptQuestion(question, answer.answerJson);
+      const isSubjective = this.subjectiveType(this.typeCodeOf(question.questionSnapshotJson));
+      const isBlank = isSubjective && !describeAnswer(answer.answerJson);
+      const grade = isBlank
+        ? { isCorrect: false, scoreAwarded: 0 }
+        : this.gradeAttemptQuestion(question, answer.answerJson);
       Object.assign(answer, {
         isCorrect: grade.isCorrect === null ? undefined : grade.isCorrect,
         scoreAwarded: grade.scoreAwarded,
         updatedBy: user.id,
       });
       const saved = await this.attemptAnswerRepo.save(answer);
-      if (this.subjectiveType(this.typeCodeOf(question.questionSnapshotJson))) {
+      if (isSubjective && !isBlank) {
         await this.createAnswerEvaluation(saved.id, question, user);
         pendingSubjective += 1;
+      }
+      objectiveScore += Number(grade.scoreAwarded || 0);
+      if (grade.isCorrect === false && !isSubjective) {
+        await this.upsertWrongItem(user.id, question.questionId, saved.id);
       }
       results.push({
         attemptQuestionId: question.id,
@@ -962,11 +1164,13 @@ export class AssessmentService {
       pendingSubjective > 0
         ? enumData.ATTEMPT_STATUS.SUBMITTED.code
         : enumData.ATTEMPT_STATUS.GRADED.code;
-    attempt.submittedAt = new Date();
+    const now = new Date();
+    attempt.submittedAt = attempt.expiresAt && attempt.expiresAt < now ? attempt.expiresAt : now;
     attempt.objectiveScore = objectiveScore;
     attempt.subjectiveScore = pendingSubjective > 0 ? undefined : 0;
     attempt.totalScore = totalScore;
-    attempt.convertedScore = totalScore;
+    // Chưa có bảng quy đổi chính thức của từng kỳ thi nên không ghi điểm quy đổi.
+    attempt.convertedScore = null;
     attempt.gradingStatus =
       pendingSubjective > 0
         ? enumData.GRADING_STATUS.PENDING.code
@@ -1003,6 +1207,7 @@ export class AssessmentService {
     const { skip = 0, take = 20, where = {} as FilterRubricDto } = body;
     const whereCon: FindOptionsWhere<RubricEntity> = { isDeleted: where.isDeleted ?? false };
     if (where.keyword) whereCon.name = UnaccentILike(`%${where.keyword}%`);
+    if (where.examSkillId) whereCon.examSkillId = where.examSkillId;
     const [data, total] = await this.rubricRepo.findAndCount({
       where: whereCon,
       skip,
@@ -1033,6 +1238,10 @@ export class AssessmentService {
         examTypeId: dto.examTypeId,
         code: dto.code,
         name,
+        titleEn: dto.titleEn,
+        description: dto.description,
+        descriptionEn: dto.descriptionEn,
+        examSkillId: dto.examSkillId,
         skillCode: dto.skillCode,
         maxScore: dto.maxScore ?? 9,
         criteriaJson: dto.criteriaJson || [],
@@ -1062,6 +1271,10 @@ export class AssessmentService {
       examTypeId: dto.examTypeId ?? item.examTypeId,
       code: dto.code ?? item.code,
       name: (dto.name || dto.title || item.name).trim(),
+      titleEn: dto.titleEn ?? item.titleEn,
+      description: dto.description ?? item.description,
+      descriptionEn: dto.descriptionEn ?? item.descriptionEn,
+      examSkillId: dto.examSkillId ?? item.examSkillId,
       skillCode: dto.skillCode ?? item.skillCode,
       maxScore: dto.maxScore ?? item.maxScore,
       criteriaJson: dto.criteriaJson ?? item.criteriaJson,
@@ -1251,8 +1464,8 @@ export class AssessmentService {
     const criteria = this.rubricCriteria(evaluation.rubric);
     const passing = Number(attempt.assessment?.passingScore || 70);
     const heuristicScore = Math.min(passing, 70);
-    const answerText =
-      String((answer.answerJson as any)?.text || '') || JSON.stringify(answer.answerJson || {});
+    const { text, transcript } = (answer.answerJson || {}) as Record<string, any>;
+    const answerText = String(text || transcript || '').trim();
     let overallScore = heuristicScore;
     let generalFeedback = 'Heuristic grade: server-side score, not a claimed IELTS band.';
     let criterionPayload = criteria.map(criterion => ({
@@ -1263,14 +1476,33 @@ export class AssessmentService {
     let modelUsed = 'heuristic';
     let promptTokens = 0;
     let completionTokens = 0;
-    const ai = await gradeWithChatCompletion({
-      prompt: `Rubric: ${evaluation.rubric?.name}\nCriteria: ${JSON.stringify(criteria.map(item => ({ code: item.code, name: item.name, maxScore: item.maxScore })))}\nAnswer:\n${answerText}`,
-    }).catch(() => null);
+    // Hết ngân sách AI thì để bài chờ chấm lại, không báo lỗi cho người nộp.
+    const isAllowed =
+      Boolean(answerText) &&
+      (await this.ai.guard('exam_grading').then(
+        () => true,
+        () => false,
+      ));
+    const started = Date.now();
+    const graded =
+      isAllowed &&
+      gradeWithChatCompletion({
+        prompt: `Rubric: ${evaluation.rubric?.name}\nCriteria: ${JSON.stringify(criteria.map(item => ({ code: item.code, name: item.name, maxScore: item.maxScore })))}\nAnswer:\n${answerText}`,
+      }).catch((): null => null);
+    const ai = (await graded) || null;
+    if (isAllowed && isLlmConfigured()) {
+      await this.aiUsage.log({
+        feature: 'exam_grading',
+        userId: attempt.userId,
+        result: ai && { ...ai, model: ai.modelUsed },
+        latencyMs: Date.now() - started,
+      });
+    }
     if (!ai) {
       // Không bịa điểm khi AI không chấm được: đánh dấu thất bại để chấm lại hoặc giáo viên chấm tay.
       evaluation.status = enumData.AI_JOB_STATUS.FAILED.code;
       evaluation.aiRawResponseJson = {
-        error: isLlmConfigured() ? 'AI_UNAVAILABLE' : 'AI_NOT_CONFIGURED',
+        error: !answerText ? 'NO_TEXT' : isLlmConfigured() ? 'AI_UNAVAILABLE' : 'AI_NOT_CONFIGURED',
       };
       evaluation.updatedBy = user.id;
       await this.answerEvaluationRepo.save(evaluation);
@@ -1338,7 +1570,6 @@ export class AssessmentService {
     }, 0);
     attempt.subjectiveScore = subjectiveScore;
     attempt.totalScore = Number(attempt.objectiveScore || 0) + subjectiveScore;
-    attempt.convertedScore = attempt.totalScore;
     const answerIds = attemptQuestions.map(question => question.answer?.id).filter(Boolean);
     const pendingForAttempt = answerIds.length
       ? await this.answerEvaluationRepo.count({

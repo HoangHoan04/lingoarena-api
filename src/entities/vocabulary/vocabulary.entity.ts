@@ -89,6 +89,10 @@ export class VocabularyEntity extends PrimaryBaseEntity {
   @Column({ type: 'jsonb', nullable: true })
   collocationsJson?: Record<string, unknown>[];
 
+  @ApiPropertyOptional({ description: 'Các kỳ thi có từ này' })
+  @Column({ type: 'jsonb', nullable: true })
+  examTypeIds?: string[];
+
   @OneToMany(() => VocabularyRelationEntity, relation => relation.vocabulary)
   relations?: VocabularyRelationEntity[];
 }

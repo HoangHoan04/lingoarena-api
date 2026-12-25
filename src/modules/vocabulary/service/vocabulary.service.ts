@@ -1,3 +1,4 @@
+import { countById } from '~/common/helpers/admin-read.helper';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { In, LessThanOrEqual } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -247,6 +248,39 @@ export class VocabularyService {
     return buildPublicWord(word, extra);
   }
 
+  private async loadExamTypes(words: VocabularyEntity[]) {
+    const ids = [...new Set(words.flatMap(word => word.examTypeIds || []))];
+    const rows: { id: string; name: string }[] = ids.length
+      ? await this.vocabularyRepo.manager.query(
+          `SELECT id, name FROM exam_types WHERE id::text = ANY($1::text[]) AND "isDeleted" = false`,
+          [ids],
+        )
+      : [];
+    return (word: VocabularyEntity) => {
+      const examTypes = rows.filter(row => word.examTypeIds?.includes(row.id));
+      return { examTypeIds: examTypes.map(row => row.id), examTypes };
+    };
+  }
+
+  /** Bộ thẻ có từ này, và số câu hỏi có từ này trong đề bài. */
+  private async wordUsage(word: VocabularyEntity) {
+    const db = this.vocabularyRepo.manager;
+    // Chữ La-tinh so nguyên từ; chữ Hán viết liền nên chỉ cần có mặt.
+    const isLatin = /^[\p{Script=Latin}' -]+$/u.test(word.headword);
+    const decks = await db.query(
+      `SELECT d.id, d.title FROM vocabulary_deck_items i JOIN vocabulary_decks d ON d.id = i."deckId"
+       WHERE i."vocabularyId" = $1 AND i."isDeleted" = false AND d."isDeleted" = false ORDER BY d.title`,
+      [word.id],
+    );
+    const [questions] = await db.query(
+      `SELECT count(*)::int AS n FROM questions WHERE "isDeleted" = false AND ${
+        isLatin ? `prompt ~* ('\\m' || $1 || '\\M')` : 'strpos(prompt, $1) > 0'
+      }`,
+      [word.headword.trim()],
+    );
+    return { decks, deckCount: decks.length, questionCount: questions.n };
+  }
+
   async paginationWords(body: PaginationDto<FilterVocabularyDto>) {
     const { skip = 0, take = 20, where = {} as FilterVocabularyDto } = body;
     const qb = this.vocabularyRepo
@@ -277,10 +311,23 @@ export class VocabularyService {
       .skip(skip)
       .take(take || 20)
       .getManyAndCount();
-    const topicMap = await this.loadTopicIds(rows.map(item => item.id as string));
+    const ids = rows.map(item => item.id as string);
+    const topicMap = await this.loadTopicIds(ids);
+    const deckCounts = await countById(
+      this.vocabularyRepo.manager,
+      `SELECT i."vocabularyId" AS id, count(*) AS n FROM vocabulary_deck_items i
+       JOIN vocabulary_decks d ON d.id = i."deckId" AND d."isDeleted" = false
+       WHERE i."vocabularyId" = ANY($1) AND i."isDeleted" = false GROUP BY 1`,
+      ids,
+    );
+    const exams = await this.loadExamTypes(rows);
     return {
       data: rows.map(item =>
-        this.toPublicWord(item, { topicIds: topicMap.get(item.id as string) || [] }),
+        this.toPublicWord(item, {
+          topicIds: topicMap.get(item.id as string) || [],
+          deckCount: deckCounts.get(item.id as string) || 0,
+          ...exams(item),
+        }),
       ),
       total,
     };
@@ -358,7 +405,11 @@ export class VocabularyService {
     const topicMap = await this.loadTopicIds([id]);
     return {
       message: this.i18n.commonTranslate('find_success'),
-      data: this.toPublicWord(word, { topicIds: topicMap.get(id) || [] }),
+      data: this.toPublicWord(word, {
+        topicIds: topicMap.get(id) || [],
+        ...(await this.loadExamTypes([word]))(word),
+        ...(publicOnly ? {} : await this.wordUsage(word)),
+      }),
     };
   }
 
@@ -590,6 +641,7 @@ export class VocabularyService {
       examplesJson: this.mapExamplesJson(dto) || [],
       collocationsJson: this.mapCollocationsJson(dto) || [],
       cefrLevel: dto.cefrLevel || enumData.CEFR_LEVEL.B1.code,
+      examTypeIds: dto.examTypeIds,
       createdBy: user.id,
     });
     await this.vocabularyRepo.save(word);
@@ -680,6 +732,7 @@ export class VocabularyService {
               translation: example.translation.trim(),
               sortOrder: example.sortOrder ?? index,
             })),
+          examTypeIds: item.examTypeIds,
           createdBy: user.id,
         }),
       });
@@ -836,6 +889,7 @@ export class VocabularyService {
       audioUsUrl: audioUrls.us,
       imageUrl: dto.imageUrl !== undefined ? dto.imageUrl?.trim() || null : word.imageUrl,
       cefrLevel: dto.cefrLevel || word.cefrLevel,
+      examTypeIds: dto.examTypeIds ?? word.examTypeIds,
       updatedBy: user.id,
     });
     if (examplesJson) word.examplesJson = examplesJson;
@@ -929,6 +983,19 @@ export class VocabularyService {
       );
     }
 
+    if (where.examTypeId || where.examCode) {
+      qb.andWhere(
+        `EXISTS (
+          SELECT 1 FROM vocabulary_deck_items di
+          INNER JOIN vocabularies v ON v.id = di."vocabularyId" AND v."isDeleted" = false
+          INNER JOIN exam_types e ON v."examTypeIds" @> to_jsonb(e.id::text)
+          WHERE di."deckId" = deck.id AND di."isDeleted" = false
+            AND (e.id::text = :examTypeId OR e.code = :examCode)
+        )`,
+        { examTypeId: where.examTypeId || '', examCode: (where.examCode || '').toUpperCase() },
+      );
+    }
+
     const [rows, total] = await qb
       .orderBy('deck.createdAt', 'DESC')
       .skip(skip)
@@ -964,6 +1031,7 @@ export class VocabularyService {
         return vocabulary
           ? this.toPublicWord(vocabulary, {
               sortOrder: item.sortOrder,
+              note: item.note || null,
               topicIds: topicMap.get(item.vocabularyId) || [],
               topics: wordTopicMap.get(item.vocabularyId) || [],
             })
@@ -1121,6 +1189,7 @@ export class VocabularyService {
         deckId: id,
         vocabularyId: item.vocabularyId,
         sortOrder: item.sortOrder ?? index,
+        note: item.note?.trim() || null,
       }),
     );
     if (items.length) await this.vocabularyDeckItemRepo.save(items);

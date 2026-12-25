@@ -63,6 +63,10 @@ export class AssignmentSubmissionEntity extends PrimaryBaseEntity {
   @Column({ type: 'jsonb', nullable: true })
   criteriaJson?: { name: string; score: number; max: number }[];
 
+  @ApiPropertyOptional({ description: 'Gợi ý chấm của AI, giáo viên xem trước khi chấm' })
+  @Column({ type: 'jsonb', nullable: true })
+  aiSuggestionJson?: Record<string, any>;
+
   @ManyToOne(() => AssignmentEntity, assignment => assignment.submissions, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'assignmentId' })
   assignment?: AssignmentEntity;

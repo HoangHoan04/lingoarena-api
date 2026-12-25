@@ -326,6 +326,12 @@ export class AuthAdminService {
       .skip(skip)
       .take(take || 20)
       .getManyAndCount();
+    const roles: { userId: string; id: string; code: string; name: string }[] =
+      await this.userRepo.manager.query(
+        `SELECT ur."userId", r.id, r.code, r.name FROM user_roles ur JOIN roles r ON r.id = ur."roleId"
+         WHERE ur."userId" = ANY($1) AND ur."isDeleted" = false AND r."isDeleted" = false ORDER BY r.name`,
+        [data.map(item => item.id)],
+      );
     return {
       data: data.map(item => ({
         id: item.id,
@@ -333,6 +339,9 @@ export class AuthAdminService {
         username: item.username,
         isAdmin: item.isAdmin,
         fullName: item.profile?.fullName,
+        roles: roles
+          .filter(role => role.userId === item.id)
+          .map(({ id, code, name }) => ({ id, code, name })),
       })),
       total,
     };

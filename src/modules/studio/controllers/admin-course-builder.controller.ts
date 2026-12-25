@@ -10,7 +10,7 @@ import {
 } from '~/common/core/decorator';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
-import { AiDraftService, CourseBuilderService, PublishService } from '../service';
+import { AiDraftService, LibraryService, CourseBuilderService, PublishService } from '../service';
 
 @UseGuards(JwtAuthGuard, PermissionGuard)
 @DefController('course-builder')
@@ -19,6 +19,7 @@ export class AdminCourseBuilderController {
     private readonly builder: CourseBuilderService,
     private readonly publisher: PublishService,
     private readonly drafts: AiDraftService,
+    private readonly library: LibraryService,
   ) {}
 
   @DefGet('courses', { summary: 'Các khóa' })
@@ -194,6 +195,14 @@ export class AdminCourseBuilderController {
     @CurrentUser() user: UserDto,
   ) {
     return { data: await this.builder.duplicateExercise(id, user) };
+  }
+
+  @DefPost('exercises/:id/tts', { summary: 'Tạo âm thanh cho câu' })
+  async exercisesIdTtsPost(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: { text: string; voice?: string; speed?: number },
+  ) {
+    return { data: await this.library.exerciseAudio(id, body) };
   }
 
   @DefPost('submit', { summary: 'Gửi duyệt' })

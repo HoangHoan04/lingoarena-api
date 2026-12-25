@@ -59,7 +59,10 @@ export class AdminUserService {
       this.ds.query(
         `SELECT u.id, ${NAME} AS "fullName", u.username, u.email, u."isAdmin", p."avatarUrl", u."createdAt",
            ${ACTIVE_PLAN} AS plan, ${LAST_ACTIVE} AS "lastActiveAt",
-           CASE WHEN u."suspendedAt" IS NULL THEN 'ACTIVE' ELSE 'SUSPENDED' END AS status
+           CASE WHEN u."suspendedAt" IS NULL THEN 'ACTIVE' ELSE 'SUSPENDED' END AS status,
+           COALESCE((SELECT json_agg(json_build_object('id', r.id, 'code', r.code, 'name', r.name) ORDER BY r.name)
+             FROM user_roles ur JOIN roles r ON r.id = ur."roleId" AND r."isDeleted" = false
+             WHERE ur."userId" = u.id AND ur."isDeleted" = false), '[]'::json) AS roles
          ${from} ORDER BY u."createdAt" DESC, u.id OFFSET ${Number(skip) || 0} LIMIT ${Math.min(Number(take) || 20, 200)}`,
         params,
       ),

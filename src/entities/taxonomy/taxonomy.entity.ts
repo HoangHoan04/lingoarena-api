@@ -47,6 +47,10 @@ export class TaxonomyEntity extends PrimaryBaseEntity {
   @Column({ type: 'int', default: 0 })
   sortOrder: number;
 
+  @ApiPropertyOptional({ description: 'Kỳ thi mà chủ đề thuộc về' })
+  @Column({ type: 'uuid', nullable: true })
+  examTypeId?: string;
+
   @ManyToOne(() => TaxonomyEntity, parent => parent.children, {
     onDelete: 'SET NULL',
     nullable: true,

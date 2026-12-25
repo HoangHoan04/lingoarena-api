@@ -3,6 +3,7 @@ import { Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
+  IsIn,
   IsNotEmpty,
   IsNumber,
   IsOptional,
@@ -210,6 +211,11 @@ export class FilterGrammarStructureDto {
   @IsUUID()
   grammarTopicId?: string;
 
+  @ApiPropertyOptional({ enum: ['PENDING', 'APPROVED'] })
+  @IsOptional()
+  @IsIn(['PENDING', 'APPROVED'])
+  reviewStatus?: 'PENDING' | 'APPROVED';
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsBoolean()
@@ -261,4 +267,10 @@ export class UpdateGrammarMasteryDto {
   @IsNotEmpty()
   @IsBoolean()
   isCorrect: boolean;
+}
+
+export class ReviewGrammarStructureDto {
+  @ApiProperty({ enum: ['PENDING', 'APPROVED'] })
+  @IsIn(['PENDING', 'APPROVED'])
+  status: 'PENDING' | 'APPROVED';
 }

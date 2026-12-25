@@ -1,5 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { FindOptionsWhere } from 'typeorm';
+import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums/base.enum';
@@ -139,7 +139,7 @@ export class GrammarService {
     return this.toSelectBox(rows);
   }
 
-  async paginationTopics(body: PaginationDto<FilterGrammarTopicDto>) {
+  async paginationTopics(body: PaginationDto<FilterGrammarTopicDto>, userId?: string) {
     const { skip = 0, take = 20, where = {} as FilterGrammarTopicDto } = body;
     const whereCon: FindOptionsWhere<GrammarTopicEntity> = { isDeleted: where.isDeleted ?? false };
     if (where.keyword) whereCon.title = UnaccentILike(`%${where.keyword}%`);
@@ -158,7 +158,26 @@ export class GrammarService {
         .filter((s: any) => !s.isDeleted)
         .sort((a: any, b: any) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0)),
     }));
-    return { data: transformed, total };
+    if (!userId) return { data: transformed, total };
+    const scores = await this.userMasteryRepo.findBy({
+      userId,
+      targetType: enumData.MASTERY_ENTITY_TYPE.GRAMMAR.code,
+      targetId: In(transformed.flatMap(topic => topic.structures.map((s: any) => s.id))),
+      isDeleted: false,
+    });
+    const scoreBy = new Map(scores.map(row => [row.targetId, Number(row.masteryScore)]));
+    return {
+      data: transformed.map(topic => {
+        // Cấu trúc chưa luyện tính là 0, chủ đề chưa luyện gì thì để null.
+        const known = topic.structures.filter((s: any) => scoreBy.has(s.id));
+        const sum = known.reduce((total: number, s: any) => total + scoreBy.get(s.id), 0);
+        return {
+          ...topic,
+          masteryPercent: known.length ? Math.round(sum / topic.structures.length) : null,
+        };
+      }),
+      total,
+    };
   }
 
   async findTopic(id: string) {
@@ -287,6 +306,7 @@ export class GrammarService {
     };
     if (where.keyword) whereCon.title = UnaccentILike(`%${where.keyword}%`);
     if (where.grammarTopicId) whereCon.grammarTopicId = where.grammarTopicId;
+    if (where.reviewStatus) whereCon.reviewStatus = where.reviewStatus;
     const [rows, total] = await this.grammarStructureRepo.findAndCount({
       where: whereCon,
       skip,
@@ -376,6 +396,25 @@ export class GrammarService {
       'GrammarStructureEntity',
       id,
       `Cập nhật cấu trúc ngữ pháp: ${item.title}`,
+    );
+    return this.findStructure(id);
+  }
+
+  @DefTransaction()
+  async reviewStructure(id: string, status: 'PENDING' | 'APPROVED', user: UserDto) {
+    const item = await this.grammarStructureRepo.findOne({ where: { id, isDeleted: false } });
+    if (!item)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.grammar_structure'));
+    item.reviewStatus = status;
+    item.reviewedAt = status === 'APPROVED' ? new Date() : null;
+    item.updatedBy = user.id;
+    await this.grammarStructureRepo.save(item);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.APPROVE.code,
+      'GrammarStructureEntity',
+      id,
+      `Duyệt cấu trúc ngữ pháp: ${item.title}`,
     );
     return this.findStructure(id);
   }

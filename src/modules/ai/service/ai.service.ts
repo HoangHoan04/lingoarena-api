@@ -3,9 +3,9 @@ import { DataSource, In } from 'typeorm';
 import { DATA_SOURCE } from '~/common/constants/typeorm';
 import { chatCompletion, isLlmConfigured, parseJsonLoose } from '~/common/helpers/llm.helper';
 import { ApiException } from '~/common/systems/exceptions';
-import { AiPromptVersionEntity, AiUsageLogEntity } from '~/entities';
+import { AiPromptVersionEntity } from '~/entities';
 import { EmailService } from '../../email/email.service';
-import { bucket, PlatformService } from '../../platform/service';
+import { AiUsageService, bucket, PlatformService } from '../../platform/service';
 import { localDate } from '../../platform/helpers';
 import { AI_FEATURES, fillPrompt } from './prompts';
 
@@ -31,6 +31,7 @@ export class AiService {
     @Inject(DATA_SOURCE) private readonly ds: DataSource,
     private readonly platform: PlatformService,
     private readonly email: EmailService,
+    private readonly usage: AiUsageService,
   ) {}
 
   get available() {
@@ -75,7 +76,7 @@ export class AiService {
   }
 
   /** Chặn khi hết ngân sách; trả true khi nên chuyển sang model rẻ. */
-  private async guard(feature: string): Promise<boolean> {
+  async guard(feature: string): Promise<boolean> {
     const { percent, guards } = await this.budget();
     if (percent === null) return false;
     if (percent >= 80 && guards.emailAt80) {
@@ -119,28 +120,18 @@ export class AiService {
       model: cheap ? process.env.OPENAI_CHEAP_MODEL : undefined,
     });
     const parsed = result ? parseJsonLoose<T>(result.content) : null;
-    const { aiPricing } = await this.platform.settings();
-    const priced = aiPricing.inputPerMillion !== null && aiPricing.outputPerMillion !== null;
-    await this.ds.getRepository(AiUsageLogEntity).insert({
+    await this.usage.log({
       feature: input.feature,
-      model: result?.model,
       promptVersion: prompt.versionNo,
       userId: input.userId,
-      promptTokens: result?.promptTokens || 0,
-      completionTokens: result?.completionTokens || 0,
-      latencyMs: result?.durationMs ?? Date.now() - started,
-      cost:
-        result && priced
-          ? (result.promptTokens * aiPricing.inputPerMillion +
-              result.completionTokens * aiPricing.outputPerMillion) /
-            1e6
-          : null,
+      result,
+      latencyMs: Date.now() - started,
       isSuccess: Boolean(parsed),
     });
     return parsed && typeof parsed === 'object' ? parsed : null;
   }
 
-  async logCacheHit(feature: string, userId?: string) {
-    await this.ds.getRepository(AiUsageLogEntity).insert({ feature, userId, isCached: true });
+  logCacheHit(feature: string, userId?: string) {
+    return this.usage.cacheHit(feature, userId);
   }
 }

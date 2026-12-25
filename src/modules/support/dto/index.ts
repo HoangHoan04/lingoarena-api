@@ -89,6 +89,16 @@ export class FilterSupportDto {
 
   @ApiPropertyOptional()
   @IsOptional()
+  @IsString()
+  category?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  priority?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
   @IsUUID()
   userId?: string;
 }

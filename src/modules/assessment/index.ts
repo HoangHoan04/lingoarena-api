@@ -17,6 +17,7 @@ import {
 } from '~/repositories';
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
+import { AiModule } from '../ai';
 import { NotificationModule } from '../notification';
 import { AssessmentService } from './service';
 
@@ -40,6 +41,7 @@ import { AssessmentService } from './service';
       UserErrorItemRepo,
     ]),
     ActionLogModule,
+    AiModule,
     NotificationModule,
   ],
   exports: [AssessmentService],

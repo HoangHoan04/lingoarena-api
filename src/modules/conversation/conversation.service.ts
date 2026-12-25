@@ -32,7 +32,10 @@ import {
 } from '~/repositories';
 import { UnaccentILike } from '~/typeorm/custom-operator';
 import { ActionLogService } from '../action-log/action-log.service';
+import { AiService } from '../ai/service';
 import { I18nCustomService } from '../i18n-custom-module/i18n.service';
+import { toPinyin } from '../lexicon/service';
+import { AiUsageService, PlatformService, QuotaService } from '../platform/service';
 import {
   CreateAiTutorPersonaDto,
   CreateConversationMessageDto,
@@ -44,6 +47,12 @@ import {
   UpdateAiTutorPersonaDto,
 } from './dto';
 
+const isChinese = (persona: AiTutorPersonaEntity) =>
+  String(persona.voiceLang || '')
+    .toLowerCase()
+    .startsWith('zh');
+import { PeopleService } from '../engagement/service';
+
 @Injectable()
 export class ConversationService {
   constructor(
@@ -53,6 +62,11 @@ export class ConversationService {
     private readonly messageRepo: ConversationMessageRepo,
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
+    private readonly platform: PlatformService,
+    private readonly quota: QuotaService,
+    private readonly ai: AiService,
+    private readonly aiUsage: AiUsageService,
+    private readonly people: PeopleService,
   ) {}
 
   private actorName(user: UserDto) {
@@ -278,7 +292,7 @@ export class ConversationService {
     );
     qb.skip(skip).take(take || 20);
     const [data, total] = await qb.getManyAndCount();
-    return { data: transformKeys(data), total };
+    return { data: transformKeys(await this.withPeople(data)), total };
   }
 
   @DefTransaction()
@@ -336,15 +350,17 @@ export class ConversationService {
     if (item.status !== enumData.CONVERSATION_STATUS.OPEN.code) {
       throw new BusinessException('Phòng đã đóng');
     }
-    if (item.isPrivate) {
+    const existing = await this.participantRepo.findOne({
+      where: { conversationId: id, userId: user.id },
+    });
+    // Chủ phòng và người đã từng nhập đúng mật khẩu vào lại không phải nhập nữa.
+    const isKnown = item.hostUserId === user.id || (existing && !existing.isDeleted);
+    if (item.isPrivate && !isKnown) {
       if (!dto.password || !item.passwordHash)
         throw new BusinessException('Phòng riêng tư cần mật khẩu');
       const ok = await SecurityHelper.compare(dto.password, item.passwordHash);
       if (!ok) throw new BusinessException('Mật khẩu phòng không đúng');
     }
-    const existing = await this.participantRepo.findOne({
-      where: { conversationId: id, userId: user.id },
-    });
     if (existing && !existing.isDeleted && !existing.leftAt) return this.findConversation(id, user);
     const activeCount = await this.participantRepo.count({
       where: { conversationId: id, isDeleted: false, leftAt: IsNull() },
@@ -473,7 +489,22 @@ export class ConversationService {
       .filter(message => !message.isDeleted)
       .sort((a, b) => new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime());
     item.participants = (item.participants || []).filter(part => !part.isDeleted);
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
+    const [view] = await this.withPeople([item]);
+    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(view) };
+  }
+
+  /** Kèm tên hiển thị của người trong phòng; không trả email. */
+  private async withPeople(rows: ConversationEntity[]) {
+    const people = await this.people.map(
+      rows.flatMap(row => (row.participants || []).map(part => part.userId)),
+    );
+    return rows.map(({ passwordHash: _passwordHash, ...row }) => ({
+      ...row,
+      participants: (row.participants || []).map(part => ({
+        ...part,
+        person: people.get(part.userId) || null,
+      })),
+    }));
   }
 
   /**
@@ -494,7 +525,7 @@ export class ConversationService {
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.conversation'));
     const isAiTutor =
       item.conversationType === enumData.CONVERSATION_TYPE.AI_TUTOR.code && Boolean(item.personaId);
-    if (isAiTutor) await this.assertAiQuota(user.id);
+    if (isAiTutor) await this.useAiQuota(user.id);
     const message = await this.messageRepo.save(
       this.messageRepo.create({
         id: uuidv4(),
@@ -518,13 +549,14 @@ export class ConversationService {
     let aiReply = null;
     let aiError: string | undefined;
     if (isAiTutor) {
-      const result = await this.generateAiReply(item);
+      const result = await this.generateAiReply(item, user.id);
       if (result) {
         aiReply = result;
         item.messageCount = Number(item.messageCount || 0) + 1;
         item.lastMessageAt = result.sentAt;
         await this.conversationRepo.save(item);
       } else {
+        await this.quota.refund(user.id, 'aiMessages');
         aiError = isLlmConfigured()
           ? 'Trợ lý AI đang bận, bạn thử gửi lại sau ít phút nhé.'
           : 'Tính năng AI chưa được cấu hình trên máy chủ.';
@@ -539,6 +571,13 @@ export class ConversationService {
         aiError,
       },
     };
+  }
+
+  /** Đang bán gói thì theo hạn mức của gói, chưa bán thì theo AI_DAILY_MESSAGE_LIMIT. */
+  private async useAiQuota(userId: string) {
+    if (await this.platform.isOn('billing')) await this.assertMonthlyTokenBudget();
+    else await this.assertAiQuota(userId);
+    await this.quota.consume(userId, 'aiMessages');
   }
 
   /** Giới hạn số tin nhắn gửi cho AI mỗi người mỗi ngày (AI_DAILY_MESSAGE_LIMIT, mặc định 30). */
@@ -559,6 +598,8 @@ export class ConversationService {
     if (used >= limit) {
       throw new BusinessException(
         `Bạn đã dùng hết ${limit} lượt trò chuyện với AI hôm nay. Hãy quay lại vào ngày mai nhé!`,
+        -1,
+        { code: 'QUOTA_EXCEEDED', metric: 'aiMessages', limit },
       );
     }
     await this.assertMonthlyTokenBudget();
@@ -593,24 +634,25 @@ export class ConversationService {
   private buildTutorSystemPrompt(persona: AiTutorPersonaEntity, conversation: ConversationEntity) {
     const level = conversation.cefrLevel || 'B1';
     const topic = conversation.topic || conversation.title || 'everyday conversation';
+    const language = isChinese(persona) ? 'Chinese (Simplified)' : 'English';
     return [
-      `You are ${persona.name}, ${persona.title || 'an English tutor'} on LingoArena, an English learning app for Vietnamese learners.`,
+      `You are ${persona.name}, ${persona.title || `a tutor of ${language}`} on LingoArena, an app teaching ${language} to Vietnamese learners.`,
       persona.roleDescription ? `Role: ${persona.roleDescription}` : '',
       persona.personality ? `Personality: ${persona.personality}` : '',
       persona.accentLabel ? `Accent: ${persona.accentLabel}.` : '',
-      `Conversation topic: ${topic}. Learner level: CEFR ${level}.`,
+      `Conversation topic: ${topic}. Learner level: ${level}.`,
       'Rules:',
       '- Stay in character and keep the conversation going with one follow-up question.',
       `- Use vocabulary and grammar suitable for ${level}. Keep replies under 80 words.`,
       '- If the learner makes a grammar or word-choice mistake, give a short, friendly correction in Vietnamese.',
-      '- Never produce harmful, sexual or political content; steer back to English practice.',
-      'Respond ONLY with JSON: {"reply": string (English), "translationVi": string (Vietnamese translation of reply), "correction": string | null (Vietnamese explanation of the learner\'s mistake, null if none), "correctedSentence": string | null}',
+      '- Never produce harmful, sexual or political content; steer back to language practice.',
+      `Respond ONLY with JSON: {"reply": string (${language}), "translationVi": string (Vietnamese translation of reply), "correction": string | null (Vietnamese explanation of the learner's mistake, null if none), "correctedSentence": string | null}`,
     ]
       .filter(Boolean)
       .join('\n');
   }
 
-  private async generateAiReply(conversation: ConversationEntity) {
+  private async generateAiReply(conversation: ConversationEntity, userId: string) {
     const persona = await this.personaRepo.findOne({
       where: { id: conversation.personaId, isDeleted: false },
     });
@@ -630,7 +672,15 @@ export class ConversationService {
       })),
     ];
 
-    const result = await chatCompletion({ messages, temperature: 0.7, maxTokens: 500, json: true });
+    const isTight = await this.ai.guard('conversation');
+    const result = await chatCompletion({
+      messages,
+      temperature: 0.7,
+      maxTokens: 500,
+      json: true,
+      model: isTight ? process.env.OPENAI_CHEAP_MODEL : undefined,
+    });
+    await this.aiUsage.log({ feature: 'conversation', userId, result });
     if (!result) return null;
     const parsed = parseJsonLoose<{
       reply?: string;
@@ -651,6 +701,7 @@ export class ConversationService {
         feedbackJson: {
           correction: parsed?.correction || null,
           correctedSentence: parsed?.correctedSentence || null,
+          reading: isChinese(persona) ? toPinyin(reply) : null,
           model: result.model,
           promptTokens: result.promptTokens,
           completionTokens: result.completionTokens,

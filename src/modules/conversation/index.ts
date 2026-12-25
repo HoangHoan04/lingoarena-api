@@ -8,6 +8,7 @@ import {
 } from '~/repositories';
 import { TypeOrmExModule } from '~/typeorm';
 import { ActionLogModule } from '../action-log';
+import { AiModule } from '../ai';
 import { ConversationService } from './conversation.service';
 
 @ChildModule({
@@ -21,6 +22,7 @@ import { ConversationService } from './conversation.service';
       ConversationMessageRepo,
     ]),
     ActionLogModule,
+    AiModule,
   ],
   exports: [ConversationService],
 })

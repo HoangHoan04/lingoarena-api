@@ -70,6 +70,17 @@ export class CreateMediaAssetDto {
   @IsOptional()
   @IsString()
   visibility?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  source?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  license?: string;
 }
 
 export class UpdateMediaAssetDto extends CreateMediaAssetDto {}

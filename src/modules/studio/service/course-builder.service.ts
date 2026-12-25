@@ -492,8 +492,17 @@ export class CourseBuilderService {
       order: { sortOrder: 'ASC', createdAt: 'ASC' },
     });
     const index = siblings.findIndex(item => item.id === id);
+    const [place] = await this.ds.query(
+      `SELECT l.name AS "lessonName", u.name AS "unitName",
+         json_build_object('id', c.id, 'name', c.name, 'toLang', c."toLang") AS course
+       FROM learn_lessons l JOIN learn_units u ON u.id = l."unitId"
+       JOIN learn_courses c ON c.id = l."courseId"
+       WHERE l.id = $1`,
+      [row.lessonId],
+    );
     return {
       ...row,
+      ...place,
       title: exerciseTitle(row.type, row.payload),
       items: row.itemIds
         .filter(item => items.has(item))

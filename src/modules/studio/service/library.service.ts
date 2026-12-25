@@ -98,10 +98,23 @@ export class LibraryService {
     return { ...counts, voices: Object.entries(VOICES).map(([code, item]) => ({ code, ...item })) };
   }
 
-  private async makeAudio(text: string, voice: string): Promise<string> {
-    const audio = await synthesize(text, voice);
-    const name = `${voice}-${createHash('sha1').update(text).digest('hex')}.mp3`;
+  private async makeAudio(text: string, voice: string, speed = 1): Promise<string> {
+    const audio = await synthesize(text, voice, speed);
+    const name = `${voice}-${createHash('sha1')
+      .update(speed === 1 ? text : `${speed}|${text}`)
+      .digest('hex')}.mp3`;
     return (await this.uploads.uploadBuffer(audio, 'audio/mpeg', name, 'content-audio')).fileUrl;
+  }
+
+  /** Tạo âm thanh cho một câu đang soạn; người soạn nghe rồi tự gắn đường dẫn vào câu. */
+  async exerciseAudio(id: string, body: { text: string; voice?: string; speed?: number }) {
+    const exercise = await this.builder.exercise(id);
+    const text = String(body.text || '').trim();
+    if (!text || text.length > 500) throw new BusinessException('Câu đọc cần từ 1 đến 500 ký tự');
+    const voice = body.voice || defaultVoice(exercise.course.toLang);
+    if (!VOICES[voice]) throw new BusinessException('Giọng đọc không hợp lệ');
+    const speed = Math.min(Math.max(Number(body.speed) || 1, 0.5), 1.5);
+    return { url: await this.makeAudio(text, voice, speed) };
   }
 
   /** Tạo lần lượt; câu nào lỗi thì ghi lý do rồi làm tiếp. Mỗi lần gọi tối đa 100 câu. */

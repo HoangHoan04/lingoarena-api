@@ -14,11 +14,14 @@ export class UserGrammarController {
   @UseGuards(JwtOptionalGuard)
   @DefPost('topics/pagination')
   @ApiOperation({ summary: 'Danh sách chủ đề ngữ pháp công khai' })
-  paginationTopics(@Body() body: PaginationDto<FilterGrammarTopicDto>) {
-    return this.service.paginationTopics({
-      ...body,
-      where: { ...(body?.where || {}), isDeleted: false },
-    });
+  paginationTopics(
+    @Body() body: PaginationDto<FilterGrammarTopicDto>,
+    @CurrentUser() user?: UserDto,
+  ) {
+    return this.service.paginationTopics(
+      { ...body, where: { ...(body?.where || {}), isDeleted: false } },
+      user?.id,
+    );
   }
 
   @UseGuards(JwtOptionalGuard)

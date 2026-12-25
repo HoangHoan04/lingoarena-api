@@ -1,6 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  IsArray,
+  IsBoolean,
   IsDateString,
   IsInt,
   IsNotEmpty,
@@ -8,8 +10,10 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Max,
   MaxLength,
   Min,
+  ValidateNested,
 } from 'class-validator';
 import { enumData } from '~/common/enums/base.enum';
 
@@ -40,6 +44,11 @@ export class CreateClassroomDto {
   @IsOptional()
   @IsUUID()
   courseId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsUUID()
+  organizationId?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -85,6 +94,11 @@ export class FilterClassroomDto {
   @IsOptional()
   @IsUUID()
   teacherUserId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsUUID()
+  organizationId?: string;
 }
 
 export class CreateClassroomMemberDto {
@@ -135,9 +149,10 @@ export class CreateAssignmentDto {
   @IsString()
   assignmentType: string;
 
-  @ApiProperty()
+  @ApiPropertyOptional({ description: 'Bắt buộc, trừ loại custom_task' })
+  @IsOptional()
   @IsUUID()
-  resourceId: string;
+  resourceId?: string;
 
   @ApiProperty()
   @IsDateString()
@@ -168,8 +183,107 @@ export class SubmitAssignmentDto {
   @IsUUID()
   attemptId?: string;
 
+  @ApiPropertyOptional({ description: 'Bài làm dạng chữ' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(20000)
+  contentText?: string;
+
   @ApiPropertyOptional({ description: 'File bài nộp (N file)' })
   @IsOptional()
   @IsUUID('4', { each: true })
   mediaAssetIds?: string[];
+}
+
+export class AnnouncementDto {
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(255)
+  title: string;
+
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(5000)
+  content: string;
+}
+
+export class TeachAssignmentDto {
+  @IsNotEmpty()
+  @IsString()
+  @MaxLength(255)
+  title: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(5000)
+  description?: string;
+
+  @ApiProperty({ description: 'learn_unit | assessment | writing | speaking | custom_task' })
+  @IsString()
+  assignmentType: string;
+
+  @IsOptional()
+  @IsUUID()
+  resourceId?: string;
+
+  @IsDateString()
+  dueAt: string;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(1)
+  @Max(1000)
+  maxScore?: number;
+
+  @IsOptional()
+  @IsBoolean()
+  allowLate?: boolean;
+
+  @ApiPropertyOptional({ description: 'Bỏ trống là giao cả lớp' })
+  @IsOptional()
+  @IsUUID(undefined, { each: true })
+  userIds?: string[];
+}
+
+export class GradeCriterionDto {
+  @IsString()
+  @MaxLength(100)
+  name: string;
+
+  @IsNumber()
+  @Min(0)
+  score: number;
+
+  @IsNumber()
+  @Min(0)
+  max: number;
+}
+
+export class GradeSubmissionDto {
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  score: number;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(5000)
+  feedback?: string;
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => GradeCriterionDto)
+  criteria?: GradeCriterionDto[];
+}
+
+export class RemindDto {
+  @IsUUID()
+  userId: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  message?: string;
 }

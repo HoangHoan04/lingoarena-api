@@ -57,6 +57,14 @@ export class GrammarStructureEntity extends PrimaryBaseEntity {
   @Column({ type: 'int', default: 0 })
   sortOrder: number;
 
+  @ApiProperty({ description: 'PENDING | APPROVED' })
+  @Column({ type: 'varchar', length: 20, default: 'PENDING' })
+  reviewStatus: 'PENDING' | 'APPROVED';
+
+  @ApiPropertyOptional({ description: 'Thời điểm duyệt' })
+  @Column({ type: 'timestamptz', nullable: true })
+  reviewedAt?: Date;
+
   @ManyToOne(() => GrammarTopicEntity, topic => topic.structures, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'grammarTopicId' })
   grammarTopic?: GrammarTopicEntity;

@@ -1,3 +1,4 @@
+import { BusinessException } from '~/common/systems/exceptions';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -119,13 +120,51 @@ export class SupportService {
     if (userId) whereCon.userId = userId;
     if (where.userId && !userId) whereCon.userId = where.userId;
     if (where.keyword) whereCon.subject = UnaccentILike(`%${where.keyword}%`);
+    if (where.status) whereCon.status = where.status;
+    if (where.category) whereCon.category = where.category;
+    if (where.priority) whereCon.priority = where.priority;
     const [data, total] = await this.supportTicketRepo.findAndCount({
       where: whereCon,
       skip,
       take: take || 20,
       order: { createdAt: 'DESC' },
     });
-    return { data: transformKeys(data), total };
+    if (userId) return { data: transformKeys(data), total };
+    const users = await this.requesters(data.map(item => item.userId));
+    const rows = data.map(item => ({ ...item, user: users.get(item.userId) || null }));
+    return { data: transformKeys(rows), total };
+  }
+
+  async counts() {
+    const rows: { status: string; count: number }[] = await this.supportTicketRepo.manager.query(
+      `SELECT status, count(*)::int AS count FROM support_tickets WHERE "isDeleted" = false GROUP BY 1`,
+    );
+    const zero = Object.keys(enumData.TICKET_STATUS).map(code => [code, 0]);
+    return {
+      data: Object.fromEntries([...zero, ...rows.map(row => [row.status, row.count])]),
+    };
+  }
+
+  private async requesters(ids: string[]): Promise<Map<string, any>> {
+    const rows = await this.supportTicketRepo.manager.query(
+      `SELECT u.id, COALESCE(NULLIF(p."fullName", ''), p."displayName", u.username) AS "fullName", u."createdAt",
+         COALESCE((SELECT "planCode" FROM entitlements e WHERE e."userId" = u.id AND e."isDeleted" = false
+           AND e."startsAt" <= now() AND (e."endsAt" IS NULL OR e."endsAt" > now())
+           ORDER BY (e."planCode" = 'PRO') DESC LIMIT 1), 'FREE') AS plan
+       FROM users u LEFT JOIN user_profiles p ON p."userId" = u.id WHERE u.id = ANY($1::uuid[])`,
+      [[...new Set(ids)]],
+    );
+    return new Map(rows.map((row: any) => [row.id, row]));
+  }
+
+  private async relatedOrder(id?: string) {
+    if (!id) return null;
+    const [row] = await this.supportTicketRepo.manager.query(
+      `SELECT id, code, status FROM billing_orders WHERE id = $1
+       UNION ALL SELECT id, "orderNumber", status FROM orders WHERE id = $1`,
+      [id],
+    );
+    return row || null;
   }
 
   async findTicket(id: string, userId?: string) {
@@ -139,7 +178,16 @@ export class SupportService {
     item.messages = (item.messages || []).filter(
       message => !message.isDeleted && (!userId || !message.isInternalNote),
     );
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
+    const extra = userId
+      ? {}
+      : {
+          user: (await this.requesters([item.userId])).get(item.userId) || null,
+          order: await this.relatedOrder(item.relatedOrderId),
+        };
+    return {
+      message: this.i18n.commonTranslate('find_success'),
+      data: transformKeys({ ...item, ...extra }),
+    };
   }
 
   @DefTransaction()
@@ -223,7 +271,15 @@ export class SupportService {
         createdBy: user.id,
       }),
     );
-    if (asAdmin && !dto.isInternal) {
+    if (!message.isInternalNote) {
+      const { OPEN, IN_PROGRESS, WAITING_CUSTOMER, RESOLVED } = enumData.TICKET_STATUS;
+      if (asAdmin) {
+        ticket.firstRespondedAt ??= new Date();
+        if (ticket.status === OPEN.code) ticket.status = IN_PROGRESS.code;
+      } else if ([WAITING_CUSTOMER.code, RESOLVED.code].includes(ticket.status as any)) {
+        ticket.status = OPEN.code;
+      }
+      ticket.lastMessageAt = message.sentAt;
       ticket.updatedBy = user.id;
       await this.supportTicketRepo.save(ticket);
     }
@@ -242,6 +298,11 @@ export class SupportService {
     const item = await this.supportTicketRepo.findOne({ where: { id, isDeleted: false } });
     if (!item)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.support_ticket'));
+    if (!Object.keys(enumData.TICKET_STATUS).includes(dto.status)) {
+      throw new BusinessException('Trạng thái không hợp lệ');
+    }
+    item.status = dto.status;
+    if (dto.status === enumData.TICKET_STATUS.CLOSED.code) item.closedAt = new Date();
     if (
       dto.status === enumData.TICKET_STATUS.RESOLVED.code ||
       dto.status === enumData.TICKET_STATUS.CLOSED.code

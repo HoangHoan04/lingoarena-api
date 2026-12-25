@@ -70,6 +70,10 @@ export class SupportTicketEntity extends PrimaryBaseEntity {
   @Column({ type: 'timestamptz', nullable: true })
   closedAt?: Date;
 
+  @ApiProperty({ description: 'Trạng thái xử lý' })
+  @Column({ type: 'varchar', length: 30, default: enumData.TICKET_STATUS.OPEN.code })
+  status: string;
+
   @OneToMany(() => SupportTicketMessageEntity, message => message.ticket)
   messages?: SupportTicketMessageEntity[];
 }

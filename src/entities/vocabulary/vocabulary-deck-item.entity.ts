@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { PrimaryBaseEntity } from '../base.entity';
 import { VocabularyDeckEntity } from './vocabulary-deck.entity';
@@ -22,6 +22,10 @@ export class VocabularyDeckItemEntity extends PrimaryBaseEntity {
   @ApiProperty({ description: 'Thứ tự trong bộ' })
   @Column({ type: 'int', default: 0 })
   sortOrder: number;
+
+  @ApiPropertyOptional({ description: 'Ghi chú của người soạn' })
+  @Column({ type: 'text', nullable: true })
+  note?: string;
 
   @ManyToOne(() => VocabularyDeckEntity, deck => deck.items, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'deckId' })

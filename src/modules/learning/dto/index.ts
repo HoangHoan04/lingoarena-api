@@ -1,6 +1,15 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
-import { IsDateString, IsInt, IsNumber, IsOptional, IsString, IsUUID, Min } from 'class-validator';
+import {
+  IsBoolean,
+  IsDateString,
+  IsInt,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Min,
+} from 'class-validator';
 
 export class CreateLearningGoalDto {
   @ApiProperty({ description: 'Loại kỳ thi mục tiêu' })
@@ -63,4 +72,10 @@ export class FilterUserErrorItemsDto {
   @ApiPropertyOptional({ description: 'Lọc lỗi đã xử lý' })
   @IsOptional()
   isResolved?: boolean;
+}
+
+export class PracticeErrorDto {
+  @ApiProperty({ description: 'Lần luyện này đúng hay sai' })
+  @IsBoolean()
+  correct: boolean;
 }

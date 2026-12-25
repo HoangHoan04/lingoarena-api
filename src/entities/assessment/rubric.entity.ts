@@ -37,4 +37,20 @@ export class RubricEntity extends PrimaryBaseEntity {
   @ApiProperty({ description: 'Danh sách tiêu chí — thay bảng rubric_criteria' })
   @Column({ type: 'jsonb' })
   criteriaJson: Record<string, unknown>[];
+
+  @ApiPropertyOptional({ description: 'Tên tiếng Anh' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  titleEn?: string;
+
+  @ApiPropertyOptional({ description: 'Mô tả' })
+  @Column({ type: 'text', nullable: true })
+  description?: string;
+
+  @ApiPropertyOptional({ description: 'Mô tả tiếng Anh' })
+  @Column({ type: 'text', nullable: true })
+  descriptionEn?: string;
+
+  @ApiPropertyOptional({ description: 'Kỹ năng trong cấu trúc kỳ thi' })
+  @Column({ type: 'uuid', nullable: true })
+  examSkillId?: string;
 }

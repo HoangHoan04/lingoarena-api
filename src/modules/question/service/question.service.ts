@@ -1,3 +1,4 @@
+import { countById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -314,13 +315,65 @@ export class QuestionService {
     throw new BusinessException(QUESTION_TYPE_ENUM_LOCKED);
   }
 
-  private taxonomyWhere(kind: string, where: { keyword?: string; isDeleted?: boolean }) {
+  private taxonomyWhere(
+    kind: string,
+    where: { keyword?: string; isDeleted?: boolean; examTypeId?: string },
+  ) {
     const whereCon: FindOptionsWhere<TaxonomyEntity> = {
       kind,
       isDeleted: where.isDeleted ?? false,
     };
     if (where.keyword) whereCon.name = UnaccentILike(`%${where.keyword}%`);
+    if (where.examTypeId) whereCon.examTypeId = where.examTypeId;
     return whereCon;
+  }
+
+  /** Thêm số câu hỏi đang gắn và kỳ thi của từng chủ đề / nhãn. */
+  private async withUsage(rows: TaxonomyEntity[]) {
+    const counts = await countById(
+      this.taxonomyRepo.manager,
+      `SELECT c."taxonomyId" AS id, count(*) AS n FROM content_taxonomies c
+       JOIN questions q ON q.id = c."entityId" AND q."isDeleted" = false
+       WHERE c."taxonomyId" = ANY($1) AND c."entityType" = '${QUESTION_ENTITY_TYPE}' AND c."isDeleted" = false GROUP BY 1`,
+      rows.map(row => row.id),
+    );
+    const examIds = [...new Set(rows.map(row => row.examTypeId).filter(Boolean))];
+    const exams = examIds.length ? await this.examTypeRepo.findBy({ id: In(examIds) }) : [];
+    return rows.map(row => {
+      const exam = exams.find(item => item.id === row.examTypeId);
+      return {
+        ...row,
+        questionCount: counts.get(row.id) || 0,
+        examType: exam ? { id: exam.id, name: exam.name } : null,
+      };
+    });
+  }
+
+  /** Đề nào đang dùng câu này và người học làm đúng bao nhiêu. */
+  private async questionUsage(id: string) {
+    const db = this.questionRepo.manager;
+    const [usages, [stats]] = await Promise.all([
+      db.query(
+        `SELECT "assessmentId", title, "questionNumber"::int FROM (
+           SELECT a.id AS "assessmentId", a.title, i."questionId",
+             row_number() OVER (PARTITION BY a.id ORDER BY s."sortOrder", i."sortOrder") AS "questionNumber"
+           FROM assessment_items i JOIN assessment_sections s ON s.id = i."assessmentSectionId" AND s."isDeleted" = false
+           JOIN assessments a ON a.id = s."assessmentId" AND a."isDeleted" = false
+           WHERE i."isDeleted" = false AND a.id IN (
+             SELECT s2."assessmentId" FROM assessment_items i2 JOIN assessment_sections s2 ON s2.id = i2."assessmentSectionId"
+             WHERE i2."questionId" = $1 AND i2."isDeleted" = false)) x
+         WHERE "questionId" = $1 ORDER BY title`,
+        [id],
+      ),
+      db.query(
+        `SELECT count(*)::int AS attempts, avg(n."isCorrect"::int)::float AS "correctRate"
+         FROM attempt_questions q JOIN attempt_answers n ON n."attemptQuestionId" = q.id AND n."isDeleted" = false
+         JOIN assessment_attempts t ON t.id = q."attemptId" AND t."submittedAt" IS NOT NULL
+         WHERE q."questionId" = $1`,
+        [id],
+      ),
+    ]);
+    return { usages, stats };
   }
 
   async paginationTopics(body: PaginationDto<FilterTopicDto>) {
@@ -332,7 +385,7 @@ export class QuestionService {
       order: { sortOrder: 'ASC', createdAt: 'DESC' },
       relations: { parent: true },
     });
-    return { data: transformKeys(data), total };
+    return { data: transformKeys(await this.withUsage(data)), total };
   }
 
   async findTopic(id: string) {
@@ -341,7 +394,10 @@ export class QuestionService {
       relations: { parent: true },
     });
     if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.topic'));
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
+    return {
+      message: this.i18n.commonTranslate('find_success'),
+      data: transformKeys((await this.withUsage([item]))[0]),
+    };
   }
 
   @DefTransaction()
@@ -358,6 +414,7 @@ export class QuestionService {
         nameEn: dto.nameEn?.trim() || dto.name.trim(),
         description: dto.description,
         parentId: dto.parentId,
+        examTypeId: dto.examTypeId,
         sortOrder: dto.sortOrder || 0,
         createdBy: user.id,
       }),
@@ -387,6 +444,7 @@ export class QuestionService {
       nameEn: dto.nameEn?.trim() || dto.name.trim(),
       description: dto.description,
       parentId: dto.parentId,
+      examTypeId: dto.examTypeId ?? item.examTypeId,
       sortOrder: dto.sortOrder ?? item.sortOrder,
       updatedBy: user.id,
     });
@@ -449,7 +507,7 @@ export class QuestionService {
       take: take || 20,
       order: { name: 'ASC' },
     });
-    return { data: transformKeys(data), total };
+    return { data: transformKeys(await this.withUsage(data)), total };
   }
 
   async findTag(id: string) {
@@ -983,7 +1041,10 @@ export class QuestionService {
     await this.attachTaxonomies([item]);
     return {
       message: this.i18n.commonTranslate('find_success'),
-      data: buildQuestionPayload(item, publicOnly),
+      data: {
+        ...buildQuestionPayload(item, publicOnly),
+        ...(publicOnly ? {} : await this.questionUsage(id)),
+      },
     };
   }
 

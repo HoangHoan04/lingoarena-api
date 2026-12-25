@@ -1,5 +1,6 @@
+import { countById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { FindOptionsWhere } from 'typeorm';
+import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
 import { DefTransaction } from '~/common/core/decorator';
 import { enumData } from '~/common/enums';
@@ -94,7 +95,13 @@ export class RoleService {
       take,
       order: { createdAt: 'DESC' },
     });
-    return { data, total };
+    const counts = await countById(
+      this.repo.manager,
+      `SELECT "roleId" AS id, count(DISTINCT "userId") AS n FROM user_roles
+       WHERE "roleId" = ANY($1) AND "isDeleted" = false GROUP BY 1`,
+      data.map(item => item.id),
+    );
+    return { data: data.map(item => ({ ...item, userCount: counts.get(item.id) || 0 })), total };
   }
 
   @DefTransaction()
@@ -227,6 +234,39 @@ export class RoleService {
       );
     }
     return { message: this.i18n.commonTranslate('update_success') };
+  }
+
+  /** Thay toàn bộ vai trò của một người. */
+  @DefTransaction()
+  async replaceUserRoles(userId: string, roleIds: string[], user: UserDto) {
+    const ids = [...new Set(roleIds)];
+    const found = ids.length ? await this.repo.findBy({ id: In(ids), isDeleted: false }) : [];
+    if (found.length !== ids.length)
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.role'));
+    const current = await this.userRoleRepo.findBy({
+      userId,
+      scopeType: enumData.SCOPE_TYPE.GLOBAL.code,
+      isDeleted: false,
+    });
+    const removed = current.filter(row => !ids.includes(row.roleId));
+    // Tự gỡ vai trò của mình có thể khiến không còn ai vào được trang quản trị.
+    if (userId === user.id && removed.length) {
+      throw new BusinessException('Bạn không thể tự gỡ vai trò của chính mình');
+    }
+    if (removed.length) await this.userRoleRepo.delete(removed.map(row => row.id));
+    for (const roleId of ids) await this.assignUserRole({ userId, roleId }, user);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.UPDATE.code,
+      userId,
+      'Đổi vai trò người dùng',
+      { roleIds: current.map(row => row.roleId) },
+      { roleIds: ids },
+    );
+    return {
+      message: this.i18n.commonTranslate('update_success'),
+      data: found.map(({ id, code, name }) => ({ id, code, name })),
+    };
   }
 
   async importRoles(dto: ExcelImportBatchDto, user: UserDto) {

@@ -1,3 +1,4 @@
+import { countById, usersById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -169,7 +170,14 @@ export class ExamService {
       take: take || 20,
       order: { sortOrder: 'ASC', createdAt: 'DESC' },
     });
-    return { data: transformKeys(data), total };
+    const skills = await countById(
+      this.examTypeRepo.manager,
+      `SELECT "examTypeId" AS id, count(*) AS n FROM exam_structures
+       WHERE "examTypeId" = ANY($1) AND "nodeType" = 'SKILL' AND "isDeleted" = false GROUP BY 1`,
+      data.map(item => item.id),
+    );
+    const rows = data.map(item => ({ ...item, skillCount: skills.get(item.id) || 0 }));
+    return { data: transformKeys(rows), total };
   }
 
   async findType(id: string) {
@@ -352,6 +360,10 @@ export class ExamService {
         name: dto.name.trim(),
         nameEn: dto.nameEn?.trim() || dto.name.trim(),
         partNumber: dto.partNumber,
+        durationSeconds: dto.durationSeconds,
+        questionCount: dto.questionCount,
+        instructions: dto.instructions,
+        instructionsEn: dto.instructionsEn,
         sortOrder: dto.sortOrder || 0,
         createdBy: user.id,
       }),
@@ -379,6 +391,10 @@ export class ExamService {
       name: dto.name.trim(),
       nameEn: dto.nameEn?.trim() || dto.name.trim(),
       partNumber: dto.partNumber ?? item.partNumber,
+      durationSeconds: dto.durationSeconds ?? item.durationSeconds,
+      questionCount: dto.questionCount ?? item.questionCount,
+      instructions: dto.instructions ?? item.instructions,
+      instructionsEn: dto.instructionsEn ?? item.instructionsEn,
       sortOrder: dto.sortOrder ?? item.sortOrder,
       updatedBy: user.id,
     });

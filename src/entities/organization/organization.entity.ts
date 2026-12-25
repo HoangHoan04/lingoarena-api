@@ -53,6 +53,10 @@ export class OrganizationEntity extends PrimaryBaseEntity {
   @Column({ type: 'varchar', length: 20, default: enumData.ORG_STATUS.ACTIVE.code })
   status: string;
 
+  @ApiPropertyOptional({ description: 'Số chỗ tối đa, null là không giới hạn' })
+  @Column({ type: 'int', nullable: true })
+  seatLimit?: number;
+
   @OneToMany(() => OrganizationMemberEntity, member => member.organization)
   members?: OrganizationMemberEntity[];
 }

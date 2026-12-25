@@ -376,3 +376,39 @@ payload theo dạng:
 ### Webhook ngân hàng
 
 `POST /api/webhook/bank-transfer`, header `Authorization: Apikey <BANK_WEBHOOK_SECRET>`, thân theo kiểu SePay: `{ id, gateway, transactionDate, accountNumber, content, transferType, transferAmount, referenceCode }`. Trùng `id` thì bỏ qua.
+
+### Phần triển khai khác hoặc thêm so với mô tả trên
+
+Người học
+- Gửi bản ghi giọng nói khi chưa đồng ý: HTTP 403 `VOICE_CONSENT_REQUIRED`. Nghe lại bản ghi của mình: `GET /user/settings/recordings/:id/audio`.
+- Mã lỗi khác: `AI_UNAVAILABLE`, `AI_BUDGET_EXCEEDED`, `WRITING_LIMIT`, `PLAN_NOT_FOR_SALE`, `QUOTA_EXCEEDED`. Tài khoản bị khóa nhận HTTP 403 khi đăng nhập và ở mọi API cần đăng nhập.
+- Lớp học: người không thuộc lớp nhận 404. `teach/submissions` trả `status: pending` (chưa nộp, còn hạn), `missing` (quá hạn), `submitted`, `late`, `graded`. Bài `learn_unit` và `assessment` tự ghi nhận khi người học làm xong. Bài đã chấm không nộp lại được. Nhắc một người tối đa 12 giờ một lần.
+- `GET /user/classroom/:id` thêm `teacher`, `memberCount`, `isTeacher`, `assignments[].mySubmission`, `members[].person`.
+- `POST /user/learning/errors/:id/practice` trả thêm `remainingDays`.
+- Thi: hết giờ thì bài tự nộp khi có lần gọi kế tiếp; `answers`/`heartbeat` trả 400 rồi đọc `GET /user/assessment/attempts/:id/result`. `convertedScore` là `null` vì chưa có bảng quy đổi. Bài viết, bài nói bỏ trống được 0 điểm.
+- Bài nói: `POST /user/assessment/attempts/:id/audio { attemptQuestionId, audioBase64, mimeType?, transcript? }` → `{ audioAssetId, transcript }` (tối đa 4 MB base64, cần `voiceConsent`). Nghe lại: `GET /user/assessment/attempts/:id/audio/:attemptQuestionId`. AI chấm theo phần chép lời; không có chép lời thì bài chờ người chấm.
+- Bộ thẻ: lọc `examTypeId` hoặc `examCode`; `progress` có khi gửi kèm token. Chủ đề ngữ pháp có `masteryPercent` (null nếu chưa luyện) khi gửi kèm token.
+- Phòng nói: `participants[].person { userId, name, username, avatarUrl }`. Chủ phòng và người đã vào không phải nhập lại mật khẩu.
+- Trò chuyện AI bằng tiếng Trung: tin nhắn của AI có `feedbackJson.reading` (pinyin).
+
+Quản trị
+- `PATCH /course-builder/courses/:id`; chi tiết duyệt có `reports`, `preview`; `GET /content/audio/counts?courseId=` trả thêm `voices`; `POST /content/items/import {items}`.
+- `GET /ai/costs` thêm `pricingConfigured`, `budgetPercent`, `calls`; `PUT /ai/guards` nhận thêm `monthBudget`. Lời nhắc phiên bản 0 (`id: null`) là bản có sẵn trong code. Chạy thử trả `{ total, ok, avgLatencyMs, results[] }`.
+- `GET /leagues/current` thêm `nextRules`, `lastClosedWeek`; luật mới áp dụng từ tuần sau. Nhiệm vụ thêm `assigned30d`, `completed30d`, `PUT /quests/activate|deactivate/:id`.
+- `GET /users/:id` thêm `planValidUntil`, `suspendedReason`. Không khóa hoặc xóa được tài khoản `isAdmin`. `GET /system/settings` thêm `bankConfigured`.
+
+Trường thêm cho API v1 của quản trị
+- `exam/{skills,sections,structures}`: `durationSeconds`, `questionCount`, `instructions`, `instructionsEn`. `exam/types/pagination`: `skillCount`.
+- `question/topics`: `examTypeId`, `examType`, lọc `examTypeId`; chủ đề và nhãn có `questionCount`. `question/questions/:id`: `usages[]`, `stats{attempts,correctRate}`.
+- Câu `FILL_BLANK`: `correctAnswerJson { blanks: string[], accepted: string[][] }`; dữ liệu cũ `acceptedAnswers[]` là danh sách cho ô đầu.
+- `organization`: `seatLimit`, `seatUsed`, `billingAddress`, `members[].user`, `DELETE /organization/members/:id`.
+- `classroom`: `organizationId`, `memberCount`, `teacher`, `organization`, `course`, `members[].user`, `assignments[].submittedCount`, `DELETE /classroom/members/:id`. Giao bài nhận `unit` và lưu thành `learn_unit`.
+- `course`: `price` (null là chưa định giá), `instructorName`, `lessonCount`, `PUT /course/lessons/deactivate/:id`; khối nhận mọi mã của `LESSON_BLOCK_TYPE` cùng `DOCUMENT`, `QUIZ`.
+- `vocabulary`: `examTypeIds`, `examTypes`, `deckCount`, `decks`, `questionCount` (số câu hỏi có từ này trong đề bài), ghi chú `words[].note` trong bộ thẻ.
+- `assessment`: `attempts/pagination` có `user`; `GET /assessment/attempts/:id`; `POST /assessment/:id/grade-pending` → `{ queued }` (tối đa 200 bài một lần); rubric có `titleEn`, `description`, `descriptionEn`, `examSkillId`.
+- `gamification/achievements`: `earnedCount`, `icon`, `color`; `conditionJson.type`: `points`, `streak`, `lessons`, `units`, `words`, `reviews`, `exams`, `arena_wins`, `league_tier`, `level`.
+- `roles/pagination`: `userCount`. `PUT /roles/users/:userId { roleIds[] }` thay toàn bộ vai trò. `users/pagination`: `roles[]`.
+- `arena/matches`: lọc `matchMode`, `examTypeId`; chi tiết có `questions[].answers[]`.
+- `support/tickets`: cột `status` thật (trước đây đổi trạng thái không được lưu), lọc `status`, `category`, `priority`, `user`, `order`, `GET /support/tickets/counts`.
+- `media/assets`: `source`, `license`, `usages[]`. `grammar/structures`: `reviewStatus`, `reviewedAt`, `PUT /grammar/structures/:id/review { status }`.
+- `course-builder/exercises/:id`: `course`, `unitName`, `lessonName`; `POST .../:id/tts { text, voice?, speed? }` → `{ url }`. Tốc độ chỉ có tác dụng khi đã cấu hình Azure Speech.

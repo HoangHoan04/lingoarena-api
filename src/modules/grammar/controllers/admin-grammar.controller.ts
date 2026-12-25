@@ -1,4 +1,4 @@
-import { Body, Param, UseGuards } from '@nestjs/common';
+import { Body, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { enumData } from '~/common/enums/base.enum';
 import { SkipThrottle } from '@nestjs/throttler';
@@ -21,6 +21,7 @@ import {
   UpdateGrammarExampleDto,
   UpdateGrammarStructureDto,
   UpdateGrammarTopicDto,
+  ReviewGrammarStructureDto,
 } from '../dto';
 import { GrammarService } from '../service/grammar.service';
 
@@ -125,6 +126,16 @@ export class AdminGrammarController {
     @CurrentUser() user: UserDto,
   ) {
     return this.service.updateStructure(id, dto, user);
+  }
+
+  @DefPut('structures/:id/review')
+  @ApiOperation({ summary: 'Duyệt cấu trúc ngữ pháp' })
+  reviewStructure(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ReviewGrammarStructureDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return this.service.reviewStructure(id, dto.status, user);
   }
 
   @DefPut('structures/deactivate/:id')

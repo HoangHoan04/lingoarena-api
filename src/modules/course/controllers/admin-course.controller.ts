@@ -138,6 +138,12 @@ export class AdminCourseController {
     return this.service.updateLesson(id, dto, user);
   }
 
+  @DefPut('lessons/deactivate/:id')
+  @ApiOperation({ summary: 'Ngưng bài học' })
+  deactivateLesson(@Param('id') id: string, @CurrentUser() user: UserDto) {
+    return this.service.deactivateLesson(id, user);
+  }
+
   @DefPut('lessons/:id/publish')
   @ApiOperation({ summary: 'Xuất bản bài học' })
   publishLesson(@Param('id') id: string, @CurrentUser() user: UserDto) {

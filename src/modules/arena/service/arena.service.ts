@@ -189,6 +189,8 @@ export class ArenaService {
     if (where.status) whereCon.status = where.status;
     const examStructureId = where.examStructureId || where.examSkillId;
     if (examStructureId) whereCon.examStructureId = examStructureId;
+    if (where.matchMode) whereCon.matchMode = where.matchMode;
+    if (where.examTypeId) whereCon.examStructure = { examTypeId: where.examTypeId };
     const [data, total] = await this.arenaMatchRepo.findAndCount({
       where: whereCon,
       skip,
@@ -396,6 +398,17 @@ export class ArenaService {
         ),
       }));
     const participants = await this.attachUsers(match.participants || []);
+    if (admin && matchQuestions.length) {
+      const answers = await this.arenaMatchAnswerRepo.findBy({
+        arenaMatchQuestionId: In(matchQuestions.map(item => item.id)),
+        isDeleted: false,
+      });
+      for (const item of matchQuestions as any[]) {
+        item.answers = answers
+          .filter(row => row.arenaMatchQuestionId === item.id)
+          .map(({ userId, isCorrect, timeTakenMs }) => ({ userId, isCorrect, timeTakenMs }));
+      }
+    }
     const payload = {
       ...match,
       questions: matchQuestions,

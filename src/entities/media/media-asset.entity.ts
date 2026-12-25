@@ -66,4 +66,12 @@ export class MediaAssetEntity extends PrimaryBaseEntity {
   })
   @Column({ type: 'jsonb', nullable: true })
   variantsJson?: Record<string, unknown>;
+
+  @ApiPropertyOptional({ description: 'Nguồn của file' })
+  @Column({ type: 'text', nullable: true })
+  source?: string;
+
+  @ApiPropertyOptional({ description: 'Giấy phép sử dụng' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  license?: string;
 }

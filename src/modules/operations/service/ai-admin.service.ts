@@ -15,7 +15,10 @@ import { AuditService, PlatformService } from '../../platform/service';
 const MAX_SAMPLES = 20;
 const PARALLEL = 5;
 /** Tính năng AI không dùng lời nhắc trong bảng này (trò chuyện có nhân vật riêng). */
-const OTHER_NAMES: Record<string, string> = { conversation: 'Hội thoại tình huống' };
+const OTHER_NAMES: Record<string, string> = {
+  conversation: 'Hội thoại tình huống',
+  exam_grading: 'Chấm viết, nói trong đề thi',
+};
 const featureName = (code: string) => AI_FEATURES[code]?.name || OTHER_NAMES[code] || code;
 
 @Injectable()

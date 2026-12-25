@@ -19,7 +19,8 @@ const PUBLIC = [
   /^POST \/api\/(user|admin)\/auth\/(login|register|refresh-token|send-otp|verify-otp|reset-password|google-login|facebook-login|forgot-password.*|logout)$/,
   /^GET \/api\/user\/auth\/(google|facebook)(\/callback)?$/,
   /^(GET|POST) \/api\/user\/(google|facebook)-auth.*$/,
-  /^(GET|POST) \/api\/user\/(vocabulary|grammar|question|course|exam|leaderboard|media|assessment|cms|content-pages?)\//,
+  /^(GET|POST) \/api\/user\/(vocabulary|grammar|question|course|exam|leaderboard|media|cms|content-pages?)\//,
+  /^(POST \/api\/user\/assessment\/pagination|GET \/api\/user\/assessment\/by-slug\/\{slug\})$/,
   /^(GET|POST) \/api\/user\/(support|translate)(\/|$)/,
   /^(GET|POST) \/api\/user\/notify\//,
   // 2.0: cấu hình ứng dụng, danh mục khóa, từ điển, tìm kiếm, truyện, bảng giá

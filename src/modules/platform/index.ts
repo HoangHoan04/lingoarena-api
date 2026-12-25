@@ -2,6 +2,7 @@ import { Global } from '@nestjs/common';
 import { ChildModule } from '~/common/core/decorator';
 import { ActionLogModule } from '../action-log';
 import {
+  AiUsageService,
   AuditService,
   JobLockService,
   PlatformService,
@@ -9,7 +10,14 @@ import {
   QuotaService,
 } from './service';
 
-const providers = [AuditService, PlatformService, PushService, QuotaService, JobLockService];
+const providers = [
+  AiUsageService,
+  AuditService,
+  PlatformService,
+  PushService,
+  QuotaService,
+  JobLockService,
+];
 
 /** Phần nền 2.0 dùng ở mọi module nên khai báo toàn cục. */
 @Global()

@@ -47,6 +47,7 @@ jobs:
       SWAGGER_USER: ci
       SWAGGER_PASSWORD: ci
       ENVIRONMENT: DEVELOP
+      BANK_WEBHOOK_SECRET: ci-bank-secret
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,6 +68,8 @@ jobs:
           if grep "queryRunner.query" /tmp/drift.log | grep -v "permissionCodes" | grep -q .; then
             cat /tmp/drift.log; echo "::error::Entity lệch với migration. Hãy tạo migration mới."; exit 1
           fi
+      - name: Nạp nội dung mở đầu
+        run: node dist/seed/content --publish
       - name: Khởi động API (bản build) + máy chủ AI giả lập
         run: |
           node test/e2e/mock-ai-server.mjs > /tmp/mock-ai.log 2>&1 &

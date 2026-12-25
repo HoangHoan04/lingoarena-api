@@ -1,4 +1,4 @@
-import { Body, Param, UseGuards } from '@nestjs/common';
+import { Body, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import {
   CurrentUser,
@@ -12,7 +12,13 @@ import { SkipThrottle } from '@nestjs/throttler';
 import { JwtAuthGuard, PermissionGuard } from '~/common/guards';
 import { SuccessResponse } from '~/common/helpers/page.helper';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { AssignUserRoleDto, CreateRoleDto, FilterRoleDto, UpdateRoleDto } from '../dto';
+import {
+  AssignUserRoleDto,
+  CreateRoleDto,
+  FilterRoleDto,
+  ReplaceUserRolesDto,
+  UpdateRoleDto,
+} from '../dto';
 import { RoleService } from '../role.service';
 
 @ApiBearerAuth()
@@ -74,5 +80,14 @@ export class AdminRoleController {
   @ApiOperation({ summary: 'Gán vai trò cho người dùng' })
   assignUserRole(@Body() dto: AssignUserRoleDto, @CurrentUser() user: UserDto) {
     return this.service.assignUserRole(dto, user);
+  }
+  @DefPut('users/:userId')
+  @ApiOperation({ summary: 'Thay toàn bộ vai trò của người dùng' })
+  replaceUserRoles(
+    @Param('userId', ParseUUIDPipe) userId: string,
+    @Body() dto: ReplaceUserRolesDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return this.service.replaceUserRoles(userId, dto.roleIds, user);
   }
 }

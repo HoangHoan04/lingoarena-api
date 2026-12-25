@@ -49,6 +49,16 @@ export class AttemptAnswerEntity extends PrimaryBaseEntity {
   @Column({ type: 'timestamptz', default: () => 'CURRENT_TIMESTAMP' })
   answeredAt: Date;
 
+  /** Lưu trong DB để không có đường dẫn công khai; chỉ đọc khi chính người học nghe lại. */
+  @Column({ type: 'bytea', nullable: true, select: false })
+  audio?: Buffer;
+
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  audioMimeType?: string;
+
+  @Column({ type: 'boolean', default: false })
+  hasAudio: boolean;
+
   @OneToOne(() => AttemptQuestionEntity, question => question.answer, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'attemptQuestionId' })
   attemptQuestion?: AttemptQuestionEntity;

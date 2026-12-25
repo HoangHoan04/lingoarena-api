@@ -90,6 +90,19 @@ export class CreateCourseDto {
   @IsOptional()
   @IsString()
   visibility?: string;
+
+  @ApiPropertyOptional({ description: 'Giá bán (đồng), null là chưa định giá' })
+  @IsOptional()
+  @Type(() => Number)
+  @IsNumber()
+  @Min(0)
+  price?: number | null;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(255)
+  instructorName?: string;
 }
 
 export class UpdateCourseDto extends CreateCourseDto {}

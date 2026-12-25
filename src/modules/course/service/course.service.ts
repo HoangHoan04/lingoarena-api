@@ -1,3 +1,4 @@
+import { countById } from '~/common/helpers/admin-read.helper';
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere, In } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -117,14 +118,9 @@ export class CourseService {
     }
   }
 
-  private assertP3BlockType(blockType: string) {
-    const allowed: string[] = [
-      enumData.LESSON_BLOCK_TYPE.TEXT.code,
-      enumData.LESSON_BLOCK_TYPE.MARKDOWN.code,
-      enumData.LESSON_BLOCK_TYPE.VIDEO.code,
-    ];
-    if (!allowed.includes(blockType)) {
-      throw new BusinessException('Lesson block type must be TEXT, MARKDOWN, or VIDEO');
+  private assertBlockType(blockType: string) {
+    if (![...Object.keys(enumData.LESSON_BLOCK_TYPE), 'DOCUMENT', 'QUIZ'].includes(blockType)) {
+      throw new BusinessException('Loại khối nội dung không hợp lệ');
     }
   }
 
@@ -163,7 +159,15 @@ export class CourseService {
       order: { createdAt: 'DESC' },
       relations: { examType: true },
     });
-    return { data: transformKeys(data), total };
+    const lessons = await countById(
+      this.courseRepo.manager,
+      `SELECT s."courseId" AS id, count(*) AS n FROM lessons l
+       JOIN course_sections s ON s.id = l."courseSectionId" AND s."isDeleted" = false
+       WHERE s."courseId" = ANY($1) AND l."isDeleted" = false GROUP BY 1`,
+      data.map(item => item.id),
+    );
+    const rows = data.map(item => ({ ...item, lessonCount: lessons.get(item.id) || 0 }));
+    return { data: transformKeys(rows), total };
   }
 
   async find(id: string) {
@@ -190,6 +194,8 @@ export class CourseService {
         levelTo: dto.levelTo,
         estimatedMinutes: dto.estimatedMinutes,
         visibility: dto.visibility || enumData.VISIBILITY.PUBLIC.code,
+        price: dto.price,
+        instructorName: dto.instructorName?.trim(),
         instructorsJson: [],
         createdBy: user.id,
       }),
@@ -222,6 +228,8 @@ export class CourseService {
       levelTo: dto.levelTo ?? item.levelTo,
       estimatedMinutes: dto.estimatedMinutes ?? item.estimatedMinutes,
       visibility: dto.visibility || item.visibility,
+      price: dto.price === undefined ? item.price : dto.price,
+      instructorName: dto.instructorName?.trim() ?? item.instructorName,
       updatedBy: user.id,
     });
     await this.courseRepo.save(item);
@@ -447,8 +455,30 @@ export class CourseService {
   }
 
   @DefTransaction()
+  async deactivateLesson(id: string, user: UserDto) {
+    const item = await this.lessonRepo.findOne({
+      where: { id, isDeleted: false },
+      relations: { courseSection: true },
+    });
+    if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.lesson'));
+    await this.lessonRepo.update(id, {
+      isDeleted: true,
+      deletedAt: new Date(),
+      updatedBy: user.id,
+    });
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.DEACTIVATE.code,
+      'LessonEntity',
+      id,
+      `Ngưng bài học: ${item.title}`,
+    );
+    return this.find(item.courseSection.courseId);
+  }
+
+  @DefTransaction()
   async createBlock(dto: CreateLessonBlockDto, user: UserDto) {
-    this.assertP3BlockType(dto.blockType);
+    this.assertBlockType(dto.blockType);
     const lesson = await this.lessonRepo.findOne({
       where: { id: dto.lessonId, isDeleted: false },
       relations: { courseSection: true },
@@ -480,7 +510,7 @@ export class CourseService {
 
   @DefTransaction()
   async updateBlock(id: string, dto: UpdateLessonBlockDto, user: UserDto) {
-    if (dto.blockType) this.assertP3BlockType(dto.blockType);
+    if (dto.blockType) this.assertBlockType(dto.blockType);
     const item = await this.lessonBlockRepo.findOne({
       where: { id },
       relations: { lesson: { courseSection: true } },

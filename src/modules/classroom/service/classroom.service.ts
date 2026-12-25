@@ -1,3 +1,4 @@
+import { countById, usersById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -14,7 +15,7 @@ import {
 } from '~/common/helpers';
 import { BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
-import { ClassroomEntity } from '~/entities';
+import { AssignmentEntity, ClassroomEntity, ClassroomMemberEntity } from '~/entities';
 import {
   AssignmentRepo,
   AssignmentSubmissionRepo,
@@ -37,6 +38,8 @@ import {
   UpdateClassroomDto,
 } from '../dto';
 
+import { TeachService } from './teach.service';
+
 @Injectable()
 export class ClassroomService {
   constructor(
@@ -49,6 +52,7 @@ export class ClassroomService {
     private readonly i18n: I18nCustomService,
     private readonly actionLogService: ActionLogService,
     private readonly userRepo: UserRepo,
+    private readonly teach: TeachService,
   ) {}
 
   private actorName(user: UserDto) {
@@ -81,13 +85,95 @@ export class ClassroomService {
     if (where.keyword) whereCon.name = UnaccentILike(`%${where.keyword}%`);
     if (where.status) whereCon.status = where.status;
     if (where.teacherUserId) whereCon.teacherUserId = where.teacherUserId;
+    if (where.organizationId) whereCon.organizationId = where.organizationId;
     const [data, total] = await this.classroomRepo.findAndCount({
       where: whereCon,
       skip,
       take: take || 20,
       order: { createdAt: 'DESC' },
     });
-    return { data: transformKeys(data), total };
+    return { data: transformKeys(await this.decorate(data)), total };
+  }
+
+  /** Thêm giáo viên, tổ chức, khóa học và số học viên cho màn quản trị. */
+  private async decorate<T extends ClassroomEntity>(rows: T[]) {
+    const db = this.classroomRepo.manager;
+    const byId = async (table: string, column: string, ids: string[]) => {
+      const list = [...new Set(ids.filter(Boolean))];
+      if (!list.length) return new Map<string, any>();
+      const found: { id: string }[] = await db.query(
+        `SELECT id, "${column}" FROM ${table} WHERE id = ANY($1::uuid[])`,
+        [list],
+      );
+      return new Map<string, any>(found.map(row => [row.id, row]));
+    };
+    const users = await usersById(
+      db,
+      rows.map(row => row.teacherUserId),
+    );
+    const organizations = await byId(
+      'organizations',
+      'name',
+      rows.map(row => row.organizationId),
+    );
+    const courses = await byId(
+      'courses',
+      'title',
+      rows.map(row => row.courseId),
+    );
+    const members = await countById(
+      db,
+      `SELECT "classroomId" AS id, count(*) AS n FROM classroom_members
+       WHERE "classroomId" = ANY($1) AND "isDeleted" = false GROUP BY 1`,
+      rows.map(row => row.id),
+    );
+    return rows.map(row => ({
+      ...row,
+      teacher: users.get(row.teacherUserId) || null,
+      organization: organizations.get(row.organizationId) || null,
+      course: courses.get(row.courseId) || null,
+      memberCount: members.get(row.id) || 0,
+    }));
+  }
+
+  private async withUsers(members: ClassroomMemberEntity[]) {
+    const users = await usersById(
+      this.classroomRepo.manager,
+      members.map(member => member.userId),
+    );
+    return members.map(member => ({ ...member, user: users.get(member.userId) || null }));
+  }
+
+  private async withSubmitted(assignments: AssignmentEntity[]) {
+    const counts = await countById(
+      this.classroomRepo.manager,
+      `SELECT "assignmentId" AS id, count(*) AS n FROM assignment_submissions
+       WHERE "assignmentId" = ANY($1) AND "isDeleted" = false GROUP BY 1`,
+      assignments.map(item => item.id),
+    );
+    return assignments.map(item => ({ ...item, submittedCount: counts.get(item.id) || 0 }));
+  }
+
+  @DefTransaction()
+  async removeMember(id: string, user: UserDto) {
+    const member = await this.classroomMemberRepo.findOne({ where: { id, isDeleted: false } });
+    if (!member) throw new NotFoundException('Không tìm thấy học viên trong lớp');
+    Object.assign(member, {
+      status: enumData.CLASSROOM_MEMBER_STATUS.REMOVED.code,
+      leftAt: new Date(),
+      isDeleted: true,
+      deletedAt: new Date(),
+      updatedBy: user.id,
+    });
+    await this.classroomMemberRepo.save(member);
+    await this.writeLog(
+      user,
+      enumData.ACTION_LOG.DEACTIVATE.code,
+      'ClassroomMemberEntity',
+      id,
+      'Gỡ học viên khỏi lớp',
+    );
+    return this.findOne(member.classroomId);
   }
 
   async findOne(id: string) {
@@ -96,9 +182,15 @@ export class ClassroomService {
       relations: { members: true, assignments: true },
     });
     if (!item) throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
-    item.members = (item.members || []).filter(member => !member.isDeleted);
-    item.assignments = (item.assignments || []).filter(assignment => !assignment.isDeleted);
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
+    const [view] = await this.decorate([item]);
+    const members = await this.withUsers((item.members || []).filter(member => !member.isDeleted));
+    const assignments = await this.withSubmitted(
+      (item.assignments || []).filter(assignment => !assignment.isDeleted),
+    );
+    return {
+      message: this.i18n.commonTranslate('find_success'),
+      data: transformKeys({ ...view, members, assignments }),
+    };
   }
 
   @DefTransaction()
@@ -112,6 +204,7 @@ export class ClassroomService {
         code: dto.code,
         teacherUserId: dto.teacherUserId,
         courseId: dto.courseId,
+        organizationId: dto.organizationId,
         startDate: dto.startDate,
         endDate: dto.endDate,
         capacity: dto.capacity ?? 50,
@@ -143,6 +236,7 @@ export class ClassroomService {
       code: dto.code ?? item.code,
       teacherUserId: dto.teacherUserId ?? item.teacherUserId,
       courseId: dto.courseId,
+      organizationId: dto.organizationId ?? item.organizationId,
       startDate: dto.startDate,
       endDate: dto.endDate,
       capacity: dto.capacity ?? item.capacity,
@@ -202,7 +296,7 @@ export class ClassroomService {
       where: { classroomId, isDeleted: false },
       order: { joinedAt: 'ASC' },
     });
-    return { data: transformKeys(data), total: data.length };
+    return { data: transformKeys(await this.withUsers(data)), total: data.length };
   }
 
   @DefTransaction()
@@ -249,7 +343,7 @@ export class ClassroomService {
       where: { classroomId, isDeleted: false },
       order: { dueAt: 'ASC' },
     });
-    return { data: transformKeys(data), total: data.length };
+    return { data: transformKeys(await this.withSubmitted(data)), total: data.length };
   }
 
   @DefTransaction()
@@ -259,13 +353,17 @@ export class ClassroomService {
     });
     if (!classroom)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
+    const type = dto.assignmentType === 'unit' ? 'learn_unit' : dto.assignmentType;
+    if (!dto.resourceId && type !== enumData.ASSIGNMENT_TYPE.CUSTOM_TASK.code) {
+      throw new BusinessException('Chưa chọn nội dung cần giao');
+    }
     const item = await this.assignmentRepo.save(
       this.assignmentRepo.create({
         id: uuidv4(),
         classroomId: dto.classroomId,
         title: dto.title,
         description: dto.description,
-        assignmentType: dto.assignmentType,
+        assignmentType: type,
         resourceId: dto.resourceId,
         dueAt: new Date(dto.dueAt),
         maxScore: dto.maxScore ?? 100,
@@ -324,8 +422,39 @@ export class ClassroomService {
     );
     if (!isTeacher && !isMember)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom'));
-    classroom.assignments = (classroom.assignments || []).filter(item => !item.isDeleted);
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(classroom) };
+    const { teacher, people, count } = await this.teach.describe(id);
+    const assignments = (classroom.assignments || []).filter(
+      item =>
+        !item.isDeleted &&
+        (isTeacher || !item.targetUserIds || item.targetUserIds.includes(user.id)),
+    );
+    const mine = await this.teach.mySubmissions(
+      assignments.map(item => item.id),
+      user.id,
+    );
+    const { members, ...data } = classroom;
+    return {
+      message: this.i18n.commonTranslate('find_success'),
+      data: transformKeys({
+        ...data,
+        isTeacher,
+        teacher,
+        memberCount: count,
+        assignments: assignments.map(({ targetUserIds, ...item }) => {
+          const own = mine.find(row => row.assignmentId === item.id);
+          return {
+            ...item,
+            ...(isTeacher ? { targetUserIds } : {}),
+            mySubmission: own
+              ? { id: own.id, status: own.status, score: own.score, submittedAt: own.submittedAt }
+              : null,
+          };
+        }),
+        members: (members || [])
+          .filter(member => !member.isDeleted)
+          .map(member => ({ ...member, person: people.get(member.userId) || null })),
+      }),
+    };
   }
 
   @DefTransaction()
@@ -347,7 +476,7 @@ export class ClassroomService {
       },
     });
     if (classroom.capacity && count >= classroom.capacity)
-      throw new BusinessException(this.i18n.commonTranslate('code_existing'));
+      throw new BusinessException('Lớp đã đủ người');
     await this.addMember({ classroomId: classroom.id, userId: user.id }, user);
     return this.userFindOne(classroom.id, user);
   }
@@ -362,10 +491,17 @@ export class ClassroomService {
     });
     if (!member)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.classroom_member'));
+    if (assignment.targetUserIds && !assignment.targetUserIds.includes(user.id)) {
+      throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.assignment'));
+    }
     let submission = await this.assignmentSubmissionRepo.findOne({
       where: { assignmentId: id, userId: user.id },
     });
     const late = assignment.dueAt ? new Date() > new Date(assignment.dueAt) : false;
+    if (late && !assignment.allowLate) throw new BusinessException('Đã quá hạn nộp bài');
+    if (submission?.status === enumData.ASSIGNMENT_SUBMISSION_STATUS.GRADED.code) {
+      throw new BusinessException('Bài này đã được chấm');
+    }
     const assessmentAttemptId = dto.assessmentAttemptId || dto.attemptId;
     if (!submission) {
       submission = this.assignmentSubmissionRepo.create({
@@ -373,6 +509,7 @@ export class ClassroomService {
         assignmentId: id,
         userId: user.id,
         assessmentAttemptId,
+        contentText: dto.contentText,
         status: late
           ? enumData.ASSIGNMENT_SUBMISSION_STATUS.LATE.code
           : enumData.ASSIGNMENT_SUBMISSION_STATUS.SUBMITTED.code,
@@ -381,6 +518,8 @@ export class ClassroomService {
       });
     } else {
       submission.assessmentAttemptId = assessmentAttemptId ?? submission.assessmentAttemptId;
+      submission.contentText = dto.contentText ?? submission.contentText;
+      submission.aiSuggestionJson = null;
       submission.status = late
         ? enumData.ASSIGNMENT_SUBMISSION_STATUS.LATE.code
         : enumData.ASSIGNMENT_SUBMISSION_STATUS.SUBMITTED.code;

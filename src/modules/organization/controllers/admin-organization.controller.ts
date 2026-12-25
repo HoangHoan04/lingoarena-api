@@ -4,6 +4,7 @@ import { SkipThrottle } from '@nestjs/throttler';
 import {
   CurrentUser,
   DefController,
+  DefDelete,
   DefGet,
   DefPatch,
   DefPost,
@@ -61,6 +62,12 @@ export class AdminOrganizationController {
   @ApiOperation({ summary: 'Thêm thành viên tổ chức' })
   addMember(@Body() dto: CreateOrganizationMemberDto, @CurrentUser() user: UserDto) {
     return this.service.addMember(dto, user);
+  }
+
+  @DefDelete('members/:id')
+  @ApiOperation({ summary: 'Gỡ thành viên khỏi tổ chức' })
+  removeMember(@Param('id') id: string, @CurrentUser() user: UserDto) {
+    return this.service.removeMember(id, user);
   }
 
   @DefGet(':id')

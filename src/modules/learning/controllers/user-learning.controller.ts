@@ -1,4 +1,4 @@
-import { Body, Param, UseGuards } from '@nestjs/common';
+import { Body, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
 import { CurrentUser, DefController, DefGet, DefPost, DefPut } from '~/common/core/decorator';
 import { JwtAuthGuard } from '~/common/guards';
@@ -7,6 +7,7 @@ import {
   CompleteLearningPathItemDto,
   CreateLearningGoalDto,
   FilterUserErrorItemsDto,
+  PracticeErrorDto,
 } from '../dto';
 import { LearningService } from '../service';
 
@@ -61,6 +62,22 @@ export class UserLearningController {
   @ApiOperation({ summary: 'Sổ lỗi sai của người học' })
   getErrors(@Body() body: PaginationDto<FilterUserErrorItemsDto>, @CurrentUser() user: UserDto) {
     return this.service.getErrors(body, user);
+  }
+
+  @DefGet('errors/summary')
+  @ApiOperation({ summary: 'Số lỗi còn và đã khắc phục' })
+  errorSummary(@CurrentUser() user: UserDto) {
+    return this.service.errorSummary(user);
+  }
+
+  @DefPost('errors/:id/practice')
+  @ApiOperation({ summary: 'Ghi kết quả luyện lại một lỗi' })
+  practiceError(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: PracticeErrorDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return this.service.practiceError(id, dto.correct, user);
   }
 
   @DefGet('activity/today')

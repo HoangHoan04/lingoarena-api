@@ -29,6 +29,8 @@ import {
   FilterUserErrorItemsDto,
 } from '../dto';
 
+const RESOLVE_AFTER_DAYS = 3;
+
 @Injectable()
 export class LearningService {
   constructor(
@@ -351,6 +353,42 @@ export class LearningService {
       order: { lastOccurredAt: 'DESC' },
     });
     return { data: transformKeys(data), total };
+  }
+
+  async errorSummary(user: UserDto) {
+    const filter = { userId: user.id, isDeleted: false };
+    const [open, resolved] = await Promise.all([
+      this.userErrorItemRepo.countBy({ ...filter, isResolved: false }),
+      this.userErrorItemRepo.countBy({ ...filter, isResolved: true }),
+    ]);
+    return { data: { open, resolved } };
+  }
+
+  /** Luyện lại một lỗi. Đúng ở 3 ngày khác nhau mà không sai xen giữa thì coi như đã khắc phục. */
+  async practiceError(id: string, correct: boolean, user: UserDto) {
+    const item = await this.userErrorItemRepo.findOneBy({ id, userId: user.id, isDeleted: false });
+    if (!item) throw new NotFoundException('Không tìm thấy lỗi này');
+    const today = await this.platformService.today(user.id);
+    if (correct) {
+      item.correctDays = [...new Set([...(item.correctDays || []), today])];
+      if (!item.isResolved && item.correctDays.length >= RESOLVE_AFTER_DAYS) {
+        item.isResolved = true;
+        item.resolvedAt = new Date();
+      }
+    } else {
+      item.correctDays = [];
+      item.isResolved = false;
+      item.resolvedAt = null;
+      item.occurrenceCount += 1;
+      item.lastOccurredAt = new Date();
+    }
+    const saved = await this.userErrorItemRepo.save(item);
+    return {
+      data: {
+        ...(transformKeys(saved) as object),
+        remainingDays: saved.isResolved ? 0 : RESOLVE_AFTER_DAYS - saved.correctDays.length,
+      },
+    };
   }
 
   async getTodayActivity(user: UserDto) {

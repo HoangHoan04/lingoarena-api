@@ -6,25 +6,24 @@ import {
   BadgeService,
   EngagementService,
   FriendService,
-  levelOf,
   PeopleService,
   WalletService,
 } from '../../engagement/service';
 import { PathService } from '../../learn/service';
+import { levelOf } from '../../engagement/helpers/level';
+import { SKILL_BY_TYPE } from '../../exercise/core';
 import { MemoryService } from '../../memory/service';
 import { addDays } from '../../platform/helpers';
 import { PlatformService, QuotaService } from '../../platform/service';
 
 /** Bảng chứa bí mật đăng nhập, không đưa vào tệp xuất dữ liệu. */
 const PRIVATE_TABLES = ['user_sessions', 'verification_codes', 'push_subscriptions'];
-const SKILL_BY_TYPE = `CASE
-  WHEN "exerciseType" IN ('E06','E07','E14','E15') THEN 'LISTENING'
-  WHEN "exerciseType" IN ('E10','E11') THEN 'SPEAKING'
-  WHEN "exerciseType" IN ('E16','E17','E20') THEN 'WRITING'
-  WHEN "exerciseType" IN ('E12','E13') THEN 'READING'
-  WHEN "exerciseType" IN ('E03','E04','E05','E08') THEN 'GRAMMAR'
-  ELSE 'VOCABULARY' END`;
 const SKILLS = ['VOCABULARY', 'GRAMMAR', 'LISTENING', 'SPEAKING', 'READING', 'WRITING'];
+
+/** Bản ghi bài thi nói của người dùng `$1`. */
+const ATTEMPT_AUDIO = `FROM attempt_answers a JOIN attempt_questions q ON q.id = a."attemptQuestionId"
+  JOIN assessment_attempts t ON t.id = q."attemptId" JOIN assessments s ON s.id = t."assessmentId"
+  WHERE t."userId" = $1 AND a."hasAudio"`;
 
 @Injectable()
 export class AccountService {
@@ -147,7 +146,7 @@ export class AccountService {
     }
     const nested: Record<string, string> = {
       conversation_messages: `SELECT to_jsonb(m) AS row FROM conversation_messages m WHERE m."senderUserId" = $1`,
-      attempt_answers: `SELECT to_jsonb(a) AS row FROM attempt_answers a
+      attempt_answers: `SELECT to_jsonb(a) - 'audio' AS row FROM attempt_answers a
         JOIN attempt_questions q ON q.id = a."attemptQuestionId"
         JOIN assessment_attempts t ON t.id = q."attemptId" WHERE t."userId" = $1`,
       custom_words: `SELECT to_jsonb(i) AS row FROM learning_items i WHERE i."ownerUserId" = $1`,
@@ -162,15 +161,19 @@ export class AccountService {
   recordings(userId: string) {
     return this.ds.query(
       `SELECT id, text, lang, score, "durationMs", "createdAt" FROM pronunciation_attempts
-       WHERE "userId" = $1 AND "hasAudio" ORDER BY "createdAt" DESC LIMIT 200`,
+       WHERE "userId" = $1 AND "hasAudio"
+       UNION ALL
+       SELECT a.id, s.title, 'exam', NULL, NULL, a."answeredAt" ${ATTEMPT_AUDIO}
+       ORDER BY "createdAt" DESC LIMIT 200`,
       [userId],
     );
   }
 
   async recordingAudio(userId: string, id: string): Promise<Buffer> {
     const [row] = await this.ds.query(
-      'SELECT audio FROM pronunciation_attempts WHERE id = $1 AND "userId" = $2 AND "hasAudio"',
-      [id, userId],
+      `SELECT audio FROM pronunciation_attempts WHERE "userId" = $1 AND id = $2 AND "hasAudio"
+       UNION ALL SELECT a.audio ${ATTEMPT_AUDIO} AND a.id = $2`,
+      [userId, id],
     );
     if (!row?.audio) throw new NotFoundException('Không tìm thấy bản ghi');
     return row.audio;
@@ -181,6 +184,11 @@ export class AccountService {
     await this.ds.query(
       `UPDATE pronunciation_attempts SET audio = NULL, "hasAudio" = false
        WHERE "userId" = $1 AND ($2::uuid IS NULL OR id = $2)`,
+      [userId, id || null],
+    );
+    await this.ds.query(
+      `UPDATE attempt_answers SET audio = NULL, "hasAudio" = false
+       WHERE id IN (SELECT a.id ${ATTEMPT_AUDIO} AND ($2::uuid IS NULL OR a.id = $2))`,
       [userId, id || null],
     );
   }

@@ -253,6 +253,26 @@ export function buildQuestionPayload(question: any, publicOnly = false) {
   return payload;
 }
 
+/**
+ * Đáp án chấp nhận của từng ô trống. `accepted[i]` là danh sách cho ô thứ i; dữ liệu cũ chỉ có
+ * `acceptedAnswers` thì đó là danh sách cho ô đầu tiên.
+ */
+function acceptedBlanks(correct: Record<string, unknown>): string[][] {
+  const blanks = Array.isArray(correct.blanks) ? (correct.blanks as unknown[]) : [];
+  const lists = Array.isArray(correct.accepted) ? (correct.accepted as unknown[]) : [];
+  const legacy = Array.isArray(correct.acceptedAnswers)
+    ? (correct.acceptedAnswers as unknown[])
+    : [];
+  const single = correct.value || correct.text;
+  const size = Math.max(blanks.length, lists.length, 1);
+  return Array.from({ length: size }, (_, index) => {
+    const list = Array.isArray(lists[index]) ? (lists[index] as unknown[]) : [];
+    return [blanks[index], ...list, ...(index === 0 ? [single, ...legacy] : [])]
+      .map(normalizeText)
+      .filter(Boolean);
+  });
+}
+
 export function gradeAnswer(params: {
   typeCode: string;
   options?: OptionLike[];
@@ -301,13 +321,11 @@ export function gradeAnswer(params: {
     const selected = Array.isArray(answer.blanks)
       ? (answer.blanks as unknown[]).map(normalizeText)
       : [normalizeText(answer.value || answer.text)];
-    const expected = Array.isArray(correct.blanks)
-      ? (correct.blanks as unknown[]).map(normalizeText)
-      : [normalizeText(correct.value || correct.text)];
+    const accepted = acceptedBlanks(correct);
     return {
       isCorrect:
-        selected.length === expected.length &&
-        selected.every((item, index) => item && item === expected[index]),
+        selected.length === accepted.length &&
+        selected.every((item, index) => item && accepted[index].includes(item)),
       correctAnswerJson: correct,
     };
   }

@@ -35,4 +35,12 @@ export class AchievementEntity extends PrimaryBaseEntity {
   @ApiProperty({ description: 'Điểm thưởng khi đạt' })
   @Column({ type: 'int', default: 0 })
   rewardPoints: number;
+
+  @ApiPropertyOptional({ description: 'Tên biểu tượng Lucide' })
+  @Column({ type: 'varchar', length: 50, nullable: true })
+  icon?: string;
+
+  @ApiPropertyOptional({ description: 'Màu huy hiệu' })
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  color?: string;
 }

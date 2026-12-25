@@ -1,3 +1,4 @@
+import { countById } from '~/common/helpers/admin-read.helper';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { FindOptionsWhere, MoreThanOrEqual } from 'typeorm';
 import { v4 as uuidv4 } from 'uuid';
@@ -227,7 +228,19 @@ export class GamificationService {
       take: take || 20,
       order: { createdAt: 'DESC' },
     });
-    return { data: data.map(item => this.achievementPayload(item)), total };
+    const earned = await countById(
+      this.achievementRepo.manager,
+      `SELECT "achievementId" AS id, count(*) AS n FROM user_achievements
+       WHERE "achievementId" = ANY($1) AND "isDeleted" = false GROUP BY 1`,
+      data.map(item => item.id),
+    );
+    return {
+      data: data.map(item => ({
+        ...this.achievementPayload(item),
+        earnedCount: earned.get(item.id) || 0,
+      })),
+      total,
+    };
   }
 
   async findAchievement(id: string) {
@@ -254,6 +267,8 @@ export class GamificationService {
         iconUrl: dto.iconMediaAssetId,
         criteriaJson: dto.conditionJson || {},
         rewardPoints: dto.points ?? 0,
+        icon: dto.icon,
+        color: dto.color,
 
         createdBy: user.id,
       }),
@@ -286,6 +301,8 @@ export class GamificationService {
       iconUrl: dto.iconMediaAssetId || item.iconUrl,
       criteriaJson: dto.conditionJson || item.criteriaJson,
       rewardPoints: dto.points ?? item.rewardPoints,
+      icon: dto.icon ?? item.icon,
+      color: dto.color ?? item.color,
 
       updatedBy: user.id,
     });

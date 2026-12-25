@@ -106,7 +106,9 @@ export class EmailService {
   public async sendAdminPasswordReset(data: { email: string; token: string }) {
     const adminUrl = (process.env.WEB_FE_URL || '').replace(/\/$/, '');
     if (!adminUrl) {
-      console.warn('WEB_FE_URL (địa chỉ trang quản trị) chưa khai báo nên không gửi được liên kết đặt lại mật khẩu');
+      console.warn(
+        'WEB_FE_URL (địa chỉ trang quản trị) chưa khai báo nên không gửi được liên kết đặt lại mật khẩu',
+      );
       return;
     }
     try {

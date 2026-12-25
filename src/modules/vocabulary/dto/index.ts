@@ -433,6 +433,16 @@ export class FilterDeckDto {
   @ApiPropertyOptional()
   @IsOptional()
   isDeleted?: boolean;
+
+  @ApiPropertyOptional({ description: 'Bộ có từ thuộc kỳ thi này' })
+  @IsOptional()
+  @IsString()
+  examTypeId?: string;
+
+  @ApiPropertyOptional({ example: 'TOEIC' })
+  @IsOptional()
+  @IsString()
+  examCode?: string;
 }
 
 export class DeckItemInputDto {

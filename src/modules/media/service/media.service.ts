@@ -82,7 +82,35 @@ export class MediaService {
     });
     if (!item)
       throw new NotFoundException(this.i18n.commonTranslate('entity_not_found.media_asset'));
-    return { message: this.i18n.commonTranslate('find_success'), data: transformKeys(item) };
+    const usages = publicOnly ? undefined : await this.usages(item);
+    return {
+      message: this.i18n.commonTranslate('find_success'),
+      data: transformKeys({ ...item, usages }),
+    };
+  }
+
+  /** Nơi đang dùng file: đính kèm trực tiếp, hoặc nội dung trỏ tới đúng đường dẫn này. */
+  private usages(item: MediaAssetEntity): Promise<{ label: string; type: string; id: string }[]> {
+    return this.mediaAssetRepo.manager.query(
+      `SELECT COALESCE(NULLIF(caption, ''), purpose, "ownerType") AS label, "ownerType" AS type, "ownerId" AS id
+         FROM media_attachments WHERE "mediaAssetId" = $1::uuid AND "isDeleted" = false
+       UNION ALL
+       SELECT l.title, 'LessonEntity', l.id FROM lesson_blocks b JOIN lessons l ON l.id = b."lessonId"
+         WHERE b."isDeleted" = false AND l."isDeleted" = false
+           AND (b."contentJson"->>'mediaAssetId' = $1::text OR b."contentJson"->>'url' = $2)
+       UNION ALL
+       SELECT left(prompt, 120), 'QuestionEntity', id FROM questions WHERE "isDeleted" = false AND "imageUrl" = $2
+       UNION ALL
+       SELECT title, 'QuestionGroupEntity', id FROM question_groups
+         WHERE "isDeleted" = false AND $2 IN ("audioUrl", "coverImageUrl")
+       UNION ALL
+       SELECT headword, 'VocabularyEntity', id FROM vocabularies
+         WHERE "isDeleted" = false AND $2 IN ("audioUkUrl", "audioUsUrl", "imageUrl")
+       UNION ALL
+       SELECT text, 'ContentAudioEntity', id FROM content_audios WHERE "audioUrl" = $2
+       LIMIT 100`,
+      [item.id, item.publicUrl || null],
+    );
   }
 
   async createAsset(dto: CreateMediaAssetDto, user: UserDto) {
@@ -99,6 +127,8 @@ export class MediaService {
         sizeBytes: dto.sizeBytes || 0,
         durationSeconds: dto.durationSeconds,
         checksum: dto.checksum,
+        source: dto.source,
+        license: dto.license,
         visibility: dto.visibility || enumData.VISIBILITY.PUBLIC.code,
         createdBy: user.id,
       }),

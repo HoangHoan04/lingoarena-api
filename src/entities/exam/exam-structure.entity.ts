@@ -51,6 +51,22 @@ export class ExamStructureEntity extends PrimaryBaseEntity {
   @Column({ type: 'int', default: 0 })
   sortOrder: number;
 
+  @ApiPropertyOptional({ description: 'Thời gian làm (giây)' })
+  @Column({ type: 'int', nullable: true })
+  durationSeconds?: number;
+
+  @ApiPropertyOptional({ description: 'Số câu theo cấu trúc đề' })
+  @Column({ type: 'int', nullable: true })
+  questionCount?: number;
+
+  @ApiPropertyOptional({ description: 'Hướng dẫn làm bài' })
+  @Column({ type: 'text', nullable: true })
+  instructions?: string;
+
+  @ApiPropertyOptional({ description: 'Hướng dẫn làm bài (tiếng Anh)' })
+  @Column({ type: 'text', nullable: true })
+  instructionsEn?: string;
+
   @ManyToOne(() => ExamTypeEntity, examType => examType.structures, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'examTypeId' })
   examType?: ExamTypeEntity;

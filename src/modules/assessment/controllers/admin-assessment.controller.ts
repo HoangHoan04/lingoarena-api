@@ -1,4 +1,4 @@
-import { Body, Param, UseGuards } from '@nestjs/common';
+import { Body, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
 import {
@@ -119,6 +119,16 @@ export class AdminAssessmentController {
   @DefPost('attempts/pagination')
   paginationAttempts(@Body() body: PaginationDto<FilterAssessmentDto>) {
     return this.service.paginationAttempts(body);
+  }
+
+  @DefGet('attempts/:id')
+  reviewAttempt(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return this.service.reviewAttempt(id, user);
+  }
+
+  @DefPost(':id/grade-pending')
+  gradePending(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return this.service.gradePending(id, user);
   }
 
   @DefPost('rubrics/pagination')

@@ -6,6 +6,7 @@ import { UserDto } from '~/dto';
 import { FriendActivityEntity, UserGamificationStatEntity } from '~/entities';
 import { addDays, daysBetween, localDate, mondayOf } from '../../platform/helpers';
 import { PlatformService } from '../../platform/service';
+import { levelOf } from '../helpers/level';
 import { BadgeService } from './badge.service';
 import { LeagueService } from './league.service';
 import { QuestMetric, QuestService } from './quest.service';
@@ -273,9 +274,4 @@ export class EngagementService {
       },
     };
   }
-}
-
-/** Cấp độ tăng chậm dần: cấp n cần 50 × (n − 1)² XP. */
-export function levelOf(points: number): number {
-  return Math.floor(Math.sqrt(Math.max(0, points) / 50)) + 1;
 }

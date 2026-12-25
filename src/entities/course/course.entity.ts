@@ -99,6 +99,14 @@ export class CourseEntity extends PrimaryBaseEntity {
   @Column({ type: 'numeric', precision: 3, scale: 2, nullable: true })
   ratingAvg?: number;
 
+  @ApiPropertyOptional({ description: 'Giá bán (đồng), null là chưa định giá' })
+  @Column({ type: 'int', nullable: true })
+  price?: number;
+
+  @ApiPropertyOptional({ description: 'Tên giảng viên hiển thị' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  instructorName?: string;
+
   @ManyToOne(() => ExamTypeEntity, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'examTypeId' })
   examType?: ExamTypeEntity;

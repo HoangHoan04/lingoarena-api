@@ -841,6 +841,16 @@ export class AuthUserService {
         bio: null as any,
       },
     );
+    // Giọng nói là dữ liệu sinh trắc, không giữ lại sau khi người dùng xoá tài khoản.
+    await this.userRepo.manager.query(
+      `UPDATE pronunciation_attempts SET audio = NULL, "hasAudio" = false WHERE "userId" = $1`,
+      [user.id],
+    );
+    await this.userRepo.manager.query(
+      `UPDATE attempt_answers SET audio = NULL, "hasAudio" = false WHERE "hasAudio" AND "attemptQuestionId" IN (
+         SELECT q.id FROM attempt_questions q JOIN assessment_attempts t ON t.id = q."attemptId" WHERE t."userId" = $1)`,
+      [user.id],
+    );
     await this.oauthAccountRepo.delete({ userId: user.id });
     await this.userSessionRepo.delete({ userId: user.id });
     await this.verificationCodeRepo.delete({ userId: user.id });

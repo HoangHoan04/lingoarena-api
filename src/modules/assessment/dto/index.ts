@@ -8,6 +8,7 @@ import {
   IsOptional,
   IsString,
   IsUUID,
+  Matches,
   MaxLength,
   Min,
 } from 'class-validator';
@@ -273,6 +274,29 @@ export class SaveAssessmentAnswerDto {
   audioAssetId?: string;
 }
 
+export class SaveAttemptAudioDto {
+  @ApiProperty()
+  @IsUUID()
+  attemptQuestionId: string;
+
+  @ApiProperty({ description: 'Tối đa 4 MB base64' })
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(4 * 1024 * 1024)
+  audioBase64: string;
+
+  @ApiPropertyOptional({ example: 'audio/webm' })
+  @IsOptional()
+  @Matches(/^audio\/[\w.+-]+$/)
+  mimeType?: string;
+
+  @ApiPropertyOptional({ description: 'Chép lời từ trình duyệt, dùng khi máy chủ chưa có Azure' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(5000)
+  transcript?: string;
+}
+
 export class HeartbeatAssessmentAttemptDto {
   @ApiPropertyOptional({ default: 0 })
   @IsOptional()
@@ -292,7 +316,7 @@ export class CreateRubricDto {
   @IsUUID()
   examTypeId?: string;
 
-  @ApiPropertyOptional({ description: 'Alias examTypeId (form cũ)' })
+  @ApiPropertyOptional({ description: 'Kỹ năng trong cấu trúc kỳ thi' })
   @IsOptional()
   @IsUUID()
   examSkillId?: string;
@@ -471,4 +495,14 @@ export class FilterCertificateTemplateDto {
   @IsOptional()
   @IsUUID()
   examTypeId?: string;
+}
+
+export class FilterMyAttemptsDto {
+  @IsOptional()
+  @IsString()
+  examCode?: string;
+
+  @IsOptional()
+  @IsString()
+  status?: string;
 }

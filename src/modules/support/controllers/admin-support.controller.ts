@@ -19,6 +19,12 @@ export class AdminSupportController {
     return this.service.paginationTickets(body);
   }
 
+  @DefGet('tickets/counts')
+  @ApiOperation({ summary: 'Số phiếu theo trạng thái' })
+  counts() {
+    return this.service.counts();
+  }
+
   @DefGet('tickets/:id')
   @ApiOperation({ summary: 'Chi tiết phiếu hỗ trợ' })
   findOne(@Param('id') id: string) {

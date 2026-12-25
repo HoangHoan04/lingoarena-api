@@ -86,6 +86,18 @@ export class CreateAchievementDto {
   @Type(() => Number)
   @IsInt()
   points?: number;
+
+  @ApiPropertyOptional({ description: 'Tên biểu tượng Lucide' })
+  @IsOptional()
+  @IsString()
+  @MaxLength(50)
+  icon?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  color?: string;
 }
 
 export class UpdateAchievementDto extends CreateAchievementDto {}

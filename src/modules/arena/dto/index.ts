@@ -43,6 +43,16 @@ export class FilterArenaDto {
   @IsOptional()
   @IsUUID()
   examSkillId?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsString()
+  matchMode?: string;
+
+  @ApiPropertyOptional()
+  @IsOptional()
+  @IsUUID()
+  examTypeId?: string;
 }
 
 export class QueueArenaDto {

@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsNotEmpty, IsUUID, IsOptional, IsString } from 'class-validator';
 
 export class CreateRoleDto {
   @ApiProperty()
@@ -42,4 +42,10 @@ export class AssignUserRoleDto {
   @ApiProperty()
   @IsNotEmpty()
   roleId: string;
+}
+
+export class ReplaceUserRolesDto {
+  @ApiProperty({ type: [String] })
+  @IsUUID(undefined, { each: true })
+  roleIds: string[];
 }
