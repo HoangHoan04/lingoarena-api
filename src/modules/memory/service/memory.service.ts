@@ -11,7 +11,7 @@ import {
 } from '~/entities';
 import { stripDiacritics } from '../../exercise/core';
 import { EngagementService, QuestService } from '../../engagement/service';
-import { LexiconService } from '../../lexicon/service';
+import { CustomWord, LexiconService } from '../../lexicon/service';
 import { addDays, localDate, startOfLocalDay } from '../../platform/helpers';
 import { PlatformService } from '../../platform/service';
 import { FinishReviewDto, ReviewAnswerDto, ReviewItemFilterDto } from '../dto';
@@ -454,7 +454,7 @@ export class MemoryService {
     return { itemId: item.id, added: true };
   }
 
-  async addCustomWord(userId: string, input: { word: string; meaningVi: string; note?: string }) {
+  async addCustomWord(userId: string, input: CustomWord) {
     const item = await this.lexicon.createCustomWord(userId, input);
     await this.addItems(userId, [item.id]);
     return this.lexicon.toItem(item);
@@ -465,12 +465,13 @@ export class MemoryService {
     const rows = await this.ds.query(
       `SELECT * FROM (
          SELECT v.id, v.headword AS word, COALESCE(v."ipaUs", v."ipaUk") AS reading, v."meaningVi", s."noteText" AS note,
-           false AS custom, s."nextReviewAt" AS due, s."createdAt"
+           false AS custom, s."nextReviewAt" AS due, s."createdAt", NULL::text AS example
          FROM user_vocabulary_states s JOIN vocabularies v ON v.id = s."vocabularyId"
          WHERE s."userId" = $1 AND s."isSaved" AND s."isDeleted" = false AND v."isDeleted" = false
          UNION ALL
          SELECT i.id, i.key, i.reading, i."meaningVi", i.data->>'note', true,
-           (SELECT MIN(due) FROM memory_cards c WHERE c."itemId" = i.id AND c."userId" = $1), i."createdAt"
+           (SELECT MIN(due) FROM memory_cards c WHERE c."itemId" = i.id AND c."userId" = $1), i."createdAt",
+           i.data->'examples'->0->>'text'
          FROM learning_items i WHERE i."ownerUserId" = $1 AND i."isDeleted" = false
        ) n
        WHERE $2::text IS NULL OR la_unaccent(LOWER(word)) LIKE '%' || $2 || '%' OR la_unaccent(LOWER("meaningVi")) LIKE '%' || $2 || '%'

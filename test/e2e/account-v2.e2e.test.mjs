@@ -1,5 +1,6 @@
 /** Trợ lý AI, bảo mật tài khoản, tùy chọn thông báo, phiếu hỗ trợ. */
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { before, describe, test } from 'node:test';
 import { adminToken, call, newUser, ok, refused, uid } from './helpers.mjs';
 
@@ -182,5 +183,34 @@ describe('Phiếu hỗ trợ', () => {
     const url = `${process.env.E2E_API_URL || 'http://localhost:4300'}/api/user/support/files`;
     const res = await fetch(url, { method: 'POST', headers: { authorization: `Bearer ${user.token}` }, body: form });
     assert.equal(res.status, 400);
+  });
+});
+
+describe('Trò chơi, cài đặt nghe, sổ tay', () => {
+  test('kỷ lục và XP, gửi lại không tính hai lần, có trần mỗi ngày', async () => {
+    const play = (clientId, score, correct = 40) => done('POST', '/user/games/hangman/results', { clientId, score, correct, total: 40, durationSeconds: 60 }, other.token);
+    const first = randomUUID();
+    let res = await play(first, 100);
+    assert.deepEqual([res.xp, res.best, res.isRecord], [10, 100, true]);
+    res = await play(first, 100);
+    assert.deepEqual([res.best, res.isRecord], [100, false]);
+    assert.equal((await play(randomUUID(), 50)).isRecord, false);
+    await play(randomUUID(), 60);
+    res = await play(randomUUID(), 120);
+    assert.deepEqual([res.xp, res.best, res.isRecord], [0, 120, true]);
+    assert.deepEqual(await ok('GET', '/user/games/best', undefined, other.token), [{ gameId: 'hangman', best: 120, plays: 4 }]);
+    await refused(400, null, 'POST', '/user/games/hangman/results', { clientId: 'x', score: 1, correct: 1, total: 1, durationSeconds: 1 }, other.token);
+  });
+
+  test('cài đặt nghe', async () => {
+    const saved = await ok('PUT', '/user/settings', { listening: { level: 'hard', twice: true } }, user.token);
+    assert.deepEqual(saved.listening, { level: 'hard', autoReveal: true, showVocab: true, twice: true, sounds: true });
+    assert.equal((await ok('PUT', '/user/settings', { listening: { level: 'la' } }, user.token)).listening.level, 'hard');
+  });
+
+  test('từ tự thêm có câu ví dụ', async () => {
+    await done('POST', '/user/vocabulary/me/notebook/custom', { word: 'resilient', meaningVi: 'kiên cường', example: 'She is resilient.' }, user.token);
+    const row = (await ok('GET', '/user/vocabulary/me/notebook', undefined, user.token)).find(item => item.word === 'resilient');
+    assert.equal(row.example, 'She is resilient.');
   });
 });

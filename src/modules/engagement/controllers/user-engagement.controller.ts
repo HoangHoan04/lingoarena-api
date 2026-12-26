@@ -8,12 +8,14 @@ import {
   DefPut,
 } from '~/common/core/decorator';
 import { JwtAuthGuard } from '~/common/guards';
+import { BusinessException } from '~/common/systems/exceptions';
 import { UserDto } from '~/dto';
-import { AcceptDto, FriendRequestDto, PairInviteDto, ShopItemDto } from '../dto';
+import { AcceptDto, FriendRequestDto, GameResultDto, PairInviteDto, ShopItemDto } from '../dto';
 import {
   BadgeService,
   EngagementService,
   FriendService,
+  GameService,
   LeagueService,
   QuestService,
   ShopService,
@@ -29,6 +31,7 @@ export class UserEngagementController {
     private readonly shop: ShopService,
     private readonly friends: FriendService,
     private readonly badges: BadgeService,
+    private readonly games: GameService,
   ) {}
 
   @DefGet('league/current', { summary: 'Bảng giải đấu tuần này' })
@@ -124,6 +127,21 @@ export class UserEngagementController {
     @CurrentUser() user: UserDto,
   ) {
     return { data: await this.friends.respond(user.id, id, dto.accept) };
+  }
+
+  @DefGet('games/best', { summary: 'Kỷ lục trò chơi của tôi' })
+  async gameBest(@CurrentUser() user: UserDto) {
+    return { data: await this.games.best(user.id) };
+  }
+
+  @DefPost('games/:gameId/results', { summary: 'Ghi kết quả một ván, cộng XP' })
+  async gameResult(
+    @Param('gameId') gameId: string,
+    @Body() dto: GameResultDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    if (!/^[a-z0-9-]{2,50}$/.test(gameId)) throw new BusinessException('Trò chơi không hợp lệ');
+    return { data: await this.games.finish(user.id, gameId, dto) };
   }
 
   @DefGet('friends/activity', { summary: 'Hoạt động của bạn bè' })

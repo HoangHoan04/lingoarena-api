@@ -7,3 +7,4 @@ export * from './quest.service';
 export * from './reminder.service';
 export * from './shop.service';
 export * from './wallet.service';
+export * from './game.service';

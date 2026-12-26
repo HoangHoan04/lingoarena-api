@@ -66,6 +66,20 @@ describe('Khóa học', () => {
     assert.equal((await bySlug(paid, learner.token)).enrollment, null);
   });
 
+  test('quản trị mở và thu quyền học khóa có giá', async () => {
+    const path = '/admin/billing/course-enrollments';
+    const body = { courseId: paid.id, userId: learner.id };
+    await refused(403, null, 'POST', path, { ...body, reason: 'x' }, learner.token);
+    await refused(400, null, 'POST', path, body, admin);
+    const { id } = await done('POST', path, { ...body, reason: 'Đã nhận chuyển khoản' }, admin);
+    await refused(400, null, 'POST', path, { ...body, reason: 'x' }, admin);
+    assert.equal((await bySlug(paid, learner.token)).sections[0].lessons[1].isLocked, false);
+    const rows = await done('POST', `${path}/pagination`, { skip: 0, take: 10, where: { courseId: paid.id } }, admin);
+    assert.deepEqual([rows[0].id, rows[0].user.id, rows[0].course.id], [id, learner.id, paid.id]);
+    await done('POST', `${path}/${id}/revoke`, { reason: 'Hoàn tiền' }, admin);
+    await refused(403, 'COURSE_NOT_PURCHASED', 'POST', `/user/course/enroll/${paid.id}`, {}, learner.token);
+  });
+
   test('học viên của lớp gắn với khóa có giá thì ghi danh được', async () => {
     await done('POST', '/admin/classroom', { name: 'Lớp khóa', code: `KG${uid}`, teacherUserId: teacher.id, courseId: paid.id }, admin);
     await done('POST', '/user/classroom/join', { code: `KG${uid}` }, friend.token);
@@ -91,6 +105,18 @@ describe('Khóa học', () => {
     assert.equal(course.progress.length, 2);
     assert.equal(course.enrollment.progressPercent, 100);
     assert.equal(course.sections[0].lessons[1].isLocked, false);
+  });
+
+  test('ghi chú bài học lưu theo tài khoản, không đổi tiến độ', async () => {
+    const path = `/user/course/lessons/${free.locked.id}/notes`;
+    assert.deepEqual(await ok('GET', path, undefined, learner.token), []);
+    const notes = [{ t: 12, text: 'Nhớ chỗ này', at: 1766700000000 }];
+    assert.deepEqual(await ok('PUT', path, { notes }, learner.token), notes);
+    assert.deepEqual(await ok('GET', path, undefined, learner.token), notes);
+    await refused(400, null, 'PUT', path, { notes: [{ t: -1, text: 'x', at: 0 }] }, learner.token);
+    await refused(404, null, 'GET', path, undefined, friend.token);
+    const row = (await bySlug(free, learner.token)).progress.find(item => item.lessonId === free.locked.id);
+    assert.equal(row.status, 'COMPLETED');
   });
 
   test('đánh giá có tên người viết, không có email', async () => {

@@ -1,4 +1,14 @@
-import { IsBoolean, IsIn, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Max,
+  MaxLength,
+  Min,
+} from 'class-validator';
 
 export class AcceptDto {
   @IsBoolean()
@@ -30,4 +40,29 @@ export class ShopItemDto {
   @IsString()
   @MaxLength(30)
   variant?: string;
+}
+
+export class GameResultDto {
+  @IsUUID()
+  clientId: string;
+
+  @IsInt()
+  @Min(0)
+  @Max(1_000_000)
+  score: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(1000)
+  correct: number;
+
+  @IsInt()
+  @Min(1)
+  @Max(1000)
+  total: number;
+
+  @IsInt()
+  @Min(0)
+  @Max(7200)
+  durationSeconds: number;
 }

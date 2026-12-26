@@ -7,6 +7,7 @@ const providers = [
   services.BadgeService,
   services.EngagementService,
   services.FriendService,
+  services.GameService,
   services.LeagueService,
   services.PeopleService,
   services.QuestService,

@@ -67,4 +67,14 @@ export class CustomWordDto {
   @IsString()
   @MaxLength(1000)
   note?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  example?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  exampleTranslation?: string;
 }

@@ -1,12 +1,20 @@
 import { Body, Param, ParseUUIDPipe, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOperation, ApiTags } from '@nestjs/swagger';
-import { CurrentUser, DefController, DefDelete, DefGet, DefPost } from '~/common/core/decorator';
+import {
+  CurrentUser,
+  DefController,
+  DefDelete,
+  DefGet,
+  DefPost,
+  DefPut,
+} from '~/common/core/decorator';
 import { JwtAuthGuard, JwtOptionalGuard } from '~/common/guards';
 import { PaginationDto, UserDto } from '~/dto';
 import {
   CreateCourseReviewDto,
   EnrollCourseDto,
   FilterCourseDto,
+  LessonNotesDto,
   LessonQuestionDto,
   UpdateLessonProgressDto,
 } from '../dto';
@@ -76,6 +84,26 @@ export class UserCourseController {
     @CurrentUser() user: UserDto,
   ) {
     return this.service.updateProgress(id, user.id, dto);
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefGet('lessons/:id/notes')
+  @ApiOperation({ summary: 'Ghi chú của tôi trong bài học' })
+  async lessonNotes(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() user: UserDto) {
+    return { data: await this.service.lessonNotes(id, user.id) };
+  }
+
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard)
+  @DefPut('lessons/:id/notes')
+  @ApiOperation({ summary: 'Lưu toàn bộ ghi chú của tôi trong bài học' })
+  async saveLessonNotes(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: LessonNotesDto,
+    @CurrentUser() user: UserDto,
+  ) {
+    return { data: await this.service.saveLessonNotes(id, user.id, dto.notes) };
   }
 
   @ApiBearerAuth()

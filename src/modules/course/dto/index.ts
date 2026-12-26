@@ -1,6 +1,8 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
+  ArrayMaxSize,
+  IsArray,
   IsBoolean,
   IsInt,
   IsNotEmpty,
@@ -13,6 +15,7 @@ import {
   Max,
   MaxLength,
   Min,
+  ValidateNested,
 } from 'class-validator';
 import { enumData } from '~/common/enums/base.enum';
 
@@ -344,4 +347,63 @@ export class LessonQuestionDto {
   @IsOptional()
   @IsUUID()
   parentId?: string;
+}
+
+export class FilterEnrollmentDto {
+  @IsOptional()
+  @IsUUID()
+  courseId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  userId?: string;
+
+  @IsOptional()
+  @IsString()
+  keyword?: string;
+}
+
+export class RevokeCourseDto {
+  @ApiProperty({ description: 'Lý do, ghi vào nhật ký' })
+  @IsString()
+  @Matches(/\S/, { message: 'Cần ghi lý do' })
+  @MaxLength(500)
+  reason: string;
+}
+
+export class GrantCourseDto extends RevokeCourseDto {
+  @ApiProperty()
+  @IsUUID()
+  courseId: string;
+
+  @ApiProperty()
+  @IsUUID()
+  userId: string;
+}
+
+export class LessonNoteDto {
+  @ApiProperty({ description: 'Mốc thời gian trong video, tính bằng giây' })
+  @IsInt()
+  @Min(0)
+  t: number;
+
+  @ApiProperty()
+  @IsString()
+  @Matches(/\S/)
+  @MaxLength(2000)
+  text: string;
+
+  @ApiProperty({ description: 'Lúc ghi, epoch mili giây' })
+  @IsInt()
+  @Min(0)
+  at: number;
+}
+
+export class LessonNotesDto {
+  @ApiProperty({ type: [LessonNoteDto] })
+  @IsArray()
+  @ArrayMaxSize(200)
+  @ValidateNested({ each: true })
+  @Type(() => LessonNoteDto)
+  notes: LessonNoteDto[];
 }

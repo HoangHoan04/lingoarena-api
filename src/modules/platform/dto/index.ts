@@ -54,6 +54,10 @@ export class UpdateUserSettingsDto {
 
   @IsOptional()
   @IsObject()
+  listening?: Record<string, any>;
+
+  @IsOptional()
+  @IsObject()
   reminder?: Record<string, any>;
 
   @IsOptional()

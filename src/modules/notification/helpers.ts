@@ -6,7 +6,7 @@ export const NOTIFICATION_GROUPS: Record<string, string[]> = {
   quests: ['QUEST'],
   classroom: ['assignment_due', 'CLASSROOM', 'CLASSROOM_REMIND', 'lesson_reply'],
   social: ['FRIEND', 'arena_challenge'],
-  billing: ['billing_paid', 'billing_expiring'],
+  billing: ['billing_paid', 'billing_expiring', 'course_granted'],
 };
 
 export const notificationGroup = (type: string): string | null =>

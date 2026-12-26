@@ -51,6 +51,7 @@ export const DEFAULT_USER_SETTINGS = {
     accent: 'US',
   },
   display: { theme: 'SYSTEM', fontSize: 'M', uiLanguage: 'vi', reduceMotion: false },
+  listening: { level: 'normal', autoReveal: true, showVocab: true, twice: false, sounds: true },
   reminder: { enabled: false, time: '20:30', channels: { push: true, email: false } },
   privacy: {
     showInLeague: true,
@@ -71,6 +72,7 @@ const CHOICES: Record<string, unknown[]> = {
   'learning.pinyinMode': ['ALWAYS', 'NEW_ONLY', 'OFF'],
   'learning.script': ['SIMPLIFIED', 'TRADITIONAL'],
   'learning.accent': ['US', 'UK'],
+  'listening.level': ['easy', 'normal', 'hard'],
   'display.theme': ['SYSTEM', 'LIGHT', 'DARK'],
   'display.fontSize': ['S', 'M', 'L'],
   'display.uiLanguage': ['vi', 'en'],

@@ -398,6 +398,10 @@ Người học
 - Tùy chọn thông báo: `channel` `in_app|push|email`, `eventType` là nhóm `grading|quests|classroom|social|billing`. Tắt `in_app` thì cũng không đẩy, vì tín hiệu đẩy không mang nội dung. Nhắc học và thông báo hệ thống không thuộc nhóm nào, luôn gửi. Chưa có email nào cho năm nhóm này; email duy nhất là nhắc học, bật ở `settings.reminder.channels.email`.
 - `notification/me/pagination` nhận `where.isUnread`, `where.group`; mỗi dòng có `group|null`.
 - Phiếu hỗ trợ: `POST /user/support/files` (JPG, PNG, GIF, WebP, ≤5 MB) → `{id,name,url}`; `mediaAssetIds` (≤5) khi tạo phiếu và nhắn tin; `relatedOrderId` phải là đơn của mình; `messages[].attachments:[{id,name,url,mimeType}]`, `order`. `POST tickets/:id/close`; nhắn vào phiếu đã đóng thì phiếu mở lại.
+- Trò chơi: `POST /user/games/:gameId/results {clientId (uuid), score, correct, total, durationSeconds}` → `{xp,best,isRecord,dailyGoal?}`; gửi lại cùng `clientId` không tính lần hai. `GET /user/games/best` → `[{gameId,best,plays}]`. 1 XP cho 2 câu đúng, tối đa 10 XP một ván và 30 XP một ngày, ván dưới 15 giây không có XP (mặc định tự chọn, sửa ở `GAME_XP`).
+- `GET|PUT /user/course/lessons/:id/notes` `{notes:[{t,text,at}]}`: lưu cả danh sách, tối đa 200.
+- `settings.listening` `{level:'easy'|'normal'|'hard',autoReveal,showVocab,twice,sounds}`.
+- `POST /user/vocabulary/me/notebook/custom` nhận thêm `example`, `exampleTranslation`; sổ tay trả `example|null`.
 - `GET /user/classroom/:id` thêm `teacher`, `memberCount`, `isTeacher`, `assignments[].mySubmission`, `members[].person`.
 - `POST /user/learning/errors/:id/practice` trả thêm `remainingDays`.
 - Thi: hết giờ thì bài tự nộp khi có lần gọi kế tiếp; `answers`/`heartbeat` trả 400 rồi đọc `GET /user/assessment/attempts/:id/result`. `convertedScore` là `null` vì chưa kỳ thi nào công bố đủ cách đổi ra điểm toàn bài. Bài viết, bài nói bỏ trống được 0 điểm.
@@ -422,6 +426,7 @@ Người học
 - Trò chuyện AI bằng tiếng Trung: tin nhắn của AI có `feedbackJson.reading` (pinyin).
 
 Quản trị
+- Mở khóa học có giá bằng tay (sau khi nhận chuyển khoản): `POST /admin/billing/course-enrollments {courseId,userId,reason}`, `POST .../pagination` where `{courseId,userId,keyword}` → `[{id,status,sourceType,enrolledAt,completedAt,course:{id,title,price},user:{id,username,fullName}}]`, `POST .../:id/revoke {reason}`. Cần quyền `billing.edit` (xem: `billing.view`), ghi nhật ký, người học nhận thông báo.
 - `PATCH /course-builder/courses/:id`; chi tiết duyệt có `reports`, `preview`; `GET /content/audio/counts?courseId=` trả thêm `voices`; `POST /content/items/import {items}`.
 - `GET /ai/costs` thêm `pricingConfigured`, `budgetPercent`, `calls`; `PUT /ai/guards` nhận thêm `monthBudget`. Lời nhắc phiên bản 0 (`id: null`) là bản có sẵn trong code. Chạy thử trả `{ total, ok, avgLatencyMs, results[] }`.
 - `GET /leagues/current` thêm `nextRules`, `lastClosedWeek`; luật mới áp dụng từ tuần sau. Nhiệm vụ thêm `assigned30d`, `completed30d`, `PUT /quests/activate|deactivate/:id`.

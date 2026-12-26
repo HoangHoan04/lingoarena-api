@@ -18,6 +18,7 @@ import { PREFIX_MODULE } from '../config-module';
 import { ConversationModule } from '../conversation';
 import { AdminConversationController } from '../conversation/controllers/admin-conversation.controller';
 import { CourseModule } from '../course';
+import { AdminCourseAccessController } from '../course/controllers/admin-course-access.controller';
 import { AdminCourseController } from '../course/controllers/admin-course.controller';
 import { EmailModule } from '../email';
 import { ExamModule } from '../exam';
@@ -58,6 +59,7 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
     AdminCourseBuilderController,
     AdminContentController,
     AdminBillingController,
+    AdminCourseAccessController,
     ...OPERATIONS_CONTROLLERS,
     AdminAuthController,
     AdminActionLogController,

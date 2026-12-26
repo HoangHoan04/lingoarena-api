@@ -41,6 +41,10 @@ export class LessonProgressEntity extends PrimaryBaseEntity {
   @Column({ type: 'jsonb', nullable: true })
   lastPositionJson?: Record<string, unknown>;
 
+  @ApiPropertyOptional({ description: 'Ghi chú riêng của người học: [{ t, text, at }]' })
+  @Column({ type: 'jsonb', nullable: true })
+  notesJson?: { t: number; text: string; at: number }[];
+
   @ApiPropertyOptional({ description: 'Thời điểm hoàn thành bài' })
   @Column({ type: 'timestamptz', nullable: true })
   completedAt?: Date;

@@ -9,6 +9,14 @@ import { buildSearchText, toPinyin } from './reading';
 const like = (value: string) => value.replace(/[\\%_]/g, '\\$&');
 
 /** Từ điển chung: mục kiến thức 2.0, từ vựng tiếng Anh v1 và bảng chữ Hán. */
+export type CustomWord = {
+  word: string;
+  meaningVi: string;
+  note?: string;
+  example?: string;
+  exampleTranslation?: string;
+};
+
 @Injectable()
 export class LexiconService {
   constructor(@Inject(DATA_SOURCE) private readonly ds: DataSource) {}
@@ -283,21 +291,26 @@ export class LexiconService {
     };
   }
 
-  async createCustomWord(
-    userId: string,
-    input: { word: string; meaningVi: string; note?: string },
-  ): Promise<LearningItemEntity> {
+  async createCustomWord(userId: string, input: CustomWord): Promise<LearningItemEntity> {
     const key = input.word.trim();
     const repo = this.items();
     const language = hasHan(key) ? 'zh-Hans' : 'en';
     const existing = await repo.findOneBy({ ownerUserId: userId, key, isDeleted: false });
     const reading = toPinyin(key);
+    const example = input.example?.trim();
     return repo.save({
       ...(existing ||
         repo.create({ ownerUserId: userId, key, language, kind: 'word', createdBy: userId })),
       reading,
       meaningVi: input.meaningVi.trim(),
-      data: { ...(existing?.data || {}), note: input.note || undefined },
+      data: {
+        ...(existing?.data || {}),
+        note: input.note || undefined,
+        // Có câu ví dụ thì thẻ ôn đục lỗ được từ này.
+        examples: example
+          ? [{ text: example, translation: input.exampleTranslation?.trim() || undefined }]
+          : existing?.data?.examples,
+      },
       searchText: buildSearchText({ key, reading, meaningVi: input.meaningVi }),
     });
   }

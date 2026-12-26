@@ -41,6 +41,7 @@ import {
   CreateLessonDto,
   EnrollCourseDto,
   FilterCourseDto,
+  LessonNoteDto,
   UpdateCourseDto,
   UpdateCourseSectionDto,
   UpdateLessonBlockDto,
@@ -854,6 +855,24 @@ export class CourseService {
       await this.completeEnrollment(userId, course.id);
     }
     return { message: this.i18n.commonTranslate('save_success'), data: transformKeys(progress) };
+  }
+
+  async lessonNotes(lessonId: string, userId: string) {
+    await this.userLesson(lessonId, userId);
+    const row = await this.lessonProgressRepo.findOneBy({ lessonId, userId, isDeleted: false });
+    return row?.notesJson || [];
+  }
+
+  /** Lưu cả danh sách ghi chú, không đụng tới tiến độ của bài. */
+  async saveLessonNotes(lessonId: string, userId: string, notes: LessonNoteDto[]) {
+    await this.userLesson(lessonId, userId);
+    const value = notes.map(({ t, text, at }) => ({ t, text: text.trim(), at }));
+    await this.lessonProgressRepo.query(
+      `INSERT INTO lesson_progress ("userId", "lessonId", "notesJson", "createdBy") VALUES ($1::uuid, $2::uuid, $3::jsonb, $4)
+       ON CONFLICT ("userId", "lessonId") WHERE "isDeleted" = false DO UPDATE SET "notesJson" = EXCLUDED."notesJson"`,
+      [userId, lessonId, JSON.stringify(value), userId],
+    );
+    return value;
   }
 
   /** Học xong mọi bài thì khóa chuyển sang hoàn thành. */
