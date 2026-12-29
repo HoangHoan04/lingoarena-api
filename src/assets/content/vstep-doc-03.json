@@ -1,0 +1,1507 @@
+{
+ "code": "vstep-doc-03",
+ "kind": "exam",
+ "title": "VSTEP Đọc, lô 3",
+ "level": "B2",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "VSTEP",
+ "skill": {
+  "code": "READING",
+  "name": "Đọc",
+  "nameEn": "Reading",
+  "questionCount": 40,
+  "durationSeconds": 3600
+ },
+ "parts": [
+  {
+   "code": "READING_1",
+   "name": "Bài đọc 1",
+   "nameEn": "Passage 1",
+   "partNumber": 1,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_2",
+   "name": "Bài đọc 2",
+   "nameEn": "Passage 2",
+   "partNumber": 2,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_3",
+   "name": "Bài đọc 3",
+   "nameEn": "Passage 3",
+   "partNumber": 3,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_4",
+   "name": "Bài đọc 4",
+   "nameEn": "Passage 4",
+   "partNumber": 4,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "vstep-doc-de-6",
+   "title": "VSTEP Đọc, đề 6",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "Learning to Drive at Fifty",
+     "summaryVi": "Một phụ nữ học lái xe ở tuổi năm mươi.",
+     "passage": "I got my driving license three weeks after my fiftieth birthday. Until then, I had always told people that I did not need one. I lived in a city with good buses, and my husband drove whenever we went away. The truth was different. I had taken a few lessons when I was nineteen, and on the third day I had driven into a garden wall. Nobody was hurt, but the teacher shouted at me, and I never went back.\n\nWhat changed my mind was a phone call. My daughter had moved to a small town with her new baby, and one evening she rang me in tears because she was so tired. It was two hours away, and the last bus had gone. My husband was working abroad. I sat in my kitchen, unable to help, and I felt more like a child than a grandmother. The next morning I signed up at a driving school.\n\nMy teacher, Mr. Kaya, was younger than my son. On the first day I told him about the wall. He did not laugh. He drove me to an empty parking lot, put four plastic boxes on the ground, and said, \"Hit them. All of them.\" I thought that he was joking, but he was not. So I drove into the boxes one after another, and they made a wonderful noise. \"Now you know what it is like,\" he said. \"It is not the end of the world. Let's begin.\"\n\nIt took me seven months and two attempts to pass the test. I failed the first time because I drove too slowly, which made my family laugh a great deal. Other students were quicker to learn, but Mr. Kaya said that I was the only one who never looked at her phone.\n\nThese days I drive to my daughter's house every Friday. I still do not enjoy driving at night, and I always choose the longest parking space that I can find. But last month my husband fell asleep in the seat next to me, and I realized that it was the greatest compliment he had ever paid me.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why older people should not drive",
+        "How the writer overcame an old fear",
+        "Why driving lessons are expensive",
+        "How the writer's daughter had a baby"
+       ],
+       "answer": 1,
+       "explanation": "Bài kể việc người viết vượt qua nỗi sợ lái xe từ năm mười chín tuổi."
+      },
+      {
+       "prompt": "Why did the writer stop taking lessons when she was nineteen?",
+       "options": [
+        "She did not have enough money.",
+        "She had an unpleasant experience.",
+        "She was injured in an accident.",
+        "She moved to a city with good buses."
+       ],
+       "answer": 1,
+       "explanation": "Bà đâm vào tường và bị thầy quát nên không quay lại."
+      },
+      {
+       "prompt": "How did the writer feel after her daughter's phone call?",
+       "options": [
+        "Angry",
+        "Relieved",
+        "Helpless",
+        "Proud"
+       ],
+       "answer": 2,
+       "explanation": "Bà ngồi trong bếp, không giúp được gì, thấy mình như đứa trẻ."
+      },
+      {
+       "prompt": "Why did Mr. Kaya ask the writer to hit the boxes?",
+       "options": [
+        "To teach her how to park in a small space",
+        "To test how well she could control the car on a busy road",
+        "To show her that a small accident was not terrible",
+        "To make her laugh before the lesson"
+       ],
+       "answer": 2,
+       "explanation": "Thầy muốn bà biết cảm giác va chạm và thấy đó không phải tận thế."
+      },
+      {
+       "prompt": "The word \"attempts\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "tries",
+        "mistakes",
+        "teachers",
+        "lessons"
+       ],
+       "answer": 0,
+       "explanation": "Attempt là một lần thử."
+      },
+      {
+       "prompt": "Why did the writer fail her first test?",
+       "options": [
+        "She arrived late for the test.",
+        "She hit a wall while parking.",
+        "She looked at her phone.",
+        "She did not drive fast enough."
+       ],
+       "answer": 3,
+       "explanation": "Bà trượt lần đầu vì lái quá chậm."
+      },
+      {
+       "prompt": "What did Mr. Kaya praise the writer for?",
+       "options": [
+        "Asking questions",
+        "Paying attention",
+        "Driving at night",
+        "Learning quickly"
+       ],
+       "answer": 1,
+       "explanation": "Thầy nói bà là học viên duy nhất không nhìn điện thoại, tức là luôn tập trung."
+      },
+      {
+       "prompt": "The word \"it\" in the last sentence refers to",
+       "options": [
+        "the car she had bought",
+        "the fact that her husband fell asleep",
+        "the long parking space",
+        "driving at night"
+       ],
+       "answer": 1,
+       "explanation": "It chỉ việc chồng bà ngủ quên khi bà lái."
+      },
+      {
+       "prompt": "What does the last sentence suggest?",
+       "options": [
+        "The writer's husband dislikes long trips.",
+        "The writer's husband finds her boring.",
+        "The writer's husband trusts her driving.",
+        "The writer's husband works too hard."
+       ],
+       "answer": 2,
+       "explanation": "Chồng ngủ được nghĩa là ông yên tâm khi bà lái."
+      },
+      {
+       "prompt": "What can be said about the writer now?",
+       "options": [
+        "She has stopped visiting her daughter.",
+        "She is more confident but still careful.",
+        "She drives as little as she can.",
+        "She wants to become a driving teacher one day."
+       ],
+       "answer": 1,
+       "explanation": "Bà lái xe mỗi thứ Sáu nhưng vẫn không thích lái đêm và chọn chỗ đỗ dài."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Going Up",
+     "summaryVi": "Thang máy đã thay đổi thành phố thế nào.",
+     "passage": "Ask people which invention created the modern city, and they will probably mention the car, the train, or electric light. Few will think of the elevator. Yet without it, the skylines of New York, Shanghai, and Dubai could not exist, and the way we think about the top of a building would be entirely different.\n\nMachines for lifting goods are very old, and the Romans used them in the Colosseum. The problem was trust. If the rope broke, whatever was on the platform fell, and nobody wanted to be the cargo. In 1854, at an exhibition in New York, an American called Elisha Otis found a dramatic way to deal with this fear. Standing on a platform high above the crowd, he ordered the rope to be cut. The platform dropped only a few centimeters before a safety brake stopped it. \"All safe, gentlemen,\" he is said to have announced. Three years later, the first elevator for passengers was installed in a New York store.\n\nElevators turned the value of buildings upside down. In the days of stairs, the best rooms were on the lower floors, and the poorest people lived at the top, under roofs that were hot in summer and freezing in winter. Hotels charged less for the upper floors, since guests had to climb to reach them. Once a machine did the climbing, height became an advantage. The upper floors were quieter, cleaner, and had better views. The word \"penthouse,\" which had once meant a simple shed attached to a building, came to stand for luxury.\n\nThe elevator could not have done this alone. Steel frames, which allowed walls to be thin even in very tall buildings, were equally important. But each invention made the other worth having. There is little point in building thirty floors if nobody is willing to walk up them.\n\nToday engineers face a new difficulty. The taller a building is, the more elevators it needs, and these take up space that could otherwise be rented. Ropes, too, have a limit: beyond about 500 meters, a steel rope becomes so heavy that it can hardly carry anything except itself. Lighter materials and elevators that move without any ropes are now being tested. If they succeed, cities may once again grow in a direction that few people expected.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "The elevator was invented by the Romans.",
+        "Steel is more important than elevators.",
+        "Tall buildings are dangerous to live in.",
+        "The elevator had a great effect on cities."
+       ],
+       "answer": 3,
+       "explanation": "Bài nói thang máy làm thay đổi thành phố và giá trị các tầng cao."
+      },
+      {
+       "prompt": "Why does the writer mention the car and the train?",
+       "options": [
+        "To show that people overlook the elevator",
+        "To argue that they are more useful than elevators",
+        "To compare the cost of different inventions",
+        "To explain how people traveled to New York"
+       ],
+       "answer": 0,
+       "explanation": "Người ta thường nghĩ tới xe và tàu mà quên thang máy."
+      },
+      {
+       "prompt": "The word \"cargo\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "the first customer",
+        "a part of the machine",
+        "goods being carried",
+        "the person in charge"
+       ],
+       "answer": 2,
+       "explanation": "Cargo là hàng hóa được chuyên chở."
+      },
+      {
+       "prompt": "What did Otis want to prove in 1854?",
+       "options": [
+        "That a platform would not fall if its rope broke",
+        "That elevators could move faster than before",
+        "That his rope was too strong to be cut",
+        "That passengers enjoyed looking down from high above the city"
+       ],
+       "answer": 0,
+       "explanation": "Ông cho cắt dây để chứng minh phanh an toàn giữ được sàn nâng."
+      },
+      {
+       "prompt": "What was true of the top floors before elevators?",
+       "options": [
+        "They were cheaper than the lower ones.",
+        "They were reserved for rich families.",
+        "They were used only by hotel staff.",
+        "They were warmer in winter than other floors."
+       ],
+       "answer": 0,
+       "explanation": "Tầng trên khó leo, nóng lạnh thất thường nên rẻ hơn."
+      },
+      {
+       "prompt": "The word \"them\" in paragraph 3 (\"to reach them\") refers to",
+       "options": [
+        "the stairs",
+        "the hotels",
+        "the guests",
+        "the upper floors"
+       ],
+       "answer": 3,
+       "explanation": "Khách phải leo lên mới tới được các tầng trên."
+      },
+      {
+       "prompt": "What does the writer say about the word \"penthouse\"?",
+       "options": [
+        "It has always described expensive homes.",
+        "Its meaning changed over time.",
+        "It comes from the name of a hotel in New York.",
+        "It was first used by Elisha Otis."
+       ],
+       "answer": 1,
+       "explanation": "Từ này từng chỉ căn lán đơn sơ, sau mới mang nghĩa sang trọng."
+      },
+      {
+       "prompt": "What is the purpose of paragraph 4?",
+       "options": [
+        "To describe how the first building of thirty floors was built",
+        "To explain how steel frames are made",
+        "To show that two inventions depended on each other",
+        "To prove that walls should be thin"
+       ],
+       "answer": 2,
+       "explanation": "Khung thép và thang máy làm cho nhau có ích."
+      },
+      {
+       "prompt": "According to paragraph 5, what is a problem with very tall buildings?",
+       "options": [
+        "The walls take up too much space.",
+        "The rooms are too expensive to rent.",
+        "The elevators move too slowly for people.",
+        "The ropes become too heavy to be useful."
+       ],
+       "answer": 3,
+       "explanation": "Quá khoảng 500 mét, dây thép nặng đến mức chỉ nâng nổi chính nó."
+      },
+      {
+       "prompt": "What does the writer suggest in the last sentence?",
+       "options": [
+        "Cities will stop building tall towers.",
+        "Engineers have solved all of the problems.",
+        "People will soon prefer to use the stairs.",
+        "New elevators may change cities again."
+       ],
+       "answer": 3,
+       "explanation": "Nếu thang không dây thành công, thành phố có thể lại đổi khác."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "What Was Your Name Again?",
+     "summaryVi": "Vì sao ta hay quên tên người.",
+     "passage": "You are at a party, and someone introduces himself. You shake hands, talk for ten minutes about his job as a baker, and then a friend joins you. \"This is ...\" you begin, and your mind is empty. You remember the bread, but not the name. If this sounds familiar, you are in good company. Forgetting names is one of the most common complaints that people make about their memory.\n\nThe first explanation is simple: often, we never learned the name at all. At the moment when it is spoken, we are busy looking at a new face and planning what to say next. Psychologists call this the \"next-in-line effect.\" People who are about to speak remember very little of what was said just before their turn. The name has not been lost. It was never stored.\n\nThe second reason has to do with meaning. In a well-known type of experiment, two groups of people are shown the same photograph. One group is told that the man is a baker. The other is told that his name is Baker. Later, the first group is far more likely to remember the word, even though it is exactly the same one. A job brings a whole world with it: the smell of bread, early mornings, a white hat. A name brings nothing. It is a label that could just as easily belong to someone else.\n\nNames also give us no second chance. If you cannot think of the word \"enormous,\" you can say \"huge\" or \"very big,\" and nobody will notice. There is no other word for Margaret.\n\nThe good news is that small tricks help a great deal. Repeating the name aloud (\"Nice to meet you, Daniel\") forces you to pay attention and tests your memory at once. Making a picture is even better, and the sillier it is, the better it works. A woman called Rose may be imagined with flowers growing out of her ears. It also helps to use the name again when you say goodbye.\n\nAnd if all this fails, honesty is wiser than pretending. Most people are not offended when you admit that you have forgotten. They are usually relieved, because in most cases they have forgotten yours as well.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why people feel nervous at parties",
+        "How memory becomes weaker with age",
+        "Why names are hard to remember and what we can do",
+        "How bakers got their family names"
+       ],
+       "answer": 2,
+       "explanation": "Bài giải thích vì sao quên tên và nêu mẹo ghi nhớ."
+      },
+      {
+       "prompt": "The phrase \"you are in good company\" in paragraph 1 means that",
+       "options": [
+        "many other people have the same problem",
+        "you work for a successful business",
+        "the people at the party are friendly",
+        "your friends at the party will help you to remember"
+       ],
+       "answer": 0,
+       "explanation": "You are in good company: nhiều người khác cũng vậy."
+      },
+      {
+       "prompt": "According to paragraph 2, why do we often fail to learn a name?",
+       "options": [
+        "The name is spoken too softly.",
+        "We do not like the person.",
+        "The person talks for too long.",
+        "We are thinking about other things."
+       ],
+       "answer": 3,
+       "explanation": "Lúc nghe tên ta mải nhìn mặt và nghĩ mình sẽ nói gì."
+      },
+      {
+       "prompt": "What happens in the \"next-in-line effect\"?",
+       "options": [
+        "People forget what they are going to say.",
+        "People do not remember what they heard before speaking.",
+        "People remember only the name of the last person in a group.",
+        "People repeat what the last speaker said."
+       ],
+       "answer": 1,
+       "explanation": "Người sắp tới lượt nói hầu như không nhớ điều vừa được nói trước đó."
+      },
+      {
+       "prompt": "What does the experiment in paragraph 3 show?",
+       "options": [
+        "Photographs are easier to remember than words.",
+        "Long names are much harder to learn than short ones.",
+        "People prefer bakers to other workers.",
+        "Words with a richer meaning are easier to remember."
+       ],
+       "answer": 3,
+       "explanation": "Cùng một từ nhưng nghề nghiệp gợi nhiều hình ảnh nên dễ nhớ hơn."
+      },
+      {
+       "prompt": "The word \"It\" in paragraph 3 (\"It is a label\") refers to",
+       "options": [
+        "a hat",
+        "a name",
+        "a job",
+        "an experiment"
+       ],
+       "answer": 1,
+       "explanation": "It thay cho a name ở câu trước."
+      },
+      {
+       "prompt": "Why does the writer mention the word \"enormous\"?",
+       "options": [
+        "To give an example of a word that is difficult to spell",
+        "To describe the size of the problem with memory",
+        "To explain how people learn adjectives",
+        "To show that other words can be replaced, but names cannot"
+       ],
+       "answer": 3,
+       "explanation": "Quên enormous thì nói huge được, còn tên người thì không có từ thay."
+      },
+      {
+       "prompt": "Which of the following is NOT mentioned as a way to remember a name?",
+       "options": [
+        "Saying it aloud",
+        "Using it when you leave",
+        "Imagining a funny picture",
+        "Writing it down"
+       ],
+       "answer": 3,
+       "explanation": "Bài không nói tới việc ghi ra giấy."
+      },
+      {
+       "prompt": "What does the writer advise people to do if they forget a name?",
+       "options": [
+        "Admit it",
+        "Ask a friend secretly",
+        "Avoid the person",
+        "Guess it"
+       ],
+       "answer": 0,
+       "explanation": "Tác giả khuyên nên nói thật hơn là giả vờ."
+      },
+      {
+       "prompt": "What is the tone of the passage?",
+       "options": [
+        "Serious and critical",
+        "Sad and regretful",
+        "Friendly and informative",
+        "Formal and angry"
+       ],
+       "answer": 2,
+       "explanation": "Giọng văn gần gũi, có ví dụ vui và cung cấp thông tin."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "The Invention of the Weekend",
+     "summaryVi": "Hai ngày nghỉ cuối tuần ra đời ra sao.",
+     "passage": "Few things feel as natural as the weekend. We divide our lives by it, complain when it ends, and assume that human beings have always lived this way. In fact, nothing in nature lasts seven days. The year follows the sun and the month roughly follows the moon, but the week is a purely human creation, and the idea that two of its days should be free is younger than the railway.\n\nFor centuries, most of Europe rested on Sunday for religious reasons, and in principle that was all. In practice, many workers in eighteenth-century England took Monday as well. \"Saint Monday,\" as it was jokingly known, was spent recovering from Sunday's drinking, visiting friends, or watching a fight. Craftsmen who were paid for each piece of work could afford to be flexible: they idled at the start of the week and worked furiously at the end of it.\n\nThe factory put an end to such habits. Machines were expensive, and they earned nothing while they stood still. Owners needed everyone to be present at the same hour, and sober. Around the middle of the nineteenth century, some of them began to offer a bargain, namely a free Saturday afternoon in return for a full and reliable Monday. Religious groups supported the idea in the hope that workers who had amused themselves on Saturday would be readier for church on Sunday. So did the railway companies and theaters, which were quick to see that people with free time spend money. Professional football, with its three o'clock kick-off on Saturday, was partly a child of this arrangement.\n\nThe full two-day weekend arrived later, chiefly in the United States. In 1908, a mill in New England gave its Jewish workers Saturday off so that they could observe their holy day, and others followed. The best-known supporter was Henry Ford, who closed his factories on Saturdays in 1926. He was no sentimentalist. A worker with no leisure, he argued, had no use for a car. The Great Depression did the rest, for shorter hours were seen as a way of sharing out what little work there was.\n\nWhat was won in this way can also be lost. A phone that brings the office to the dinner table does not need to abolish the weekend; it simply makes it leak. At the same time, trials of a four-day week in several countries have reported that output hardly suffers. Critics reply that such experiments attract the very companies most likely to succeed. Whoever proves to be right, the debate is a useful reminder. The weekend was not handed to us by nature or by tradition. People bargained for it, and its shape has never been final.",
+     "questions": [
+      {
+       "prompt": "What is the main point of the passage?",
+       "options": [
+        "The weekend should be made longer in every country.",
+        "The weekend was invented by Henry Ford in 1926.",
+        "The weekend is a recent and changeable human arrangement.",
+        "The weekend has existed since the beginning of religion."
+       ],
+       "answer": 2,
+       "explanation": "Bài cho thấy cuối tuần do con người tạo ra, còn mới và có thể thay đổi."
+      },
+      {
+       "prompt": "Why does the writer mention the sun and the moon?",
+       "options": [
+        "To suggest that the calendar we use today is not accurate",
+        "To contrast natural units of time with the week",
+        "To show that the week is based on nature",
+        "To explain how ancient people counted days"
+       ],
+       "answer": 1,
+       "explanation": "Năm và tháng dựa vào thiên nhiên, còn tuần thì không."
+      },
+      {
+       "prompt": "What is said about workers who kept \"Saint Monday\"?",
+       "options": [
+        "They worked harder later in the week.",
+        "They spent the day in church.",
+        "They worked in the first large factories.",
+        "They were paid a fixed sum each week."
+       ],
+       "answer": 0,
+       "explanation": "Họ lười đầu tuần rồi làm dồn vào cuối tuần."
+      },
+      {
+       "prompt": "The word \"sober\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "not tired",
+        "well paid",
+        "well dressed",
+        "not drunk"
+       ],
+       "answer": 3,
+       "explanation": "Sober nghĩa là tỉnh táo, không say."
+      },
+      {
+       "prompt": "Why did factory owners offer a free Saturday afternoon?",
+       "options": [
+        "They wanted workers to come to work on Mondays.",
+        "They could not afford to run the machines for six days.",
+        "They wished to support football clubs.",
+        "They were forced to do so by the church."
+       ],
+       "answer": 0,
+       "explanation": "Đổi lại công nhân phải đi làm đầy đủ và đúng giờ vào thứ Hai."
+      },
+      {
+       "prompt": "What did religious groups and theaters have in common?",
+       "options": [
+        "They both opposed work on Mondays.",
+        "They both lost money because of the railways.",
+        "They both expected to benefit from the free afternoon.",
+        "They both paid for workers' entertainment."
+       ],
+       "answer": 2,
+       "explanation": "Nhà thờ mong có người đi lễ, nhà hát mong có khách, nên cả hai đều ủng hộ."
+      },
+      {
+       "prompt": "What does the writer mean by \"He was no sentimentalist\"?",
+       "options": [
+        "Ford did not believe in holidays.",
+        "Ford's reasons were practical.",
+        "Ford disliked his workers.",
+        "Ford regretted his decision."
+       ],
+       "answer": 1,
+       "explanation": "Ông cho nghỉ vì người có thì giờ rảnh mới cần mua xe."
+      },
+      {
+       "prompt": "What role did the Great Depression play?",
+       "options": [
+        "It encouraged shorter hours so that more people could work.",
+        "It made workers give up their free time.",
+        "It forced factories to open on Saturdays again until the war ended.",
+        "It stopped people from buying cars."
+       ],
+       "answer": 0,
+       "explanation": "Giờ làm ngắn hơn được coi là cách chia đều việc làm ít ỏi."
+      },
+      {
+       "prompt": "What does \"it simply makes it leak\" suggest about phones?",
+       "options": [
+        "Work slowly enters people's free time.",
+        "Information about companies is not safe.",
+        "Phones are often broken at weekends.",
+        "People waste their weekends on games."
+       ],
+       "answer": 0,
+       "explanation": "Điện thoại không xóa cuối tuần nhưng để công việc len vào."
+      },
+      {
+       "prompt": "What criticism is made of the four-day week trials?",
+       "options": [
+        "The output of the companies fell sharply.",
+        "The workers did not enjoy the extra day.",
+        "The companies taking part may not be typical.",
+        "The trials were too expensive to run."
+       ],
+       "answer": 2,
+       "explanation": "Người chỉ trích cho rằng chỉ những công ty dễ thành công mới tham gia."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-7",
+   "title": "VSTEP Đọc, đề 7",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Shared Kitchen",
+     "summaryVi": "Một sinh viên kể về căn bếp chung ở ký túc xá.",
+     "passage": "When I moved into student housing in my first year, my mother was worried about the room. She should have worried about the kitchen. Eleven of us shared it, and we came from seven different countries. There were two stoves, one fridge, and a cupboard door that fell off if you opened it too quickly.\n\nDuring the first month, we hardly spoke. People cooked fast, carried their plates back to their rooms, and closed the door. Notes appeared on the fridge. \"Who ate my yogurt?\" said the first one. \"Not me,\" somebody wrote below. By October, the fridge was covered with notes, and most of them were not polite.\n\nThen the heating broke. It was the coldest night of the winter, and the only warm place in the building was the kitchen, because the stoves still worked. One by one, we came in with our blankets. For a while nobody knew what to say. Then Farid from Iran put a pot of rice on the stove, and Lucía found some beans. I had dried fish that my mother had sent from home. I was a little ashamed of the smell, but Anneke from Holland asked if she could try it. She did not like it at all, and the face she made was so funny that everyone laughed.\n\nWe stayed there until three in the morning. I learned that the person who had written the angriest notes was a shy boy called Tom, who had never lived away from home before. He admitted that he had eaten the yogurt himself and forgotten about it.\n\nAfter that night, we cooked together every Sunday. Each week, a different person chose the dish and the others did the shopping. I can now make rice in the Persian way, and there are people in four countries who know how to cook my mother's sour soup. The cupboard door was never repaired. When we all left at the end of the year, we signed our names on it and took a photograph.\n\nThe heating was fixed the very next morning. I have often thought how lucky we were that it had not been fixed sooner.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Cooking is an important skill for students.",
+        "Notes are a good way to solve arguments.",
+        "A problem brought a group of students together.",
+        "Student housing should have better kitchens and heating."
+       ],
+       "answer": 2,
+       "explanation": "Hệ thống sưởi hỏng khiến cả nhóm ngồi lại và thành bạn."
+      },
+      {
+       "prompt": "What was the kitchen like?",
+       "options": [
+        "New, clean, and full of modern machines",
+        "Small for the number of people using it",
+        "Used only at weekends",
+        "Always clean and quiet"
+       ],
+       "answer": 1,
+       "explanation": "Mười một người chung hai bếp, một tủ lạnh."
+      },
+      {
+       "prompt": "What does the writer suggest about the first month?",
+       "options": [
+        "The students cooked for one another.",
+        "The students enjoyed writing notes.",
+        "The students avoided one another.",
+        "The students complained to the owner."
+       ],
+       "answer": 2,
+       "explanation": "Ai cũng nấu nhanh rồi mang về phòng đóng cửa."
+      },
+      {
+       "prompt": "Why did the students go to the kitchen that night?",
+       "options": [
+        "To eat dinner together",
+        "To keep warm",
+        "To clean the fridge",
+        "To talk about the notes"
+       ],
+       "answer": 1,
+       "explanation": "Chỉ có bếp là nơi ấm trong tòa nhà."
+      },
+      {
+       "prompt": "How did the writer feel about the dried fish at first?",
+       "options": [
+        "Disappointed",
+        "Embarrassed",
+        "Excited",
+        "Proud"
+       ],
+       "answer": 1,
+       "explanation": "Người viết hơi ngượng vì mùi cá khô."
+      },
+      {
+       "prompt": "What made everyone laugh?",
+       "options": [
+        "Farid's way of cooking rice",
+        "A joke about the heating",
+        "Anneke's reaction to the food",
+        "The broken cupboard door"
+       ],
+       "answer": 2,
+       "explanation": "Vẻ mặt của Anneke khi nếm cá quá buồn cười."
+      },
+      {
+       "prompt": "What did the writer find out about Tom?",
+       "options": [
+        "He had caused the first problem himself.",
+        "He was the oldest student in the building.",
+        "He had taken food from the writer.",
+        "He had broken the heating."
+       ],
+       "answer": 0,
+       "explanation": "Tom tự ăn hộp sữa chua rồi quên mất."
+      },
+      {
+       "prompt": "The word \"it\" in \"we signed our names on it\" refers to",
+       "options": [
+        "the cupboard door",
+        "the dish",
+        "the photograph",
+        "the fridge"
+       ],
+       "answer": 0,
+       "explanation": "Họ ký tên lên cánh cửa tủ chưa bao giờ được sửa."
+      },
+      {
+       "prompt": "What did the students do after that night?",
+       "options": [
+        "They stopped using the kitchen.",
+        "They visited one another's countries.",
+        "They bought a new stove.",
+        "They shared a meal once a week."
+       ],
+       "answer": 3,
+       "explanation": "Chủ nhật nào họ cũng nấu ăn cùng nhau."
+      },
+      {
+       "prompt": "Why does the writer feel lucky at the end?",
+       "options": [
+        "The broken heating gave them a chance to become friends.",
+        "The photograph was not lost.",
+        "The heating was repaired quickly and without any cost to them.",
+        "The winter was shorter than usual."
+       ],
+       "answer": 0,
+       "explanation": "Nếu sưởi được sửa sớm hơn thì họ đã không thân nhau."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Eight Arms and a Busy Mind",
+     "summaryVi": "Trí thông minh lạ lùng của bạch tuộc.",
+     "passage": "In 2016, an octopus named Inky became famous around the world. One night, he squeezed through a small gap at the top of his tank in a New Zealand aquarium, crossed the floor, and disappeared down a pipe that led to the sea. Nobody saw him go. The staff could only follow the wet trail that he had left behind.\n\nPeople who work with octopuses were less surprised than the public. These animals are known for opening jars, taking apart equipment, and recognizing individual human beings. At one laboratory, an octopus took a dislike to a particular member of staff and shot water at her whenever she passed, though she wore the same uniform as everybody else.\n\nWhat makes this so remarkable is how distant the octopus is from us. Its relatives are snails and oysters, and the last ancestor that we shared was probably a simple worm that lived more than 500 million years ago. Apes, dogs, and crows are intelligent, but they are all animals with a backbone, and their brains are built on a similar plan. The octopus developed a large and complex nervous system on its own. One philosopher has said that meeting an octopus is probably the closest we will come to meeting an intelligent alien.\n\nIts mind is not even kept in one place. An octopus has about 500 million nerve cells, roughly as many as a dog, but around two thirds of them are in its arms. Each arm can taste, touch, and to some extent decide for itself what to do. When scientists study an octopus reaching for food, they find that the brain seems to give a general order, while the arm works out the details.\n\nThere is something sad in this story, too. Most octopuses live for only one or two years. They grow up without parents, since the mother usually dies soon after her eggs hatch, so nothing that one octopus learns can be passed on to the next. Every one of them has to discover the world from the beginning. We can only wonder what such an animal might achieve if it had a little more time, and someone to teach it.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "The dangers that octopuses face in the sea",
+        "The best way to keep octopuses in tanks",
+        "The escape of an octopus from an aquarium",
+        "The unusual intelligence of octopuses"
+       ],
+       "answer": 3,
+       "explanation": "Bài nói về trí thông minh khác thường của bạch tuộc."
+      },
+      {
+       "prompt": "Why does the writer begin with the story of Inky?",
+       "options": [
+        "To criticize aquariums for keeping animals",
+        "To show that octopuses are afraid of the people around them",
+        "To introduce the topic with a striking example",
+        "To explain how an octopus breathes on land"
+       ],
+       "answer": 2,
+       "explanation": "Câu chuyện trốn thoát gây chú ý và dẫn vào chủ đề."
+      },
+      {
+       "prompt": "What does the example in paragraph 2 show?",
+       "options": [
+        "An octopus dislikes all uniforms.",
+        "An octopus shoots water when it is hungry.",
+        "An octopus needs to be fed by the same person.",
+        "An octopus can tell one person from another."
+       ],
+       "answer": 3,
+       "explanation": "Nó chỉ phun nước vào một người dù ai cũng mặc đồng phục giống nhau."
+      },
+      {
+       "prompt": "The phrase \"took a dislike to\" in paragraph 2 means",
+       "options": [
+        "began to dislike",
+        "paid no attention to",
+        "tried to copy",
+        "was afraid of"
+       ],
+       "answer": 0,
+       "explanation": "Take a dislike to somebody là bắt đầu ghét ai."
+      },
+      {
+       "prompt": "What do apes, dogs, and crows have in common, according to the passage?",
+       "options": [
+        "They are much less intelligent than most octopuses.",
+        "Their brains are organized in a similar way.",
+        "They are related to snails and oysters.",
+        "They live longer than people think."
+       ],
+       "answer": 1,
+       "explanation": "Chúng đều có xương sống và bộ não theo cùng một kiểu."
+      },
+      {
+       "prompt": "Why does the philosopher compare the octopus to an alien?",
+       "options": [
+        "It lives in places that we cannot reach.",
+        "Its body looks frightening to people.",
+        "Its mind developed separately from ours.",
+        "It came to earth from another planet."
+       ],
+       "answer": 2,
+       "explanation": "Bạch tuộc phát triển hệ thần kinh phức tạp riêng, không liên quan tới ta."
+      },
+      {
+       "prompt": "What is said about the arms of an octopus?",
+       "options": [
+        "They grow back when they are lost.",
+        "They contain most of its nerve cells.",
+        "They cannot move without the brain.",
+        "They are used only for tasting food and moving."
+       ],
+       "answer": 1,
+       "explanation": "Khoảng hai phần ba tế bào thần kinh nằm ở các cánh tay."
+      },
+      {
+       "prompt": "The word \"them\" in paragraph 4 refers to",
+       "options": [
+        "nerve cells",
+        "arms",
+        "dogs",
+        "scientists"
+       ],
+       "answer": 0,
+       "explanation": "Two thirds of them là hai phần ba số tế bào thần kinh."
+      },
+      {
+       "prompt": "Why can octopuses not learn from their parents?",
+       "options": [
+        "The parents die early.",
+        "The young are kept in tanks.",
+        "The parents live in different waters.",
+        "The young leave the nest too quickly."
+       ],
+       "answer": 0,
+       "explanation": "Mẹ thường chết ngay sau khi trứng nở."
+      },
+      {
+       "prompt": "What does the writer feel about octopuses in the last paragraph?",
+       "options": [
+        "Complete lack of interest",
+        "A mixture of fear and anger",
+        "Doubt about their intelligence",
+        "A mixture of admiration and pity"
+       ],
+       "answer": 3,
+       "explanation": "Tác giả khâm phục nhưng cũng tiếc cho cuộc đời ngắn ngủi của chúng."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "The Food That Nobody Eats",
+     "summaryVi": "Vì sao thực phẩm bị bỏ phí nhiều đến vậy.",
+     "passage": "Imagine leaving a supermarket with five bags of food, dropping one of them in the parking lot, and driving away. It sounds absurd, yet as a society we do something very similar. The United Nations estimates that close to a fifth of the food available to consumers is thrown away in homes, restaurants, and shops, and that is before we count what is lost on farms and on the road.\n\nThe reasons depend on where you live. In poorer countries, most of the loss happens early. Without good roads, cold storage, or proper packaging, fruit and fish can spoil before they reach a market. In richer countries, food usually completes the journey successfully and then dies at the back of someone's fridge. We buy more than we need because it is on offer, we forget what we already have, and we cook for six when four are coming.\n\nLabels do not help. Many shoppers believe that a \"best before\" date marks the moment when food becomes dangerous. Usually it does nothing of the kind. It tells you how long the maker expects the product to be at its best, and dry pasta or canned tomatoes are often fine long afterward. A \"use by\" date, which is found on fresh meat and fish, is a different matter and should be taken seriously. Confusing the two sends perfectly good meals to the trash.\n\nThis is not only a waste of money. Every tomato represents water, land, fuel, and somebody's labor, and all of these are thrown away with it. When food rots under the ground without air, it also produces methane, a gas that warms the planet far more powerfully than carbon dioxide.\n\nSome answers are surprisingly simple. In 2016, France became the first country to forbid large supermarkets to destroy unsold food; they must offer it to charities instead. Apps now let bakeries sell what is left at closing time for a third of the price. In South Korea, many households pay for food waste by weight, and the amount has fallen as a result. At home, the most effective tool may be a pencil. People who write a list, and who look in the fridge before they do so, waste noticeably less. It is not an exciting solution, but it has the advantage that anyone can start this evening.",
+     "questions": [
+      {
+       "prompt": "What is the main purpose of the passage?",
+       "options": [
+        "To explain food waste and suggest ways to reduce it",
+        "To compare supermarkets in different countries",
+        "To describe how food is transported to cities",
+        "To persuade people to eat less food"
+       ],
+       "answer": 0,
+       "explanation": "Bài giải thích nguyên nhân bỏ phí thực phẩm và nêu cách giảm."
+      },
+      {
+       "prompt": "Why does the writer use the example of the five bags?",
+       "options": [
+        "To help readers imagine how much food is wasted",
+        "To suggest that people should go shopping more often",
+        "To describe a real event in a parking lot",
+        "To show that shopping bags are weak"
+       ],
+       "answer": 0,
+       "explanation": "Bỏ một trong năm túi tương ứng gần một phần năm thực phẩm."
+      },
+      {
+       "prompt": "According to paragraph 2, where is most food lost in poorer countries?",
+       "options": [
+        "In restaurants",
+        "At the back of the fridge",
+        "Before it reaches the shops",
+        "In people's homes"
+       ],
+       "answer": 2,
+       "explanation": "Thiếu đường tốt và kho lạnh nên hỏng trước khi ra tới chợ."
+      },
+      {
+       "prompt": "The word \"spoil\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "get lost",
+        "become cheap",
+        "grow quickly",
+        "go bad"
+       ],
+       "answer": 3,
+       "explanation": "Spoil là hỏng, ôi thiu."
+      },
+      {
+       "prompt": "What does the writer say about \"best before\" dates?",
+       "options": [
+        "They are printed only on fresh meat.",
+        "They show when food becomes dangerous.",
+        "They are often misunderstood.",
+        "They should be removed from all products."
+       ],
+       "answer": 2,
+       "explanation": "Nhiều người tưởng qua ngày đó là nguy hiểm, thật ra không phải."
+      },
+      {
+       "prompt": "The phrase \"a different matter\" suggests that a \"use by\" date",
+       "options": [
+        "is more important for safety",
+        "is used for dry pasta",
+        "is less accurate than other dates",
+        "can usually be ignored"
+       ],
+       "answer": 0,
+       "explanation": "Hạn \"use by\" trên thịt cá tươi cần được coi trọng."
+      },
+      {
+       "prompt": "Why does the writer mention methane?",
+       "options": [
+        "To explain how food is kept fresh",
+        "To describe a new kind of fuel",
+        "To show that wasted food harms the climate",
+        "To warn people about gas in their kitchens"
+       ],
+       "answer": 2,
+       "explanation": "Thức ăn thối dưới đất sinh khí metan làm Trái Đất nóng lên."
+      },
+      {
+       "prompt": "What do large supermarkets in France have to do?",
+       "options": [
+        "Weigh the food that they throw away",
+        "Give unsold food to charities",
+        "Sell bread at a lower price",
+        "Pay for each kilogram of waste"
+       ],
+       "answer": 1,
+       "explanation": "Luật cấm tiêu hủy đồ chưa bán, phải tặng tổ chức từ thiện."
+      },
+      {
+       "prompt": "What has happened in South Korea?",
+       "options": [
+        "Bakeries have closed earlier.",
+        "Households have refused to pay.",
+        "Paying by weight has reduced waste.",
+        "Food has become more expensive."
+       ],
+       "answer": 2,
+       "explanation": "Trả tiền theo cân khiến lượng rác thực phẩm giảm."
+      },
+      {
+       "prompt": "What does the writer mean by \"the most effective tool may be a pencil\"?",
+       "options": [
+        "Writing to the government can help.",
+        "Making a shopping list is very useful.",
+        "People should record what they throw away.",
+        "Children should draw pictures of food."
+       ],
+       "answer": 1,
+       "explanation": "Bút chì là để viết danh sách trước khi đi mua."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Flattening the Earth",
+     "summaryVi": "Vì sao bản đồ thế giới nào cũng sai.",
+     "passage": "Every flat map of the world is wrong. This is not a criticism of the people who make them but a fact of geometry. The surface of a ball cannot be spread out on a sheet of paper without being stretched, torn, or squeezed, as anyone who has tried to flatten the skin of an orange will know. A mapmaker can preserve the shapes of countries, or their sizes, or the distances between certain points, but never all of them at once. The only real question is what to sacrifice.\n\nThe most familiar answer was given in 1569 by Gerardus Mercator, who was making a map for sailors. On his map, a line of constant compass direction appears as a straight line, so a captain could draw a route with a ruler and simply follow it. To achieve this, Mercator had to enlarge everything more and more toward the poles. For navigation, the price was well worth paying. The trouble began when a tool for ships ended up on the walls of classrooms, where nobody was planning to cross an ocean.\n\nThe results are striking. On a Mercator map, Greenland looks about as large as Africa, although Africa is in fact some fourteen times bigger. Alaska seems to be the size of Brazil, which could contain it nearly five times over. Since the countries that gain most from the stretching lie in the north and those near the equator gain least, critics have argued that the map quietly teaches children that Europe and North America matter more than they should.\n\nIn the 1970s, the German historian Arno Peters presented a map which showed areas correctly, and many aid organizations adopted it. Professional mapmakers were less impressed. They pointed out that a similar map had been published more than a century earlier by a Scottish clergyman, James Gall, and that its continents, long and thin, looked as though they had been hung out to dry. Peters had solved one problem by creating another. Nevertheless, the quarrel had an effect that decades of expert advice had failed to produce: ordinary people began to ask who had drawn their maps, and why.\n\nIt may be tempting to conclude that all maps are equally false and that it hardly matters which one we choose. That would be a mistake. A map that is misleading for comparing countries may be excellent for finding a harbor. The sensible lesson is not to trust maps less, but to ask of each one what it was made to do. The same might be said of statistics, news reports, and a good many other flat pictures of a round world.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Modern technology has solved all of the old problems of maps.",
+        "Mercator's map should no longer be printed.",
+        "Maps drawn by historians are more accurate.",
+        "Every map involves a choice that suits a certain purpose."
+       ],
+       "answer": 3,
+       "explanation": "Bản đồ nào cũng phải hy sinh một điều gì đó tùy mục đích."
+      },
+      {
+       "prompt": "Why does the writer mention the skin of an orange?",
+       "options": [
+        "To explain what early maps were made of",
+        "To make a problem of geometry easy to understand",
+        "To show that the earth is not perfectly round",
+        "To suggest that map making is a simple task"
+       ],
+       "answer": 1,
+       "explanation": "Vỏ cam không thể trải phẳng mà không rách, giống bề mặt Trái Đất."
+      },
+      {
+       "prompt": "The word \"sacrifice\" in paragraph 1 is closest in meaning to",
+       "options": [
+        "protect",
+        "discover",
+        "measure",
+        "give up"
+       ],
+       "answer": 3,
+       "explanation": "Sacrifice ở đây là chịu bỏ đi một yếu tố."
+      },
+      {
+       "prompt": "What was the advantage of Mercator's map for sailors?",
+       "options": [
+        "They could travel faster near the poles.",
+        "They could measure the depth of the ocean.",
+        "They could see the true size of each country on the map.",
+        "They could follow a route drawn as a straight line."
+       ],
+       "answer": 3,
+       "explanation": "Hướng la bàn không đổi hiện thành đường thẳng nên dễ đi theo."
+      },
+      {
+       "prompt": "According to the writer, when did Mercator's map become a problem?",
+       "options": [
+        "When it was used for a purpose that it was not made for",
+        "When sailors stopped using compasses",
+        "When it was copied by other mapmakers",
+        "When the size of Greenland was measured again"
+       ],
+       "answer": 0,
+       "explanation": "Bản đồ cho tàu biển lại được treo trong lớp học."
+      },
+      {
+       "prompt": "What is said about Alaska and Brazil?",
+       "options": [
+        "They are both shown much smaller than they really are.",
+        "Brazil is in reality much larger than Alaska.",
+        "They are the same size on every map.",
+        "Alaska is in reality larger than Brazil."
+       ],
+       "answer": 1,
+       "explanation": "Brazil chứa được Alaska gần năm lần."
+      },
+      {
+       "prompt": "What did professional mapmakers think of Peters's map?",
+       "options": [
+        "It was too expensive for aid organizations.",
+        "It was useful only for sailors.",
+        "It was the best map that had ever been made.",
+        "It was neither new nor free from faults."
+       ],
+       "answer": 3,
+       "explanation": "Họ nói đã có bản đồ tương tự và hình các châu lục bị kéo dài."
+      },
+      {
+       "prompt": "What does the writer see as a positive result of the quarrel?",
+       "options": [
+        "Peters and Gall agreed to work together.",
+        "Experts began to give much clearer advice to the public.",
+        "The public started to think critically about maps.",
+        "Mercator's map disappeared from schools."
+       ],
+       "answer": 2,
+       "explanation": "Người dân bắt đầu hỏi ai vẽ bản đồ và vẽ để làm gì."
+      },
+      {
+       "prompt": "With which statement would the writer most likely agree?",
+       "options": [
+        "All maps are equally false, so any map will do.",
+        "A map should be judged by how well it does its job.",
+        "Children should not be shown maps at school.",
+        "Maps that change the size of countries are useless."
+       ],
+       "answer": 1,
+       "explanation": "Tác giả khuyên hỏi xem mỗi bản đồ được làm để làm gì."
+      },
+      {
+       "prompt": "What does the writer suggest in the final sentence?",
+       "options": [
+        "Statistics are more reliable than maps.",
+        "News reports should include more maps.",
+        "The earth is not really round.",
+        "Other kinds of information also simplify reality."
+       ],
+       "answer": 3,
+       "explanation": "Số liệu và tin tức cũng là \"bức tranh phẳng\" đơn giản hóa thực tế."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-8",
+   "title": "VSTEP Đọc, đề 8",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "A Letter from a Stranger",
+     "summaryVi": "Một lá thư gửi nhầm và tình bạn qua thư.",
+     "passage": "The letter was addressed to a Mrs. E. Holloway, but it had my address on it. I had been living in the apartment for only two months, and I did not know the name. I should have given it back to the mail carrier. Instead, because it was raining and I was bored, I opened it.\n\nIt was from a man called Walter, and it was four pages long. He wrote about his garden, his bad knee, and a cat that had moved in without being invited. He asked Mrs. Holloway whether her eyes were better. At the end he wrote, \"I know that you may not answer, but I will keep writing. It is good for me to imagine you reading this.\"\n\nI asked my neighbors, and I learned that Mrs. Holloway had lived in my apartment for thirty years. She had died in the spring. Nobody had told Walter.\n\nIt took me a week to write to him. I threw away six letters before I finished one that was short and simple. I told him who I was, what I had done, and what had happened to his friend. I said that I was sorry about all three. I did not expect a reply.\n\nIt arrived ten days later. Walter thanked me for telling him the truth. He and Mrs. Holloway had worked together in a hospital when they were young, he explained, and they had written to each other every month for forty-one years. They had not met once in all that time. \"People find that strange,\" he wrote, \"but I told her things that I have never told anyone.\" Then, in the last line, he asked me a question: \"What can you see from your window?\"\n\nSo I told him. That was three years ago. I am twenty-six, and Walter is eighty-three, and I know more about his cat than about most of my friends. We use paper and stamps, although I once offered to teach him how to send e-mail. He answered that a letter should take time, because then the writer has to say something that will still be true when it arrives.\n\nI have never opened anyone else's mail again. But I am very glad that I did it once.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How a mistake led to a friendship",
+        "How to write a good letter",
+        "Why the writer moved to a new apartment",
+        "Why people no longer use stamps"
+       ],
+       "answer": 0,
+       "explanation": "Mở nhầm thư người khác đã dẫn tới tình bạn với Walter."
+      },
+      {
+       "prompt": "Why did the writer open the letter?",
+       "options": [
+        "The writer thought it was a bill.",
+        "The writer was asked to do so by a neighbor.",
+        "The writer knew Mrs. Holloway well.",
+        "The writer had nothing better to do."
+       ],
+       "answer": 3,
+       "explanation": "Người viết mở vì trời mưa và đang buồn chán."
+      },
+      {
+       "prompt": "What did the writer learn from the neighbors?",
+       "options": [
+        "Mrs. Holloway was no longer alive.",
+        "Walter had visited the apartment that spring.",
+        "Walter used to live in the building.",
+        "Mrs. Holloway had moved to another city."
+       ],
+       "answer": 0,
+       "explanation": "Bà Holloway đã mất vào mùa xuân."
+      },
+      {
+       "prompt": "Why did it take a week to write to Walter?",
+       "options": [
+        "The writer did not know his address.",
+        "The writer was too busy at work.",
+        "It rained for the whole week.",
+        "It was hard to find the right words."
+       ],
+       "answer": 3,
+       "explanation": "Người viết bỏ sáu lá thư mới viết xong một lá."
+      },
+      {
+       "prompt": "The phrase \"all three\" in paragraph 4 refers to",
+       "options": [
+        "the three things that the writer told Walter",
+        "the three people who lived on the same floor of the building",
+        "the three weeks that had passed",
+        "the three letters that Walter had sent"
+       ],
+       "answer": 0,
+       "explanation": "Ba điều là mình là ai, đã làm gì và chuyện gì đã xảy ra với bạn ông."
+      },
+      {
+       "prompt": "What was unusual about Walter and Mrs. Holloway?",
+       "options": [
+        "They never told each other the truth.",
+        "They worked in different hospitals.",
+        "They stayed close without meeting.",
+        "They wrote to each other every day."
+       ],
+       "answer": 2,
+       "explanation": "Họ viết thư 41 năm mà không gặp lần nào."
+      },
+      {
+       "prompt": "Why did Walter most likely ask about the window?",
+       "options": [
+        "He planned to visit the apartment.",
+        "He wanted to continue the exchange of letters.",
+        "He was thinking of buying the apartment.",
+        "He wanted to check that the writer's address was correct."
+       ],
+       "answer": 1,
+       "explanation": "Câu hỏi mời người viết trả lời, tức là muốn tiếp tục thư từ."
+      },
+      {
+       "prompt": "What does Walter think about letters?",
+       "options": [
+        "Being slow makes them more meaningful.",
+        "They should be kept short and simple.",
+        "They are easier to write than e-mails.",
+        "They are useful only for old people."
+       ],
+       "answer": 0,
+       "explanation": "Thư mất thời gian nên phải viết điều vẫn còn đúng khi tới nơi."
+      },
+      {
+       "prompt": "Which of the following is NOT mentioned about Walter?",
+       "options": [
+        "He has grandchildren.",
+        "He has a garden.",
+        "He has a cat.",
+        "He has a problem with his knee."
+       ],
+       "answer": 0,
+       "explanation": "Bài không nhắc tới cháu của ông."
+      },
+      {
+       "prompt": "How does the writer feel about opening the letter now?",
+       "options": [
+        "Ashamed and regretful",
+        "Happy about the result",
+        "Afraid of being punished",
+        "Angry with the mail carrier"
+       ],
+       "answer": 1,
+       "explanation": "Người viết rất mừng vì đã làm thế một lần."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Two Wheels to Freedom",
+     "summaryVi": "Xe đạp và cuộc sống của phụ nữ cuối thế kỷ 19.",
+     "passage": "In the 1890s, Europe and North America went mad about bicycles. Earlier models, with an enormous front wheel, had been difficult to climb onto and painful to fall off, and they were ridden mainly by daring young men. Then came the \"safety bicycle,\" which had two wheels of the same size, a chain, and soon afterward tires filled with air. Suddenly almost anybody could ride, and almost anybody did.\n\nNobody gained more than women. In the middle classes, a young woman of the time was seldom allowed to go anywhere alone, and a horse and carriage required money, a stable, and usually a man to drive it. A bicycle needed none of these. For the first time, a girl could leave her village after breakfast and be back for lunch, and nobody would know exactly where she had been.\n\nNot everyone approved. Newspapers printed serious warnings that cycling would damage women's health, ruin their looks, or make them impossible to control. Some doctors described a condition called \"bicycle face,\" a tired and anxious expression that was supposed to result from the effort of keeping one's balance. As more and more women rode without suffering in this way, the disease quietly vanished from the magazines.\n\nClothes were another battlefield. Long, heavy skirts caught in the chain and could cause bad accidents. Some women began to wear wide trousers known as bloomers, and a number of them were refused service in cafés as a result. In England, Lady Harberton was turned away from the dining room of a hotel in 1898 because of what she was wearing, and the case went to court. She lost, but the argument was being won on the road, where practical clothing simply made sense.\n\nThe American campaigner Susan B. Anthony, who spent her life fighting for women's right to vote, declared in 1896 that the bicycle had done more to free women than anything else in the world. That may be an exaggeration. Laws, schools, and jobs mattered as well, and poor women, who had always walked to work alone, gained less from the new machine because few of them could afford one. Still, it is worth remembering that great changes do not always begin in parliaments. Sometimes they begin with a shaky ride down a country lane, and nobody running alongside to hold the seat.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "The bicycle was invented by women.",
+        "The bicycle gave many women more independence.",
+        "The bicycle was too expensive for most men.",
+        "The bicycle was dangerous for the health of many women."
+       ],
+       "answer": 1,
+       "explanation": "Xe đạp giúp nhiều phụ nữ tự đi lại, độc lập hơn."
+      },
+      {
+       "prompt": "What was a problem with the earlier bicycles?",
+       "options": [
+        "They had tires filled with air.",
+        "They needed a chain that often broke.",
+        "They were too slow for young men.",
+        "They were hard to get on."
+       ],
+       "answer": 3,
+       "explanation": "Bánh trước rất to nên khó leo lên và ngã rất đau."
+      },
+      {
+       "prompt": "Why were carriages less useful to young women than bicycles?",
+       "options": [
+        "They were forbidden in villages.",
+        "They depended on money and other people.",
+        "They were slower than walking.",
+        "They could not be used after breakfast."
+       ],
+       "answer": 1,
+       "explanation": "Xe ngựa cần tiền, chuồng và thường cần đàn ông đánh xe."
+      },
+      {
+       "prompt": "The word \"none\" in paragraph 2 refers to",
+       "options": [
+        "villages and roads",
+        "money, a stable, and a driver",
+        "breakfast and lunch",
+        "women, men, and girls"
+       ],
+       "answer": 1,
+       "explanation": "None of these chỉ ba thứ vừa kể ở câu trước."
+      },
+      {
+       "prompt": "What does the writer suggest about \"bicycle face\"?",
+       "options": [
+        "It was cured by better bicycles.",
+        "It is still common among cyclists.",
+        "It was not a real disease.",
+        "It affected men more than women."
+       ],
+       "answer": 2,
+       "explanation": "Càng nhiều phụ nữ đi xe mà không sao thì căn bệnh lặng lẽ biến mất."
+      },
+      {
+       "prompt": "Why did some women start to wear bloomers?",
+       "options": [
+        "Long skirts were unsafe on a bicycle.",
+        "Bloomers were cheaper than skirts.",
+        "The law required them to do so.",
+        "Cafés asked them to change their clothes."
+       ],
+       "answer": 0,
+       "explanation": "Váy dài mắc vào xích gây tai nạn."
+      },
+      {
+       "prompt": "What happened to Lady Harberton?",
+       "options": [
+        "She designed a new kind of trousers.",
+        "She was badly injured in an accident on a country road.",
+        "She was not allowed to eat in a hotel dining room.",
+        "She won a case against a hotel."
+       ],
+       "answer": 2,
+       "explanation": "Bà bị từ chối phục vụ vì trang phục và thua kiện."
+      },
+      {
+       "prompt": "What does \"the argument was being won on the road\" mean?",
+       "options": [
+        "More and more people accepted practical clothes.",
+        "People argued with cyclists in the street.",
+        "Women won many bicycle races.",
+        "Judges changed the law about traffic."
+       ],
+       "answer": 0,
+       "explanation": "Dù thua ở tòa, thực tế trên đường khiến trang phục tiện dụng được chấp nhận."
+      },
+      {
+       "prompt": "Why does the writer mention poor women?",
+       "options": [
+        "To explain why bicycles became cheaper",
+        "To prove that they were better cyclists",
+        "To show that the bicycle did not help everyone equally",
+        "To suggest that many women did not want to have the right to vote"
+       ],
+       "answer": 2,
+       "explanation": "Phụ nữ nghèo ít người mua nổi xe nên được lợi ít hơn."
+      },
+      {
+       "prompt": "What is the writer's attitude to Anthony's statement?",
+       "options": [
+        "It was never really made.",
+        "It is completely wrong.",
+        "It goes too far, but there is truth in it.",
+        "It is the best explanation ever given."
+       ],
+       "answer": 2,
+       "explanation": "Tác giả nói có thể là phóng đại, nhưng vẫn đáng ghi nhớ."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Does Music Help You Study?",
+     "summaryVi": "Nghe nhạc khi học có lợi hay hại.",
+     "passage": "Walk through any university library and you will see the same picture: rows of students bent over their books, with headphones on. Ask them why, and most will say that music helps them to concentrate. Ask a psychologist, and the answer will probably be \"It depends,\" which is less satisfying but closer to the truth.\n\nPart of the confusion goes back to 1993, when a small study reported that college students did slightly better on a test of spatial reasoning after listening to ten minutes of Mozart. The effect lasted for about a quarter of an hour. Newspapers turned this modest result into the claim that Mozart makes you smarter, and parents rushed out to buy recordings for their babies. Later research suggested a simpler explanation. People do a little better when they are awake and in a good mood, and almost anything they enjoy, from a pop song to an exciting story, can have the same effect.\n\nListening before a task, however, is not the same as listening during it. Here the kind of work matters. Reading and writing depend on language, and so do songs. When both go on at once, they compete for the same part of our attention. In many experiments, people remember less of a text if they read it while someone is singing in a language that they understand. Music without words does less harm, and for dull, repetitive jobs, such as sorting papers, a lively tune may even improve performance by keeping boredom away.\n\nPeople differ as well. Some studies have found that shy, quiet people are more easily disturbed by background music than outgoing ones. Habit plays a part, too: a song you have heard a hundred times asks for less attention than a new one.\n\nWhy, then, are so many students certain that music helps? One reason is that it makes studying more pleasant, and we easily mistake enjoyment for progress. A student who sits happily with a book for three hours may learn more than one who gives up after thirty minutes in silence, even if each hour is less effective. So perhaps the best advice is this. Choose music without words, or music so familiar that you hardly notice it. And when the page becomes really difficult, be honest with yourself, and press pause.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why libraries should not allow music",
+        "How to choose the best headphones",
+        "Why Mozart is better than modern music",
+        "When music helps and when it harms studying"
+       ],
+       "answer": 3,
+       "explanation": "Bài bàn khi nào nhạc có ích và khi nào có hại cho việc học."
+      },
+      {
+       "prompt": "According to paragraph 1, what would a psychologist probably say?",
+       "options": [
+        "Libraries are too noisy to study in.",
+        "Music always helps students.",
+        "Students should not use headphones.",
+        "There is no simple answer."
+       ],
+       "answer": 3,
+       "explanation": "Câu trả lời là \"It depends\", tức là tùy trường hợp."
+      },
+      {
+       "prompt": "What was the result of the 1993 study?",
+       "options": [
+        "A small and short improvement",
+        "A change in babies' sleep",
+        "A lasting rise in intelligence",
+        "A better memory for music"
+       ],
+       "answer": 0,
+       "explanation": "Kết quả chỉ nhỉnh hơn chút và kéo dài khoảng mười lăm phút."
+      },
+      {
+       "prompt": "The word \"modest\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "shy",
+        "small",
+        "important",
+        "surprising"
+       ],
+       "answer": 1,
+       "explanation": "Modest result là kết quả nhỏ, khiêm tốn."
+      },
+      {
+       "prompt": "How did later research explain the effect of Mozart?",
+       "options": [
+        "Babies respond well to classical music.",
+        "Students were given an easier test.",
+        "Mozart's music has a special structure.",
+        "Being in a good mood improves results."
+       ],
+       "answer": 3,
+       "explanation": "Tâm trạng tốt và tỉnh táo giúp làm bài khá hơn chút."
+      },
+      {
+       "prompt": "Why do songs make reading more difficult?",
+       "options": [
+        "Both use language at the same time.",
+        "Reading requires a good mood.",
+        "Songs make people feel sleepy.",
+        "Songs are usually too loud."
+       ],
+       "answer": 0,
+       "explanation": "Lời bài hát và bài đọc cùng tranh nhau phần chú ý về ngôn ngữ."
+      },
+      {
+       "prompt": "For which activity might lively music be useful?",
+       "options": [
+        "Writing an essay",
+        "Learning a poem by heart",
+        "Reading a difficult text",
+        "Putting papers in order"
+       ],
+       "answer": 3,
+       "explanation": "Việc lặp lại nhàm chán như phân loại giấy tờ thì nhạc vui có ích."
+      },
+      {
+       "prompt": "What is suggested about a song that you know very well?",
+       "options": [
+        "It helps shy people to make friends.",
+        "It is better than music without words.",
+        "It disturbs you less than a new one.",
+        "It makes you more bored than silence."
+       ],
+       "answer": 2,
+       "explanation": "Bài đã nghe nhiều đòi ít sự chú ý hơn."
+      },
+      {
+       "prompt": "What mistake do students often make, according to the last paragraph?",
+       "options": [
+        "They always stop the music when the text becomes difficult.",
+        "They study for too many hours each day.",
+        "They choose music that has no words.",
+        "They think that they learn more because they enjoy it."
+       ],
+       "answer": 3,
+       "explanation": "Ta dễ nhầm cảm giác dễ chịu với sự tiến bộ."
+      },
+      {
+       "prompt": "Why might music be useful in spite of its bad effects?",
+       "options": [
+        "It prevents other people from talking to them.",
+        "It teaches students new words.",
+        "It makes every hour more effective.",
+        "It may keep students at their books for longer."
+       ],
+       "answer": 3,
+       "explanation": "Ngồi học vui vẻ ba tiếng có thể hơn bỏ cuộc sau ba mươi phút."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Made to Break",
+     "summaryVi": "Hàng hóa có bị làm cho chóng hỏng không.",
+     "passage": "In a fire station in Livermore, California, a small light bulb has been glowing almost without a break since 1901. It has its own Web site, and its birthdays are celebrated with cake. For many visitors, it is also evidence of a crime. If a bulb could be made to last for more than a century, they ask, why do ours burn out so soon?\n\nThere is some history behind the suspicion. In 1924, the world's leading makers of light bulbs met in Geneva and formed a group that came to be known as the Phoebus cartel. Its members agreed that household bulbs should last for 1,000 hours, although many at the time lasted for 1,500 or more. Factories sent samples to be tested, and those whose bulbs lived too long had to pay a fine. The companies claimed that they were protecting quality, and the claim was not entirely empty, since a bulb that lasts longer generally gives a weaker and less efficient light. But documents that came to light later leave little doubt that profit was the main concern.\n\nA few years afterward, during the Depression, an American broker named Bernard London went further and proposed that the government should fix an official date on which each product would \"die.\" People would hand in their old shoes and cars, buy new ones, and so bring the factories back to life. His plan was never adopted. In the end, it proved unnecessary. In the 1950s, designers discovered a gentler method. There was no need to make a refrigerator break if its owner could be made to feel ashamed of its color.\n\nThis second kind of ageing, which takes place in the mind of the customer, is harder to condemn, for we take part in it willingly. Nor should every short-lived product be blamed on a conspiracy. A manufacturer who offers a cheap kettle must save money somewhere, and buyers who always choose the lowest price can hardly be shocked when it fails. The Livermore bulb itself is a doubtful witness: it burns at a tiny fraction of its original power, is almost never switched off, and would be of little use to anyone trying to read.\n\nWhat has changed is that the hidden costs have become visible. Mountains of electronic waste, much of it shipped to poor countries, have made durability a political question. The European Union now requires makers of certain appliances to keep spare parts available for years, and France prints a score on some products to show how easily they can be repaired. Such rules will not produce a bulb that shines for a hundred years. They may, however, bring back a question that used to come before every purchase and has been strangely absent for decades: not \"How much is it?\" but \"How long will it last?\"",
+     "questions": [
+      {
+       "prompt": "What is the main topic of the passage?",
+       "options": [
+        "How light bulbs were invented in California",
+        "Why products do not last and what is being done about it",
+        "How companies in Geneva became rich",
+        "Why old products are always better than new ones"
+       ],
+       "answer": 1,
+       "explanation": "Bài bàn chuyện hàng hóa chóng hỏng và các quy định mới."
+      },
+      {
+       "prompt": "What do many visitors think about the Livermore bulb?",
+       "options": [
+        "It has caused a crime in the fire station.",
+        "It gives better light than modern bulbs.",
+        "It shows that companies could make longer-lasting bulbs.",
+        "It should be moved to a museum."
+       ],
+       "answer": 2,
+       "explanation": "Họ coi nó là bằng chứng rằng hãng cố tình làm bóng chóng cháy."
+      },
+      {
+       "prompt": "What did members of the Phoebus cartel agree to do?",
+       "options": [
+        "Lower the price of their bulbs",
+        "Limit the life of their bulbs",
+        "Stop testing bulbs in Geneva",
+        "Share the cost of new factories"
+       ],
+       "answer": 1,
+       "explanation": "Họ thống nhất bóng chỉ nên dùng được 1.000 giờ."
+      },
+      {
+       "prompt": "What does the writer say about the companies' claim?",
+       "options": [
+        "It was completely false.",
+        "It was accepted by all historians.",
+        "It was partly true.",
+        "It was never made in public."
+       ],
+       "answer": 2,
+       "explanation": "\"Not entirely empty\" nghĩa là có phần đúng, dù lợi nhuận mới là chính."
+      },
+      {
+       "prompt": "The phrase \"came to light\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "were translated",
+        "were discovered",
+        "were destroyed",
+        "were made brighter"
+       ],
+       "answer": 1,
+       "explanation": "Come to light là được phát hiện, lộ ra."
+      },
+      {
+       "prompt": "What did Bernard London hope that his plan would do?",
+       "options": [
+        "Improve the quality of shoes",
+        "Protect the environment",
+        "Help the economy to recover",
+        "Make products last longer"
+       ],
+       "answer": 2,
+       "explanation": "Người dân mua đồ mới thì nhà máy hoạt động trở lại."
+      },
+      {
+       "prompt": "What was the \"gentler method\" of the 1950s?",
+       "options": [
+        "Asking the government to set dates",
+        "Making products easier to repair",
+        "Making people want newer styles",
+        "Giving customers longer guarantees"
+       ],
+       "answer": 2,
+       "explanation": "Khiến khách thấy ngượng vì màu tủ lạnh đã lỗi mốt."
+      },
+      {
+       "prompt": "Why does the writer call the Livermore bulb \"a doubtful witness\"?",
+       "options": [
+        "It was made after the cartel was formed.",
+        "It is kept in a place that is hard to visit.",
+        "It has been replaced several times.",
+        "It is not a fair example of a useful bulb."
+       ],
+       "answer": 3,
+       "explanation": "Bóng cháy rất yếu và hầu như không tắt nên không so được với bóng thường."
+      },
+      {
+       "prompt": "What does the writer think about buyers?",
+       "options": [
+        "They share some of the responsibility.",
+        "They prefer products that can be repaired.",
+        "They always ask how long a product will last.",
+        "They are the victims of a conspiracy."
+       ],
+       "answer": 0,
+       "explanation": "Người luôn chọn giá rẻ nhất thì khó trách khi đồ chóng hỏng."
+      },
+      {
+       "prompt": "What does the writer hope that the new rules will do?",
+       "options": [
+        "Produce a bulb that burns for a century",
+        "Make people think about how long things last",
+        "Send less money to poor countries",
+        "Bring down the price of electronic goods"
+       ],
+       "answer": 1,
+       "explanation": "Tác giả mong câu hỏi \"dùng được bao lâu\" quay trở lại."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

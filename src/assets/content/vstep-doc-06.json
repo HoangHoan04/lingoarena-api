@@ -1,0 +1,1022 @@
+{
+ "code": "vstep-doc-06",
+ "kind": "exam",
+ "title": "VSTEP Đọc, lô 6",
+ "level": "B2",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "VSTEP",
+ "skill": {
+  "code": "READING",
+  "name": "Đọc",
+  "nameEn": "Reading",
+  "questionCount": 40,
+  "durationSeconds": 3600
+ },
+ "parts": [
+  {
+   "code": "READING_1",
+   "name": "Bài đọc 1",
+   "nameEn": "Passage 1",
+   "partNumber": 1,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_2",
+   "name": "Bài đọc 2",
+   "nameEn": "Passage 2",
+   "partNumber": 2,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_3",
+   "name": "Bài đọc 3",
+   "nameEn": "Passage 3",
+   "partNumber": 3,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_4",
+   "name": "Bài đọc 4",
+   "nameEn": "Passage 4",
+   "partNumber": 4,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "vstep-doc-de-14",
+   "title": "VSTEP Đọc, đề 14",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Village with One Teacher",
+     "summaryVi": "Một cô giáo trẻ về dạy ở làng nhỏ.",
+     "passage": "The bus driver looked at my three suitcases and asked where I was going. When I told him, he turned around in his seat. \"To visit?\" he said. \"To live,\" I answered. He shook his head and started the engine.\n\nI was twenty-three, and I had just finished my studies in the capital. The village had sixty houses, one shop, and a school with nineteen children between the ages of six and eleven, all in the same room. The last teacher had left after four months. In the letter that offered me the job, the word \"quiet\" appeared five times.\n\nIt was not quiet. Roosters shouted under my window at four in the morning. The children were lovely, but they had learned to wait. They had seen three teachers come and go in two years, and they looked at me politely, as you look at a guest who has not yet taken off her coat. On the second day, a small girl called Mina asked me when I was leaving. \"Why do you think that I am leaving?\" I said. She pointed at the corner. \"You have not opened your suitcases,\" she explained.\n\nThat evening I opened them. I put my books on the shelf and hung my coat behind the door, and the next morning I asked Mina to check. She looked around carefully and nodded.\n\nI made many mistakes. I planned a lesson about traffic lights for children who had never seen one. I marked Pavel's homework as unfinished for a month before I learned that he got up at five to milk eleven cows. After that, we did his homework together at lunch, and he taught me how to tell when rain was coming.\n\nI had promised to stay for one year. This is my seventh. There are now twenty-six children, because two families have moved back. Mina is seventeen and wants to be a teacher, and last week she asked me for advice. I could have told her about methods and books. Instead, I told her what she had taught me when she was ten: that people can see whether you have opened your suitcases.\n\nThe bus driver, by the way, has a grandson in my class.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How a young teacher became part of a village",
+        "How a village school was built",
+        "Why children should help on farms",
+        "Why teachers prefer to work in the capital"
+       ],
+       "answer": 0,
+       "explanation": "Cô giáo trẻ dần trở thành người của làng."
+      },
+      {
+       "prompt": "Why did the bus driver shake his head?",
+       "options": [
+        "He did not know the way to the village.",
+        "He did not expect the writer to stay long.",
+        "He thought that the suitcases were too heavy.",
+        "He did not want to drive so far."
+       ],
+       "answer": 1,
+       "explanation": "Ông không tin một cô gái trẻ lại về đó ở."
+      },
+      {
+       "prompt": "What was the situation at the school?",
+       "options": [
+        "Children of different ages studied together.",
+        "There were not enough children in the village for a class.",
+        "There were four teachers and one room.",
+        "The children had never had a teacher."
+       ],
+       "answer": 0,
+       "explanation": "Mười chín em từ sáu tới mười một tuổi học chung một phòng."
+      },
+      {
+       "prompt": "What does the writer mean by \"they had learned to wait\"?",
+       "options": [
+        "The children were often late for school.",
+        "The children were always slow to answer difficult questions.",
+        "The children stood in line at the shop.",
+        "The children did not expect the teacher to stay."
+       ],
+       "answer": 3,
+       "explanation": "Các em từng thấy ba giáo viên đến rồi đi."
+      },
+      {
+       "prompt": "Why did Mina think that the writer was leaving?",
+       "options": [
+        "The writer's things were still packed.",
+        "The writer was always wearing a coat.",
+        "The writer had told her so.",
+        "The writer looked unhappy."
+       ],
+       "answer": 0,
+       "explanation": "Va li vẫn để góc phòng chưa mở."
+      },
+      {
+       "prompt": "Why was the lesson about traffic lights a mistake?",
+       "options": [
+        "The children were not old enough to drive.",
+        "The children already knew everything about them.",
+        "It had nothing to do with the children's lives.",
+        "It took too much time to prepare."
+       ],
+       "answer": 2,
+       "explanation": "Các em chưa từng thấy đèn giao thông."
+      },
+      {
+       "prompt": "Why did Pavel not finish his homework?",
+       "options": [
+        "He did not understand the lessons.",
+        "He did not like the writer.",
+        "He was often ill.",
+        "He had to work early in the morning."
+       ],
+       "answer": 3,
+       "explanation": "Cậu dậy từ năm giờ để vắt sữa mười một con bò."
+      },
+      {
+       "prompt": "What is suggested by the fact that two families have moved back?",
+       "options": [
+        "The school has hired another teacher.",
+        "The village has become a better place for children.",
+        "The capital has become too expensive for most young teachers.",
+        "The families own the only shop."
+       ],
+       "answer": 1,
+       "explanation": "Có giáo viên ở lại nên gia đình có con muốn quay về."
+      },
+      {
+       "prompt": "What does \"opened your suitcases\" stand for in paragraph 6?",
+       "options": [
+        "Being ready to stay and care about a place",
+        "Being willing to share your clothes",
+        "Being honest about your mistakes",
+        "Being well prepared for each lesson"
+       ],
+       "answer": 0,
+       "explanation": "Mở va li là thật lòng ở lại, gắn bó."
+      },
+      {
+       "prompt": "Why does the writer mention the driver's grandson?",
+       "options": [
+        "To show that the driver was wrong to doubt her",
+        "To say that the driver had moved to the city with his family",
+        "To complain about the size of her class",
+        "To explain how she travels to school"
+       ],
+       "answer": 0,
+       "explanation": "Người từng nghi ngờ nay gửi cháu cho cô dạy."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "From India to the World",
+     "summaryVi": "Hành trình của cờ vua.",
+     "passage": "Somewhere in northern India, about fifteen hundred years ago, people began to play a game of war on a board of sixty-four squares. It was called chaturanga, \"four parts,\" after the divisions of an army: foot soldiers, horsemen, elephants, and chariots. There were no queens. Beside the king stood a counselor, a weak piece that could move only one square at a time.\n\nThe game traveled with traders to Persia, where players called out \"shah!\" when the king was attacked and \"shah mat!\" when he could not escape. The words survive in English as \"check\" and \"checkmate.\" After the Arab conquest of Persia, chess spread across the Islamic world, reached Spain and Italy, and was known all over Europe by the year 1000. Everywhere it went, people dressed the pieces in local clothes. The elephant, an animal that few Europeans had ever seen, turned into a bishop in England, a fool in France, and a runner in Germany.\n\nThe greatest change came in the late fifteenth century, when the weak counselor, who had by then become a queen, was suddenly allowed to move as far as she liked in any direction. Some historians connect this with powerful women of the time, such as Isabella of Castile. The evidence is thin, but the effect on the game is not in doubt. What had been a slow contest that might last for days became fast and dangerous. One name for the new version was \"the mad queen's chess.\"\n\nIn the twentieth century, chess became a symbol of intelligence, and therefore of politics. The Soviet Union treated its champions as national heroes, and when the American Bobby Fischer beat Boris Spassky in Iceland in 1972, the match was front-page news on both sides of the Cold War. Twenty-five years later the enemy was no longer a country. In 1997, the world champion Garry Kasparov lost a match to Deep Blue, a computer built by IBM.\n\nMany people predicted that this would be the end. If a machine could play better than any human, why should humans go on? The opposite has happened. Online platforms count their members in the tens of millions, and players of every level use computers to study their own mistakes. Nobody stopped running when the car was invented. It turns out that people do not play chess in order to find the best move. They play in order to look for it.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why the queen is the strongest piece",
+        "How chess has changed through history",
+        "How to become a chess champion",
+        "Why computers are better than people at chess"
+       ],
+       "answer": 1,
+       "explanation": "Bài kể lịch sử thay đổi của cờ vua."
+      },
+      {
+       "prompt": "What did the name \"chaturanga\" refer to?",
+       "options": [
+        "The parts of an army",
+        "The number of players",
+        "The four corners of the board",
+        "The four weakest pieces"
+       ],
+       "answer": 0,
+       "explanation": "Tên gọi nghĩa là bốn phần của quân đội."
+      },
+      {
+       "prompt": "What does the writer say about the words \"check\" and \"checkmate\"?",
+       "options": [
+        "They come from Persian expressions.",
+        "They mean \"elephant\" and \"bishop.\"",
+        "They were invented by English players.",
+        "They are used only in Europe."
+       ],
+       "answer": 0,
+       "explanation": "Chúng bắt nguồn từ \"shah\" và \"shah mat\"."
+      },
+      {
+       "prompt": "What does \"people dressed the pieces in local clothes\" mean?",
+       "options": [
+        "People bought pieces from foreign traders.",
+        "People wore special costumes whenever they played the game.",
+        "People changed the pieces to suit their own culture.",
+        "People made small clothes for the pieces."
+       ],
+       "answer": 2,
+       "explanation": "Mỗi nơi đổi tên và hình quân cờ theo văn hóa của mình."
+      },
+      {
+       "prompt": "Why did the elephant become other figures in Europe?",
+       "options": [
+        "The piece was too large for the board.",
+        "Most people there did not know the animal.",
+        "Players thought that elephants were unlucky.",
+        "Bishops wanted to be part of the game."
+       ],
+       "answer": 1,
+       "explanation": "Ít người châu Âu từng thấy voi."
+      },
+      {
+       "prompt": "What happened to the queen in the late fifteenth century?",
+       "options": [
+        "She became much more powerful.",
+        "She was allowed to move only one square.",
+        "She was replaced by a counselor.",
+        "She was removed from the board."
+       ],
+       "answer": 0,
+       "explanation": "Quân hậu được đi xa tùy ý theo mọi hướng."
+      },
+      {
+       "prompt": "What does the writer think about the link with Isabella of Castile?",
+       "options": [
+        "It is a recent joke.",
+        "It is possible but not proved.",
+        "It has been shown to be false.",
+        "It is certainly true."
+       ],
+       "answer": 1,
+       "explanation": "\"The evidence is thin\" nghĩa là bằng chứng còn yếu."
+      },
+      {
+       "prompt": "Why was the match of 1972 so important?",
+       "options": [
+        "It was seen as a contest between two powers.",
+        "It was won by a computer.",
+        "It was the first match shown on television.",
+        "It was the first match held in Iceland."
+       ],
+       "answer": 0,
+       "explanation": "Trận Fischer gặp Spassky diễn ra giữa Chiến tranh Lạnh."
+      },
+      {
+       "prompt": "Why does the writer mention running and the car?",
+       "options": [
+        "To suggest that chess is a kind of sport",
+        "To show that cars have made people lazy",
+        "To explain why people still play chess",
+        "To compare the speed of two games"
+       ],
+       "answer": 2,
+       "explanation": "Có ô tô người ta vẫn chạy bộ, có máy tính người ta vẫn chơi cờ."
+      },
+      {
+       "prompt": "What does the last sentence suggest?",
+       "options": [
+        "Computers help people to win more often.",
+        "The pleasure is in thinking, not only in the result.",
+        "People should always spend much more time on each move.",
+        "The best move can never be found."
+       ],
+       "answer": 1,
+       "explanation": "Người ta chơi vì niềm vui tìm nước đi hay."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "The Street That Slowed Down",
+     "summaryVi": "Khi con phố trở lại cho người đi bộ.",
+     "passage": "For most of the twentieth century, cities were rebuilt around a single visitor: the car. Streets were widened, squares became parking lots, and people on foot were pushed to the edges. In the last few decades, a growing number of places have begun to ask whether they made a mistake.\n\nCopenhagen was one of the first. In 1962, its main shopping street, Strøget, was closed to traffic. Shop owners were furious. Danes were not Italians, they said; nobody in that climate would stroll about or sit at outdoor tables. They were wrong on both counts. The number of people walking in the center rose steadily, and today customers wrapped in blankets drink coffee outside even in March. The architect Jan Gehl spent years counting them. His conclusion was that public life is not decided by climate or character alone. If you make space for cars, you get more cars. If you make space for people, you get more people.\n\nThe change does not have to be expensive. In 2009, New York closed part of Broadway at Times Square using little more than paint, barrels, and a few hundred cheap folding chairs. Injuries to pedestrians fell by about a third, and the project was made permanent. In Barcelona, groups of nine blocks have been joined into \"superblocks,\" inside which cars may move only at walking speed, and children play football where trucks used to wait.\n\nThere are fair objections. Traffic that is removed from one street may appear in the next. Delivery drivers, people with disabilities, and those who live outside the city and have no train can find themselves worse off. Rents often rise in the areas that become pleasant, so the families who put up with the noise for years may not be there to enjoy the quiet. A good plan has to answer these questions before the paint is dry.\n\nIt is striking, however, how the argument develops over time. Before a street is changed, the opposition is loud. In several cities, surveys taken a few years later show that most residents, including many who had protested, do not want the traffic back. We are good at imagining what we will lose and bad at imagining what we will gain. Perhaps that is why the folding chairs were such a clever idea. No one had to be persuaded by a report. They just had to sit down.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "The best design for outdoor furniture",
+        "The history of shopping in Copenhagen",
+        "Giving city streets back to people on foot",
+        "Building wider roads for more cars"
+       ],
+       "answer": 2,
+       "explanation": "Bài nói về việc trả đường phố cho người đi bộ."
+      },
+      {
+       "prompt": "Who was the \"single visitor\" in paragraph 1?",
+       "options": [
+        "The shop owner",
+        "The tourist",
+        "The car",
+        "The architect"
+       ],
+       "answer": 2,
+       "explanation": "Tác giả ví ô tô là vị khách duy nhất mà thành phố phục vụ."
+      },
+      {
+       "prompt": "Why were shop owners in Copenhagen angry?",
+       "options": [
+        "They thought that Italians would open new cafés.",
+        "They thought that people would not walk or sit outside.",
+        "They were forced to close their shops in winter.",
+        "They had to pay for the outdoor tables."
+       ],
+       "answer": 1,
+       "explanation": "Họ nói khí hậu Đan Mạch không ai đi dạo hay ngồi ngoài trời."
+      },
+      {
+       "prompt": "What did Jan Gehl conclude?",
+       "options": [
+        "Cars and people can use the same space safely.",
+        "People in cold countries do not usually enjoy public life outside.",
+        "Counting people is a waste of time.",
+        "The way a space is designed affects how people use it."
+       ],
+       "answer": 3,
+       "explanation": "Dành chỗ cho xe thì có xe, dành chỗ cho người thì có người."
+      },
+      {
+       "prompt": "What was notable about the project in New York?",
+       "options": [
+        "It was stopped after a few months.",
+        "It increased the number of accidents.",
+        "It was done with simple, cheap materials.",
+        "It required new buildings."
+       ],
+       "answer": 2,
+       "explanation": "Chỉ dùng sơn, thùng và ghế gấp rẻ tiền."
+      },
+      {
+       "prompt": "What is true of a \"superblock\"?",
+       "options": [
+        "Only families with children may live in it.",
+        "It has special roads for trucks.",
+        "Cars must go very slowly inside it.",
+        "It is a very tall building."
+       ],
+       "answer": 2,
+       "explanation": "Trong siêu ô phố xe chỉ được chạy bằng tốc độ đi bộ."
+      },
+      {
+       "prompt": "Which objection is NOT mentioned in the passage?",
+       "options": [
+        "Rents may go up.",
+        "Other streets may become busier.",
+        "Disabled people may have difficulties.",
+        "Shops may be robbed more often."
+       ],
+       "answer": 3,
+       "explanation": "Bài không nhắc đến trộm cướp."
+      },
+      {
+       "prompt": "The phrase \"put up with\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "complained about",
+        "created",
+        "reduced",
+        "tolerated"
+       ],
+       "answer": 3,
+       "explanation": "Put up with là chịu đựng."
+      },
+      {
+       "prompt": "What do later surveys show?",
+       "options": [
+        "Most people want the cars to return.",
+        "Residents become less interested in their city.",
+        "Many opponents come to like the change.",
+        "People forget that the street was changed."
+       ],
+       "answer": 2,
+       "explanation": "Vài năm sau, nhiều người từng phản đối cũng không muốn xe quay lại."
+      },
+      {
+       "prompt": "Why does the writer call the folding chairs \"a clever idea\"?",
+       "options": [
+        "They were more comfortable than benches.",
+        "They let people experience the benefits directly.",
+        "They could be sold to tourists afterward.",
+        "They stopped all of the cars from entering the square."
+       ],
+       "answer": 1,
+       "explanation": "Người ta chỉ cần ngồi xuống là cảm nhận được, không cần báo cáo thuyết phục."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "The Wisdom of the Ox",
+     "summaryVi": "Đám đông đôi khi thông minh hơn chuyên gia.",
+     "passage": "In 1906, the English scientist Francis Galton visited a country fair where, for sixpence, anyone could guess the weight of an ox after it had been slaughtered and prepared for sale. Some eight hundred people entered. A few were butchers and farmers; the rest knew no more about oxen than about the moon. Galton, who did not have a high opinion of the average voter, borrowed the tickets when the contest was over, expecting them to demonstrate how foolish a crowd can be. The middle value of the guesses came within one percent of the true weight, and the average was closer still. Hardly a single individual had done as well.\n\nThe explanation is less mysterious than it looks. Each guess consists of a little knowledge and a good deal of error. If the errors are independent, some will be too high and others too low, and in a large group they tend to cancel one another out. What remains is the knowledge. The same principle lies behind the \"ask the audience\" option in quiz shows and, some economists would say, behind the ability of markets to set a price.\n\nThe important word is \"independent.\" In a Swiss experiment published in 2011, participants were asked to estimate facts such as the length of a border or the number of crimes in a year. When they were allowed to see what others had answered, their guesses moved toward one another. The group became no more accurate, but its members became more confident. They had mistaken agreement for evidence. Financial bubbles, fashions, and a good many online rumors grow in the same soil: everyone is watching everyone else, and nobody is looking at the ox.\n\nThere are also questions to which no crowd holds the answer. A thousand people who have never studied medicine will not arrive at a diagnosis by taking an average, for an error that everybody shares does not cancel out. It merely looks like common sense.\n\nThis has practical consequences for anyone who has to run a meeting. The usual procedure, in which the most senior person speaks first and the others respond, might have been designed to destroy independence. A better one is almost embarrassingly simple: let everyone write down an opinion before anybody opens his or her mouth. It costs five minutes, and it obliges the leader to discover what people think rather than what they think he would like to hear.\n\nGalton, to his credit, published the result that he had not wanted. It seemed, he wrote, more creditable to the trustworthiness of a democratic judgment than might have been expected. That sentence, dry as it is, may be the most graceful admission of error in the history of statistics.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How farmers used to weigh their animals",
+        "Why experts should always be trusted",
+        "How quiz shows are produced",
+        "When groups make good judgments and when they do not"
+       ],
+       "answer": 3,
+       "explanation": "Bài bàn khi nào phán đoán của đám đông đúng và khi nào sai."
+      },
+      {
+       "prompt": "What did Galton expect to find?",
+       "options": [
+        "That butchers would win the contest",
+        "That the ox was heavier than people thought",
+        "That the contest was not honest",
+        "That ordinary people make poor judgments"
+       ],
+       "answer": 3,
+       "explanation": "Ông vốn coi thường cử tri bình thường và muốn chứng minh đám đông dại dột."
+      },
+      {
+       "prompt": "What was the actual result?",
+       "options": [
+        "Only the farmers came close to the right answer.",
+        "One visitor guessed the exact weight.",
+        "The group as a whole was very accurate.",
+        "Most of the guesses were far too high."
+       ],
+       "answer": 2,
+       "explanation": "Giá trị giữa lệch chưa tới một phần trăm so với cân nặng thật."
+      },
+      {
+       "prompt": "According to paragraph 2, why can a crowd be right?",
+       "options": [
+        "People discuss the question before they answer.",
+        "The highest and lowest guesses are removed.",
+        "Most people have special knowledge.",
+        "Different mistakes balance each other."
+       ],
+       "answer": 3,
+       "explanation": "Sai số độc lập, cao và thấp, triệt tiêu nhau."
+      },
+      {
+       "prompt": "What happened in the Swiss experiment?",
+       "options": [
+        "People gave better answers after a discussion.",
+        "People refused to change their first answers.",
+        "People slowly became less confident in their own answers.",
+        "People were influenced by the answers of others."
+       ],
+       "answer": 3,
+       "explanation": "Thấy câu trả lời của người khác thì họ xích lại gần nhau mà không chính xác hơn."
+      },
+      {
+       "prompt": "What does \"nobody is looking at the ox\" mean?",
+       "options": [
+        "People pay attention to others instead of the facts.",
+        "People do not trust most of what they see on the Internet.",
+        "People are no longer interested in animals.",
+        "People cannot see the prize that they may win."
+       ],
+       "answer": 0,
+       "explanation": "Ai cũng nhìn nhau, không ai xem xét sự thật."
+      },
+      {
+       "prompt": "Why does the writer use the example of medicine?",
+       "options": [
+        "To show that doctors often disagree",
+        "To suggest that patients should vote on treatments",
+        "To show that crowds cannot replace real knowledge",
+        "To prove that averages are never useful"
+       ],
+       "answer": 2,
+       "explanation": "Lỗi mà ai cũng mắc thì không triệt tiêu được."
+      },
+      {
+       "prompt": "What is wrong with the usual way of running a meeting?",
+       "options": [
+        "Nobody writes down what is decided.",
+        "The leader's opinion influences the others.",
+        "Too many people speak at the same time.",
+        "It takes at least five minutes longer."
+       ],
+       "answer": 1,
+       "explanation": "Người cao nhất nói trước làm mất sự độc lập của người khác."
+      },
+      {
+       "prompt": "The word \"obliges\" in paragraph 5 is closest in meaning to",
+       "options": [
+        "helps",
+        "thanks",
+        "forbids",
+        "forces"
+       ],
+       "answer": 3,
+       "explanation": "Oblige somebody to do something là buộc ai phải làm gì."
+      },
+      {
+       "prompt": "What does the writer admire about Galton?",
+       "options": [
+        "He won the contest at the fair.",
+        "He reported a result that went against his own views.",
+        "He wrote in a lively and amusing style.",
+        "He supported democracy all his life."
+       ],
+       "answer": 1,
+       "explanation": "Ông công bố kết quả mà mình không mong muốn."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-15",
+   "title": "VSTEP Đọc, đề 15",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Night Shift",
+     "summaryVi": "Một điều dưỡng kể về đêm trực đầu tiên.",
+     "passage": "Hospitals are never completely dark. At night the lights are turned down, the visitors go home, and the corridors become so quiet that you can hear the clock at the nurses' desk. I have worked the night shift for eleven years, and people often ask me whether it is depressing. I tell them about Mr. Lam.\n\nIt was my second week as a nurse. I was so afraid of making a mistake that I checked everything three times. Mr. Lam was in bed 14. He was seventy-nine, he had broken his hip, and he pressed the call button every twenty minutes. He wanted water. He wanted another pillow. He wanted the window open, and then he wanted it closed. By two in the morning, I had walked to his bed eleven times, and I still had nine other patients to see.\n\nWhen the light came on for the twelfth time, I am ashamed to say that I sighed. An older nurse, Mrs. Bich, was sitting beside me. \"He does not need water,\" she said, without looking up from her papers. \"So what does he need?\" I asked. \"Go and find out,\" she said. \"But sit down when you ask.\"\n\nI had never sat down in a patient's room. There was no time for that. But I pulled a chair up to the bed, and I asked Mr. Lam whether he was in pain. He was silent for a while. Then he told me that his wife had died in this hospital the year before, on the same floor, at night, while he was asleep at home. He was not afraid of dying, he said. He was afraid of the hour.\n\nWe talked for perhaps ten minutes. He told me how they had met, at a bus stop, in the rain. After that he closed his eyes, and the light above bed 14 did not come on again until morning.\n\nI often think about the arithmetic of that night. Eleven visits of three minutes each had solved nothing. One visit of ten minutes had been enough. New nurses always tell me that they have no time to sit down. I do not argue with them. I just look at my papers and say, \"Take a chair.\"",
+     "questions": [
+      {
+       "prompt": "What is the main message of the passage?",
+       "options": [
+        "Nurses should not work at night.",
+        "Listening to people can save time as well as help them.",
+        "Hospitals need more comfortable chairs in the rooms of their patients.",
+        "Old people often ask for too much."
+       ],
+       "answer": 1,
+       "explanation": "Mười phút lắng nghe có ích hơn mười một lần chạy đi chạy lại."
+      },
+      {
+       "prompt": "Why does the writer mention Mr. Lam when people ask about the night shift?",
+       "options": [
+        "To explain why the work is depressing",
+        "To describe how to treat a broken hip",
+        "To show that the work can be meaningful",
+        "To complain about difficult patients"
+       ],
+       "answer": 2,
+       "explanation": "Người viết kể chuyện ông Lâm để đáp lại câu hỏi công việc có buồn không."
+      },
+      {
+       "prompt": "How did the writer feel in the second week as a nurse?",
+       "options": [
+        "Nervous about doing something wrong",
+        "Sure that everything would go well",
+        "Angry with Mrs. Bich",
+        "Bored with the quiet nights"
+       ],
+       "answer": 0,
+       "explanation": "Người viết sợ sai nên kiểm tra mọi thứ ba lần."
+      },
+      {
+       "prompt": "What did Mr. Lam do that night?",
+       "options": [
+        "He talked loudly to other patients.",
+        "He tried to leave his bed.",
+        "He refused to drink any water.",
+        "He asked for many small things."
+       ],
+       "answer": 3,
+       "explanation": "Cứ hai mươi phút ông lại bấm chuông xin thứ gì đó."
+      },
+      {
+       "prompt": "What did Mrs. Bich understand?",
+       "options": [
+        "Mr. Lam was always thirsty because of the heat in the room.",
+        "Mr. Lam was not telling the nurse his real problem.",
+        "Mr. Lam did not like the writer.",
+        "Mr. Lam was in great pain."
+       ],
+       "answer": 1,
+       "explanation": "Bà biết ông không thật sự cần nước."
+      },
+      {
+       "prompt": "What does \"He was afraid of the hour\" mean?",
+       "options": [
+        "The night reminded him of his wife's death.",
+        "He did not want to be late for the bus.",
+        "He thought that time was passing too slowly.",
+        "He was worried about getting up early."
+       ],
+       "answer": 0,
+       "explanation": "Vợ ông mất ở đây vào ban đêm."
+      },
+      {
+       "prompt": "What happened after the conversation?",
+       "options": [
+        "Mr. Lam called for Mrs. Bich.",
+        "Mr. Lam slept.",
+        "Mr. Lam went home.",
+        "Mr. Lam asked for a clock."
+       ],
+       "answer": 1,
+       "explanation": "Ông nhắm mắt và đèn không sáng nữa cho tới sáng."
+      },
+      {
+       "prompt": "The word \"arithmetic\" in the last paragraph refers to",
+       "options": [
+        "the cost of staying in the hospital",
+        "the number of patients on the floor",
+        "the age of Mr. Lam and his wife",
+        "the comparison of the time spent"
+       ],
+       "answer": 3,
+       "explanation": "Phép tính ở đây là mười một lần ba phút so với một lần mười phút."
+      },
+      {
+       "prompt": "How does the writer answer new nurses who say that they have no time?",
+       "options": [
+        "By arguing with them",
+        "By offering to see their patients",
+        "In the same way as Mrs. Bich",
+        "By telling them to work faster"
+       ],
+       "answer": 2,
+       "explanation": "Vừa nhìn giấy tờ vừa nói ngắn gọn, giống hệt bà Bích ngày trước."
+      },
+      {
+       "prompt": "What can be said about the writer now?",
+       "options": [
+        "The writer teaches others what Mrs. Bich taught.",
+        "The writer has stopped working at night in the hospital.",
+        "The writer regrets becoming a nurse.",
+        "The writer has become Mr. Lam's friend."
+       ],
+       "answer": 0,
+       "explanation": "Người viết truyền lại bài học \"Take a chair\" cho điều dưỡng mới."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "The Travelers Without Maps",
+     "summaryVi": "Chim di cư tìm đường thế nào.",
+     "passage": "Every autumn, a bird that weighs less than a bar of chocolate sets out from Alaska and flies to New Zealand or Australia without stopping. The bar-tailed godwit does not eat, drink, or rest on the way, for there is nothing below it but ocean. In 2022, a young godwit carrying a tiny transmitter covered about 13,500 kilometers from Alaska to Tasmania in eleven days. It was five months old, and it had never made the journey before.\n\nHow do birds find their way? For centuries people did not even know that they went anywhere. Aristotle thought that some birds turned into others in winter, and as late as the eighteenth century educated men believed that swallows slept at the bottom of ponds. Real evidence came from accidents. In 1822, a stork arrived in a German village with an African spear through its neck. It had flown home with it, and it can still be seen in a museum in Rostock.\n\nWe now know that birds use several instruments at once. During the day they are guided by the position of the sun, and they correct for its movement with a clock inside their bodies. At night they use the stars. In a famous series of experiments, young birds were raised under an artificial sky, and it was found that they learn which part of the sky does not turn. They also follow coasts, rivers, and sometimes even highways.\n\nThe strangest of these instruments is a sense that we do not have. Birds can feel the magnetic field of the earth. One theory is that a chemical reaction in the eye, set off by blue light, allows them to see the field in some way, perhaps as a pattern of light and shade laid over the landscape. If that is right, the question of what it looks like is one that no human being will ever be able to answer.\n\nNone of this protects them from us. The mudflats of the Yellow Sea, where many species stop to feed on the way north, have been shrinking for decades as land is taken for industry. A bird that arrives at a full restaurant one spring and finds a factory there the next cannot simply try another. It has no fuel left.\n\nFor that reason, saving migrating birds cannot be the work of a single nation. Several countries have now begun to protect their share of the route. It is a chain, however, and a chain that is strong in nineteen places and broken in the twentieth will not hold anything.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why birds prefer to live in New Zealand",
+        "How migrating birds travel and what threatens them",
+        "Why Aristotle was interested in birds",
+        "How to build a transmitter for small birds"
+       ],
+       "answer": 1,
+       "explanation": "Bài nói cách chim di cư tìm đường và mối nguy chúng gặp."
+      },
+      {
+       "prompt": "Why is the journey of the godwit in 2022 remarkable?",
+       "options": [
+        "The bird stopped only once on the way.",
+        "The bird followed a group of older birds.",
+        "The bird was much heavier than most other birds of its kind.",
+        "It was the bird's first journey, and it did not stop."
+       ],
+       "answer": 3,
+       "explanation": "Chim năm tháng tuổi, chưa từng đi, bay liền mười một ngày."
+      },
+      {
+       "prompt": "What did people in the past believe about swallows?",
+       "options": [
+        "They changed into storks.",
+        "They spent the winter under water.",
+        "They followed ships across the sea.",
+        "They flew to Africa in the autumn."
+       ],
+       "answer": 1,
+       "explanation": "Người có học còn tin én ngủ dưới đáy ao."
+      },
+      {
+       "prompt": "Why was the stork of 1822 important?",
+       "options": [
+        "It was the first bird of its kind to be kept in a museum.",
+        "It was the largest stork ever found.",
+        "It proved that Aristotle was right.",
+        "It showed that birds traveled to distant countries."
+       ],
+       "answer": 3,
+       "explanation": "Cây giáo châu Phi trên cổ chứng tỏ nó đã bay từ châu Phi về."
+      },
+      {
+       "prompt": "The word \"instruments\" in paragraph 3 refers to",
+       "options": [
+        "machines carried by birds",
+        "objects that make music",
+        "ways of finding the direction",
+        "tools used by scientists"
+       ],
+       "answer": 2,
+       "explanation": "Instruments ở đây là các cách định hướng của chim."
+      },
+      {
+       "prompt": "What did the experiments with young birds show?",
+       "options": [
+        "They are born with a complete map of the stars.",
+        "They cannot fly under an artificial sky.",
+        "They prefer to travel during the day.",
+        "They learn from the movement of the night sky."
+       ],
+       "answer": 3,
+       "explanation": "Chim non học được phần trời nào không xoay."
+      },
+      {
+       "prompt": "What does the writer suggest about the magnetic sense of birds?",
+       "options": [
+        "It is no longer accepted by scientists.",
+        "We can never fully imagine it.",
+        "We will soon be able to use it.",
+        "It works only over the ocean."
+       ],
+       "answer": 1,
+       "explanation": "Con người không có giác quan này nên không thể biết nó trông ra sao."
+      },
+      {
+       "prompt": "Why does the writer compare the mudflats to a restaurant?",
+       "options": [
+        "They are open only in the spring.",
+        "They are places where birds get the food that they need.",
+        "They are becoming more and more expensive to visit every year.",
+        "They are places where tourists like to eat."
+       ],
+       "answer": 1,
+       "explanation": "Bãi bùn là nơi chim dừng ăn lấy sức."
+      },
+      {
+       "prompt": "What does \"It has no fuel left\" mean?",
+       "options": [
+        "The transmitter has stopped working.",
+        "The bird has eaten too much.",
+        "The bird does not have enough energy to go on.",
+        "The factory cannot produce anything without workers."
+       ],
+       "answer": 2,
+       "explanation": "Fuel là năng lượng dự trữ của chim."
+      },
+      {
+       "prompt": "What does the comparison with a chain emphasize?",
+       "options": [
+        "Birds should be marked with metal rings.",
+        "The strongest countries should lead the others.",
+        "Every country on the route must do its part.",
+        "Birds always fly in long lines."
+       ],
+       "answer": 2,
+       "explanation": "Hỏng một mắt xích thì cả tuyến đường di cư đều hỏng."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "The Maze with Bright Lights",
+     "summaryVi": "Siêu thị khiến ta mua nhiều hơn thế nào.",
+     "passage": "You go into a supermarket for milk and come out with milk, cheese, a plant, and a set of towels. You may blame yourself for being weak. You should at least share the blame with the building.\n\nHardly anything in a modern supermarket is where it is by chance. Flowers, fruit, and fresh bread are usually near the entrance because their colors and smells put us in a good mood and suggest that everything in the store is fresh. Milk, which almost everyone needs, is often at the very back, so that we have to walk past thousands of other things to reach it. Shops point out, fairly enough, that the fridges must be filled from the storeroom behind them. Both explanations can be true at once.\n\nThe shelves have a geography of their own. Products at the height of our eyes sell best, and companies pay for the privilege of being there. Cheaper brands are placed near the floor. Cereals with cartoon animals on the box stand lower, too, for the simple reason that the customers they are meant for are about a meter tall.\n\nEven time is managed. Slow music has been found to make people walk more slowly and spend more. There are seldom any clocks or windows. The shopping cart, invented in 1937 by the owner of a chain of stores in Oklahoma, solved the problem of customers who stopped buying when their baskets became heavy, and carts have been growing ever since. A few things look lonely at the bottom of a big one.\n\nThen there are the numbers. A price of $2.99 feels closer to two dollars than to three, because we read from left to right. \"Three for five dollars\" persuades us to take three even when a single one costs exactly a third of that. In one American study, a sign that said \"Limit of 12 per person\" made customers buy about twice as many cans of soup as they did when there was no limit.\n\nDoes it matter? Shops are not charities, and most of these tricks are harmless in small doses. Many of them can even be turned to good use: when fruit is moved to the place beside the cash register where candy used to be, people buy more fruit. But it is useful to know that you are walking through a machine that has been carefully adjusted for a century. Eat before you go. Take a list. And if you need only milk, do not take a cart.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Supermarkets sell too many kinds of milk.",
+        "Customers should not go to supermarkets.",
+        "Supermarkets are cheaper than small shops.",
+        "Supermarkets are designed to make customers buy more."
+       ],
+       "answer": 3,
+       "explanation": "Mọi thứ trong siêu thị được sắp đặt để ta mua nhiều hơn."
+      },
+      {
+       "prompt": "Why does the writer say that we should \"share the blame with the building\"?",
+       "options": [
+        "The building is owned by the milk company.",
+        "The entrance is difficult to find.",
+        "The building is often either too hot or too cold for customers.",
+        "The way the store is arranged affects what we buy."
+       ],
+       "answer": 3,
+       "explanation": "Cách bố trí của siêu thị góp phần khiến ta mua thêm."
+      },
+      {
+       "prompt": "What is said about the position of the milk?",
+       "options": [
+        "It is chosen by the customers.",
+        "It is changed every week.",
+        "There may be two reasons for it.",
+        "It is a mistake made by many shops."
+       ],
+       "answer": 2,
+       "explanation": "Vừa để khách đi qua nhiều hàng, vừa tiện tiếp hàng từ kho."
+      },
+      {
+       "prompt": "Why are some cereals placed on lower shelves?",
+       "options": [
+        "They are too heavy for high shelves.",
+        "They are bought mainly by tall people.",
+        "They are the cheapest products.",
+        "Children can see them easily."
+       ],
+       "answer": 3,
+       "explanation": "Khách nhắm tới là trẻ em cao khoảng một mét."
+      },
+      {
+       "prompt": "What problem did the shopping cart solve?",
+       "options": [
+        "People bought less when their baskets were heavy.",
+        "People left the store without paying.",
+        "People walked too slowly between the shelves.",
+        "People could not easily find their way around in the store."
+       ],
+       "answer": 0,
+       "explanation": "Giỏ nặng thì khách ngừng mua, xe đẩy giải quyết chuyện đó."
+      },
+      {
+       "prompt": "Why does the writer say that a few things \"look lonely\" in a big cart?",
+       "options": [
+        "Small carts are not strong enough.",
+        "An almost empty cart encourages us to buy more.",
+        "Customers often feel sad when they have to shop alone.",
+        "Large carts are harder to push."
+       ],
+       "answer": 1,
+       "explanation": "Xe to mà ít đồ trông trống nên ta muốn mua thêm."
+      },
+      {
+       "prompt": "What does the study of the soup show?",
+       "options": [
+        "People buy soup only when it is cheap.",
+        "A limit makes customers angry.",
+        "People do not read signs in shops.",
+        "A limit can make people buy more."
+       ],
+       "answer": 3,
+       "explanation": "Biển giới hạn 12 hộp khiến khách mua gấp đôi."
+      },
+      {
+       "prompt": "The phrase \"in small doses\" in the last paragraph is closest in meaning to",
+       "options": [
+        "in limited amounts",
+        "for a low price",
+        "for sick people",
+        "in small shops"
+       ],
+       "answer": 0,
+       "explanation": "In small doses là ở mức độ ít."
+      },
+      {
+       "prompt": "How can the tricks be used in a good way?",
+       "options": [
+        "By making healthy food easier to notice",
+        "By removing all signs from the store",
+        "By playing faster music",
+        "By giving food to charities"
+       ],
+       "answer": 0,
+       "explanation": "Đặt trái cây cạnh quầy tính tiền thì người ta mua nhiều trái cây hơn."
+      },
+      {
+       "prompt": "What does the writer compare a supermarket to at the end?",
+       "options": [
+        "A school",
+        "A machine",
+        "A theater",
+        "A hospital"
+       ],
+       "answer": 1,
+       "explanation": "Tác giả gọi siêu thị là cỗ máy được tinh chỉnh cả thế kỷ."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Bringing Back the Dead",
+     "summaryVi": "Có nên hồi sinh các loài đã tuyệt chủng.",
+     "passage": "The last passenger pigeon, a bird named Martha, died in the Cincinnati Zoo on September 1, 1914. A century earlier her kind had been so numerous that a single flock could darken the sky for hours. She was frozen in a block of ice and sent to Washington, and there, one would have thought, the story ended. A number of scientists now believe that it need not. With modern methods of editing genes, they hope to alter the cells of a living relative until something very like a passenger pigeon hatches from its egg. Similar projects have been announced for the woolly mammoth, the dodo, and the Tasmanian tiger.\n\nIt is as well to be clear about what is being promised. No complete living cell of these animals exists, and ancient DNA survives only in fragments. What would be born is not a mammoth but an elephant with a selection of mammoth features, such as small ears, long hair, and a layer of fat. Supporters are generally frank about this. What matters, they say, is not whether the animal has the right name but whether it does the right job. Large grazing animals might help to keep the northern grasslands open, for instance, and so slow the melting of the frozen ground beneath them.\n\nCritics raise three kinds of objection. The first is practical: a species is more than its genes. Elephants learn from their mothers where to find water and whom to fear. Who would teach the first mammoth to be one? The second is ethical, since the early attempts would almost certainly involve failed pregnancies and sick animals, and the mothers would belong to species that are themselves endangered. The third concerns money and attention. Each year the world spends far less on protecting wildlife than experts believe is needed. For the price of one resurrected animal, it is argued, a good many living ones could be saved.\n\nTo this, enthusiasts have a reply that deserves to be weighed. The funds come largely from private investors who would not otherwise have given them to frogs or beetles, and the techniques may help the living as well. Genes recovered from museum specimens could restore variety to populations that have become dangerously inbred. The black-footed ferret of North America, once thought to be extinct, has already been cloned from cells frozen in the 1980s, precisely for this purpose.\n\nPerhaps the deepest worry is about what the idea does to us. Extinction has always been the one mistake that could not be corrected, and its finality has given force to every campaign to prevent it. If the public comes to believe that a lost species can be ordered back like a lost suitcase, the case for keeping it in the first place may quietly lose its edge. Martha is still in Washington, by the way. She is not on permanent display, but people do ask to see her. No one who has done so describes it as an encouraging experience.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Arguments for and against recreating lost species",
+        "The history of the zoo in Cincinnati",
+        "The reasons why mammoths died out",
+        "The best way to protect elephants"
+       ],
+       "answer": 0,
+       "explanation": "Bài trình bày lý lẽ ủng hộ và phản đối việc hồi sinh loài tuyệt chủng."
+      },
+      {
+       "prompt": "Why does the writer begin with Martha?",
+       "options": [
+        "To explain how birds are frozen",
+        "To prove that extinction happens slowly",
+        "To give a concrete example of a species that disappeared",
+        "To show how badly zoos used to treat most of their animals"
+       ],
+       "answer": 2,
+       "explanation": "Martha là con bồ câu viễn khách cuối cùng, ví dụ cụ thể về tuyệt chủng."
+      },
+      {
+       "prompt": "What would the new \"mammoth\" actually be?",
+       "options": [
+        "A changed elephant",
+        "An exact copy of an ancient mammoth",
+        "An animal grown from a frozen egg",
+        "A robot covered with long hair"
+       ],
+       "answer": 0,
+       "explanation": "Đó là con voi được chỉnh gen để có vài đặc điểm của ma mút."
+      },
+      {
+       "prompt": "What do supporters think is most important?",
+       "options": [
+        "Whether people will pay to see the animal",
+        "How much the animal will cost",
+        "Whether the animal has the correct name",
+        "What the animal does for its environment"
+       ],
+       "answer": 3,
+       "explanation": "Quan trọng là nó làm đúng vai trò trong tự nhiên."
+      },
+      {
+       "prompt": "What is the point of the question \"Who would teach the first mammoth to be one?\"",
+       "options": [
+        "Mammoths were less intelligent than elephants.",
+        "Scientists do not know how to train animals.",
+        "Some behavior has to be learned from others.",
+        "Elephants would be afraid of a mammoth."
+       ],
+       "answer": 2,
+       "explanation": "Loài không chỉ là gen, con non còn phải học từ mẹ."
+      },
+      {
+       "prompt": "Why might the early attempts be unethical?",
+       "options": [
+        "Scientists would keep the results secret.",
+        "Animals would suffer.",
+        "The public would not be informed.",
+        "Investors would lose their money."
+       ],
+       "answer": 1,
+       "explanation": "Sẽ có thai hỏng, con vật ốm và mẹ lại thuộc loài đang nguy cấp."
+      },
+      {
+       "prompt": "How do enthusiasts answer the objection about money?",
+       "options": [
+        "Governments will pay for everything.",
+        "Wildlife no longer needs protection.",
+        "The money would not have been spent on other animals anyway.",
+        "The projects cost less than people think."
+       ],
+       "answer": 2,
+       "explanation": "Tiền từ nhà đầu tư tư nhân vốn không dành cho ếch hay bọ cánh cứng."
+      },
+      {
+       "prompt": "Why is the black-footed ferret mentioned?",
+       "options": [
+        "To compare its size with that of a mammoth",
+        "To show that cloning any animal was impossible in the 1980s",
+        "As an example of how the methods can help living species",
+        "As an example of an animal that cannot be saved"
+       ],
+       "answer": 2,
+       "explanation": "Nhân bản từ tế bào đông lạnh giúp tăng đa dạng gen cho loài còn sống."
+      },
+      {
+       "prompt": "The phrase \"lose its edge\" in the last paragraph is closest in meaning to",
+       "options": [
+        "become less powerful",
+        "become more dangerous",
+        "become less expensive",
+        "become harder to understand"
+       ],
+       "answer": 0,
+       "explanation": "Lose its edge là mất đi sức mạnh, sức thuyết phục."
+      },
+      {
+       "prompt": "What does the final sentence suggest?",
+       "options": [
+        "Seeing the last bird of its kind makes people sad.",
+        "Martha will soon be brought back to life.",
+        "The museum should not allow visitors.",
+        "People are disappointed by the size of the bird."
+       ],
+       "answer": 0,
+       "explanation": "Nhìn thấy cá thể cuối cùng khiến người ta buồn, không lạc quan được."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

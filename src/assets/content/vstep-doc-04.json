@@ -1,0 +1,1022 @@
+{
+ "code": "vstep-doc-04",
+ "kind": "exam",
+ "title": "VSTEP Đọc, lô 4",
+ "level": "B2",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "VSTEP",
+ "skill": {
+  "code": "READING",
+  "name": "Đọc",
+  "nameEn": "Reading",
+  "questionCount": 40,
+  "durationSeconds": 3600
+ },
+ "parts": [
+  {
+   "code": "READING_1",
+   "name": "Bài đọc 1",
+   "nameEn": "Passage 1",
+   "partNumber": 1,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_2",
+   "name": "Bài đọc 2",
+   "nameEn": "Passage 2",
+   "partNumber": 2,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_3",
+   "name": "Bài đọc 3",
+   "nameEn": "Passage 3",
+   "partNumber": 3,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_4",
+   "name": "Bài đọc 4",
+   "nameEn": "Passage 4",
+   "partNumber": 4,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "vstep-doc-de-9",
+   "title": "VSTEP Đọc, đề 9",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Elephant Who Liked Radio",
+     "summaryVi": "Mùa hè làm tình nguyện ở sở thú.",
+     "passage": "Last summer I worked as a volunteer at a small zoo near my grandparents' house. I was seventeen, and I imagined myself feeding baby lions. On my first morning, Mrs. Tran, the head keeper, gave me a shovel and pointed to the elephant house. \"Bo makes about a hundred kilos of that every day,\" she said. \"Welcome to the zoo.\"\n\nBo was forty-four years old. She had spent her early life in a circus, and she did not trust people quickly. For the first week, she stood with her back to me while I cleaned. If I came too close, she lifted a little sand with her trunk and threw it over my shoes. She never missed.\n\nOne day my phone battery died, so I borrowed an old radio from the office to keep me company. I put it on the wall and went on working. A few minutes later I noticed that it was very quiet behind me. Bo had turned around. She was standing perfectly still, with her ears wide open, listening to a man reading the weather forecast.\n\nAfter that I brought the radio every day. Bo did not care for music, and football made her walk up and down. What she loved was people talking. Mrs. Tran thought that it might remind her of the circus, where the workers used to chat beside her all night. Nobody knew for certain.\n\nBy August, Bo was no longer throwing sand. She would come to the fence when she heard my bicycle, and once she took my hat off my head, looked at it, and gave it back. Mrs. Tran, who had worked with her for sixteen years, said that she had not seen her do that before. It was the proudest moment of my life, although I had to wash the hat three times.\n\nOn my last day, I left the radio on the wall. My grandparents still visit the zoo on Sundays, and they tell me that it is always switched on. I am studying to be a vet now. When people ask me why, I tell them about lions, because it is easier to explain. But the truth is that I am doing it because of a weather forecast.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How to look after baby lions",
+        "Why the zoo needed more volunteers",
+        "Why circuses should not use elephants",
+        "How the writer won an animal's trust"
+       ],
+       "answer": 3,
+       "explanation": "Người viết dần được con voi Bo tin tưởng."
+      },
+      {
+       "prompt": "What did the writer expect before starting work?",
+       "options": [
+        "To do something exciting",
+        "To work with Mrs. Tran only",
+        "To be paid for the work",
+        "To clean the elephant house"
+       ],
+       "answer": 0,
+       "explanation": "Người viết tưởng tượng mình sẽ cho sư tử con ăn."
+      },
+      {
+       "prompt": "How did Bo behave during the first week?",
+       "options": [
+        "She refused to eat any food.",
+        "She showed that she did not want the writer near her.",
+        "She made loud noises at night.",
+        "She followed the writer everywhere and wanted to be touched."
+       ],
+       "answer": 1,
+       "explanation": "Bo quay lưng và ném cát khi người viết lại gần."
+      },
+      {
+       "prompt": "Why did the writer bring the radio on the first day?",
+       "options": [
+        "Mrs. Tran asked for some music.",
+        "The writer's phone was not working.",
+        "Bo was known to like voices.",
+        "The office was too quiet."
+       ],
+       "answer": 1,
+       "explanation": "Điện thoại hết pin nên mượn đài để đỡ buồn."
+      },
+      {
+       "prompt": "What did Bo like to listen to?",
+       "options": [
+        "People speaking",
+        "Other elephants",
+        "Popular songs",
+        "Football games"
+       ],
+       "answer": 0,
+       "explanation": "Bo thích nghe người ta nói chuyện."
+      },
+      {
+       "prompt": "What was Mrs. Tran's explanation?",
+       "options": [
+        "Bo could understand what was said in the weather forecast.",
+        "The radio was louder than the visitors.",
+        "The voices were like those that Bo used to hear.",
+        "Bo had been trained to dance to music."
+       ],
+       "answer": 2,
+       "explanation": "Bà đoán giọng nói gợi lại những người trò chuyện ở rạp xiếc."
+      },
+      {
+       "prompt": "The phrase \"did not care for\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "did not look after",
+        "did not worry about",
+        "did not like",
+        "did not hear"
+       ],
+       "answer": 2,
+       "explanation": "Not care for something là không thích."
+      },
+      {
+       "prompt": "Why was the writer proud when Bo took the hat?",
+       "options": [
+        "Bo had learned to do it many years ago in a circus.",
+        "Bo had never done that with a keeper before.",
+        "Bo kept the hat as a gift.",
+        "Bo had never seen a hat before."
+       ],
+       "answer": 1,
+       "explanation": "Bà Trần làm với Bo mười sáu năm mà chưa từng thấy vậy."
+      },
+      {
+       "prompt": "What is suggested about the radio at the end?",
+       "options": [
+        "The keepers still use it for Bo.",
+        "It stopped working in August.",
+        "It has been returned to the office.",
+        "The writer's grandparents bought it."
+       ],
+       "answer": 0,
+       "explanation": "Ông bà kể đài lúc nào cũng bật."
+      },
+      {
+       "prompt": "What does the last sentence mean?",
+       "options": [
+        "Bo's love of the radio led to the writer's choice of career.",
+        "The writer now thinks that animals can predict the weather for us.",
+        "The writer wants to work in television.",
+        "The writer does not really want to be a vet."
+       ],
+       "answer": 0,
+       "explanation": "Nhờ khoảnh khắc Bo nghe dự báo thời tiết mà người viết theo nghề thú y."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "The Useful Side of Boredom",
+     "summaryVi": "Buồn chán có thể có ích.",
+     "passage": "Of all the complaints that parents hear, \"I'm bored\" may be the most common. The usual reaction is to solve the problem at once with a game, a trip, or, more and more often, a screen. Some researchers believe that we should not be in such a hurry. Boredom, they say, is not simply an empty space. It is a signal, and it may be a useful one.\n\nNobody enjoys being bored. In one experiment, people were left alone in a room for up to fifteen minutes with nothing to do except think. They could also press a button that gave them a small but unpleasant electric shock. A surprising number of them, including about two thirds of the men, chose to press it at least once. Apparently pain was better than nothing.\n\nThe very discomfort of boredom is what gives it value. In the same way that hunger pushes us to look for food, boredom pushes us to look for something more meaningful than what we are doing now. Without it, we might be content to repeat the same activity forever.\n\nIt may also help us to be creative. In a British study, volunteers were asked to think of as many uses as possible for a pair of plastic cups. Those who had first been given an extremely dull task, copying numbers out of a telephone book, came up with more ideas than those who had not. When the outside world offers nothing, the mind begins to wander, and a wandering mind makes unexpected connections.\n\nThis does not mean that all boredom is good. People who are bored most of the time are more likely to eat badly, to gamble, and to feel depressed. There is a difference between a dull afternoon and a life that seems to lead nowhere. The first can be a gift; the second is a reason to ask for help.\n\nWhat worries some experts today is that the dull afternoon is disappearing. We take out our phones in elevators, in lines, and even at red lights. Each of these moments is too short to matter, but together they were once the time in which people daydreamed, remembered, and planned. We have not exactly lost our ability to be bored. We have simply stopped practicing.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Children should never be allowed to be bored.",
+        "Phones are the best cure for boredom.",
+        "A certain amount of boredom can be good for us.",
+        "Boredom is the main cause of depression."
+       ],
+       "answer": 2,
+       "explanation": "Bài cho rằng buồn chán ở mức vừa phải có ích."
+      },
+      {
+       "prompt": "What do some researchers think about parents' usual reaction?",
+       "options": [
+        "It is too quick.",
+        "It is very expensive.",
+        "It is too strict.",
+        "It is very helpful."
+       ],
+       "answer": 0,
+       "explanation": "Họ cho rằng cha mẹ không nên vội giải quyết ngay."
+      },
+      {
+       "prompt": "What does the experiment in paragraph 2 show?",
+       "options": [
+        "Small electric shocks can help people to think of new and better ideas.",
+        "Most people enjoy sitting quietly.",
+        "People will do almost anything to avoid having nothing to do.",
+        "Men feel less pain than women do."
+       ],
+       "answer": 2,
+       "explanation": "Nhiều người thà bị giật điện nhẹ còn hơn ngồi không."
+      },
+      {
+       "prompt": "Why does the writer compare boredom to hunger?",
+       "options": [
+        "Both are felt mainly by children.",
+        "Both make us look for something that we need.",
+        "Both disappear if we ignore them.",
+        "Both are caused by eating badly."
+       ],
+       "answer": 1,
+       "explanation": "Đói thúc ta tìm thức ăn, buồn chán thúc ta tìm điều ý nghĩa hơn."
+      },
+      {
+       "prompt": "What did the volunteers do before they thought of uses for the cups?",
+       "options": [
+        "Some of them drank a cup of tea.",
+        "Some of them played a creative game.",
+        "Some of them made a telephone call.",
+        "Some of them did a very boring job."
+       ],
+       "answer": 3,
+       "explanation": "Một nhóm chép số từ danh bạ điện thoại trước."
+      },
+      {
+       "prompt": "The word \"wander\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "move freely",
+        "work hard",
+        "feel lost",
+        "grow tired"
+       ],
+       "answer": 0,
+       "explanation": "Tâm trí wander là nghĩ lan man, tự do."
+      },
+      {
+       "prompt": "What does \"The first\" in paragraph 5 refer to?",
+       "options": [
+        "A feeling of depression",
+        "A life that leads nowhere",
+        "A dull afternoon",
+        "A reason to ask for help"
+       ],
+       "answer": 2,
+       "explanation": "The first là vế thứ nhất vừa nêu: buổi chiều tẻ nhạt."
+      },
+      {
+       "prompt": "According to paragraph 5, who may need help?",
+       "options": [
+        "People who daydream in elevators",
+        "People who have nothing to do on Sundays",
+        "People who are bored nearly all the time",
+        "People who have too many ideas"
+       ],
+       "answer": 2,
+       "explanation": "Người buồn chán hầu như suốt ngày dễ gặp nhiều vấn đề."
+      },
+      {
+       "prompt": "What is the writer's point about elevators and red lights?",
+       "options": [
+        "We spend too much time waiting.",
+        "We no longer use short pauses to think.",
+        "We should be more careful when we drive.",
+        "We cannot use phones in such places."
+       ],
+       "answer": 1,
+       "explanation": "Ta lấp mọi khoảng trống bằng điện thoại nên mất thời gian mơ màng."
+      },
+      {
+       "prompt": "What does the last sentence suggest?",
+       "options": [
+        "We will never be bored in the future.",
+        "We should practice using our phones less often at work.",
+        "We have become more creative than before.",
+        "We could learn to be bored again."
+       ],
+       "answer": 3,
+       "explanation": "Chỉ là ngừng luyện tập, nên vẫn có thể tập lại."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Steps in the Sky",
+     "summaryVi": "Ruộng bậc thang ở miền núi châu Á.",
+     "passage": "From the air, they look like the lines on a giant fingerprint. From below, they look like a staircase built for someone much larger than ourselves. The rice terraces that cover mountains in northern Vietnam, southern China, and the Philippines are among the most photographed landscapes in Asia. They are also working farms, and extremely clever ones.\n\nRice likes to stand in shallow water, and water does not stay on a slope. The solution was to turn the mountain into hundreds of flat steps, each with a low wall of earth or stone at its edge. Water is led from the forest at the top into the highest field. When that is full, the water passes through a small opening into the field below, and so on down to the valley. No pumps are needed, only gravity and a great deal of cooperation, since a farmer who takes too much leaves nothing for the neighbors underneath.\n\nThe forest at the top is not there by chance. Trees hold the rain and release it slowly, so the terraces have water even when the sky is dry. Farming communities understood this long ago, and many had strict rules against cutting wood near the springs. If the forest goes, the fields below soon follow.\n\nThe terraces also protect the mountain itself. On a bare slope, heavy rain runs straight down and carries the soil with it. On a terraced one, each step slows the water, and the mud stays where it is needed.\n\nAll of this requires constant attention. Walls collapse, rats dig holes, and a small leak can destroy several fields in a night. Machines are of little use on steps that are sometimes only a meter or two wide, so nearly everything is done by hand. It is not surprising that many young people prefer to look for work in the city. In the Philippines, some of the famous terraces of Ifugao were placed on a list of world heritage in danger in 2001, partly because too few people were left to repair them, and they were removed from the list only in 2012 after years of effort.\n\nTourism brings money, and with it new problems. Hotels need water, too, and a farmer who earns more from renting rooms than from growing rice may let the walls go. Yet visitors come to see the fields, not the hotels. The challenge is to make sure that the people who keep the staircase standing get a fair share of what it earns.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why tourists should not visit the mountains in summer",
+        "How rice terraces work and what threatens them",
+        "Why rice is the most popular food in Asia",
+        "How to take good photographs of mountains"
+       ],
+       "answer": 1,
+       "explanation": "Bài giải thích ruộng bậc thang hoạt động ra sao và gặp nguy cơ gì."
+      },
+      {
+       "prompt": "Why does the writer compare the terraces to a staircase \"built for someone much larger than ourselves\"?",
+       "options": [
+        "To explain who built them long ago",
+        "To give an idea of their great size",
+        "To suggest that they are difficult to climb",
+        "To show that they are no longer used"
+       ],
+       "answer": 1,
+       "explanation": "Hình ảnh cho thấy ruộng bậc thang rất lớn."
+      },
+      {
+       "prompt": "How does water reach the lower fields?",
+       "options": [
+        "It is carried by the farmers in the evening.",
+        "It falls directly from the forest trees.",
+        "It is pumped up from the valley.",
+        "It flows down from one field to the next."
+       ],
+       "answer": 3,
+       "explanation": "Nước đầy ruộng trên thì chảy qua khe xuống ruộng dưới."
+      },
+      {
+       "prompt": "Why is cooperation necessary?",
+       "options": [
+        "Farmers at the bottom depend on those above.",
+        "The machines must be shared by everybody in the village.",
+        "Rice must be sold at the same time.",
+        "The walls are owned by the government."
+       ],
+       "answer": 0,
+       "explanation": "Người trên lấy nhiều nước quá thì người dưới không còn."
+      },
+      {
+       "prompt": "What role does the forest play?",
+       "options": [
+        "It gives the farmers extra food.",
+        "It provides wood for the walls.",
+        "It protects the young rice from the strong sun.",
+        "It keeps water and lets it out slowly."
+       ],
+       "answer": 3,
+       "explanation": "Cây giữ nước mưa rồi nhả ra từ từ."
+      },
+      {
+       "prompt": "The word \"bare\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "covered with snow",
+        "very wide",
+        "hard to reach",
+        "without plants"
+       ],
+       "answer": 3,
+       "explanation": "Bare slope là sườn trọc, không có gì che phủ."
+      },
+      {
+       "prompt": "Why are machines rarely used on the terraces?",
+       "options": [
+        "The fields are too narrow.",
+        "The farmers are too poor to buy fuel.",
+        "They are forbidden by old rules.",
+        "The water would damage them."
+       ],
+       "answer": 0,
+       "explanation": "Có bậc chỉ rộng một hai mét."
+      },
+      {
+       "prompt": "What happened to the Ifugao terraces?",
+       "options": [
+        "They were built again by machines.",
+        "They were completely destroyed by heavy rain in 2001.",
+        "They were sold to hotel owners.",
+        "They were in danger, but the situation improved."
+       ],
+       "answer": 3,
+       "explanation": "Năm 2001 bị đưa vào danh sách lâm nguy, năm 2012 được đưa ra."
+      },
+      {
+       "prompt": "The phrase \"let the walls go\" in the last paragraph means",
+       "options": [
+        "open the walls to visitors",
+        "stop taking care of the walls",
+        "build higher walls",
+        "sell the walls to tourists"
+       ],
+       "answer": 1,
+       "explanation": "Để mặc tường hư, không sửa nữa."
+      },
+      {
+       "prompt": "What does the writer think should happen?",
+       "options": [
+        "Farmers should benefit from tourism.",
+        "Young people should be forced to stay.",
+        "Hotels should be built in the city.",
+        "Visitors should help to plant the rice."
+       ],
+       "answer": 0,
+       "explanation": "Người giữ ruộng cần được chia phần công bằng từ thu nhập du lịch."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Losing the Night",
+     "summaryVi": "Ánh sáng nhân tạo và bầu trời đêm.",
+     "passage": "In 1994, an earthquake cut off the power in Los Angeles before dawn. It is often told that worried residents telephoned the authorities to report a strange, silvery cloud above the city. What they had seen, according to the story, was the Milky Way. Whether or not the calls were as numerous as legend has it, the tale is repeated because it rings true: a sky that every human being once knew has become so unfamiliar that it can be mistaken for an emergency.\n\nMore than a third of humanity can no longer see the Milky Way from home, and in Europe and North America the proportion is far higher. The cause is not light as such but light in the wrong place. A street lamp that throws a third of its beam upward illuminates nothing but dust and moisture in the air, which scatter it back as an orange or, increasingly, bluish glow. We are, in effect, paying to light the underside of clouds.\n\nAstronomers were the first to object, and for a long time they were treated as people with an unusual hobby. The evidence that others suffer as well has been harder to ignore. Newly hatched sea turtles, which find the water by heading for the brightest horizon, crawl instead toward hotels. Birds that migrate at night circle lit towers until they drop. Insects gather around lamps in such numbers that the plants they would otherwise have visited go without them. Nor are we exempt. Light in the evening, particularly blue light, delays the release of melatonin, a hormone that prepares the body for sleep, although how much harm street lighting does compared with the screens in our hands is still debated.\n\nThe introduction of LEDs should have helped. They use far less electricity and can be directed with great precision. But cheap light, like cheap food, invites excess. Satellite images show that as cities saved money on each lamp, many of them simply installed more. Economists have a name for this: the rebound effect.\n\nThe usual defense of bright streets is safety, and it deserves a serious hearing. People feel safer in the light, and that matters in itself. Yet research on crime has produced mixed results, and glare can make it harder to see what is standing in the shadows just beyond it. What helps is often not more light but better light, aimed downward, warm in color, and dimmed when nobody is about.\n\nOf all the forms of pollution, this one has a remarkable quality. A poisoned river may take decades to recover, and carbon stays in the air for centuries. Darkness can be restored at the speed of a switch. That so little has been done suggests that the difficulty is not technical. It is hard to miss what one has never seen.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "LEDs have solved the problem of light pollution.",
+        "Astronomers are the only people harmed by city lights.",
+        "Cities should turn off all of their lights at night.",
+        "Badly used light causes harm that could easily be reduced."
+       ],
+       "answer": 3,
+       "explanation": "Bài nói ánh sáng đặt sai chỗ gây hại và có thể khắc phục dễ dàng."
+      },
+      {
+       "prompt": "Why does the writer tell the story about Los Angeles?",
+       "options": [
+        "To show how unfamiliar the night sky has become",
+        "To prove that earthquakes change the sky",
+        "To criticize the authorities for their response",
+        "To explain how the Milky Way was discovered"
+       ],
+       "answer": 0,
+       "explanation": "Người dân tưởng dải Ngân Hà là hiện tượng lạ."
+      },
+      {
+       "prompt": "What does the writer suggest about the story?",
+       "options": [
+        "It has recently been proved false.",
+        "It is supported by many documents.",
+        "It may not be completely accurate.",
+        "It was invented by astronomers."
+       ],
+       "answer": 2,
+       "explanation": "\"Whether or not ...\" cho thấy tác giả không chắc chuyện đúng hoàn toàn."
+      },
+      {
+       "prompt": "The phrase \"paying to light the underside of clouds\" is used to emphasize",
+       "options": [
+        "that lamps are too expensive to repair",
+        "that energy is being wasted",
+        "that the weather affects street lamps",
+        "that clouds are becoming brighter"
+       ],
+       "answer": 1,
+       "explanation": "Ánh sáng chiếu lên trời là lãng phí tiền."
+      },
+      {
+       "prompt": "What problem do young sea turtles have?",
+       "options": [
+        "They are eaten by migrating birds.",
+        "They are afraid of bright light.",
+        "They move in the wrong direction.",
+        "They cannot leave their eggs at night."
+       ],
+       "answer": 2,
+       "explanation": "Chúng bò về phía khách sạn sáng đèn thay vì ra biển."
+      },
+      {
+       "prompt": "The word \"exempt\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "easily frightened",
+        "free from the effect",
+        "responsible",
+        "well informed"
+       ],
+       "answer": 1,
+       "explanation": "Nor are we exempt: con người cũng không tránh được ảnh hưởng."
+      },
+      {
+       "prompt": "What is said about the effect of light on sleep?",
+       "options": [
+        "Blue light helps the human body to prepare for a good night's sleep.",
+        "Street lamps are worse than screens.",
+        "Melatonin is released earlier in bright rooms.",
+        "Experts do not agree on how harmful street lighting is."
+       ],
+       "answer": 3,
+       "explanation": "Mức hại của đèn đường so với màn hình vẫn còn tranh cãi."
+      },
+      {
+       "prompt": "What is the \"rebound effect\" in this passage?",
+       "options": [
+        "Light is reflected back by clouds.",
+        "Old lamps are replaced by brighter ones by mistake.",
+        "Birds return to the same towers.",
+        "Savings lead people to use more of something."
+       ],
+       "answer": 3,
+       "explanation": "Đèn rẻ hơn nên các thành phố lắp thêm nhiều đèn."
+      },
+      {
+       "prompt": "What is the writer's view of the safety argument?",
+       "options": [
+        "It has been proved by research on crime.",
+        "It matters only to those people who live in very large cities.",
+        "It is reasonable but does not justify all lighting.",
+        "It is foolish and should be ignored."
+       ],
+       "answer": 2,
+       "explanation": "Tác giả nói đáng lắng nghe, nhưng cần ánh sáng tốt hơn chứ không phải nhiều hơn."
+      },
+      {
+       "prompt": "What does the final sentence imply?",
+       "options": [
+        "People cannot see well in the dark.",
+        "People have forgotten how to use a switch.",
+        "People do not act because they do not know what they have lost.",
+        "People are too busy to look at the sky."
+       ],
+       "answer": 2,
+       "explanation": "Người chưa từng thấy bầu trời sao thì không biết tiếc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-10",
+   "title": "VSTEP Đọc, đề 10",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "Lost in Osaka",
+     "summaryVi": "Một du khách bị lạc và được giúp đỡ.",
+     "passage": "I have a terrible sense of direction. My friends joke that I could get lost in an elevator. So when I decided to travel to Japan on my own last autumn, I prepared carefully. I downloaded maps, saved the address of my hotel in Osaka, and bought a small battery for my phone. Then, on the first evening, I left the battery on the bed.\n\nI had gone out only to find some noodles. An hour later I was standing in a narrow street that looked exactly like the last six, my phone was dead, and it was getting dark. I did not remember the name of the hotel. All I could remember was that there was a blue fish on the sign next door.\n\nAn old woman was closing her flower shop. I did not speak Japanese, and she did not speak English, so I took a pen and drew a fish on the back of my hand. She studied it seriously. Then she locked the door, took my arm, and began to walk.\n\nShe led me to a fish market. It was closed, of course. I shook my head, and I drew a bed next to the fish. She laughed so much that she had to sit down. Then she called to a boy on a bicycle, who called to a man in a restaurant, and soon there were five people around me, all looking at my hand and discussing it. Somebody gave me a cup of tea. Somebody else brought a chair.\n\nAt last a young waiter came out, looked at my drawing, and said one word: \"Aquarium?\" There was a shop that sold pet fish, he explained in careful English, two streets from there. Its sign was blue. The whole group walked with me, as if we were going to a festival. When we reached the hotel, they all clapped, and the old woman put a yellow flower in my hand.\n\nI have seen temples, castles, and a very famous mountain, and I have forgotten most of the photographs that I took of them. But I can still see those five faces under the street lamp. I have not bought a better battery. I am not sure that I want one.",
+     "questions": [
+      {
+       "prompt": "What is the best summary of the passage?",
+       "options": [
+        "A traveler learned to speak Japanese from a friendly waiter.",
+        "A traveler lost a phone and had to buy a new one.",
+        "A traveler could not find any good food in Osaka.",
+        "A traveler got lost and was helped by kind strangers."
+       ],
+       "answer": 3,
+       "explanation": "Du khách bị lạc và được những người lạ tốt bụng giúp."
+      },
+      {
+       "prompt": "What do the writer's friends mean when they talk about an elevator?",
+       "options": [
+        "The writer gets lost very easily.",
+        "The writer never uses the stairs.",
+        "The writer is afraid of small spaces.",
+        "The writer once had an accident in one."
+       ],
+       "answer": 0,
+       "explanation": "Đây là câu đùa về việc người viết rất kém định hướng."
+      },
+      {
+       "prompt": "Why was the writer's phone not working?",
+       "options": [
+        "It could not be used in Japan.",
+        "It had been left at the hotel.",
+        "It had run out of power.",
+        "It had been broken in the street."
+       ],
+       "answer": 2,
+       "explanation": "Người viết để quên pin sạc trên giường, điện thoại hết pin."
+      },
+      {
+       "prompt": "What did the writer remember about the hotel?",
+       "options": [
+        "What was next to it",
+        "What color its door was",
+        "Which station was near it",
+        "How to say its name"
+       ],
+       "answer": 0,
+       "explanation": "Chỉ nhớ bên cạnh có biển hiệu hình con cá màu xanh."
+      },
+      {
+       "prompt": "Why did the woman take the writer to a fish market?",
+       "options": [
+        "She lived next to the market.",
+        "She misunderstood the drawing.",
+        "She worked there in the evening.",
+        "She wanted to buy some fish."
+       ],
+       "answer": 1,
+       "explanation": "Bà nhìn hình con cá nên tưởng người viết muốn tìm chợ cá."
+      },
+      {
+       "prompt": "Why did the writer draw a bed?",
+       "options": [
+        "To make the woman laugh",
+        "To show that the place was a hotel",
+        "To say that it was already time to go to sleep",
+        "To ask for a chair"
+       ],
+       "answer": 1,
+       "explanation": "Vẽ giường cạnh con cá để nói chỗ ở nằm cạnh biển hình cá."
+      },
+      {
+       "prompt": "The word \"it\" in \"all looking at my hand and discussing it\" refers to",
+       "options": [
+        "the bicycle",
+        "the tea",
+        "the restaurant",
+        "the drawing"
+       ],
+       "answer": 3,
+       "explanation": "Mọi người bàn về hình vẽ trên tay người viết."
+      },
+      {
+       "prompt": "Who solved the problem?",
+       "options": [
+        "The owner of a flower shop",
+        "A man who sold pet fish",
+        "A young waiter",
+        "A boy on a bicycle"
+       ],
+       "answer": 2,
+       "explanation": "Anh phục vụ trẻ đoán ra đó là tiệm bán cá cảnh."
+      },
+      {
+       "prompt": "The phrase \"as if we were going to a festival\" suggests that the group was",
+       "options": [
+        "well dressed",
+        "in a hurry",
+        "tired",
+        "cheerful"
+       ],
+       "answer": 3,
+       "explanation": "Cả nhóm vui vẻ đi cùng như đi hội."
+      },
+      {
+       "prompt": "Why is the writer not sure about buying a better battery?",
+       "options": [
+        "The writer no longer uses a phone.",
+        "Getting lost led to a wonderful experience.",
+        "Batteries are too expensive in Japan.",
+        "The writer does not plan to travel alone ever again."
+       ],
+       "answer": 1,
+       "explanation": "Nhờ hết pin mà người viết có kỷ niệm đẹp nhất chuyến đi."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "The Long Journey of Paper",
+     "summaryVi": "Giấy từ Trung Quốc đi khắp thế giới.",
+     "passage": "We use it to wrap, wipe, print, and pay, and we throw it away without a thought. Paper is so ordinary that it hardly seems like an invention. Yet for most of history people had to write on whatever they could find: clay, bone, silk, bamboo, or the skins of animals. Each had its drawbacks. Silk was expensive, clay was heavy, and a single large Bible written on animal skin could require a flock of more than a hundred sheep.\n\nChinese tradition gives the credit for paper to Cai Lun, an official at the imperial court, who reported his method to the emperor in the year 105. He used tree bark, old rags, and fishing nets, which were beaten in water, spread thinly on a screen, and dried. Older pieces of paper have since been found, so he probably improved the process rather than invented it. What mattered was that good paper could now be made from things that nobody wanted.\n\nFrom China the craft spread to Korea, Vietnam, and Japan. Its journey to the west was slower. A popular story says that Chinese papermakers were captured in a battle in Central Asia in 751 and taught their secrets to the winners in Samarkand. Historians are no longer sure that it happened so neatly, but it is certain that by the end of that century there was a paper mill in Baghdad. The city soon had a whole street of booksellers, and scholars there wrote on medicine, mathematics, and the stars.\n\nEurope came late to the party. For a long time, paper was regarded with suspicion as a weak foreign material, and in 1231 one emperor even forbade its use for official documents. When Gutenberg began to print books with movable type around 1450, however, animal skin could not possibly have met the demand. Without cheap paper, the printing press would have been an engine without fuel.\n\nThe last great change came in the nineteenth century. Rags had become so scarce that newspapers begged their readers to save them. The answer was found in wood, which was plentiful and cheap. It made possible the daily paper, the school notebook, and the paperback novel, though at a cost to the forests that we are still trying to calculate. People have been predicting the \"paperless office\" since the 1970s. For the time being, the printer in the corner is still running.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How paper was developed and spread",
+        "How books were printed in Europe",
+        "Why Cai Lun became famous",
+        "Why paper is bad for the environment"
+       ],
+       "answer": 0,
+       "explanation": "Bài kể lịch sử giấy từ Trung Quốc lan đi khắp nơi."
+      },
+      {
+       "prompt": "Why does the writer mention a hundred sheep?",
+       "options": [
+        "To prove that the Bible is a long book",
+        "To explain how paper was first made",
+        "To describe life on a farm several centuries ago",
+        "To show that writing on skin was costly"
+       ],
+       "answer": 3,
+       "explanation": "Một cuốn Kinh Thánh trên da cần cả đàn cừu nên rất tốn kém."
+      },
+      {
+       "prompt": "The word \"drawbacks\" in paragraph 1 is closest in meaning to",
+       "options": [
+        "origins",
+        "prices",
+        "disadvantages",
+        "uses"
+       ],
+       "answer": 2,
+       "explanation": "Drawback là điểm bất lợi."
+      },
+      {
+       "prompt": "What does the writer say about Cai Lun?",
+       "options": [
+        "He made paper only from silk.",
+        "He may not have been the first to make paper.",
+        "He kept his method secret.",
+        "He was an emperor of China."
+       ],
+       "answer": 1,
+       "explanation": "Đã tìm thấy giấy cũ hơn nên có lẽ ông chỉ cải tiến."
+      },
+      {
+       "prompt": "What was important about Cai Lun's method?",
+       "options": [
+        "It did not require any water.",
+        "It could be done by one person.",
+        "It used materials of little value.",
+        "It produced paper of many colors."
+       ],
+       "answer": 2,
+       "explanation": "Giấy tốt làm được từ những thứ chẳng ai cần."
+      },
+      {
+       "prompt": "What do historians think about the story of the battle in 751?",
+       "options": [
+        "It may be too simple.",
+        "It is certainly true.",
+        "It has never been written down.",
+        "It took place in Baghdad."
+       ],
+       "answer": 0,
+       "explanation": "Các sử gia không còn chắc chuyện xảy ra gọn gàng như vậy."
+      },
+      {
+       "prompt": "The phrase \"Europe came late to the party\" means that Europe",
+       "options": [
+        "was defeated because it arrived too late",
+        "did not enjoy celebrations",
+        "started using paper after other regions",
+        "refused to buy books from Asia"
+       ],
+       "answer": 2,
+       "explanation": "Châu Âu dùng giấy muộn hơn các nơi khác."
+      },
+      {
+       "prompt": "Why does the writer describe the printing press as \"an engine without fuel\"?",
+       "options": [
+        "It needed paper in order to be useful.",
+        "It worked only with animal skin.",
+        "It was powered by wood.",
+        "It was too heavy to be moved."
+       ],
+       "answer": 0,
+       "explanation": "Không có giấy rẻ thì máy in không có gì để in."
+      },
+      {
+       "prompt": "What problem did papermakers face in the nineteenth century?",
+       "options": [
+        "There were not enough rags.",
+        "Newspapers refused to buy paper.",
+        "There were no more forests.",
+        "Notebooks had become too cheap."
+       ],
+       "answer": 0,
+       "explanation": "Giẻ khan hiếm đến mức báo phải xin bạn đọc để dành."
+      },
+      {
+       "prompt": "What does the last sentence suggest?",
+       "options": [
+        "People have forgotten how to print.",
+        "Paper will disappear very soon.",
+        "Offices should buy new printers.",
+        "We still use a lot of paper."
+       ],
+       "answer": 3,
+       "explanation": "Người ta đoán văn phòng không giấy từ lâu, nhưng máy in vẫn chạy."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Alone in the Crowd",
+     "summaryVi": "Cô đơn ảnh hưởng tới sức khỏe thế nào.",
+     "passage": "It is possible to be lonely at a wedding, in a busy office, or in a city of ten million people. It is equally possible to live alone in the mountains and not feel lonely at all. Loneliness is not the same as being alone. Psychologists define it as the gap between the relationships that we have and the relationships that we would like to have.\n\nFor a long time, this was considered a private sadness, a subject for songs rather than for doctors. That view has changed. Large studies have found that people who lack strong social ties are more likely to suffer from heart disease and to die early. A well-known review from 2010 concluded that the effect was similar in size to that of smoking up to fifteen cigarettes a day. Comparisons of this kind are rough, but they have helped to put the problem on the desks of politicians. In 2018, the United Kingdom appointed a minister for loneliness, and Japan did the same in 2021.\n\nWhy should a feeling damage the body? One theory looks to our distant past. For early humans, being separated from the group meant danger, so the brain responded to isolation as it did to other threats: it stayed alert. Lonely people sleep less deeply and tend to have higher levels of stress hormones. If this goes on for a few days, it does little harm. If it lasts for years, the body begins to wear out.\n\nThere is a cruel twist. A brain that is on guard sees danger everywhere, including in other people. A lonely person may read a neutral face as unfriendly, or assume that an unanswered message is an insult, and so withdraw even further. That is why advice such as \"just go out and meet people\" often fails.\n\nWhat does work? Programs that help people to notice these negative thoughts seem to do better than those that simply put strangers in a room. Doing something useful together, such as repairing bicycles or growing vegetables, also helps, because nobody has to talk about being lonely. Small contacts count for more than we think as well. In experiments, people who chatted with a stranger on a train or with the person who made their coffee felt better afterward, although most had expected the opposite.\n\nThat last finding may be the most encouraging. Many of us stay silent because we believe that others wish to be left in peace. They are often sitting there thinking exactly the same about us.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Loneliness is a serious problem, but there are ways to reduce it.",
+        "Politicians are the best people to deal with loneliness.",
+        "People in cities are lonelier than people in the mountains.",
+        "Living alone is dangerous for your health."
+       ],
+       "answer": 0,
+       "explanation": "Bài nói tác hại của cô đơn và những cách giúp giảm bớt."
+      },
+      {
+       "prompt": "According to paragraph 1, when are people lonely?",
+       "options": [
+        "When they have too many friends to spend time with",
+        "When they live in a big city",
+        "When their relationships are not what they want",
+        "When they do not go to parties"
+       ],
+       "answer": 2,
+       "explanation": "Cô đơn là khoảng cách giữa quan hệ đang có và quan hệ mong muốn."
+      },
+      {
+       "prompt": "Why does the writer mention smoking?",
+       "options": [
+        "To explain why lonely people smoke more",
+        "To prove that smoking causes loneliness",
+        "To show how serious the effect of loneliness can be",
+        "To suggest that people who smoke usually have more friends"
+       ],
+       "answer": 2,
+       "explanation": "So sánh với hút thuốc cho thấy mức độ tác hại."
+      },
+      {
+       "prompt": "What does the writer think about this comparison?",
+       "options": [
+        "It has been proved in every country.",
+        "It is completely misleading.",
+        "It should not be used by politicians.",
+        "It is not exact, but it has been useful."
+       ],
+       "answer": 3,
+       "explanation": "\"Rough\" nhưng đã giúp chính trị gia chú ý tới vấn đề."
+      },
+      {
+       "prompt": "How did the brains of early humans react to being alone?",
+       "options": [
+        "They produced fewer hormones.",
+        "They became more alert.",
+        "They became less active.",
+        "They stopped feeling danger."
+       ],
+       "answer": 1,
+       "explanation": "Tách khỏi nhóm là nguy hiểm nên não luôn cảnh giác."
+      },
+      {
+       "prompt": "The phrase \"on guard\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "in good condition",
+        "tired of waiting",
+        "watching for danger",
+        "protected by others"
+       ],
+       "answer": 2,
+       "explanation": "On guard là đề phòng, cảnh giác."
+      },
+      {
+       "prompt": "Why does \"just go out and meet people\" often fail?",
+       "options": [
+        "Lonely people already know many people.",
+        "Lonely people may expect others to be unfriendly.",
+        "Lonely people do not have enough money.",
+        "Lonely people usually prefer to live far away from others."
+       ],
+       "answer": 1,
+       "explanation": "Họ dễ thấy người khác không thân thiện nên càng rút lui."
+      },
+      {
+       "prompt": "Why is working together helpful?",
+       "options": [
+        "People learn to repair their own bicycles.",
+        "People are too busy to think about their health.",
+        "People can earn some extra money.",
+        "People do not have to speak about their feelings."
+       ],
+       "answer": 3,
+       "explanation": "Không ai phải nói về chuyện mình cô đơn."
+      },
+      {
+       "prompt": "What did the experiments with strangers show?",
+       "options": [
+        "Most people refused to speak on trains.",
+        "People enjoyed the conversations more than they expected.",
+        "People preferred to drink their coffee alone.",
+        "Conversations with strangers made people nervous for days."
+       ],
+       "answer": 1,
+       "explanation": "Phần lớn nghĩ sẽ khó chịu nhưng thực tế lại thấy vui hơn."
+      },
+      {
+       "prompt": "What does the writer suggest in the last paragraph?",
+       "options": [
+        "Most people do not like to travel to work by train or by bus.",
+        "Other people may be more willing to talk than we think.",
+        "Silence is the best way to feel calm.",
+        "It is polite to leave strangers in peace."
+       ],
+       "answer": 1,
+       "explanation": "Ai cũng tưởng người kia muốn yên tĩnh nên không ai mở lời."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "The Doctor Who Told Doctors to Wash",
+     "summaryVi": "Semmelweis và bài học rửa tay.",
+     "passage": "In the 1840s, the General Hospital in Vienna had two maternity clinics, and women begged not to be sent to the first. Their fear was justified. In some years, about one mother in ten died there of childbed fever, while in the second clinic, only a corridor away, the figure was far lower. The two admitted patients on alternate days, so whether a woman lived or died could depend on whether her baby came on a Tuesday or a Wednesday.\n\nIgnaz Semmelweis, a young Hungarian doctor, was tormented by the difference. He compared everything: the crowding, the food, the position in which women gave birth, even the route taken by the priest who visited the dying. None of it explained the deaths. The clue came in 1847, when a colleague was accidentally cut by a student's knife during an autopsy and died of an illness that looked remarkably like childbed fever. Semmelweis saw the connection. The first clinic was staffed by medical students, who came straight from cutting up the dead. The second was run by midwives, who did not. Some invisible matter, he concluded, was being carried on the doctors' hands.\n\nHe ordered everyone to wash in a solution of chlorinated lime, and deaths in the first clinic fell to the level of the second within months. One might suppose that such figures would settle the matter. They did not. This was before the work of Pasteur and Koch, and Semmelweis could not say what the invisible matter was or how it killed. His claim also contradicted the respected theory that diseases arose from an imbalance peculiar to each patient. Above all, it was insulting. Gentlemen's hands were clean by definition, and he was telling them that those hands had killed.\n\nHe did not make things easier. For years he published nothing, and when his book finally appeared in 1861 it was long, repetitive, and full of attacks on his opponents, some of whom he called murderers in open letters. His behavior grew erratic. In 1865 he was taken to an asylum, where he died within two weeks, apparently of an infected wound. He was forty-seven.\n\nThe story is usually told as a tragedy in which one man sees the truth and fools refuse to look. There is something in that. The tendency to reject evidence because it contradicts what we already believe has even been named the \"Semmelweis reflex.\" But the tale has a second lesson, which scientists quote less often. Being right was not enough. Evidence does not speak for itself; it needs an explanation, a clear account, and a listener who does not feel accused. Had Semmelweis been a better writer, or merely a more patient man, a good many mothers might have lived.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How hospitals in Vienna were organized",
+        "Why Pasteur's work was so important",
+        "How midwives were trained in the past",
+        "Why a correct discovery was not accepted"
+       ],
+       "answer": 3,
+       "explanation": "Bài kể vì sao phát hiện đúng của Semmelweis bị bác bỏ."
+      },
+      {
+       "prompt": "What was strange about the two clinics?",
+       "options": [
+        "They were in different parts of the city.",
+        "One was used only by rich women.",
+        "One was much more dangerous than the other.",
+        "They were run by the same group of students."
+       ],
+       "answer": 2,
+       "explanation": "Hai phòng sinh cạnh nhau nhưng tỷ lệ tử vong khác hẳn."
+      },
+      {
+       "prompt": "Why did Semmelweis study the route taken by the priest?",
+       "options": [
+        "He was looking for any possible cause of the deaths.",
+        "He suspected that the priest was ill.",
+        "He believed that religion could cure all of the sick patients.",
+        "He wanted to reduce the number of visitors."
+       ],
+       "answer": 0,
+       "explanation": "Ông so sánh mọi khác biệt để tìm nguyên nhân."
+      },
+      {
+       "prompt": "What did the death of his colleague help Semmelweis to understand?",
+       "options": [
+        "Knives should not be used by students.",
+        "Men could not suffer from childbed fever.",
+        "Midwives were more careful than priests.",
+        "The disease could be passed on from dead bodies."
+       ],
+       "answer": 3,
+       "explanation": "Đồng nghiệp bị dao mổ xác cứa rồi chết với triệu chứng tương tự."
+      },
+      {
+       "prompt": "The word \"settle\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "decide",
+        "calm",
+        "complicate",
+        "pay"
+       ],
+       "answer": 0,
+       "explanation": "Settle the matter là giải quyết dứt điểm vấn đề."
+      },
+      {
+       "prompt": "Which of the following is NOT given as a reason why doctors rejected the idea?",
+       "options": [
+        "The idea offended the doctors.",
+        "Washing with chlorinated lime was expensive.",
+        "Semmelweis could not explain how the disease spread.",
+        "The idea did not fit an accepted theory."
+       ],
+       "answer": 1,
+       "explanation": "Bài không nhắc tới chi phí của dung dịch rửa tay."
+      },
+      {
+       "prompt": "What does the writer mean by \"Gentlemen's hands were clean by definition\"?",
+       "options": [
+        "Doctors had proved that their hands were clean.",
+        "Doctors washed their hands more often than other people.",
+        "Doctors believed that men like them could not be dirty.",
+        "Doctors always wore gloves at work."
+       ],
+       "answer": 2,
+       "explanation": "Họ cho rằng người địa vị như mình đương nhiên là sạch."
+      },
+      {
+       "prompt": "How did Semmelweis make his own situation worse?",
+       "options": [
+        "He refused to treat most of the women in the clinic.",
+        "He published his results too quickly.",
+        "He changed his mind about the evidence.",
+        "He insulted people who disagreed with him."
+       ],
+       "answer": 3,
+       "explanation": "Ông gọi người phản đối là kẻ giết người trong thư ngỏ."
+      },
+      {
+       "prompt": "What is the \"Semmelweis reflex\"?",
+       "options": [
+        "Refusing evidence that goes against our beliefs",
+        "Feeling guilty about something that we did not do",
+        "Washing our hands without thinking about it",
+        "Believing every new idea that we hear"
+       ],
+       "answer": 0,
+       "explanation": "Đó là xu hướng bác bỏ bằng chứng trái với niềm tin sẵn có."
+      },
+      {
+       "prompt": "What is the \"second lesson\" of the story?",
+       "options": [
+        "People who are right will be accepted in the end.",
+        "The way in which evidence is presented matters.",
+        "Great discoveries are always made by young people.",
+        "Scientists should never criticize one another."
+       ],
+       "answer": 1,
+       "explanation": "Đúng thôi chưa đủ, còn phải giải thích và trình bày cho người ta nghe."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

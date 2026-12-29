@@ -1,0 +1,1507 @@
+{
+ "code": "vstep-doc-05",
+ "kind": "exam",
+ "title": "VSTEP Đọc, lô 5",
+ "level": "B2",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "VSTEP",
+ "skill": {
+  "code": "READING",
+  "name": "Đọc",
+  "nameEn": "Reading",
+  "questionCount": 40,
+  "durationSeconds": 3600
+ },
+ "parts": [
+  {
+   "code": "READING_1",
+   "name": "Bài đọc 1",
+   "nameEn": "Passage 1",
+   "partNumber": 1,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_2",
+   "name": "Bài đọc 2",
+   "nameEn": "Passage 2",
+   "partNumber": 2,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_3",
+   "name": "Bài đọc 3",
+   "nameEn": "Passage 3",
+   "partNumber": 3,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_4",
+   "name": "Bài đọc 4",
+   "nameEn": "Passage 4",
+   "partNumber": 4,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "vstep-doc-de-11",
+   "title": "VSTEP Đọc, đề 11",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "My Grandfather's Radio",
+     "summaryVi": "Chiếc đài cũ và người cháu học nghề sửa điện.",
+     "passage": "When my grandfather died, everyone in the family was asked to choose something from his house. My aunt took the clock, and my cousins argued about his fishing rods. I chose the radio. It was large, brown, and ugly, and it had not made a sound for twenty years.\n\nI was sixteen, and I did not know anything about radios. I just remembered it standing on the shelf above his bed. He used to tell me that he had bought it with his first month's pay, and that he had listened to the end of the war on it with half of the village sitting on his floor.\n\nI took it to three repair shops. The first man laughed. The second offered to buy it for the wood. The third, Mr. Dinh, turned it around slowly, blew off the dust, and asked, \"Have you got any time?\" I thought that he meant that afternoon. He meant Saturdays, for the next five months.\n\nHe would not repair it for me. He would only show me how. I learned to use a soldering iron, and I burned my fingers so often that my mother bought a special cream. I learned that a radio is a kind of map, and that you have to follow the electricity from one place to the next until you find where the road is broken. When we needed parts that were no longer made, Mr. Dinh wrote to other old men in other old shops, and small packages arrived from all over the country.\n\nOne Saturday in March, there was a crackling noise, and then a woman's voice, reading the price of rice. Mr. Dinh took off his glasses and cleaned them for a long time. I ran home with the radio in my arms. My grandmother was in the kitchen. She did not say anything. She turned down the gas, sat on the floor, and listened until the program was over.\n\nI am an electrical engineer now, and I work with things that are much smaller and cleverer than that radio. But when people at work say that something cannot be repaired and must be replaced, I always hear Mr. Dinh's question in my head. It is a very good question. Usually, the answer is yes.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How repairing a radio influenced the writer's life",
+        "How radios were made in the past",
+        "Why the members of the family argued about an old house",
+        "Why old things should be sold"
+       ],
+       "answer": 0,
+       "explanation": "Việc sửa chiếc đài đã ảnh hưởng tới cuộc đời người viết."
+      },
+      {
+       "prompt": "What was the radio like when the writer chose it?",
+       "options": [
+        "It was small and modern.",
+        "It did not work.",
+        "It had just been repaired.",
+        "It was the most valuable thing in the house."
+       ],
+       "answer": 1,
+       "explanation": "Nó đã im tiếng hai mươi năm."
+      },
+      {
+       "prompt": "Why was the radio important to the grandfather?",
+       "options": [
+        "It was made by his friend.",
+        "It was connected with special memories.",
+        "It was a present from the village.",
+        "It was the only one of its kind."
+       ],
+       "answer": 1,
+       "explanation": "Ông mua bằng tháng lương đầu và nghe tin hết chiến tranh trên đó."
+      },
+      {
+       "prompt": "What did the second repairman want to do?",
+       "options": [
+        "Use the wood of the radio",
+        "Give the radio to a museum",
+        "Repair the radio for free",
+        "Teach the writer about radios"
+       ],
+       "answer": 0,
+       "explanation": "Ông muốn mua để lấy gỗ."
+      },
+      {
+       "prompt": "What did Mr. Dinh mean by \"Have you got any time?\"",
+       "options": [
+        "Was the writer ready to learn over several months?",
+        "Could the writer come back later that day?",
+        "Was the writer in a hurry to sell the radio to someone else?",
+        "Could the writer tell him what time it was?"
+       ],
+       "answer": 0,
+       "explanation": "Ông muốn nói các thứ Bảy trong năm tháng tới."
+      },
+      {
+       "prompt": "Why does the writer compare a radio to a map?",
+       "options": [
+        "You can hear people from other countries.",
+        "You have to fold it carefully.",
+        "You can use it to find your way home.",
+        "You must follow a path to find the problem."
+       ],
+       "answer": 3,
+       "explanation": "Phải lần theo dòng điện từng chỗ để tìm nơi đứt."
+      },
+      {
+       "prompt": "How did they get the parts that they needed?",
+       "options": [
+        "From other people who repaired old things",
+        "From another radio in the grandfather's house",
+        "From the writer's mother",
+        "From a factory that still made them"
+       ],
+       "answer": 0,
+       "explanation": "Ông Định viết thư cho các thợ già ở nơi khác."
+      },
+      {
+       "prompt": "Why did Mr. Dinh probably clean his glasses \"for a long time\"?",
+       "options": [
+        "He was trying to hide his feelings.",
+        "He had burned his fingers.",
+        "He was waiting for the writer to leave.",
+        "He could not see the radio clearly."
+       ],
+       "answer": 0,
+       "explanation": "Ông xúc động khi chiếc đài phát ra tiếng."
+      },
+      {
+       "prompt": "How did the grandmother react to the radio?",
+       "options": [
+        "She was worried about the noise.",
+        "She was deeply moved.",
+        "She was completely uninterested.",
+        "She was slightly annoyed."
+       ],
+       "answer": 1,
+       "explanation": "Bà lặng lẽ ngồi nghe tới hết chương trình."
+      },
+      {
+       "prompt": "What does the writer mean by \"Usually, the answer is yes\"?",
+       "options": [
+        "Mr. Dinh was usually free on Saturdays.",
+        "Many things can be repaired if we take the time.",
+        "People at work usually agree with the writer.",
+        "New things are usually better than old ones."
+       ],
+       "answer": 1,
+       "explanation": "Câu hỏi là \"có thời gian không\", và câu trả lời thường là có."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Forests That Walk on Water",
+     "summaryVi": "Rừng ngập mặn và vai trò bảo vệ bờ biển.",
+     "passage": "Most trees die if you plant them in the sea. Mangroves live there. Found along warm coasts from Vietnam to Brazil, they stand on tangled roots that rise out of the mud like the legs of an insect, so that at low tide a mangrove forest seems about to walk away.\n\nLife at the edge of the sea is difficult, and mangroves have developed unusual ways to deal with it. Some keep salt out at the roots. Others take it in and push it out again through their leaves, which feel rough and taste salty. Since there is almost no oxygen in the mud, certain kinds send up thin roots, like pencils, that breathe the air when the tide is out. Many do not drop ordinary seeds at all. The young plant begins to grow while it is still attached to its parent, and then falls like a dart into the mud, or floats away to start life on another shore.\n\nFor the people who live behind them, these forests are a wall. Their roots break the force of the waves and hold the soil in place. After the great tsunami of 2004, villages in several areas that still had thick mangroves appeared to have suffered less than those that had cleared them, although scientists point out that no forest can stop a wave of that size completely. Against ordinary storms, which come every year, the protection is much clearer.\n\nThey are also a nursery. Young fish, crabs, and shrimp hide among the roots, where larger animals cannot follow, and a great part of the seafood sold in tropical markets spends its early life there. And they store carbon. Because dead leaves rot very slowly in the airless mud, a hectare of mangrove can keep several times as much carbon as a hectare of forest on dry land.\n\nIn spite of all this, the world lost a large share of its mangroves in the second half of the twentieth century, mostly to shrimp farms, rice fields, and hotels. A shrimp pond can make its owner rich for a few years. Then disease and pollution often force him to move on, and the coast is left with neither shrimp nor trees.\n\nThe rate of loss has slowed, and there are encouraging stories. In Can Gio, near Ho Chi Minh City, a forest that had been destroyed during the war was planted again by hand from 1978 onward and is now protected. The work was slow and muddy, and most of those who did it will never be famous. Their trees are still standing between the sea and the city.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How the tsunami of 2004 began",
+        "Why shrimp farming is a good business",
+        "Why mangroves are special and valuable",
+        "How to grow trees in salt water at home"
+       ],
+       "answer": 2,
+       "explanation": "Bài nói về đặc điểm và giá trị của rừng ngập mặn."
+      },
+      {
+       "prompt": "Why does the writer say that a mangrove forest \"seems about to walk away\"?",
+       "options": [
+        "It is home to many insects.",
+        "Its trees fall over easily.",
+        "Its roots look like legs.",
+        "It moves slowly toward the land."
+       ],
+       "answer": 2,
+       "explanation": "Rễ nhô lên khỏi bùn giống chân côn trùng."
+      },
+      {
+       "prompt": "What is the purpose of the thin roots \"like pencils\"?",
+       "options": [
+        "To hold the leaves",
+        "To take in air",
+        "To remove salt",
+        "To catch small fish"
+       ],
+       "answer": 1,
+       "explanation": "Bùn thiếu ôxy nên rễ nhô lên để thở."
+      },
+      {
+       "prompt": "How do many mangroves reproduce?",
+       "options": [
+        "Their young start growing before they leave the tree.",
+        "Their flowers open only at low tide.",
+        "Their seeds are carried by birds.",
+        "Their roots break off in storms and become new, separate trees."
+       ],
+       "answer": 0,
+       "explanation": "Cây con mọc ngay khi còn gắn với cây mẹ rồi mới rơi xuống."
+      },
+      {
+       "prompt": "What does the writer say about mangroves and the 2004 tsunami?",
+       "options": [
+        "They were all destroyed by the water.",
+        "They stopped the wave completely.",
+        "They probably reduced the damage in some places.",
+        "They made no difference at all."
+       ],
+       "answer": 2,
+       "explanation": "Làng còn rừng dày dường như thiệt hại ít hơn, dù không chặn hết được."
+      },
+      {
+       "prompt": "The word \"nursery\" in paragraph 4 describes a place where",
+       "options": [
+        "young animals can grow safely",
+        "plants are sold to gardeners",
+        "children learn about the sea",
+        "fishermen keep their boats"
+       ],
+       "answer": 0,
+       "explanation": "Rễ cây là nơi cá tôm cua non ẩn náu và lớn lên."
+      },
+      {
+       "prompt": "Why can mangroves store so much carbon?",
+       "options": [
+        "The salt in the water keeps the carbon.",
+        "The fish carry carbon into the forest.",
+        "Dead leaves break down slowly in the mud.",
+        "The trees grow much taller than trees in other forests."
+       ],
+       "answer": 2,
+       "explanation": "Bùn không có không khí nên lá mục rất chậm."
+      },
+      {
+       "prompt": "What does the writer suggest about shrimp ponds?",
+       "options": [
+        "They are safer than rice fields.",
+        "They help mangroves to return.",
+        "They are owned mainly by hotels.",
+        "Their profits often do not last."
+       ],
+       "answer": 3,
+       "explanation": "Chủ ao giàu vài năm rồi thường phải bỏ đi vì bệnh và ô nhiễm."
+      },
+      {
+       "prompt": "What happened in Can Gio?",
+       "options": [
+        "The forest was destroyed by a storm.",
+        "A shrimp farm was opened by the city.",
+        "People planted a lost forest again.",
+        "A wall was built to protect the coast."
+       ],
+       "answer": 2,
+       "explanation": "Rừng bị phá trong chiến tranh được trồng lại từ 1978."
+      },
+      {
+       "prompt": "What is the writer's attitude to the people who worked in Can Gio?",
+       "options": [
+        "Doubt",
+        "Pity",
+        "Surprise",
+        "Respect"
+       ],
+       "answer": 3,
+       "explanation": "Câu cuối cho thấy sự kính trọng với những người trồng rừng vô danh."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "The First Seven Seconds",
+     "summaryVi": "Ấn tượng ban đầu có đáng tin không.",
+     "passage": "You never get a second chance to make a first impression, the saying goes, and research suggests that the first chance is over almost before it begins. In a study at Princeton University, people were shown photographs of unknown faces for a tenth of a second and asked whether each person seemed trustworthy, friendly, or capable. Their answers were very close to those of people who had been given as long as they liked. Extra time did not change opinions. It only made people more confident about them.\n\nThere is an obvious reason why the brain works at this speed. For our ancestors, deciding whether a stranger was a friend or an enemy could not wait. A quick guess that was sometimes wrong was better than a careful judgment that came too late.\n\nBut are the guesses any good? Here the news is mixed. We are fairly accurate at noticing whether someone is outgoing or in a bad mood. When it comes to honesty or intelligence, we do little better than chance. We trust people with round faces and large eyes, perhaps because they remind us of babies, and we think that tall people are natural leaders. In one series of experiments, people who looked only at photographs of candidates picked the winner of real elections in about 70 percent of cases, which is worrying, since they knew nothing whatever about their policies.\n\nA bigger problem is what happens next. Once we have formed an opinion, we look for evidence that supports it and overlook the rest. If we have decided that a new colleague is cold, we notice the day on which he fails to say hello, not the day on which he brings us coffee. We may even create the result that we expect. We are less friendly to him, he becomes less friendly to us, and we congratulate ourselves on being right.\n\nCan anything be done? We cannot switch off first impressions, but we can refuse to give them the last word. Some companies now ask every applicant the same questions in the same order, because free conversation tends to reward those who resemble the interviewer. In private life, a simpler rule may be enough. When you meet someone and feel sure about them at once, wait until you have seen them in three different situations. A person at a party, a person in a traffic jam, and a person helping a neighbor to move house are often three different people.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why tall people become leaders",
+        "How first impressions work and why we should be careful with them",
+        "Why photographs are better than interviews",
+        "How to make people like you in seven seconds"
+       ],
+       "answer": 1,
+       "explanation": "Bài giải thích ấn tượng đầu tiên và vì sao nên thận trọng."
+      },
+      {
+       "prompt": "What did the Princeton study find?",
+       "options": [
+        "People need time to judge a face well.",
+        "People do not trust photographs.",
+        "People change their opinions quite often.",
+        "People judge faces almost at once."
+       ],
+       "answer": 3,
+       "explanation": "Nhìn một phần mười giây cũng cho kết quả gần như nhìn lâu."
+      },
+      {
+       "prompt": "What effect did extra time have?",
+       "options": [
+        "People felt more certain about their opinions.",
+        "People gave completely different answers.",
+        "People noticed more mistakes in the photographs.",
+        "People became more friendly."
+       ],
+       "answer": 0,
+       "explanation": "Thêm thời gian chỉ làm người ta tự tin hơn."
+      },
+      {
+       "prompt": "According to paragraph 2, why do we judge people so quickly?",
+       "options": [
+        "It is considered polite in most cultures.",
+        "It is a habit that we learn at school.",
+        "It once helped human beings to survive.",
+        "It makes conversations more interesting."
+       ],
+       "answer": 2,
+       "explanation": "Tổ tiên ta phải đoán nhanh ai là bạn, ai là thù."
+      },
+      {
+       "prompt": "Which quality can we judge fairly well at first sight?",
+       "options": [
+        "Whether someone is a good leader",
+        "Whether someone is intelligent",
+        "Whether someone is honest",
+        "Whether someone is sociable"
+       ],
+       "answer": 3,
+       "explanation": "Ta khá chính xác khi nhận ra ai cởi mở hay đang khó chịu."
+      },
+      {
+       "prompt": "Why does the writer find the experiments about elections worrying?",
+       "options": [
+        "The photographs had been changed.",
+        "Candidates did not explain their policies.",
+        "Voters may be influenced by appearance alone.",
+        "Most people refused to vote."
+       ],
+       "answer": 2,
+       "explanation": "Chỉ nhìn ảnh đã đoán đúng khoảng 70 phần trăm người thắng."
+      },
+      {
+       "prompt": "The word \"overlook\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "look down on",
+        "fail to notice",
+        "examine closely",
+        "remember well"
+       ],
+       "answer": 1,
+       "explanation": "Overlook là bỏ sót, không để ý."
+      },
+      {
+       "prompt": "What does the example of the new colleague show?",
+       "options": [
+        "We should say hello to everyone each day.",
+        "It is difficult to work with cold people.",
+        "People who bring us coffee are usually kind and helpful.",
+        "Our behavior can make our first opinion come true."
+       ],
+       "answer": 3,
+       "explanation": "Ta lạnh nhạt với họ nên họ cũng lạnh nhạt lại, và ta tưởng mình đúng."
+      },
+      {
+       "prompt": "Why do some companies ask everyone the same questions?",
+       "options": [
+        "To make interviews shorter",
+        "To find people like the interviewer",
+        "To make interviews fairer",
+        "To help shy people to relax"
+       ],
+       "answer": 2,
+       "explanation": "Trò chuyện tự do dễ có lợi cho người giống người phỏng vấn."
+      },
+      {
+       "prompt": "What does the writer advise in the last paragraph?",
+       "options": [
+        "Go to more parties to meet new people",
+        "Trust your first feeling about a person",
+        "Help your neighbors when they move house",
+        "See people in several situations before you judge them"
+       ],
+       "answer": 3,
+       "explanation": "Hãy chờ tới khi thấy người đó trong ba hoàn cảnh khác nhau."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "When Every Town Had Its Own Time",
+     "summaryVi": "Đường sắt đã thống nhất giờ giấc ra sao.",
+     "passage": "Until the middle of the nineteenth century, a traveler going from London to Bristol would arrive in a slightly different time. Noon was the moment when the sun stood highest, and since the sun reaches Bristol some ten minutes after London, the clocks there were ten minutes behind. Nobody regarded this as a problem. A stagecoach took so long to cover the distance, and was so rarely punctual, that ten minutes meant nothing at all.\n\nRailways made it intolerable. A timetable is a promise about minutes, and it cannot be kept if every station lives by its own sun. Worse, where two trains shared a single track, a misunderstanding about the hour could kill. The Great Western Railway adopted London time in 1840, other companies followed, and the electric telegraph soon made it possible to send a time signal from the observatory at Greenwich across the country in an instant. By 1855 nearly all public clocks in Britain agreed.\n\nNot without protest, however. Several towns resented being told by a railway company what time it was. Bristol's Corn Exchange acquired a second minute hand, so that its clock showed local and London time together, and it does so to this day. In a court case of 1858, a man who had arrived at 10:06 by the court's clock lost because he was late; he appealed on the ground that, by the town's own time, he was not, and won. Only in 1880 did the law settle on a single answer.\n\nIn larger countries the confusion was greater still. American railroads were using some fifty different times when, on November 18, 1883, they simply agreed among themselves to divide the continent into zones. The government did not make this official until 1918. An international conference in Washington had meanwhile chosen Greenwich as the line from which the whole world would count, although France, which had hoped for Paris, abstained and went on using its own meridian for almost three decades.\n\nIt is easy to smile at the townspeople who defended their ten minutes. Yet they had grasped something that we have forgotten. Before the railway, time was a fact about a place, something that you could see by looking up. Afterward it was an agreement, made somewhere else, for the convenience of a system. We have gained enormously from that agreement, and no one would seriously wish to undo it. But whenever we complain that we are \"running out of time,\" it may be worth remembering whose time it is.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "The needs of the railways changed the way people measured time.",
+        "The telegraph was invented to help the railways.",
+        "Britain and France disagreed about train timetables.",
+        "Clocks were not accurate before the nineteenth century."
+       ],
+       "answer": 0,
+       "explanation": "Đường sắt cần giờ thống nhất nên cách tính giờ thay đổi."
+      },
+      {
+       "prompt": "Why did clocks in Bristol show a different time from those in London?",
+       "options": [
+        "The sun reaches its highest point there later.",
+        "The stagecoach always arrived ten minutes late.",
+        "The clocks in Bristol were badly made.",
+        "The town wanted to be independent of London."
+       ],
+       "answer": 0,
+       "explanation": "Mặt trời lên đỉnh ở Bristol muộn hơn London khoảng mười phút."
+      },
+      {
+       "prompt": "The word \"intolerable\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "pleasant to remember",
+        "difficult to notice",
+        "impossible to accept",
+        "easy to repair"
+       ],
+       "answer": 2,
+       "explanation": "Intolerable là không thể chấp nhận."
+      },
+      {
+       "prompt": "According to paragraph 2, why could different local times be dangerous?",
+       "options": [
+        "Passengers might wait in the cold.",
+        "Drivers might work for too many hours.",
+        "Signals might be sent to the wrong station.",
+        "Trains using the same track might crash."
+       ],
+       "answer": 3,
+       "explanation": "Hiểu sai giờ khi hai tàu chung một đường ray có thể gây chết người."
+      },
+      {
+       "prompt": "What role did the telegraph play?",
+       "options": [
+        "It warned towns about late trains.",
+        "It carried complaints to the railway companies.",
+        "It sent the exact time to distant places.",
+        "It replaced the clocks in stations."
+       ],
+       "answer": 2,
+       "explanation": "Điện báo truyền tín hiệu giờ từ Greenwich đi khắp nước."
+      },
+      {
+       "prompt": "Why does the writer describe the clock in Bristol?",
+       "options": [
+        "As an example of a mistake made by a railway company",
+        "To show how clocks were repaired at the time",
+        "To prove that London time was wrong",
+        "As an example of local resistance to the change"
+       ],
+       "answer": 3,
+       "explanation": "Kim phút thứ hai cho thấy người dân không muốn bỏ giờ của mình."
+      },
+      {
+       "prompt": "Why did the man in the court case of 1858 win his appeal?",
+       "options": [
+        "His train had been delayed.",
+        "Local time was still accepted.",
+        "The law had been changed that year.",
+        "The court's clock had stopped."
+       ],
+       "answer": 1,
+       "explanation": "Theo giờ địa phương thì ông không đến muộn."
+      },
+      {
+       "prompt": "What is said about time zones in the United States?",
+       "options": [
+        "They were ordered by the government in 1883.",
+        "They were introduced by private companies.",
+        "They were first suggested by France.",
+        "They were rejected by the railroads."
+       ],
+       "answer": 1,
+       "explanation": "Các công ty đường sắt tự thống nhất, chính phủ mãi 1918 mới công nhận."
+      },
+      {
+       "prompt": "What does the writer think the townspeople understood?",
+       "options": [
+        "The sun was not a good guide to the time.",
+        "The railways would soon disappear.",
+        "Ten minutes could make a journey much longer.",
+        "The new time was no longer linked to their own place."
+       ],
+       "answer": 3,
+       "explanation": "Trước đó giờ gắn với nơi chốn, sau đó chỉ là một thỏa thuận từ nơi khác."
+      },
+      {
+       "prompt": "What is the writer's attitude to standard time?",
+       "options": [
+        "It should be replaced by local time.",
+        "It is useful, but something was lost.",
+        "It has had little effect on our lives.",
+        "It was a complete mistake."
+       ],
+       "answer": 1,
+       "explanation": "Tác giả nói ta được lợi rất nhiều, nhưng cũng nhắc điều đã mất."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-12",
+   "title": "VSTEP Đọc, đề 12",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "A Week Without a Phone",
+     "summaryVi": "Một nhân viên thử sống một tuần không điện thoại.",
+     "passage": "It was my sister who suggested it. We were having dinner, and I had looked at my phone four times before the soup arrived. \"I bet you could not live without that for a week,\" she said. I am not a person who can refuse a bet. I gave her the phone, and she put it in her bag.\n\nThe first day was awful. My hand kept going to my pocket, like the hand of someone who has lost a tooth and keeps touching the gap. At the bus stop I did not know what to do with my eyes. I read the whole of a poster about garden furniture, twice.\n\nOn Tuesday I was late for work, because I had no alarm clock. I borrowed an old one from my neighbor, a retired sailor. He asked me in for coffee, and I discovered that he had lived opposite me for three years and had once crossed the Atlantic alone. On Wednesday I got lost on the way to a meeting, asked a stranger for help, and arrived with ten minutes to spare.\n\nNot everything was charming. I could not pay for my lunch in one café, because it accepted only payment by phone. I missed a message from a friend whose train had been canceled, and she waited for an hour in the cold. She was quite right to be annoyed. It is not only our own time that we are playing with when we disappear.\n\nBy Friday, something had changed. I had finished a novel, the first in two years. I was sleeping better. At the bus stop, I noticed that the driver of the number 9 always waved to the woman who sold newspapers.\n\nOn Sunday evening my sister gave the phone back. There were 312 messages. I read them all in twenty minutes, and only seven of them mattered. I would like to say that I have become a different person. I have not. But the phone now sleeps in the kitchen instead of beside my bed, and I still have the sailor's clock. He says that I can keep it as long as I come for coffee.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why phones should be forbidden in cafés",
+        "How to choose a good alarm clock",
+        "What the writer learned from a week without a phone",
+        "Why the writer's sister has never wanted to own a phone"
+       ],
+       "answer": 2,
+       "explanation": "Người viết kể điều rút ra sau một tuần không điện thoại."
+      },
+      {
+       "prompt": "Why did the writer agree to give up the phone?",
+       "options": [
+        "The writer had lost a bet before.",
+        "The writer wanted to buy a new one.",
+        "The writer likes to accept a challenge.",
+        "The writer's phone was broken."
+       ],
+       "answer": 2,
+       "explanation": "Người viết không từ chối được lời thách đố."
+      },
+      {
+       "prompt": "Why does the writer mention a lost tooth?",
+       "options": [
+        "To describe the feeling that something was missing",
+        "To show that the writer had recently visited a dentist",
+        "To explain why the first day was painful",
+        "To make fun of the writer's sister"
+       ],
+       "answer": 0,
+       "explanation": "Tay cứ thò vào túi như người mất răng cứ chạm chỗ trống."
+      },
+      {
+       "prompt": "What happened because the writer had no alarm clock?",
+       "options": [
+        "The writer bought a new phone.",
+        "The writer missed a meeting.",
+        "The writer lost an important job.",
+        "The writer got to know a neighbor."
+       ],
+       "answer": 3,
+       "explanation": "Đi mượn đồng hồ nên mới quen ông thủy thủ sống đối diện."
+      },
+      {
+       "prompt": "The phrase \"with ten minutes to spare\" in paragraph 3 means",
+       "options": [
+        "after a ten-minute walk",
+        "ten minutes early",
+        "ten minutes late",
+        "during a ten-minute break"
+       ],
+       "answer": 1,
+       "explanation": "With ... to spare là còn dư mười phút, tức là đến sớm."
+      },
+      {
+       "prompt": "What was a bad result of the experiment?",
+       "options": [
+        "A stranger gave the wrong directions.",
+        "The writer slept badly all week.",
+        "A friend had to wait in the cold.",
+        "The writer could not find any food."
+       ],
+       "answer": 2,
+       "explanation": "Không nhận được tin nhắn nên bạn phải đứng đợi một tiếng."
+      },
+      {
+       "prompt": "What does the writer admit in paragraph 4?",
+       "options": [
+        "Being out of contact can cause trouble for others.",
+        "Trains are often canceled in winter.",
+        "The friend was wrong to be angry.",
+        "Paying by phone is faster than using cash."
+       ],
+       "answer": 0,
+       "explanation": "Khi biến mất ta không chỉ đùa với thời gian của riêng mình."
+      },
+      {
+       "prompt": "What does the example of the bus driver show?",
+       "options": [
+        "The writer wanted to stop and buy a newspaper there.",
+        "The bus was usually late on Fridays.",
+        "The driver knew the writer well.",
+        "The writer had begun to notice small things."
+       ],
+       "answer": 3,
+       "explanation": "Không nhìn điện thoại nên người viết để ý những điều nhỏ quanh mình."
+      },
+      {
+       "prompt": "What did the writer find out about the 312 messages?",
+       "options": [
+        "Very few of them were important.",
+        "Most of them came from the writer's sister.",
+        "They had been answered by someone else.",
+        "They took several hours to read."
+       ],
+       "answer": 0,
+       "explanation": "Chỉ bảy tin là thật sự quan trọng."
+      },
+      {
+       "prompt": "How has the writer changed?",
+       "options": [
+        "Only for one week",
+        "A little, but not completely",
+        "Completely, in every way",
+        "Not at all"
+       ],
+       "answer": 1,
+       "explanation": "Người viết nói không thành người khác, chỉ để điện thoại ở bếp khi ngủ."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Black Gold",
+     "summaryVi": "Hạt tiêu từng quý như vàng.",
+     "passage": "In 408, when the Visigoths surrounded Rome, they demanded a price for leaving the city in peace. According to ancient writers, the list included gold, silver, silk, and 3,000 pounds of pepper. Today, when paper packets of the same spice are given away with airline meals, the request sounds like a joke. It was not. For more than a thousand years, a handful of small black berries was a serious form of wealth.\n\nPepper grows on a climbing plant that is native to the Malabar coast of southwest India. It needs heat, shade, and a great deal of rain, so there was no question of growing it in Europe. Every berry that reached a kitchen in London or Venice had crossed an ocean and a desert first, passing through the hands of a dozen merchants, each of whom added his own profit. By the end of the journey, the price could be many times what the farmer had received.\n\nWhy did people want it so badly? A popular explanation says that it was used to hide the taste of rotten meat. Historians now find this unconvincing. Anyone who could afford pepper could certainly afford fresh meat, and spoiled food makes people ill no matter how it is seasoned. The truth is more human. Spices were rare, came from mysterious lands, and were thought to be good for the health. Putting them on the table was a way of showing guests who you were.\n\nSuch profits were bound to attract rivals. The wish to buy spices without paying the merchants of Venice and the Arab world was one of the main reasons why Portugal sent ships around Africa. When Vasco da Gama's men reached India in 1498 and were asked what they had come for, one of them is said to have answered, \"Christians and spices.\" Columbus, sailing in the other direction, was looking for the same thing. He found chili instead, and called it pepper, a mistake that English has never corrected.\n\nOnce the sea route was open and plantations had spread through Southeast Asia, pepper lost its magic. What everybody can have, nobody boasts about, and rich Europeans turned to newer pleasures such as coffee and sugar. Today Vietnam produces more pepper than any other country, much of it on small family farms, and it remains the most traded spice in the world. It no longer buys the safety of a city. But few of the things that once did are still found on nearly every table.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Pepper is too expensive for most people today.",
+        "Pepper was once extremely valuable and influenced history.",
+        "Pepper is better for the health than other spices.",
+        "Pepper was discovered by the Romans in 408."
+       ],
+       "answer": 1,
+       "explanation": "Hạt tiêu từng rất quý và tác động tới lịch sử."
+      },
+      {
+       "prompt": "Why does the writer mention airline meals?",
+       "options": [
+        "To contrast the value of pepper now and then",
+        "To explain how pepper travels to Europe",
+        "To suggest that people today eat far too much pepper",
+        "To show that airline food has improved"
+       ],
+       "answer": 0,
+       "explanation": "Ngày nay tiêu được phát miễn phí, ngày xưa quý như vàng."
+      },
+      {
+       "prompt": "Why was pepper not grown in Europe?",
+       "options": [
+        "The merchants kept it a secret.",
+        "The law did not allow it.",
+        "The farmers did not like the taste.",
+        "The climate was not suitable."
+       ],
+       "answer": 3,
+       "explanation": "Cây cần nóng, bóng râm và nhiều mưa."
+      },
+      {
+       "prompt": "What made pepper so expensive in Europe?",
+       "options": [
+        "Many merchants made money from it on the way.",
+        "It had to be mixed with gold.",
+        "It was lost in many accidents at sea.",
+        "Farmers in India asked for higher prices every year."
+       ],
+       "answer": 0,
+       "explanation": "Hàng qua tay cả chục thương nhân, ai cũng cộng thêm lời."
+      },
+      {
+       "prompt": "What do historians now think about pepper and rotten meat?",
+       "options": [
+        "Rotten meat was common in rich houses.",
+        "The usual story is probably not true.",
+        "Pepper was the best way to keep meat fresh.",
+        "Poor people used pepper more than rich people."
+       ],
+       "answer": 1,
+       "explanation": "Ai mua nổi tiêu thì cũng mua được thịt tươi."
+      },
+      {
+       "prompt": "The word \"seasoned\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "cut into pieces",
+        "given flavor",
+        "kept cold",
+        "thrown away"
+       ],
+       "answer": 1,
+       "explanation": "Seasoned là được nêm gia vị."
+      },
+      {
+       "prompt": "According to paragraph 3, why did people serve food with spices?",
+       "options": [
+        "To help local farmers",
+        "To follow religious rules",
+        "To impress their guests",
+        "To save money on meat"
+       ],
+       "answer": 2,
+       "explanation": "Bày gia vị lên bàn là cách khoe địa vị."
+      },
+      {
+       "prompt": "What \"mistake\" does the writer mention in paragraph 4?",
+       "options": [
+        "Asking the wrong question in India",
+        "Buying spices from Venice",
+        "Using the word \"pepper\" for chili",
+        "Sailing around the coast of Africa"
+       ],
+       "answer": 2,
+       "explanation": "Columbus gọi ớt là pepper và tiếng Anh giữ tới nay."
+      },
+      {
+       "prompt": "Why did rich Europeans lose interest in pepper?",
+       "options": [
+        "It became dangerous.",
+        "It became common.",
+        "It became less healthy.",
+        "It became harder to find."
+       ],
+       "answer": 1,
+       "explanation": "Thứ ai cũng có thì không còn để khoe."
+      },
+      {
+       "prompt": "What is said about pepper today?",
+       "options": [
+        "India no longer grows it.",
+        "It is grown mainly by large companies.",
+        "Vietnam is the largest producer.",
+        "It is traded less than other spices."
+       ],
+       "answer": 2,
+       "explanation": "Bài nói Việt Nam sản xuất nhiều tiêu nhất."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Farms in the Sky",
+     "summaryVi": "Trồng rau trên mái nhà thành phố.",
+     "passage": "Seen from the street, the building looks like any other warehouse in New York. Take the elevator to the roof, however, and you step out into a field. There are rows of tomatoes and salad leaves, a few beehives, and, behind them, the towers of Manhattan. Rooftop farms like this one have appeared in cities from Montreal to Singapore, and their supporters see in them the future of food.\n\nThe advantages are easy to list. Vegetables that travel ten blocks instead of 3,000 kilometers arrive fresh and need little packaging. Soil and plants keep a building cooler in summer and take in rainwater that would otherwise flood the drains. City roofs are among the largest unused spaces that we have. In Singapore, where there is hardly any farmland and more than 90 percent of food is imported, even parking garages have been given over to vegetables.\n\nThere is a social side as well. Many projects train young people who have left school early, or invite classes of children who have never seen a carrot with its leaves on. Neighbors who have shared nothing but an elevator for years find themselves discussing worms.\n\nYet it is wise to keep our feet on the ground. Wet soil is extremely heavy, and many older roofs cannot carry it without expensive work. Wind is stronger high up, and everything, from tools to compost, must be brought up and taken down. Most of all, there is the question of quantity. Salad leaves and herbs do well on a roof, but people do not live on salad. The wheat, rice, and potatoes that provide most of our energy need far more land than any city has to offer. One study of Cleveland, in the United States, suggested that the city could grow a large part of its own fresh vegetables if it used every empty lot and a good share of its roofs, but only a small part of its total food.\n\nFarms inside buildings, where plants grow in layers under electric light, promise bigger harvests, but they consume so much power that several well-known companies have already gone out of business.\n\nPerhaps the mistake is to judge these farms only by the kilogram. A rooftop garden will not feed a city of millions. It may, however, change the way in which a few thousand of them think about what is on their plates, and that is a harvest which is difficult to weigh.",
+     "questions": [
+      {
+       "prompt": "What is the writer's main point about rooftop farms?",
+       "options": [
+        "They will soon replace farms in the countryside.",
+        "They are valuable but cannot feed a whole city.",
+        "They are a waste of money and space.",
+        "They are useful only in Singapore."
+       ],
+       "answer": 1,
+       "explanation": "Bài nêu cả lợi ích lẫn giới hạn, kết luận chúng có giá trị khác ngoài sản lượng."
+      },
+      {
+       "prompt": "Why does the writer begin by describing the warehouse?",
+       "options": [
+        "To surprise readers with what is on the roof",
+        "To show that farms in the city need a lot of storage",
+        "To explain how warehouses are built",
+        "To complain about buildings in New York"
+       ],
+       "answer": 0,
+       "explanation": "Bên ngoài bình thường nhưng trên mái là cả cánh đồng."
+      },
+      {
+       "prompt": "Which advantage is NOT mentioned in paragraph 2?",
+       "options": [
+        "Buildings stay cooler.",
+        "The vegetables are fresher.",
+        "Less rainwater goes into the drains.",
+        "The vegetables are cheaper for customers."
+       ],
+       "answer": 3,
+       "explanation": "Bài không nói rau rẻ hơn cho người mua."
+      },
+      {
+       "prompt": "Why is Singapore used as an example?",
+       "options": [
+        "It has more parking garages than cars.",
+        "It has stopped importing vegetables.",
+        "It has very little land for farming.",
+        "It has the largest number of beehives."
+       ],
+       "answer": 2,
+       "explanation": "Singapore hầu như không có đất nông nghiệp, nhập hơn 90 phần trăm thực phẩm."
+      },
+      {
+       "prompt": "What does the example of the neighbors \"discussing worms\" show?",
+       "options": [
+        "The neighbors are unhappy with the farms.",
+        "The farms bring people together.",
+        "The farms have problems with insects.",
+        "The neighbors want to become teachers."
+       ],
+       "answer": 1,
+       "explanation": "Hàng xóm vốn xa lạ nay có chuyện chung để nói."
+      },
+      {
+       "prompt": "The phrase \"keep our feet on the ground\" in paragraph 4 means",
+       "options": [
+        "avoid high places",
+        "stay at home",
+        "walk more often",
+        "be realistic"
+       ],
+       "answer": 3,
+       "explanation": "Nghĩa bóng là thực tế, không mơ mộng quá."
+      },
+      {
+       "prompt": "What problem do many older buildings have?",
+       "options": [
+        "They are too far from shops.",
+        "They do not have an elevator.",
+        "They are usually much too cold for growing vegetables.",
+        "They are not strong enough for wet soil."
+       ],
+       "answer": 3,
+       "explanation": "Đất ướt rất nặng, mái cũ không chịu nổi nếu không gia cố."
+      },
+      {
+       "prompt": "What did the study of Cleveland suggest?",
+       "options": [
+        "The city could produce much of its vegetables but not most of its food.",
+        "The city could grow all the wheat that it needs.",
+        "The city should remove its empty lots.",
+        "The city had too many roofs with gardens."
+       ],
+       "answer": 0,
+       "explanation": "Có thể tự cấp phần lớn rau tươi nhưng chỉ phần nhỏ tổng lương thực."
+      },
+      {
+       "prompt": "Why have some indoor farms failed?",
+       "options": [
+        "They use too much electricity.",
+        "They grow too few kinds of plants.",
+        "They are too far from cities.",
+        "They cannot find enough workers."
+       ],
+       "answer": 0,
+       "explanation": "Trồng dưới đèn điện tốn quá nhiều năng lượng."
+      },
+      {
+       "prompt": "What does \"a harvest which is difficult to weigh\" refer to?",
+       "options": [
+        "A very large amount of vegetables",
+        "The honey from the beehives",
+        "A change in people's attitude to food",
+        "The cost of building a garden"
+       ],
+       "answer": 2,
+       "explanation": "Lợi ích là thay đổi cách nghĩ về thức ăn, không cân đo được."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Who Owns the Pasture?",
+     "summaryVi": "Bi kịch của tài sản chung và cách cộng đồng giải quyết.",
+     "passage": "Picture a village with a pasture that everybody may use. Each family gains by adding one more cow, since the milk belongs to the family while the damage to the grass is shared by all. Every family reasons in the same way, so the cows multiply until the grass is gone and all the cows starve. The biologist Garrett Hardin told this story in 1968 under a title that has become famous, \"The Tragedy of the Commons.\" Shared resources, he argued, are doomed unless they are either sold to private owners or placed under the control of the state.\n\nThe logic is so clear that for years it was treated almost as a law of nature. It was quoted to justify selling forests, fencing off grazing land, and taking fisheries out of the hands of the villages that had always run them. Overfished oceans and polluted air seemed to confirm it daily.\n\nElinor Ostrom, an American political scientist, had a simple objection: she went and looked. In the Swiss Alps she found meadows that had been shared successfully since the Middle Ages, under a rule that no one could send up more cows in summer than he was able to feed through the winter. In Spain, farmers had been dividing scarce water among themselves for centuries, with their own judges and their own fines. In Nepal, canals built and maintained by farmers often delivered water more reliably than those designed by professional engineers. There were failures, too, and she studied them with equal care.\n\nFrom hundreds of such cases she drew out what the survivors had in common. It was clear who belonged to the group and who did not. The rules fitted local conditions, and those who had to obey them had a say in changing them. Somebody kept watch, and that somebody was usually a member of the group. Punishments began gently and grew heavier only with repeated offenses. None of this required saints. It required people who expected to meet again.\n\nHardin later conceded that he should have written of the \"unmanaged\" commons, a single adjective that changes everything. What he had described was not a shared pasture but one in which nobody spoke to anybody else. In 2009 Ostrom became the first woman to receive the Nobel Prize in economics, a field in which she did not even hold a degree.\n\nHer work offers no easy comfort. What succeeds among two hundred farmers in a valley cannot simply be enlarged to fit eight billion people and an atmosphere. She was suspicious of single solutions of every kind, including her own. But she removed an excuse. If ruin were inevitable, there would be nothing to discuss. Since it is not, we are obliged to start talking.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Shared resources always end in disaster.",
+        "Farmers understand the science of economics better than most professors do.",
+        "The state should take control of all forests.",
+        "People can manage shared resources, though it was thought impossible."
+       ],
+       "answer": 3,
+       "explanation": "Ostrom chứng minh cộng đồng có thể tự quản lý tài sản chung."
+      },
+      {
+       "prompt": "In Hardin's story, why does each family add another cow?",
+       "options": [
+        "The grass grows faster with more cows.",
+        "The family gets the benefit, but the cost is shared.",
+        "The family needs milk for the winter.",
+        "The village council asks each family to add at least one cow."
+       ],
+       "answer": 1,
+       "explanation": "Sữa thuộc về gia đình còn đồng cỏ hỏng thì cả làng chịu."
+      },
+      {
+       "prompt": "According to Hardin, what were the only solutions?",
+       "options": [
+        "Better grass or stronger cows",
+        "Smaller families or fewer villages",
+        "New rules made by the villagers themselves",
+        "Private ownership or government control"
+       ],
+       "answer": 3,
+       "explanation": "Bán cho tư nhân hoặc giao cho nhà nước."
+      },
+      {
+       "prompt": "What was one effect of Hardin's idea?",
+       "options": [
+        "The oceans of the world were no longer overfished.",
+        "Biologists stopped studying forests.",
+        "More land was shared among villagers.",
+        "Some villages lost control of their resources."
+       ],
+       "answer": 3,
+       "explanation": "Nó được dùng để biện minh cho việc lấy đất, ngư trường khỏi tay làng."
+      },
+      {
+       "prompt": "What does the phrase \"she went and looked\" emphasize?",
+       "options": [
+        "Ostrom did not understand the theory.",
+        "Ostrom tested the theory against real cases.",
+        "Ostrom enjoyed traveling in the mountains.",
+        "Ostrom was the first person to visit the Alps."
+       ],
+       "answer": 1,
+       "explanation": "Bà đi khảo sát thực tế thay vì chỉ lập luận."
+      },
+      {
+       "prompt": "What was the rule in the Swiss meadows?",
+       "options": [
+        "Farmers had to pay a judge before the summer.",
+        "Every family could keep only one cow.",
+        "The number of cows was limited by what a farmer could feed in winter.",
+        "Cows could be sent up only by those with a private meadow."
+       ],
+       "answer": 2,
+       "explanation": "Không ai được thả nhiều bò hơn số mình nuôi nổi qua đông."
+      },
+      {
+       "prompt": "Which of the following is NOT mentioned as a feature of successful groups?",
+       "options": [
+        "Members had similar incomes.",
+        "Members helped to make the rules.",
+        "Members knew who belonged to the group.",
+        "Members watched one another."
+       ],
+       "answer": 0,
+       "explanation": "Bài không nói gì về thu nhập của các thành viên."
+      },
+      {
+       "prompt": "What does \"None of this required saints\" mean?",
+       "options": [
+        "The people were unusually generous.",
+        "The rules were too strict for most people.",
+        "The systems were supported by the church.",
+        "The systems worked with ordinary people."
+       ],
+       "answer": 3,
+       "explanation": "Không cần ai phải thánh thiện, chỉ cần người biết sẽ còn gặp lại nhau."
+      },
+      {
+       "prompt": "Why was the word \"unmanaged\" important?",
+       "options": [
+        "It admitted that the problem was a lack of rules, not sharing itself.",
+        "It made the title of the article easier to remember.",
+        "It showed that Ostrom had made a mistake.",
+        "It proved that every pasture was badly managed."
+       ],
+       "answer": 0,
+       "explanation": "Vấn đề là không ai quản lý, chứ không phải ở việc dùng chung."
+      },
+      {
+       "prompt": "What does the writer suggest at the end of the passage?",
+       "options": [
+        "Large problems can be solved in the same way as small ones.",
+        "It is too late to protect the atmosphere.",
+        "We cannot use certain failure as a reason to do nothing.",
+        "Ostrom's solution should be used everywhere."
+       ],
+       "answer": 2,
+       "explanation": "Vì đổ vỡ không phải tất yếu nên ta buộc phải bắt đầu bàn bạc."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-13",
+   "title": "VSTEP Đọc, đề 13",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Tree in the Third Act",
+     "summaryVi": "Một học sinh nhút nhát tham gia vở kịch của trường.",
+     "passage": "In my last year at school, our literature teacher, Ms. Ha, decided to put on a play. Everyone wanted to be the prince, the princess, or the wicked uncle. I wanted to be at home. I had a stammer, and even ordering a drink in a café made my hands sweat. But there was a rule that every student had to take part, so I asked for the smallest role there was. \"You can be the tree,\" said Ms. Ha. \"In the third act. You do not have to say a word.\"\n\nI took it seriously. A tree does not scratch its nose. For six weeks I stood in the corner of the hall with my arms in the air while the others learned their lines. When you do not speak and do not move, people forget that you are there. I saw who was nervous and who was kind. And because I heard every scene thirty or forty times, I knew the whole play by heart.\n\nOn the night of the performance, the hall was full. The first two acts went well. In the third, the prince, a boy called Quang, stepped forward to give his long speech under my branches, opened his mouth, and stopped. I could see his face. There was nothing in it at all.\n\nFive seconds is a very long time on a stage. Somebody coughed. Ms. Ha was looking desperately for the page. So I whispered the first line. Quang did not move. I said it again, louder, and suddenly the whole hall could hear it. Then something strange happened. Quang turned around, looked up at me, and answered the tree.\n\nWe went through the entire speech like that. I spoke a line, and he replied to it, as if the prince were talking to an old friend. I did not stammer once. I did not notice this until later, in the changing room, when Quang hugged me so hard that two of my leaves fell off.\n\nThe local newspaper wrote that the talking tree had been a brave and original idea. Ms. Ha cut out the article and put it on the wall. She never told them the truth, and neither did we. I still have a stammer, by the way. But I order my own drinks now.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "A teacher who wrote a new kind of play for young actors",
+        "A shy student who found a voice in an unexpected way",
+        "A prince who made friends with a tree",
+        "A newspaper that printed a false story"
+       ],
+       "answer": 1,
+       "explanation": "Một học sinh nhút nhát bất ngờ cất tiếng nói được trên sân khấu."
+      },
+      {
+       "prompt": "Why did the writer not want to be in the play?",
+       "options": [
+        "The writer did not like Ms. Ha.",
+        "The other students were unfriendly.",
+        "Speaking in public was difficult for the writer.",
+        "The writer had not had enough time to practice the lines."
+       ],
+       "answer": 2,
+       "explanation": "Người viết nói lắp nên gọi đồ uống cũng run."
+      },
+      {
+       "prompt": "Why did Ms. Ha offer the role of the tree?",
+       "options": [
+        "Nobody else was tall enough.",
+        "It had no lines to learn.",
+        "It was the most important role.",
+        "It appeared in every act."
+       ],
+       "answer": 1,
+       "explanation": "Vai cái cây không phải nói lời nào."
+      },
+      {
+       "prompt": "What advantage did the writer have as the tree?",
+       "options": [
+        "The writer could leave the hall before the play was over.",
+        "The writer could talk to the audience.",
+        "The writer could choose the costumes.",
+        "The writer could watch and listen to everything."
+       ],
+       "answer": 3,
+       "explanation": "Đứng yên nên quan sát được mọi người và thuộc cả vở."
+      },
+      {
+       "prompt": "What was wrong with Quang?",
+       "options": [
+        "He had forgotten his speech.",
+        "He had hurt himself.",
+        "He was feeling sick.",
+        "He had lost his costume."
+       ],
+       "answer": 0,
+       "explanation": "Cậu mở miệng rồi khựng lại vì quên lời."
+      },
+      {
+       "prompt": "What does \"Five seconds is a very long time on a stage\" suggest?",
+       "options": [
+        "The audience had fallen asleep.",
+        "The silence was uncomfortable.",
+        "The play had started late.",
+        "The speech was too long."
+       ],
+       "answer": 1,
+       "explanation": "Im lặng trên sân khấu dù ngắn cũng thấy rất dài và khó chịu."
+      },
+      {
+       "prompt": "What was strange about Quang's reaction?",
+       "options": [
+        "He became angry with the writer.",
+        "He asked Ms. Ha for the page.",
+        "He ran off the stage.",
+        "He spoke to the tree as part of the play."
+       ],
+       "answer": 3,
+       "explanation": "Cậu quay lại trả lời cái cây như đang nói chuyện với bạn cũ."
+      },
+      {
+       "prompt": "When did the writer realize that there had been no stammer?",
+       "options": [
+        "While ordering a drink",
+        "During the speech",
+        "When the newspaper came out",
+        "After the performance"
+       ],
+       "answer": 3,
+       "explanation": "Mãi về sau trong phòng thay đồ người viết mới nhận ra."
+      },
+      {
+       "prompt": "What did the newspaper believe?",
+       "options": [
+        "The writer was a professional actor.",
+        "Quang had made a mistake.",
+        "The talking tree had been planned.",
+        "Ms. Ha had written the play."
+       ],
+       "answer": 2,
+       "explanation": "Báo khen đó là ý tưởng độc đáo, tức là tưởng đã dàn dựng sẵn."
+      },
+      {
+       "prompt": "What does the last sentence show?",
+       "options": [
+        "The writer no longer has a stammer.",
+        "The writer prefers to go out alone.",
+        "The writer has become more confident.",
+        "The writer works in a café."
+       ],
+       "answer": 2,
+       "explanation": "Vẫn nói lắp nhưng giờ tự gọi đồ uống, tức là tự tin hơn."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Living with the Volcano",
+     "summaryVi": "Vì sao người ta vẫn sống cạnh núi lửa.",
+     "passage": "Hundreds of millions of people live close enough to an active volcano to be harmed by it. From a distance, this looks like madness. Naples, with its three million inhabitants, spreads around the foot of Vesuvius, which buried Pompeii in the year 79. On the slopes of Mount Merapi in Indonesia, farmers return to their fields while the ashes are still warm. Why don't they leave?\n\nThe first answer lies under their feet. Volcanic ash contains minerals such as potassium and phosphorus, and as it breaks down it creates some of the richest soil on earth. On Java, farmers near volcanoes can often gather several harvests a year. The same mountain that may destroy a village once in a lifetime feeds it every day in between.\n\nThere are other gifts. Iceland heats most of its homes with hot water from the ground, and hot springs bring tourists from Japan to New Zealand. Volcanic stone is light, strong, and easy to cut; the Romans mixed the ash with lime to make a concrete that has survived two thousand years of sea water.\n\nThen there is the question of how people judge risk. A volcano may sleep for centuries. For a family that has lived on the same slope for five generations without trouble, a scientist's warning is only words, whereas losing the farm is a certainty. Besides, moving away is a choice that requires money. Many of those who live closest to the crater are there because the land is cheap and they have nowhere else to go.\n\nFor some, the mountain is also a neighbor with a character. On Merapi, a man appointed by the sultan used to act as its spiritual guardian, making offerings to keep it calm. When the great eruption of 2010 came, the guardian, Mbah Maridjan, refused to leave his home, and he and a number of people who trusted his judgment died there. Yet it would be wrong to conclude that belief and science must be enemies. In the years since then, scientists have worked more closely with local leaders, and warnings that come from a familiar voice are more likely to be followed.\n\nEruptions cannot be prevented, but unlike most earthquakes, they usually announce themselves. The ground swells, small tremors increase, and the gases change. In 1991, such signs allowed tens of thousands of people to be moved away from Mount Pinatubo in the Philippines before it exploded. Living with a volcano may never be safe. With good instruments and trusted messengers, it need not be mad.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How to grow rice on the island of Java",
+        "How volcanoes are formed under the ground",
+        "Why Pompeii was destroyed in the year 79",
+        "Why people live near volcanoes and how risks can be reduced"
+       ],
+       "answer": 3,
+       "explanation": "Bài giải thích vì sao người ta ở gần núi lửa và cách giảm nguy hiểm."
+      },
+      {
+       "prompt": "Why does the writer mention that the ashes are \"still warm\"?",
+       "options": [
+        "To show how quickly people return after an eruption",
+        "To prove that Merapi is not dangerous",
+        "To suggest that warm soil is much better for growing rice",
+        "To explain how farmers heat their homes"
+       ],
+       "answer": 0,
+       "explanation": "Người dân quay lại ngay khi tro còn ấm."
+      },
+      {
+       "prompt": "What makes volcanic soil good for farming?",
+       "options": [
+        "The hot water from the springs",
+        "The minerals in the ash",
+        "The heat of the ground",
+        "The light weight of the stone"
+       ],
+       "answer": 1,
+       "explanation": "Tro chứa kali và phốt pho."
+      },
+      {
+       "prompt": "The word \"gifts\" in paragraph 3 refers to",
+       "options": [
+        "money given to farmers",
+        "objects that tourists buy",
+        "offerings made to the mountain",
+        "benefits that volcanoes bring"
+       ],
+       "answer": 3,
+       "explanation": "Quà tặng là lợi ích: nước nóng, du lịch, đá xây dựng."
+      },
+      {
+       "prompt": "What is said about Roman concrete?",
+       "options": [
+        "It was invented in Iceland.",
+        "It was damaged by sea water.",
+        "It has lasted for a very long time.",
+        "It was too light for large buildings."
+       ],
+       "answer": 2,
+       "explanation": "Bê tông trộn tro núi lửa đã chịu nước biển hai nghìn năm."
+      },
+      {
+       "prompt": "According to paragraph 4, why do some families ignore warnings?",
+       "options": [
+        "Losing their land seems more real than an eruption.",
+        "They believe that the scientists want to take their land.",
+        "They have already sold their farms.",
+        "They do not understand what scientists say."
+       ],
+       "answer": 0,
+       "explanation": "Lời cảnh báo chỉ là lời nói, còn mất trang trại là chắc chắn."
+      },
+      {
+       "prompt": "What is suggested about many people who live nearest to the crater?",
+       "options": [
+        "They work as guides for tourists.",
+        "They are not afraid of anything.",
+        "They are too poor to move.",
+        "They have only recently arrived."
+       ],
+       "answer": 2,
+       "explanation": "Đất rẻ và họ không có nơi nào khác để đi."
+      },
+      {
+       "prompt": "What lesson does the writer draw from the events on Merapi in 2010?",
+       "options": [
+        "Guardians understand volcanoes much better than most scientists do.",
+        "Villages should never be built near temples.",
+        "Scientists should cooperate with people whom the locals trust.",
+        "Traditional beliefs should be forbidden."
+       ],
+       "answer": 2,
+       "explanation": "Từ đó các nhà khoa học hợp tác với người lãnh đạo địa phương."
+      },
+      {
+       "prompt": "How are eruptions different from most earthquakes?",
+       "options": [
+        "They happen only on islands.",
+        "They can be prevented by engineers.",
+        "They are more harmful to buildings.",
+        "They usually give signs before they happen."
+       ],
+       "answer": 3,
+       "explanation": "Đất phồng lên, rung nhẹ tăng và khí thay đổi trước khi phun."
+      },
+      {
+       "prompt": "What is the writer's conclusion?",
+       "options": [
+        "Volcanoes are safer than most people think.",
+        "Living near a volcano can be reasonable if there is good preparation.",
+        "Good instruments can stop an eruption.",
+        "Everyone should move away from volcanoes at once."
+       ],
+       "answer": 1,
+       "explanation": "Có thiết bị tốt và người báo tin được tin cậy thì không hẳn là điên rồ."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Why Do We Laugh?",
+     "summaryVi": "Tiếng cười có tác dụng gì.",
+     "passage": "Ask someone why people laugh, and the answer seems obvious: because something is funny. The American scientist Robert Provine was not so sure. In the 1990s, he and his students went to shopping centers and sidewalks, listened secretly to ordinary conversations, and wrote down what was said just before somebody laughed. After 1,200 examples, they had a surprise. Only about one laugh in ten or fifteen followed anything like a joke. Most came after remarks such as \"I'll see you later\" or \"Are you sure?\"\n\nWhat mattered was not humor but company. Provine found that people were about thirty times more likely to laugh when they were with others than when they were alone. He also noticed that speakers laughed more than their listeners did. Laughter, he concluded, is less a reaction to comedy than a kind of social glue. It says, without words, \"I like you,\" \"I am not a threat,\" or \"We are in this together.\"\n\nIts roots are old. When young chimpanzees wrestle and tickle each other, they make a breathy, panting sound that tells the other animal that the fight is only a game. Even rats, when they are tickled, give out tiny cries that are too high for the human ear, and they come back for more.\n\nBecause it is a social signal, laughter is also catching. Hearing others laugh prepares the muscles of our own face to join in, which is why television companies used to add recorded laughter to comedy shows. In 1962, at a girls' school in what is now Tanzania, a few students began to laugh and could not stop. The attacks spread to other schools and villages, and more than a dozen schools had to be closed. It was not a happy event. Researchers believe that the girls were under great stress, and that laughter was the form it happened to take.\n\nThat story is a warning against thinking of laughter as simply good. We laugh with people, but we also laugh at them. The same sound that welcomes one person into the group can shut another out, and anyone who has been laughed at on a playground remembers it for life.\n\nIs laughter really the best medicine, then? It does relax the muscles and seems to help us to bear pain a little longer. Claims that it cures serious diseases are not supported by good evidence. But if it brings people together, and if being together is good for our health, the old saying may be right in the end, though not for the reason we thought.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Laughter is mainly a way of connecting with other people.",
+        "Laughter can cure many serious diseases.",
+        "Laughter is found only in human beings.",
+        "Laughter is mainly caused by good jokes and funny television shows."
+       ],
+       "answer": 0,
+       "explanation": "Cười chủ yếu là tín hiệu xã hội, không phải phản ứng với chuyện hài."
+      },
+      {
+       "prompt": "How did Provine collect his information?",
+       "options": [
+        "By watching comedy shows on television",
+        "By telling jokes to his students",
+        "By listening to people in public places",
+        "By asking people to answer questions"
+       ],
+       "answer": 2,
+       "explanation": "Ông và sinh viên nghe lén các cuộc trò chuyện ở nơi công cộng."
+      },
+      {
+       "prompt": "What surprised the researchers?",
+       "options": [
+        "People laughed more when they were alone.",
+        "Nobody noticed that they were being watched.",
+        "People told more jokes than they expected.",
+        "Most laughter did not follow a joke."
+       ],
+       "answer": 3,
+       "explanation": "Chỉ khoảng một trên mười đến mười lăm lần cười là sau câu đùa."
+      },
+      {
+       "prompt": "Why does the writer call laughter \"social glue\"?",
+       "options": [
+        "It is difficult to stop.",
+        "It is used in friendly games.",
+        "It keeps people together.",
+        "It makes people stay in one place."
+       ],
+       "answer": 2,
+       "explanation": "Như keo dán, tiếng cười gắn kết mọi người."
+      },
+      {
+       "prompt": "What does the sound made by young chimpanzees mean?",
+       "options": [
+        "They are afraid of each other.",
+        "They are tired and want to rest.",
+        "They are looking for food.",
+        "They are playing, not fighting."
+       ],
+       "answer": 3,
+       "explanation": "Âm thanh báo cho con kia rằng đây chỉ là trò chơi."
+      },
+      {
+       "prompt": "The word \"catching\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "difficult to understand",
+        "easily spread to others",
+        "quick to disappear",
+        "pleasant to hear"
+       ],
+       "answer": 1,
+       "explanation": "Catching là dễ lây."
+      },
+      {
+       "prompt": "What is said about the event of 1962?",
+       "options": [
+        "It was probably connected with stress.",
+        "It lasted for only a few hours.",
+        "It was caused by a popular television show.",
+        "It made the students very happy."
+       ],
+       "answer": 0,
+       "explanation": "Các nhà nghiên cứu tin rằng các em bị căng thẳng nặng."
+      },
+      {
+       "prompt": "What is the purpose of paragraph 5?",
+       "options": [
+        "To show that laughter can also hurt people",
+        "To describe how groups are formed at school",
+        "To give advice on how to tell jokes",
+        "To explain why children enjoy playgrounds"
+       ],
+       "answer": 0,
+       "explanation": "Tiếng cười có thể chào đón người này nhưng loại người khác ra."
+      },
+      {
+       "prompt": "What does the writer say about laughter and health?",
+       "options": [
+        "It is better than any medicine.",
+        "It has no effect on the body.",
+        "It makes pain more difficult to bear.",
+        "Some claims about it are exaggerated."
+       ],
+       "answer": 3,
+       "explanation": "Chưa có bằng chứng tốt cho việc cười chữa bệnh nặng."
+      },
+      {
+       "prompt": "What does the writer mean by \"though not for the reason we thought\"?",
+       "options": [
+        "Laughter may help us because it brings us together.",
+        "Laughter may help us because it cures some serious diseases.",
+        "Laughter may be older than language.",
+        "Laughter may be harmful to our health."
+       ],
+       "answer": 0,
+       "explanation": "Lợi ích đến từ việc ở bên nhau chứ không phải từ bản thân tiếng cười."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "The Toad That Conquered a Continent",
+     "summaryVi": "Bài học từ loài cóc mía ở Úc.",
+     "passage": "In June 1935, a shipment of 102 toads arrived in the Australian state of Queensland from Hawaii. They were guests of honor. The sugar industry was losing a fortune to beetles whose young ate the roots of the cane, and the cane toad, a large and famously greedy native of Central and South America, was expected to eat the beetles in turn. The toads were fed, bred, and released by the thousand. A few experts protested that nobody had tested the idea. They were overruled.\n\nThe plan contained a flaw that a week of observation might have revealed. The beetles lived high on the stalks of the cane; the toads lived on the ground and were poor climbers. The two hardly ever met. What the toads found instead was a paradise of other insects, small animals, and pet food, and no natural enemies. Their skin carries a powerful poison, and Australian predators, which had no experience of toads, died with the first bite. Today there are thought to be some 200 million of them, and they have spread across the north of the continent at a speed that has increased with time.\n\nThat acceleration has itself become a scientific curiosity. The toads at the front of the advance have longer legs than those left behind. No one selected them; they selected themselves. Only the fastest arrive at the front, and since they breed there with others that are equally fast, each generation tends to outrun the last. Evolution, which we imagine as something that needs millions of years, has done this in about seventy.\n\nThe native animals have not been standing still, however. Some snakes in areas long occupied by toads now have smaller heads, and hence cannot swallow a toad big enough to kill them. Crows and certain other birds have learned to turn the animals onto their backs and eat them from the poison-free side. Scientists have even begun to give wild predators small toads, or sausages made of toad meat, that make them sick without killing them, in the hope that they will avoid the real thing. In some trials, the lesson has been well learned.\n\nIt would be comforting to file this story under the follies of a less enlightened age. Yet the men who released the toads were neither stupid nor careless by the standards of their day. They had a genuine problem, a promising solution, and pressure to act quickly, which is a fair description of most governments at most times. There have since been successful introductions of this kind, but they came after years of testing on whether the newcomer would eat anything else. The question that was not asked in 1935 is a short one, and it is worth asking of any bold solution. \"And what will it do then?\"",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "The reasons why toads are popular in Australia",
+        "A successful way of protecting sugar cane",
+        "The history of the sugar industry in Hawaii",
+        "An attempt to solve one problem that created a bigger one"
+       ],
+       "answer": 3,
+       "explanation": "Đưa cóc về diệt bọ cánh cứng lại gây ra tai họa lớn hơn."
+      },
+      {
+       "prompt": "Why were cane toads brought to Australia?",
+       "options": [
+        "To provide food for native animals",
+        "To control insects that were damaging crops",
+        "To be studied by scientists",
+        "To be sold as pets"
+       ],
+       "answer": 1,
+       "explanation": "Người ta mong cóc ăn bọ cánh cứng hại mía."
+      },
+      {
+       "prompt": "The word \"overruled\" in paragraph 1 is closest in meaning to",
+       "options": [
+        "proved to be wrong",
+        "asked to do more research",
+        "ignored by those in power",
+        "paid to keep silent"
+       ],
+       "answer": 2,
+       "explanation": "Overruled là bị người có quyền bác bỏ."
+      },
+      {
+       "prompt": "Why did the plan fail?",
+       "options": [
+        "The toads and the beetles lived in different places.",
+        "The toads were poisoned by the cane.",
+        "The beetles were much too large for the toads to swallow.",
+        "The toads did not survive the journey."
+       ],
+       "answer": 0,
+       "explanation": "Bọ ở trên cao thân mía, cóc ở dưới đất và leo kém."
+      },
+      {
+       "prompt": "Why did many Australian predators die?",
+       "options": [
+        "They had to compete with the toads for insects.",
+        "They did not know that the toads were poisonous.",
+        "They were attacked by large groups of toads.",
+        "They ate insects that had been poisoned."
+       ],
+       "answer": 1,
+       "explanation": "Thú săn mồi chưa từng gặp cóc nên cắn là chết vì độc."
+      },
+      {
+       "prompt": "What does the writer mean by \"they selected themselves\"?",
+       "options": [
+        "The fastest toads met and bred at the front.",
+        "The strongest toads killed the slower and weaker ones.",
+        "The toads refused to be moved by people.",
+        "The toads chose the best places to live."
+       ],
+       "answer": 0,
+       "explanation": "Con nhanh nhất tới tuyến đầu và sinh sản với nhau nên đời sau càng nhanh."
+      },
+      {
+       "prompt": "What is surprising about the change in the toads' legs?",
+       "options": [
+        "It affected only young toads.",
+        "It happened in a short time.",
+        "It made the toads slower.",
+        "It was planned by scientists."
+       ],
+       "answer": 1,
+       "explanation": "Tiến hóa thường nghĩ cần triệu năm, ở đây chỉ khoảng bảy mươi năm."
+      },
+      {
+       "prompt": "Why do scientists give small toads to wild predators?",
+       "options": [
+        "To teach them not to eat toads",
+        "To help them to gain weight",
+        "To find out which animals like toad meat",
+        "To reduce the number of large toads"
+       ],
+       "answer": 0,
+       "explanation": "Bị ốm một lần thì con vật sẽ tránh cóc thật."
+      },
+      {
+       "prompt": "What is the writer's opinion of the men who released the toads?",
+       "options": [
+        "They were unusually careless people who did not listen to anyone.",
+        "They cared only about their own profits.",
+        "They made a mistake that anyone might make under pressure.",
+        "They were ahead of their time."
+       ],
+       "answer": 2,
+       "explanation": "Tác giả nói họ không ngu ngốc hay cẩu thả theo chuẩn thời đó."
+      },
+      {
+       "prompt": "What does the final question encourage readers to do?",
+       "options": [
+        "Ask experts to explain how animals behave",
+        "Think about the later effects of a solution",
+        "Find quicker answers to problems",
+        "Avoid all new ideas"
+       ],
+       "answer": 1,
+       "explanation": "Câu hỏi \"rồi sau đó nó sẽ làm gì\" nhắc nghĩ tới hậu quả về sau."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

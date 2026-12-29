@@ -15,7 +15,8 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
   - Chạy lại không tạo bản trùng, đứt giữa chừng thì làm tiếp, không ghi đè mục quản trị viên đã sửa. Riêng đơn vị đã nạp thì sửa trong trang soạn, đổi tệp không cập nhật.
   - Gỡ: `--remove=<mã lô>` hoặc `--remove-license="CC BY"`. Mỗi mục ghi nguồn, giấy phép và mã lô.
 - Nội dung B1 (29/12/2026): 2.436 từ (mỗi từ 1 ví dụ), 16 bộ từ, 20 chủ đề ngữ pháp, 20 đơn vị, 20 truyện (7 truyện tranh).
-- Đề luyện thi tự soạn (29/12/2026): 2 đề TOEIC Reading 100 câu, 5 đề VSTEP Đọc 40 câu, câu nào cũng có giải thích. Loại lô `exam`, cần migration `1788491100000`.
+- Nội dung B2 (29/12/2026): 2.738 từ (mỗi từ 1 ví dụ), 18 chủ đề ngữ pháp, 11 truyện. Tổng: 80 chủ đề ngữ pháp, 60 truyện. Chưa có bộ từ và đơn vị B2.
+- Đề luyện thi tự soạn (29/12/2026): 6 đề TOEIC Reading 100 câu, 15 đề VSTEP Đọc 40 câu, tổng 1.200 câu, câu nào cũng có giải thích. Loại lô `exam`, cần migration `1788491100000`.
   - Đề không có hàng chờ duyệt: nạp xong là người học thấy ngay, kể cả khi bỏ `--publish`. Lệnh nạp tự thêm nhánh Reading của TOEIC và VSTEP vào cấu trúc kỳ thi nếu chưa có, nhánh quản trị viên đã nhập thì giữ nguyên.
   - `POST /user/question/practice/start` giữ các câu chung đoạn đọc đi cùng nhau, và nhận thêm `assessmentId` để luyện trọn một đề.
   - Chưa quy ra điểm TOEIC hay bậc VSTEP, chỉ báo số câu đúng. Chưa có phần nghe. Chưa có giáo viên đọc lại.

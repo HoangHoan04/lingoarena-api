@@ -1,0 +1,1330 @@
+{
+ "code": "toeic-doc-03",
+ "kind": "exam",
+ "title": "TOEIC Reading, lô 3",
+ "level": "B1",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "TOEIC",
+ "skill": {
+  "code": "READING",
+  "name": "Reading",
+  "nameEn": "Reading",
+  "questionCount": 100,
+  "durationSeconds": 4500
+ },
+ "parts": [
+  {
+   "code": "READING_5",
+   "name": "Part 5: Điền câu",
+   "nameEn": "Incomplete Sentences",
+   "partNumber": 5,
+   "questionCount": 30,
+   "instructions": "Chọn từ hoặc cụm từ đúng nhất để điền vào chỗ trống."
+  },
+  {
+   "code": "READING_6",
+   "name": "Part 6: Điền đoạn văn",
+   "nameEn": "Text Completion",
+   "partNumber": 6,
+   "questionCount": 16,
+   "instructions": "Đọc văn bản rồi chọn từ, cụm từ hoặc câu đúng nhất cho từng chỗ trống."
+  },
+  {
+   "code": "READING_7",
+   "name": "Part 7: Đọc hiểu",
+   "nameEn": "Reading Comprehension",
+   "partNumber": 7,
+   "questionCount": 54,
+   "instructions": "Đọc văn bản rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "toeic-doc-de-3",
+   "title": "TOEIC Reading, đề 3",
+   "description": "100 câu tự soạn theo cấu trúc phần Đọc của TOEIC, 75 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B1",
+   "durationSeconds": 4500,
+   "groups": [
+    {
+     "part": "READING_5",
+     "cefrLevel": "B1",
+     "questions": [
+      {
+       "prompt": "The warehouse ___ will be closed on Friday for a routine inspection.",
+       "options": [
+        "entered",
+        "enter",
+        "enters",
+        "entrance"
+       ],
+       "answer": 3,
+       "explanation": "Sau warehouse và trước will be cần danh từ làm chủ ngữ: warehouse entrance."
+      },
+      {
+       "prompt": "Mr. Okoye has worked for the bank ___ more than fifteen years.",
+       "options": [
+        "during",
+        "for",
+        "since",
+        "from"
+       ],
+       "answer": 1,
+       "explanation": "Trước một khoảng thời gian (fifteen years) dùng for."
+      },
+      {
+       "prompt": "Please submit your travel request ___ two weeks before your trip.",
+       "options": [
+        "at most of",
+        "at first",
+        "at least",
+        "at last"
+       ],
+       "answer": 2,
+       "explanation": "At least two weeks nghĩa là ít nhất hai tuần."
+      },
+      {
+       "prompt": "The new software allows users ___ their files from any device.",
+       "options": [
+        "open",
+        "opening",
+        "to open",
+        "opened"
+       ],
+       "answer": 2,
+       "explanation": "Cấu trúc allow somebody to do something."
+      },
+      {
+       "prompt": "Our prices are lower than ___ of most other stores in the area.",
+       "options": [
+        "that",
+        "those",
+        "them",
+        "they"
+       ],
+       "answer": 1,
+       "explanation": "Those thay cho danh từ số nhiều prices."
+      },
+      {
+       "prompt": "The chef uses only ___ grown vegetables in her restaurant.",
+       "options": [
+        "localize",
+        "locally",
+        "location",
+        "local"
+       ],
+       "answer": 1,
+       "explanation": "Bổ nghĩa cho grown cần trạng từ locally."
+      },
+      {
+       "prompt": "Neither the manager nor the assistants ___ available this morning.",
+       "options": [
+        "are",
+        "has been",
+        "was",
+        "is"
+       ],
+       "answer": 0,
+       "explanation": "Với neither ... nor, động từ chia theo từ gần nhất là assistants."
+      },
+      {
+       "prompt": "The museum will extend its opening hours ___ the holiday season.",
+       "options": [
+        "when",
+        "while",
+        "during",
+        "among"
+       ],
+       "answer": 2,
+       "explanation": "During đi với cụm danh từ, while đi với mệnh đề."
+      },
+      {
+       "prompt": "Ms. Petrov asked for a room that is ___ enough for sixty people.",
+       "options": [
+        "large",
+        "larger",
+        "largely",
+        "largest"
+       ],
+       "answer": 0,
+       "explanation": "Trước enough dùng tính từ ở dạng nguyên: large enough."
+      },
+      {
+       "prompt": "The contract must be signed by both parties ___ work can begin.",
+       "options": [
+        "unless",
+        "before",
+        "despite",
+        "because of"
+       ],
+       "answer": 1,
+       "explanation": "Hợp đồng cần ký trước khi bắt đầu công việc."
+      },
+      {
+       "prompt": "The marketing team came up with a highly ___ idea for the campaign.",
+       "options": [
+        "create",
+        "creative",
+        "creatively",
+        "creation"
+       ],
+       "answer": 1,
+       "explanation": "Trước danh từ idea và sau highly cần tính từ creative."
+      },
+      {
+       "prompt": "If the package does not arrive tomorrow, we ___ a new one.",
+       "options": [
+        "sending",
+        "would have sent",
+        "sent",
+        "will send"
+       ],
+       "answer": 3,
+       "explanation": "Câu điều kiện loại 1: if + hiện tại đơn, will + động từ."
+      },
+      {
+       "prompt": "The hotel offers free transportation ___ the airport and the city center.",
+       "options": [
+        "between",
+        "among",
+        "across",
+        "along"
+       ],
+       "answer": 0,
+       "explanation": "Between ... and ... nối hai địa điểm."
+      },
+      {
+       "prompt": "Employees who wish to ___ in the health program should contact Ms. Bell.",
+       "options": [
+        "join",
+        "attend",
+        "register for",
+        "participate"
+       ],
+       "answer": 3,
+       "explanation": "Participate đi với in. Attend và join không có giới từ in."
+      },
+      {
+       "prompt": "The company's profits rose ___ after it opened stores in Asia.",
+       "options": [
+        "sharply",
+        "sharpen",
+        "sharp",
+        "sharpness"
+       ],
+       "answer": 0,
+       "explanation": "Bổ nghĩa cho động từ rose cần trạng từ sharply."
+      },
+      {
+       "prompt": "All visitors are required to show a valid form of ___ at the front gate.",
+       "options": [
+        "identity card holder",
+        "identify",
+        "identification",
+        "identical"
+       ],
+       "answer": 2,
+       "explanation": "A form of identification là một loại giấy tờ tùy thân."
+      },
+      {
+       "prompt": "The road was closed, ___ we had to take a longer route.",
+       "options": [
+        "so",
+        "but",
+        "nor",
+        "or"
+       ],
+       "answer": 0,
+       "explanation": "Đường đóng là nguyên nhân, đi đường vòng là kết quả nên dùng so."
+      },
+      {
+       "prompt": "The printer on the third floor ___ repaired at the moment.",
+       "options": [
+        "has",
+        "is",
+        "was been",
+        "is being"
+       ],
+       "answer": 3,
+       "explanation": "At the moment và nghĩa bị động: is being repaired."
+      },
+      {
+       "prompt": "Ms. Lindqvist is ___ for hiring and training new staff.",
+       "options": [
+        "respected",
+        "reasonable",
+        "responsible",
+        "reliable"
+       ],
+       "answer": 2,
+       "explanation": "Be responsible for là chịu trách nhiệm về việc gì."
+      },
+      {
+       "prompt": "The conference room has recently been ___ with new video equipment.",
+       "options": [
+        "arranged",
+        "supplied to",
+        "equipped",
+        "invested"
+       ],
+       "answer": 2,
+       "explanation": "Be equipped with nghĩa là được trang bị thứ gì."
+      },
+      {
+       "prompt": "We regret to inform you that the position has ___ been filled.",
+       "options": [
+        "already",
+        "soon",
+        "still",
+        "yet"
+       ],
+       "answer": 0,
+       "explanation": "Already đứng giữa has và been, nghĩa là đã rồi."
+      },
+      {
+       "prompt": "The brochure describes the services ___ our clinic provides.",
+       "options": [
+        "what",
+        "where",
+        "who",
+        "that"
+       ],
+       "answer": 3,
+       "explanation": "Đại từ quan hệ thay cho vật services là that."
+      },
+      {
+       "prompt": "Because of high ___, the shop has ordered five hundred more bicycles.",
+       "options": [
+        "claim",
+        "demand",
+        "request",
+        "command"
+       ],
+       "answer": 1,
+       "explanation": "High demand là nhu cầu mua cao."
+      },
+      {
+       "prompt": "Mr. Sato prefers to write his speeches ___ rather than use an assistant.",
+       "options": [
+        "himself",
+        "he",
+        "his",
+        "him"
+       ],
+       "answer": 0,
+       "explanation": "Himself nhấn mạnh tự ông làm lấy."
+      },
+      {
+       "prompt": "The training video is only ten minutes ___, so please watch all of it.",
+       "options": [
+        "long",
+        "length",
+        "lengthy",
+        "lengthen"
+       ],
+       "answer": 0,
+       "explanation": "Số đo + minutes long: dài mười phút."
+      },
+      {
+       "prompt": "The bakery's reputation is built ___ quality and friendly service.",
+       "options": [
+        "with",
+        "in",
+        "on",
+        "by"
+       ],
+       "answer": 2,
+       "explanation": "Be built on something là được xây dựng dựa trên điều gì."
+      },
+      {
+       "prompt": "Customers are encouraged to leave their ___ on our Web site.",
+       "options": [
+        "commentators",
+        "comments",
+        "commented",
+        "commenting"
+       ],
+       "answer": 1,
+       "explanation": "Sau their cần danh từ chỉ điều được viết ra: comments."
+      },
+      {
+       "prompt": "The price of the tour includes meals ___ not drinks.",
+       "options": [
+        "or",
+        "but",
+        "so",
+        "if"
+       ],
+       "answer": 1,
+       "explanation": "But not nghĩa là nhưng không gồm."
+      },
+      {
+       "prompt": "The construction of the new stadium is expected to ___ two years.",
+       "options": [
+        "last for a while",
+        "spend",
+        "take",
+        "cost"
+       ],
+       "answer": 2,
+       "explanation": "Take + thời gian: mất hai năm. Spend cần chủ ngữ là người."
+      },
+      {
+       "prompt": "___ the heavy rain, more than three hundred people came to the opening.",
+       "options": [
+        "Although",
+        "Because",
+        "Despite",
+        "However"
+       ],
+       "answer": 2,
+       "explanation": "Trước cụm danh từ dùng despite, although cần mệnh đề."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B1",
+     "title": "New recycling bins",
+     "summaryVi": "Thông báo nội bộ về thùng rác tái chế mới.",
+     "passage": "To: All staff\nFrom: Office Services\n\nStarting Monday, there will be three recycling bins in every kitchen area. The blue bin is for paper, the green bin is for glass, and the yellow bin is for plastic and metal. Please make sure that all containers are empty and clean ___(1)___ you put them in a bin.\n\nThe small bins under your desks will be ___(2)___ at the end of this week. We know that this is a change in habit. ___(3)___ In other offices, similar programs have reduced waste by almost half.\n\nIf you have any questions, please speak to Marta Ruiz, who is ___(4)___ the program.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "until",
+        "during",
+        "so that",
+        "before"
+       ],
+       "answer": 3,
+       "explanation": "Rửa sạch trước khi bỏ vào thùng nên dùng before."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "removing",
+        "removal",
+        "remove",
+        "removed"
+       ],
+       "answer": 3,
+       "explanation": "Thùng rác bị lấy đi nên dùng bị động will be removed."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "Paper is more expensive than it was last year.",
+        "The kitchen will be closed for repairs.",
+        "However, we believe that it is worth the effort.",
+        "Your new desk will arrive on Monday."
+       ],
+       "answer": 2,
+       "explanation": "Câu trước thừa nhận phải đổi thói quen, câu sau nêu lợi ích, nên ở giữa nói việc này đáng làm."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "in place of",
+        "in front of",
+        "in charge of",
+        "in favor"
+       ],
+       "answer": 2,
+       "explanation": "In charge of nghĩa là phụ trách."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B1",
+     "title": "Riverside Dental Clinic",
+     "summaryVi": "Thư nhắc lịch khám răng.",
+     "passage": "Dear Mr. Novak,\n\nOur records show that your last visit to our clinic was more than six months ago. Regular checkups are the best way to ___(1)___ problems before they become serious.\n\nWe now offer appointments on Saturday mornings for patients who are ___(2)___ to come during the week. You can choose a time on our Web site or call our front desk. ___(3)___\n\nWhen you come in, please bring your insurance card, as some companies have changed ___(4)___ rules this year.\n\nWe look forward to seeing you soon.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "protect",
+        "postpone",
+        "pretend",
+        "prevent"
+       ],
+       "answer": 3,
+       "explanation": "Prevent problems là ngăn ngừa vấn đề."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "unlikely",
+        "unaware",
+        "unable",
+        "unwilling to"
+       ],
+       "answer": 2,
+       "explanation": "Unable to come nghĩa là không thể đến."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "Your teeth were cleaned at that time.",
+        "Saturday is usually the busiest day for shops.",
+        "The clinic was opened by two brothers.",
+        "Either way, it will take only a few minutes."
+       ],
+       "answer": 3,
+       "explanation": "Câu trước nêu hai cách đặt lịch, either way nối tiếp tự nhiên."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "whose",
+        "they",
+        "its",
+        "their"
+       ],
+       "answer": 3,
+       "explanation": "Thay cho some companies (số nhiều) dùng their."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B2",
+     "title": "Tilden Bridge to close",
+     "summaryVi": "Bản tin về việc đóng cầu để sửa.",
+     "passage": "TILDEN (April 3) - The Tilden Bridge will be closed to all traffic from April 15 until the end of June, city officials ___(1)___ yesterday. Engineers discovered several cracks in the bridge during an inspection in February.\n\n\"The bridge is not in danger of falling,\" said chief engineer Alan Moss. \"But if we wait, the repairs will become far more ___(2)___.\"\n\nDuring the work, drivers will have to use the Route 9 bridge, which is six kilometers to the north. ___(3)___ To help residents, the city will run a free ferry for people on foot and on bicycles.\n\nLocal shop owners are worried about losing customers. The city has ___(4)___ to put up signs reminding visitors that the shops remain open.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "announcement",
+        "announced",
+        "will announce",
+        "announcing"
+       ],
+       "answer": 1,
+       "explanation": "Có yesterday nên dùng quá khứ đơn announced."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "costs",
+        "cost",
+        "costing",
+        "costly"
+       ],
+       "answer": 3,
+       "explanation": "Sau become far more cần tính từ costly."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "This is expected to add about fifteen minutes to most trips.",
+        "Mr. Moss has lived in Tilden all his life.",
+        "The ferry was sold to a private owner in March.",
+        "The inspection was the first of its kind in the country."
+       ],
+       "answer": 0,
+       "explanation": "This chỉ việc phải đi vòng qua cầu khác nên mất thêm thời gian."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "persuaded",
+        "prevented",
+        "promised",
+        "informed"
+       ],
+       "answer": 2,
+       "explanation": "Promise to do something là hứa làm gì. Các từ kia không đi trực tiếp với to V."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B1",
+     "title": "Thank you for joining",
+     "summaryVi": "Thư cảm ơn tình nguyện viên dọn bãi biển.",
+     "passage": "Dear volunteers,\n\nThank you for taking part in Saturday's beach cleanup. More than 150 people came, which is twice ___(1)___ many as last year. Together we collected almost two tons of trash in only four hours.\n\n___(2)___ The most unusual item was a wooden piano stool! Photographs of the day are now on our Web site, and you are ___(3)___ to download and share them.\n\nOur next event will be held on September 14. If you would like to help us plan it, please come to the meeting at the community center ___(4)___ Thursday evening.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "as",
+        "than",
+        "so",
+        "very"
+       ],
+       "answer": 0,
+       "explanation": "Cấu trúc so sánh gấp mấy lần: twice as many as."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "We hope that the weather will be better.",
+        "Volunteers should wear comfortable shoes.",
+        "The beach is open all year round.",
+        "Most of it was plastic bottles and bags."
+       ],
+       "answer": 3,
+       "explanation": "Câu trước nói số rác, câu sau nói món lạ nhất, nên ở giữa nói rác chủ yếu là gì."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "welcoming",
+        "welcome",
+        "a welcome",
+        "welcomed by"
+       ],
+       "answer": 1,
+       "explanation": "You are welcome to do something là bạn cứ tự nhiên làm gì."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "by the",
+        "on",
+        "in",
+        "at"
+       ],
+       "answer": 1,
+       "explanation": "Trước buổi của một ngày cụ thể dùng on: on Thursday evening."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Sign at a parking garage",
+     "summaryVi": "Biển báo ở bãi đỗ xe nhiều tầng.",
+     "passage": "MARKET STREET GARAGE\n\nFirst 30 minutes: free\nEach additional hour: $3\nMaximum per day: $18\n\n- Pay at the machines on Level 1 before you return to your car.\n- After you pay, you have 15 minutes to leave.\n- Lost ticket: you will be charged the daily maximum.\n- Spaces on Level 2 are for monthly customers only.",
+     "questions": [
+      {
+       "prompt": "Where should drivers pay?",
+       "options": [
+        "At the exit gate",
+        "On Level 2",
+        "On Level 1",
+        "In their cars"
+       ],
+       "answer": 2,
+       "explanation": "Biển ghi trả tiền tại máy ở tầng 1 trước khi quay lại xe."
+      },
+      {
+       "prompt": "How much must a driver pay if the ticket is lost?",
+       "options": [
+        "$3",
+        "$15",
+        "$18",
+        "$30"
+       ],
+       "answer": 2,
+       "explanation": "Mất vé thì bị tính mức tối đa một ngày, là 18 đô."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Text message chain",
+     "summaryVi": "Hai đồng nghiệp nhắn tin về chiếc máy chiếu.",
+     "passage": "Priya Nair (9:12 A.M.)\nGood morning, Owen. Are you in the office yet?\n\nOwen Clarke (9:13 A.M.)\nJust got here. What do you need?\n\nPriya Nair (9:14 A.M.)\nI'm at the client's building, and their projector won't turn on. We start at ten.\n\nOwen Clarke (9:15 A.M.)\nThe small one in our meeting room is free. I could be there in twenty minutes by taxi.\n\nPriya Nair (9:15 A.M.)\nYou're a lifesaver. Ask for me at the front desk.\n\nOwen Clarke (9:16 A.M.)\nWill do. Should I bring the sample boxes, too?\n\nPriya Nair (9:17 A.M.)\nNo need. I have them with me.",
+     "questions": [
+      {
+       "prompt": "At 9:15 A.M., what does Ms. Nair mean when she writes, \"You're a lifesaver\"?",
+       "options": [
+        "She thinks that the taxi is safe.",
+        "She is grateful for Mr. Clarke's help.",
+        "She wants Mr. Clarke to call a doctor.",
+        "She has had a small accident."
+       ],
+       "answer": 1,
+       "explanation": "Owen đề nghị mang máy chiếu tới nên cô cảm ơn anh đã cứu nguy."
+      },
+      {
+       "prompt": "What will Mr. Clarke bring?",
+       "options": [
+        "Some sample boxes",
+        "A projector",
+        "A laptop computer",
+        "A meeting schedule"
+       ],
+       "answer": 1,
+       "explanation": "Anh sẽ mang chiếc máy chiếu nhỏ trong phòng họp. Hộp mẫu thì Priya đã có."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Label on a food product",
+     "summaryVi": "Nhãn trên gói xúp ăn liền.",
+     "passage": "GOLDEN SPOON VEGETABLE SOUP\n\nServes 2\n\n1. Pour the contents of the packet into 500 ml of cold water.\n2. Heat slowly, stirring all the time, until the soup boils.\n3. Cook for five more minutes over low heat.\n\nFor a creamier soup, use half water and half milk.\n\nContains celery and wheat. Made in a factory that also handles nuts.\nBest before: see top of packet.\nStore in a cool, dry place. After opening, use within 24 hours.",
+     "questions": [
+      {
+       "prompt": "What are users told to do while the soup is heating?",
+       "options": [
+        "Pour in cold water",
+        "Cover the pot",
+        "Add nuts to it",
+        "Keep stirring it"
+       ],
+       "answer": 3,
+       "explanation": "Bước 2 ghi phải khuấy liên tục."
+      },
+      {
+       "prompt": "How can the taste of the soup be changed?",
+       "options": [
+        "By replacing some of the water with milk",
+        "By cooking it for twenty-four hours",
+        "By adding more celery and wheat",
+        "By using hot water at the beginning"
+       ],
+       "answer": 0,
+       "explanation": "Dùng một nửa nước một nửa sữa thì xúp béo hơn."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "E-mail about a lost item",
+     "summaryVi": "Thư hỏi về chiếc áo khoác bỏ quên.",
+     "passage": "To: info@halvorsenconcerthall.example\nFrom: Diego Fuentes\nDate: March 9\nSubject: Gray coat\n\nHello,\n\nI attended the piano concert at your hall last night and left my coat behind. It is a long gray wool coat with black buttons, and there is a pair of leather gloves in the left pocket.\n\nI was sitting in row F, seat 12, but I do not think that the coat is there, because I moved to an empty seat in row C after the break in order to see the pianist's hands. I probably put it over the back of the chair in front of me.\n\nI am leaving for Madrid on Thursday morning, so I would be grateful if you could call me before then. If you find it later, my sister, who lives near the hall, can collect it. My number is 555-0142.\n\nThank you for your help,\nDiego Fuentes",
+     "questions": [
+      {
+       "prompt": "What is the purpose of the e-mail?",
+       "options": [
+        "To ask about something that was lost",
+        "To complain about a seat",
+        "To praise the performance of a pianist",
+        "To buy tickets for a concert"
+       ],
+       "answer": 0,
+       "explanation": "Ông viết để hỏi chiếc áo khoác để quên."
+      },
+      {
+       "prompt": "Why did Mr. Fuentes change seats?",
+       "options": [
+        "To avoid a noisy person",
+        "To sit with his sister",
+        "To be near the exit",
+        "To get a better view"
+       ],
+       "answer": 3,
+       "explanation": "Ông chuyển lên hàng C để nhìn thấy tay nghệ sĩ."
+      },
+      {
+       "prompt": "What does Mr. Fuentes say about his sister?",
+       "options": [
+        "She bought the leather gloves for him.",
+        "She is traveling to Madrid.",
+        "She can pick up the coat.",
+        "She went to the concert with him."
+       ],
+       "answer": 2,
+       "explanation": "Nếu tìm thấy muộn hơn thì chị em của ông ở gần đó có thể đến lấy."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Article: The quiet bus",
+     "summaryVi": "Bài báo về tuyến xe buýt không tiếng ồn.",
+     "passage": "HAMPTON VALLEY (May 12) - On most city buses, passengers talk on the phone, play videos, and listen to music. On Route 22, they do none of these things. For the past three months, the bus company Valley Lines has run it as a \"quiet bus,\" and the results have surprised even the people who had the idea.\n\n\"We expected complaints,\" says company director Ruth Amadi. \"Instead, the number of passengers on that route has gone up by 18 percent.\" According to a company survey, many of the new passengers used to drive to work. They now use the forty-minute trip to read, sleep, or prepare for the day.\n\nThe rules are simple. Phones must be silent, and conversations must be short and soft. There are no fines. Drivers do not enforce the rules, and passengers rarely need to be reminded. \"People just look at you,\" laughs Tomas Berg, who takes the bus every morning. \"That is enough.\"\n\nNot everyone is happy. Parents of small children say that they feel unwelcome, and the company has responded by adding a regular bus that leaves five minutes after each quiet one. Valley Lines plans to introduce quiet buses on two more routes in the fall.",
+     "questions": [
+      {
+       "prompt": "What is the article mainly about?",
+       "options": [
+        "A new bus station in Hampton Valley",
+        "A successful change to a bus service",
+        "A rise in the price of bus tickets",
+        "A problem with noisy bus engines"
+       ],
+       "answer": 1,
+       "explanation": "Bài nói về chuyến xe buýt yên lặng thu hút thêm khách."
+      },
+      {
+       "prompt": "What did Ms. Amadi expect?",
+       "options": [
+        "That more people would use the bus",
+        "That passengers would be unhappy",
+        "That drivers would ask for higher pay",
+        "That the survey would take a long time"
+       ],
+       "answer": 1,
+       "explanation": "Bà nói đã nghĩ sẽ bị phàn nàn."
+      },
+      {
+       "prompt": "What does Mr. Berg suggest about the rules?",
+       "options": [
+        "Passengers follow them without being told.",
+        "They are difficult to understand.",
+        "Passengers must pay if they break them.",
+        "Drivers explain them every morning."
+       ],
+       "answer": 0,
+       "explanation": "Ông nói chỉ cần mọi người nhìn là đủ, không cần nhắc."
+      },
+      {
+       "prompt": "How did the company help parents of small children?",
+       "options": [
+        "By giving them special seats",
+        "By offering them cheaper tickets",
+        "By changing the rules on quiet buses",
+        "By running additional regular buses"
+       ],
+       "answer": 3,
+       "explanation": "Công ty thêm một chuyến thường chạy sau chuyến yên lặng năm phút."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Online chat discussion",
+     "summaryVi": "Nhóm làm việc bàn về gian hàng ở hội chợ.",
+     "passage": "Yuki Mori [2:05 P.M.]\nHi, team. The trade fair in Leeds is three weeks away. Where are we with the booth?\n\nCarl Benson [2:06 P.M.]\nThe panels were printed yesterday. They look great, but one has the old phone number on it.\n\nYuki Mori [2:07 P.M.]\nOh, no. Can it be fixed?\n\nCarl Benson [2:08 P.M.]\nThe printer can make a new one by Friday. It's $90, and it was our mistake, not theirs.\n\nYuki Mori [2:09 P.M.]\nGo ahead. We can't have people calling the wrong office.\n\nAmina Diallo [2:10 P.M.]\nI've booked the hotel for four people. Is Peter still coming? He hasn't answered my e-mails.\n\nYuki Mori [2:11 P.M.]\nHe's been in the factory all week, and there's no signal there. I'll see him tonight.\n\nAmina Diallo [2:12 P.M.]\nThanks. I need to know by tomorrow, or we'll pay for his room anyway.\n\nCarl Benson [2:13 P.M.]\nOne more thing. Who is driving the van? I can't, because my license has expired.\n\nAmina Diallo [2:14 P.M.]\nI can do it if someone helps me load it.",
+     "questions": [
+      {
+       "prompt": "What problem does Mr. Benson report?",
+       "options": [
+        "Some information on a panel is wrong.",
+        "A panel was damaged on the way.",
+        "The printer has raised its prices.",
+        "The panels have not been printed."
+       ],
+       "answer": 0,
+       "explanation": "Một tấm in nhầm số điện thoại cũ."
+      },
+      {
+       "prompt": "At 2:09 P.M., what does Ms. Mori mean when she writes, \"Go ahead\"?",
+       "options": [
+        "Mr. Benson should call the old number.",
+        "Mr. Benson should leave for Leeds.",
+        "Mr. Benson should order a new panel.",
+        "Mr. Benson should speak before the others."
+       ],
+       "answer": 2,
+       "explanation": "Cô đồng ý cho in lại tấm mới giá 90 đô."
+      },
+      {
+       "prompt": "Why has Peter not answered the e-mails?",
+       "options": [
+        "He cannot receive them where he is working.",
+        "He is staying at a hotel in Leeds.",
+        "He has decided not to go to the fair.",
+        "He is angry about the mistake."
+       ],
+       "answer": 0,
+       "explanation": "Anh ở nhà máy cả tuần và ở đó không có sóng."
+      },
+      {
+       "prompt": "What does Ms. Diallo offer to do?",
+       "options": [
+        "Cancel a room",
+        "Visit the factory",
+        "Drive a vehicle",
+        "Renew a license"
+       ],
+       "answer": 2,
+       "explanation": "Cô nhận lái xe tải nhỏ nếu có người giúp chất hàng."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Letter from Weston Water Company",
+     "summaryVi": "Thư báo công ty nước đổi đồng hồ đo.",
+     "passage": "Weston Water Company\n45 Canal Road, Weston\n\nAugust 2\n\nDear customer,\n\nThis fall we are replacing all of the water meters in your street. The new meters send information to us automatically, so nobody will need to visit your home to read them. You will also be able to see how much water you use each day on our Web site.\n\nThe work takes about forty minutes, and your water will be turned off for part of that time. An adult must be at home. There is no charge.\n\nPlease choose a date by returning the enclosed card before August 20. If we do not hear from you, we will select a date for you and inform you by mail.\n\nAll of our workers carry a photo card. Please ask to see it before you let anyone in.\n\nSincerely,\nHelen Stroud\nCustomer Relations",
+     "questions": [
+      {
+       "prompt": "What is an advantage of the new meters?",
+       "options": [
+        "They make the water cleaner.",
+        "They can be installed by customers.",
+        "They cost less than the old ones.",
+        "They do not have to be read by a visitor."
+       ],
+       "answer": 3,
+       "explanation": "Đồng hồ tự gửi số liệu nên không cần người đến đọc."
+      },
+      {
+       "prompt": "What should customers do by August 20?",
+       "options": [
+        "Send back a card",
+        "Pay for a meter",
+        "Visit the company's office",
+        "Turn off the water"
+       ],
+       "answer": 0,
+       "explanation": "Khách trả lại tấm thẻ kèm theo để chọn ngày."
+      },
+      {
+       "prompt": "What does Ms. Stroud advise customers to do?",
+       "options": [
+        "Leave the door open for workers",
+        "Take a photograph of the old meter",
+        "Check the worker's identification",
+        "Save water during the fall"
+       ],
+       "answer": 2,
+       "explanation": "Bà nhắc xem thẻ có ảnh trước khi cho người vào nhà."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Job announcement",
+     "summaryVi": "Tin tuyển người quản lý hiệu sách.",
+     "passage": "STORE MANAGER - PAGE ONE BOOKS\n\nPage One Books, an independent bookstore with two locations, is looking for a manager for its Garner Street store.\n\nThe manager will:\n- lead a team of six\n- choose and order books for children and teenagers\n- organize at least two public events each month\n\nWe are looking for someone with three or more years of experience in retail. Experience in a bookstore is helpful but not necessary. You must be able to work on Saturdays. Sundays and Mondays are free.\n\nWe offer a good salary, four weeks of vacation, and 40 percent off all books.\n\nTo apply, send your resume and a one-page letter about a book that changed your life to jobs@pageonebooks.example by June 1.",
+     "questions": [
+      {
+       "prompt": "What is a requirement for the job?",
+       "options": [
+        "Having worked in a bookstore",
+        "Speaking a second language",
+        "Having a university degree",
+        "Being available on Saturdays"
+       ],
+       "answer": 3,
+       "explanation": "Tin ghi phải làm được thứ Bảy. Kinh nghiệm ở hiệu sách không bắt buộc."
+      },
+      {
+       "prompt": "What is one duty of the manager?",
+       "options": [
+        "Planning events",
+        "Opening a third store",
+        "Writing books for children",
+        "Designing advertisements"
+       ],
+       "answer": 0,
+       "explanation": "Người quản lý tổ chức ít nhất hai sự kiện mỗi tháng."
+      },
+      {
+       "prompt": "What is unusual about the application?",
+       "options": [
+        "Applicants must buy something first.",
+        "Applicants must write about a book.",
+        "Applicants must bring six references.",
+        "Applicants must apply in person."
+       ],
+       "answer": 1,
+       "explanation": "Người nộp đơn phải viết một trang về cuốn sách đã thay đổi đời mình."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Web page: Community garden",
+     "summaryVi": "Trang giới thiệu vườn cộng đồng cho thuê luống.",
+     "passage": "FERN HILL COMMUNITY GARDEN\n\nGrow your own vegetables in the heart of the city!\n\nOur garden has 48 plots of 10 square meters each. Members pay $60 a year, which includes water, basic tools, and advice from our expert gardener, Joe Pratt, who is here every Wednesday afternoon.\n\nAll of our plots are taken at the moment. You can add your name to the waiting list on the \"Join\" page. People usually wait about eight months.\n\nIn return for a plot, members agree to\n- use no chemicals\n- help with one garden workday each season\n- keep the paths beside their plots clear\n\nDon't want to wait? On the first Sunday of every month, anyone may come to our garden market from 9 A.M. to noon.",
+     "questions": [
+      {
+       "prompt": "What is NOT included in the yearly fee?",
+       "options": [
+        "Water",
+        "Seeds",
+        "Advice",
+        "Tools"
+       ],
+       "answer": 1,
+       "explanation": "Phí gồm nước, dụng cụ cơ bản và tư vấn, không nói đến hạt giống."
+      },
+      {
+       "prompt": "What is stated about the plots?",
+       "options": [
+        "None of them are free now.",
+        "They are different sizes.",
+        "They must be paid for each month.",
+        "They are only for expert gardeners."
+       ],
+       "answer": 0,
+       "explanation": "Hiện mọi luống đều đã có người thuê."
+      },
+      {
+       "prompt": "What are members required to do?",
+       "options": [
+        "Bring their own chemicals",
+        "Sell vegetables at the market",
+        "Work on Wednesday afternoons",
+        "Take part in workdays"
+       ],
+       "answer": 3,
+       "explanation": "Thành viên phải góp một ngày làm vườn mỗi mùa."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Memo: Shared desks",
+     "summaryVi": "Thông báo về việc dùng chung bàn làm việc.",
+     "passage": "To: All staff, Denton office\nFrom: Gareth Wynn, Facilities Manager\nDate: October 4\nSubject: Changes to seating\n\nSince we introduced flexible working in the spring, an average of 45 percent of our desks have been empty on any given day. At the same time, teams have told us that they cannot find rooms in which to meet. We have therefore decided to turn part of the second floor into meeting space.\n\nFrom November 1, staff in Sales and Marketing will no longer have their own desks. Instead, they will reserve one through the company app, up to two weeks ahead. Each person will be given a locker for personal items. Finance and Human Resources will not be affected, because they handle private documents.\n\nI realize that some of you will miss having a place of your own. We will try the new arrangement for three months and then ask for your opinions before we make a final decision.",
+     "questions": [
+      {
+       "prompt": "Why is the change being made?",
+       "options": [
+        "Many desks are not being used.",
+        "Employees asked for larger desks.",
+        "The company is hiring more staff.",
+        "The second floor needs repairs."
+       ],
+       "answer": 0,
+       "explanation": "Trung bình 45 phần trăm bàn bỏ trống trong khi thiếu phòng họp."
+      },
+      {
+       "prompt": "Who will keep their own desks?",
+       "options": [
+        "Staff who work with private documents",
+        "Staff who live far from the office",
+        "Employees who have lockers",
+        "Members of the sales team"
+       ],
+       "answer": 0,
+       "explanation": "Phòng Tài chính và Nhân sự xử lý giấy tờ mật nên không đổi."
+      },
+      {
+       "prompt": "What will happen after three months?",
+       "options": [
+        "The meeting rooms will be closed.",
+        "Employees will be asked what they think.",
+        "All departments will move to a new building.",
+        "The app will be replaced by another."
+       ],
+       "answer": 1,
+       "explanation": "Sau ba tháng công ty hỏi ý kiến rồi mới quyết định."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Advertisement and e-mail",
+     "summaryVi": "Quảng cáo khóa học lái xe tải và thư hỏi.",
+     "passage": "ROADWISE DRIVING SCHOOL\nBecome a professional truck driver in six weeks!\n\nWeekday course: Monday to Friday, 8 A.M. - 2 P.M., six weeks, $2,400\nWeekend course: Saturday and Sunday, 8 A.M. - 5 P.M., ten weeks, $2,600\nOne-day refresher course for licensed drivers: $180\n\n- Classes of no more than five students\n- 92 percent of our students pass the test the first time\n- Help with finding a job after the course\n\nYou must be at least 21 years old and have held a car license for two years.\nPay the full amount two weeks before the course begins and save $100.\n---\nTo: office@roadwise.example\nFrom: Bernard Osei\nDate: January 8\nSubject: Course in February\n\nDear Sir or Madam,\n\nI am interested in learning to drive a truck. I work in a warehouse from Monday to Friday, so there is only one course that I can attend. Could you tell me when the next one starts?\n\nI am 34 and have driven a car since I was 20. I should mention that I wear glasses. Is this a problem?\n\nA friend of mine, Lucia Marin, took your course last year and now drives for a supermarket. She told me that your teachers were patient, which is important to me, as I get nervous during tests.\n\nI would like to pay everything early in order to get the lower price.\n\nYours faithfully,\nBernard Osei",
+     "questions": [
+      {
+       "prompt": "What is indicated about Roadwise Driving School?",
+       "options": [
+        "It has offices in several cities.",
+        "Its classes are small.",
+        "It teaches only beginners.",
+        "It lends trucks to businesses."
+       ],
+       "answer": 1,
+       "explanation": "Mỗi lớp không quá năm học viên."
+      },
+      {
+       "prompt": "What is the purpose of the one-day course?",
+       "options": [
+        "To prepare people for a job interview",
+        "To introduce the school to visitors",
+        "To help drivers practice again",
+        "To teach people to drive a car"
+       ],
+       "answer": 2,
+       "explanation": "Refresher course là khóa ôn lại cho người đã có bằng."
+      },
+      {
+       "prompt": "How much will Mr. Osei probably pay?",
+       "options": [
+        "$2,300",
+        "$2,400",
+        "$2,600",
+        "$2,500"
+       ],
+       "answer": 3,
+       "explanation": "Ông chỉ học được cuối tuần, giá 2.600 đô, trả sớm được giảm 100 đô."
+      },
+      {
+       "prompt": "How did Mr. Osei learn about the teachers?",
+       "options": [
+        "From the school's Web site",
+        "From a former student",
+        "From his employer",
+        "From a newspaper"
+       ],
+       "answer": 1,
+       "explanation": "Bạn ông là Lucia Marin từng học ở đây kể lại."
+      },
+      {
+       "prompt": "What does Mr. Osei ask about?",
+       "options": [
+        "How long the course lasts",
+        "Whether he can get a job at a supermarket",
+        "Whether he can wear glasses",
+        "How old the students must be"
+       ],
+       "answer": 2,
+       "explanation": "Ông hỏi đeo kính có phải là trở ngại không."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Schedule and text message",
+     "summaryVi": "Lịch phim ở rạp và tin nhắn hẹn bạn.",
+     "passage": "LUMEN CINEMA - Saturday, October 12\n\nScreen 1: The Long Harbor (120 minutes) - 1:00 P.M., 4:00 P.M., 7:30 P.M.\nScreen 2: Robots on Holiday (95 minutes, family film) - 11:00 A.M., 2:00 P.M.\nScreen 2: Midnight Letters (140 minutes, in French with English subtitles) - 5:00 P.M., 8:15 P.M.\nScreen 3: Kings of the Ice (documentary, 80 minutes) - 3:15 P.M., 6:00 P.M.\n\nTickets $12. All shows before 3:00 P.M. are $8.\nThe director of Kings of the Ice will answer questions after the 6:00 P.M. show.\n---\nFrom: Hannah Weiss\nTo: Leo Marchetti\nHi, Leo! Can you still go to the movies on Saturday? I finish work at three, so the early shows are out. I'd love to hear the director talk, but my train home leaves at 7:45, and I don't want to have to run out in the middle. How about the French film at five? Oh, wait. That's too long as well. Let's see the harbor one at four, and then we can have a quick dinner across the street. I'll buy the tickets online if you get the food!",
+     "questions": [
+      {
+       "prompt": "What is true about Robots on Holiday?",
+       "options": [
+        "It is shown on two screens.",
+        "All of its shows are at the lower price.",
+        "It is the longest film of the day.",
+        "It is not suitable for children."
+       ],
+       "answer": 1,
+       "explanation": "Cả hai suất đều trước 3 giờ chiều nên giá 8 đô."
+      },
+      {
+       "prompt": "What will happen after the 6:00 P.M. show?",
+       "options": [
+        "Someone will answer questions.",
+        "The cinema will close early.",
+        "Free food will be served.",
+        "A French film will be shown."
+       ],
+       "answer": 0,
+       "explanation": "Đạo diễn sẽ trả lời câu hỏi sau suất 6 giờ."
+      },
+      {
+       "prompt": "Why does Ms. Weiss not want to see the 6:00 P.M. show?",
+       "options": [
+        "She has already seen the film.",
+        "She does not like documentaries.",
+        "She has to work until seven.",
+        "She might miss her train."
+       ],
+       "answer": 3,
+       "explanation": "Tàu của cô chạy lúc 7 giờ 45 nên sợ phải bỏ về giữa chừng."
+      },
+      {
+       "prompt": "Which film does Ms. Weiss suggest?",
+       "options": [
+        "Robots on Holiday",
+        "The Long Harbor",
+        "Kings of the Ice",
+        "Midnight Letters"
+       ],
+       "answer": 1,
+       "explanation": "Cô chọn phim \"harbor\" lúc bốn giờ."
+      },
+      {
+       "prompt": "What does Ms. Weiss ask Mr. Marchetti to do?",
+       "options": [
+        "Meet her at the station",
+        "Pay for a meal",
+        "Order the tickets",
+        "Finish work early"
+       ],
+       "answer": 1,
+       "explanation": "Cô mua vé, còn anh lo đồ ăn."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Article, e-mail, and list",
+     "summaryVi": "Bài báo về giải thưởng cửa hàng nhỏ, thư và danh sách kết quả.",
+     "passage": "SMALL SHOPS, BIG IDEAS\n\n(June 3) - The Carrick Business Association is once again looking for the best small shops in the city. Any shop with fewer than ten employees may enter the contest, which is now in its twelfth year.\n\nThere are four prizes: Best Window, Best Service, Best New Shop, and Greenest Shop. New shops must have opened within the past eighteen months. Winners will receive $1,000 each and a free page in the association's magazine.\n\nShops may enter themselves or be suggested by customers. Entries close on June 30. Members of the public can vote from July 1 to July 20, and the winners will be named on July 28 at a dinner at the Carrick Hotel.\n---\nTo: contest@carrickbusiness.example\nFrom: Sofia Brandt\nDate: June 18\nSubject: A shop you should know about\n\nHello,\n\nI would like to suggest Refill, on Mercer Street, for the Greenest Shop prize. Customers bring their own jars and bottles and fill them with rice, oil, soap, and so on. The owner, Kofi Mensah, told me that his customers have saved more than 9,000 plastic packages since the shop opened in February of this year.\n\nI am not a relative or a friend, only a customer who used to drive to a supermarket every week and now walks five minutes instead.\n\nRegards,\nSofia Brandt\n---\nCARRICK BUSINESS ASSOCIATION - CONTEST WINNERS\n\nBest Window: Hollis Toys, Bank Street\nBest Service: Marino Shoe Repair, Station Road\nBest New Shop: Refill, Mercer Street\nGreenest Shop: Second Thread Clothing, Mercer Street\n\nA total of 6,412 votes were received, the highest number in the history of the contest. Congratulations to everyone who took part!",
+     "questions": [
+      {
+       "prompt": "What is indicated about the contest?",
+       "options": [
+        "It is paid for by a hotel.",
+        "It is open to all businesses.",
+        "It takes place twice a year.",
+        "It has been held before."
+       ],
+       "answer": 3,
+       "explanation": "Cuộc thi đã sang năm thứ mười hai."
+      },
+      {
+       "prompt": "What is a condition for entering the contest?",
+       "options": [
+        "Having a small number of employees",
+        "Selling products made in Carrick",
+        "Paying an entry fee of $1,000",
+        "Being a member of the association"
+       ],
+       "answer": 0,
+       "explanation": "Cửa hàng phải có dưới mười nhân viên."
+      },
+      {
+       "prompt": "What does Ms. Brandt say about herself?",
+       "options": [
+        "She has won a prize before.",
+        "She owns a supermarket.",
+        "She lives near the shop.",
+        "She works for Mr. Mensah."
+       ],
+       "answer": 2,
+       "explanation": "Giờ cô đi bộ năm phút là đến cửa hàng."
+      },
+      {
+       "prompt": "What is suggested about Refill?",
+       "options": [
+        "It received more votes than any other shop in the city.",
+        "It moved to Mercer Street from Bank Street.",
+        "It won a different prize from the one Ms. Brandt suggested.",
+        "It has been open for more than two years."
+       ],
+       "answer": 2,
+       "explanation": "Cô đề cử giải Greenest Shop nhưng cửa hàng được giải Best New Shop."
+      },
+      {
+       "prompt": "What will Hollis Toys receive?",
+       "options": [
+        "A place in next year's contest",
+        "A new shop window",
+        "A dinner for ten people",
+        "A page in a magazine"
+       ],
+       "answer": 3,
+       "explanation": "Mỗi cửa hàng thắng giải được 1.000 đô và một trang miễn phí trên tạp chí."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Notice, e-mail, and schedule",
+     "summaryVi": "Lớp học buổi tối của công ty, thư đăng ký và lịch học.",
+     "passage": "LEARN AT LUNCH\nFree classes for all employees of Norbury Insurance\n\nFrom September we will offer lunchtime classes in Room 4B. Each class lasts 45 minutes and meets once a week for eight weeks. You may bring your lunch.\n\nTuesdays: Spanish for Beginners (Ms. Ortiz)\nWednesdays: Better Presentations (Mr. Hale)\nThursdays: Spreadsheets, Level 2 (Ms. Chowdhury)\n\nEach class is limited to twelve people. To sign up, write to Dana Fox in Human Resources by August 25. Please ask your manager first.\n---\nTo: Dana Fox\nFrom: Ivan Petkov\nDate: August 21\nSubject: Learn at Lunch\n\nHi, Dana,\n\nI'd like to join two classes this fall if that is allowed. My first choice is Ms. Chowdhury's class. I took her Level 1 class last year, and it saves me hours every week.\n\nI would also like to join the presentations class. I have to speak at the annual meeting in November, and I'm already losing sleep over it! My manager, Ms. Lund, has agreed to both.\n\nOne question: I will be on a business trip during the second week of the program. Will it be possible to catch up?\n\nThanks,\nIvan\n---\nLEARN AT LUNCH - FINAL SCHEDULE\n\nSpanish for Beginners - Tuesdays from September 10 - 12 students\nBetter Presentations - Wednesdays from September 11 - 9 students\nSpreadsheets, Level 2 - Mondays from September 9 - 12 students (new day)\n\nAll classes will be recorded. Students who miss a class can ask Dana Fox for a link to the video.",
+     "questions": [
+      {
+       "prompt": "What is stated about the classes?",
+       "options": [
+        "They are held in the evening.",
+        "Managers must attend them.",
+        "They cost $45 each.",
+        "Employees can eat during them."
+       ],
+       "answer": 3,
+       "explanation": "Thông báo ghi được mang bữa trưa vào lớp."
+      },
+      {
+       "prompt": "Why does Mr. Petkov want to join Mr. Hale's class?",
+       "options": [
+        "He was told to do so by Ms. Lund.",
+        "He wants to become a teacher.",
+        "He is worried about giving a talk.",
+        "He needs to use spreadsheets better."
+       ],
+       "answer": 2,
+       "explanation": "Mr. Hale dạy thuyết trình, ông phải phát biểu ở cuộc họp tháng Mười một và lo mất ngủ."
+      },
+      {
+       "prompt": "What is suggested about Mr. Petkov?",
+       "options": [
+        "He will miss the annual meeting.",
+        "He speaks Spanish well.",
+        "He has studied with Ms. Chowdhury before.",
+        "He works in Human Resources."
+       ],
+       "answer": 2,
+       "explanation": "Ông đã học lớp Level 1 của cô năm ngoái."
+      },
+      {
+       "prompt": "What has changed since the notice was written?",
+       "options": [
+        "The number of weeks",
+        "The teacher of one class",
+        "The room for the classes",
+        "The day of one class"
+       ],
+       "answer": 3,
+       "explanation": "Lớp bảng tính chuyển từ thứ Năm sang thứ Hai."
+      },
+      {
+       "prompt": "How can Mr. Petkov make up for the class that he will miss?",
+       "options": [
+        "By watching a video",
+        "By going to another class",
+        "By meeting Mr. Hale after work",
+        "By reading Ms. Chowdhury's notes"
+       ],
+       "answer": 0,
+       "explanation": "Các lớp đều được ghi hình, xin đường dẫn từ Dana Fox."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Menu, review, and reply",
+     "summaryVi": "Thực đơn quán ăn, nhận xét và lời đáp.",
+     "passage": "THE COPPER KETTLE - LUNCH MENU\nServed Monday to Saturday, 11:30 A.M. - 2:30 P.M.\n\nSoup of the day with bread - $7\nGrilled fish with rice - $14\nMushroom pie (vegetarian) - $12\nChicken salad - $11\nLunch deal: any main dish, a drink, and a dessert - $17\n\nWe bake all of our bread and desserts here every morning.\nPlease tell your server about any food allergies.\n---\nREVIEW\nPosted by Colin Archer, May 6\nThree stars out of five\n\nI met two coworkers here for lunch last Friday. The food was excellent, especially the mushroom pie, and all three of us chose the lunch deal, which is good value. However, we waited nearly forty minutes for our meals, and one of us had to leave for a meeting before dessert. When we mentioned this to the server, he was polite and brought us coffee at no charge, but he could not explain the delay. I would go back, but only on a day when I am not in a hurry.\n---\nREPLY FROM THE OWNER\nPosted by Greta Solano, May 8\n\nThank you for your honest review, Mr. Archer. I am sorry about the wait. One of our two ovens stopped working that morning, and we should have told our guests when they sat down. It has now been replaced.\n\nIf you show this message on your next visit, we would like to give you and your coworkers the desserts that one of you missed. And if you are ever short of time, you can order by phone before you arrive, and your food will be ready when you walk in.",
+     "questions": [
+      {
+       "prompt": "What is indicated about The Copper Kettle?",
+       "options": [
+        "It charges extra for desserts in the lunch deal.",
+        "It makes its own bread.",
+        "It is open for lunch every day.",
+        "It serves only vegetarian food."
+       ],
+       "answer": 1,
+       "explanation": "Quán nướng bánh mì và món tráng miệng tại chỗ mỗi sáng."
+      },
+      {
+       "prompt": "How much did Mr. Archer's group probably pay in total?",
+       "options": [
+        "$17",
+        "$36",
+        "$42",
+        "$51"
+       ],
+       "answer": 3,
+       "explanation": "Ba người đều chọn suất trưa 17 đô, tổng là 51 đô."
+      },
+      {
+       "prompt": "What does Mr. Archer praise?",
+       "options": [
+        "The design of the restaurant",
+        "The quality of the food",
+        "The speed of the service",
+        "The size of the portions"
+       ],
+       "answer": 1,
+       "explanation": "Ông nói đồ ăn rất ngon, nhất là bánh nấm."
+      },
+      {
+       "prompt": "What caused the problem on Friday?",
+       "options": [
+        "Too few servers were working.",
+        "The restaurant had too many reservations.",
+        "Some kitchen equipment was broken.",
+        "A delivery of fish arrived late."
+       ],
+       "answer": 2,
+       "explanation": "Một trong hai lò nướng bị hỏng sáng hôm đó."
+      },
+      {
+       "prompt": "What does Ms. Solano suggest that Mr. Archer do when he is in a hurry?",
+       "options": [
+        "Call before he comes",
+        "Come before 11:30 A.M.",
+        "Ask for a table near the kitchen",
+        "Order only a dessert"
+       ],
+       "answer": 0,
+       "explanation": "Bà khuyên gọi điện đặt món trước khi đến."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

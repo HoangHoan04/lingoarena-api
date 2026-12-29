@@ -1,0 +1,1330 @@
+{
+ "code": "toeic-doc-06",
+ "kind": "exam",
+ "title": "TOEIC Reading, lô 6",
+ "level": "B1",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "TOEIC",
+ "skill": {
+  "code": "READING",
+  "name": "Reading",
+  "nameEn": "Reading",
+  "questionCount": 100,
+  "durationSeconds": 4500
+ },
+ "parts": [
+  {
+   "code": "READING_5",
+   "name": "Part 5: Điền câu",
+   "nameEn": "Incomplete Sentences",
+   "partNumber": 5,
+   "questionCount": 30,
+   "instructions": "Chọn từ hoặc cụm từ đúng nhất để điền vào chỗ trống."
+  },
+  {
+   "code": "READING_6",
+   "name": "Part 6: Điền đoạn văn",
+   "nameEn": "Text Completion",
+   "partNumber": 6,
+   "questionCount": 16,
+   "instructions": "Đọc văn bản rồi chọn từ, cụm từ hoặc câu đúng nhất cho từng chỗ trống."
+  },
+  {
+   "code": "READING_7",
+   "name": "Part 7: Đọc hiểu",
+   "nameEn": "Reading Comprehension",
+   "partNumber": 7,
+   "questionCount": 54,
+   "instructions": "Đọc văn bản rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "toeic-doc-de-6",
+   "title": "TOEIC Reading, đề 6",
+   "description": "100 câu tự soạn theo cấu trúc phần Đọc của TOEIC, 75 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B1",
+   "durationSeconds": 4500,
+   "groups": [
+    {
+     "part": "READING_5",
+     "cefrLevel": "B1",
+     "questions": [
+      {
+       "prompt": "The elevator is out of order, so please ___ the stairs.",
+       "options": [
+        "using",
+        "used",
+        "to use",
+        "use"
+       ],
+       "answer": 3,
+       "explanation": "Please + động từ nguyên mẫu."
+      },
+      {
+       "prompt": "The annual report must be ___ before the end of the week.",
+       "options": [
+        "completing",
+        "complete",
+        "completed",
+        "completion"
+       ],
+       "answer": 2,
+       "explanation": "Must be + V3 là bị động: phải được hoàn thành."
+      },
+      {
+       "prompt": "Ms. Novak is the ___ experienced engineer on our team.",
+       "options": [
+        "most",
+        "very",
+        "more",
+        "much"
+       ],
+       "answer": 0,
+       "explanation": "So sánh nhất với tính từ dài: the most experienced."
+      },
+      {
+       "prompt": "The store is open ___ 9 A.M. to 8 P.M. every day.",
+       "options": [
+        "since",
+        "at",
+        "between",
+        "from"
+       ],
+       "answer": 3,
+       "explanation": "From ... to ... chỉ khoảng thời gian."
+      },
+      {
+       "prompt": "Mr. Ito was given an award for his ___ to the project.",
+       "options": [
+        "contributed",
+        "contribution",
+        "contributor",
+        "contribute"
+       ],
+       "answer": 1,
+       "explanation": "Sau his cần danh từ chỉ sự đóng góp: contribution to."
+      },
+      {
+       "prompt": "All bags must be ___ under the seat in front of you.",
+       "options": [
+        "placed",
+        "held on",
+        "spent",
+        "taken"
+       ],
+       "answer": 0,
+       "explanation": "Place something under the seat là đặt dưới ghế."
+      },
+      {
+       "prompt": "The new restaurant is popular with both tourists ___ local people.",
+       "options": [
+        "but",
+        "and",
+        "or",
+        "nor"
+       ],
+       "answer": 1,
+       "explanation": "Both ... and ... là cả hai."
+      },
+      {
+       "prompt": "We are looking for a person ___ can speak both Spanish and Portuguese.",
+       "options": [
+        "which",
+        "whose",
+        "who",
+        "whom"
+       ],
+       "answer": 2,
+       "explanation": "Thay cho người, làm chủ ngữ của can speak nên dùng who."
+      },
+      {
+       "prompt": "The price of coffee has risen ___ over the past two years.",
+       "options": [
+        "steadier",
+        "steady",
+        "steadiness",
+        "steadily"
+       ],
+       "answer": 3,
+       "explanation": "Bổ nghĩa cho has risen cần trạng từ steadily."
+      },
+      {
+       "prompt": "The meeting was moved to a larger room because ___ people came than expected.",
+       "options": [
+        "more",
+        "much",
+        "many",
+        "most"
+       ],
+       "answer": 0,
+       "explanation": "Có than nên dùng so sánh hơn more."
+      },
+      {
+       "prompt": "Ms. Silva will not be able to come, ___ she will send her assistant.",
+       "options": [
+        "but",
+        "that",
+        "or",
+        "if"
+       ],
+       "answer": 0,
+       "explanation": "Hai ý trái chiều nối bằng but."
+      },
+      {
+       "prompt": "The bridge is expected ___ in March of next year.",
+       "options": [
+        "open",
+        "opened",
+        "to open",
+        "opening"
+       ],
+       "answer": 2,
+       "explanation": "Be expected to + động từ nguyên mẫu."
+      },
+      {
+       "prompt": "Please contact the front desk ___ you have lost your room key.",
+       "options": [
+        "whether or",
+        "that",
+        "unless",
+        "if"
+       ],
+       "answer": 3,
+       "explanation": "Nêu điều kiện: nếu bị mất chìa khóa."
+      },
+      {
+       "prompt": "The company provides its employees ___ free parking.",
+       "options": [
+        "for",
+        "to",
+        "of",
+        "with"
+       ],
+       "answer": 3,
+       "explanation": "Provide somebody with something."
+      },
+      {
+       "prompt": "The road work caused a long ___ this morning.",
+       "options": [
+        "delay",
+        "delaying",
+        "delayed",
+        "delays"
+       ],
+       "answer": 0,
+       "explanation": "A long + danh từ số ít delay."
+      },
+      {
+       "prompt": "Our sales team ___ three new clients since the beginning of the month.",
+       "options": [
+        "was gaining",
+        "has gained",
+        "gains",
+        "gained"
+       ],
+       "answer": 1,
+       "explanation": "Có since nên dùng hiện tại hoàn thành."
+      },
+      {
+       "prompt": "The hotel is within walking ___ of the main square.",
+       "options": [
+        "way",
+        "distance",
+        "length",
+        "far"
+       ],
+       "answer": 1,
+       "explanation": "Within walking distance là đủ gần để đi bộ."
+      },
+      {
+       "prompt": "The instructions were so ___ that nobody could follow them.",
+       "options": [
+        "confusing",
+        "confusion",
+        "confused",
+        "confuse"
+       ],
+       "answer": 0,
+       "explanation": "Vật gây bối rối nên dùng confusing."
+      },
+      {
+       "prompt": "Customers may return items ___ thirty days of purchase.",
+       "options": [
+        "along",
+        "within",
+        "among",
+        "until"
+       ],
+       "answer": 1,
+       "explanation": "Within thirty days là trong vòng ba mươi ngày."
+      },
+      {
+       "prompt": "The director thanked the staff for ___ hard work.",
+       "options": [
+        "theirs",
+        "they",
+        "their",
+        "them"
+       ],
+       "answer": 2,
+       "explanation": "Trước cụm danh từ hard work cần tính từ sở hữu."
+      },
+      {
+       "prompt": "Mr. Reyes had his car ___ at the garage near his office.",
+       "options": [
+        "repaired",
+        "repair",
+        "to repair",
+        "repairing"
+       ],
+       "answer": 0,
+       "explanation": "Cấu trúc have something done: nhờ người sửa xe."
+      },
+      {
+       "prompt": "The train was ___ full that some passengers had to stand.",
+       "options": [
+        "such",
+        "enough",
+        "too",
+        "so"
+       ],
+       "answer": 3,
+       "explanation": "So + tính từ + that."
+      },
+      {
+       "prompt": "Tickets for the concert will go ___ sale on Monday morning.",
+       "options": [
+        "in",
+        "at",
+        "on",
+        "for"
+       ],
+       "answer": 2,
+       "explanation": "Go on sale là bắt đầu được bán."
+      },
+      {
+       "prompt": "The bank ___ its opening hours last month to serve more customers.",
+       "options": [
+        "grew",
+        "increased up",
+        "extended",
+        "expanded to"
+       ],
+       "answer": 2,
+       "explanation": "Extend opening hours là kéo dài giờ mở cửa."
+      },
+      {
+       "prompt": "You will receive a reminder ___ days before your appointment.",
+       "options": [
+        "every",
+        "little",
+        "much",
+        "several"
+       ],
+       "answer": 3,
+       "explanation": "Several + danh từ số nhiều days."
+      },
+      {
+       "prompt": "The manager is responsible for making sure that all orders are filled ___.",
+       "options": [
+        "correct",
+        "correction",
+        "correctly",
+        "corrected"
+       ],
+       "answer": 2,
+       "explanation": "Bổ nghĩa cho are filled cần trạng từ correctly."
+      },
+      {
+       "prompt": "The new law requires that every building ___ inspected once a year.",
+       "options": [
+        "has been",
+        "is being",
+        "be",
+        "was"
+       ],
+       "answer": 2,
+       "explanation": "Sau require that dùng động từ nguyên mẫu: be inspected."
+      },
+      {
+       "prompt": "___ of the applicants had enough experience for the position.",
+       "options": [
+        "None",
+        "Anyone",
+        "Nobody",
+        "No one"
+       ],
+       "answer": 0,
+       "explanation": "None of + danh từ số nhiều. No one và nobody không đi với of."
+      },
+      {
+       "prompt": "The gallery is planning an ___ of modern photography this spring.",
+       "options": [
+        "exhibit to",
+        "exhibitor",
+        "exhibited",
+        "exhibition"
+       ],
+       "answer": 3,
+       "explanation": "An exhibition of là cuộc triển lãm về gì."
+      },
+      {
+       "prompt": "The tour was canceled ___ to the bad weather.",
+       "options": [
+        "result",
+        "due",
+        "because",
+        "since"
+       ],
+       "answer": 1,
+       "explanation": "Due to + cụm danh từ nghĩa là do."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B1",
+     "title": "Office move",
+     "summaryVi": "Thư báo khách hàng về việc dời văn phòng.",
+     "passage": "Dear clients,\n\nWe are happy to announce that Baxter Design is moving. After eight years on Pine Street, we ___(1)___ need more space for our growing team. From July 1, you will find us at 25 Lakeview Drive.\n\nOur phone number and e-mail addresses will not change. ___(2)___ During the last week of June, however, it may take us a little ___(3)___ than usual to answer your messages.\n\nWe would like to celebrate with you. Please join us ___(4)___ drinks and snacks on Thursday, July 11, at 5 P.M.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "ever",
+        "yet",
+        "ago",
+        "now"
+       ],
+       "answer": 3,
+       "explanation": "Now need nghĩa là bây giờ cần."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "You can continue to reach us in the same way.",
+        "Our prices will go up in July.",
+        "Please send us your new address.",
+        "Pine Street is a busy place."
+       ],
+       "answer": 0,
+       "explanation": "Câu trước nói số điện thoại không đổi, nên câu này nói vẫn liên lạc như cũ."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "longer",
+        "long",
+        "length",
+        "longest"
+       ],
+       "answer": 0,
+       "explanation": "Có than nên dùng so sánh hơn longer."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "at",
+        "for",
+        "with",
+        "of"
+       ],
+       "answer": 1,
+       "explanation": "Join us for drinks là đến cùng dùng đồ uống."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B1",
+     "title": "How to clean your keyboard",
+     "summaryVi": "Hướng dẫn vệ sinh bàn phím.",
+     "passage": "A dirty keyboard can stop working properly. To clean ___(1)___, first turn off your computer and unplug the keyboard. Turn it upside down and shake it gently so that dust and food fall out.\n\nNext, wipe the keys with a soft cloth that is slightly wet. ___(2)___ Too much liquid can damage the parts inside.\n\nFinally, let the keyboard dry ___(3)___ at least one hour before you plug it in again. If you do this once a month, your keyboard will ___(4)___ much longer.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "you",
+        "yourself",
+        "yours",
+        "your"
+       ],
+       "answer": 2,
+       "explanation": "Yours thay cho your keyboard."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "Keyboards come in many different colors.",
+        "Never pour water directly onto the keyboard.",
+        "Buy a new cloth every week.",
+        "Turn on the computer and open a program."
+       ],
+       "answer": 1,
+       "explanation": "Câu sau cảnh báo quá nhiều chất lỏng làm hỏng máy, nên câu này dặn đừng đổ nước."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "since",
+        "by",
+        "for",
+        "during"
+       ],
+       "answer": 2,
+       "explanation": "For + khoảng thời gian at least one hour."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "spend",
+        "last",
+        "end",
+        "keep"
+       ],
+       "answer": 1,
+       "explanation": "Last long là dùng được lâu."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B2",
+     "title": "New ferry service",
+     "summaryVi": "Bản tin về tuyến phà mới.",
+     "passage": "SELDON (June 17) - A new ferry between Seldon and Marsh Island will begin service on July 1. The trip will take twenty-five minutes, ___(1)___ the journey by road takes an hour and a half.\n\nThe electric ferry was built in Norway and can carry 150 passengers and forty bicycles. ___(2)___ Residents near the harbor had complained about the noise of the old diesel boats for years.\n\n\"We hope that people will leave their cars at home,\" said project manager Astrid Nilsen. To ___(3)___ them to do so, the company will offer free trips during the first week. After that, a one-way ticket will cost $6, and children under five will travel free if they are ___(4)___ by an adult.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "despite",
+        "during",
+        "so",
+        "while"
+       ],
+       "answer": 3,
+       "explanation": "While nối hai ý đối chiếu: đi phà 25 phút, còn đường bộ mất tiếng rưỡi."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "It is painted red and white.",
+        "It will be sold after one year.",
+        "Norway has a long coast.",
+        "It is also almost silent."
+       ],
+       "answer": 3,
+       "explanation": "Câu sau nói dân từng phàn nàn về tiếng ồn tàu cũ, nên câu này nói phà mới rất êm."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "encourage",
+        "encouragement",
+        "courage",
+        "encouraging"
+       ],
+       "answer": 0,
+       "explanation": "To + động từ nguyên mẫu chỉ mục đích."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "accompanied",
+        "accomplished",
+        "accustomed",
+        "accounted"
+       ],
+       "answer": 0,
+       "explanation": "Accompanied by an adult là có người lớn đi cùng."
+      }
+     ]
+    },
+    {
+     "part": "READING_6",
+     "cefrLevel": "B1",
+     "title": "Feedback on your visit",
+     "summaryVi": "Thư mời khách đánh giá dịch vụ.",
+     "passage": "Dear Mr. Grant,\n\nThank you for visiting our service center on October 2. We hope that you are satisfied ___(1)___ the repair of your washing machine.\n\nWe would be grateful if you could take a few minutes to complete a short survey. ___(2)___ We read every comment, and many of our recent improvements were suggested by customers ___(3)___ you.\n\nAs a thank-you, we will send you a coupon ___(4)___ $10 for your next visit.",
+     "questions": [
+      {
+       "prompt": "Chỗ trống (1)",
+       "options": [
+        "at",
+        "with",
+        "of",
+        "for"
+       ],
+       "answer": 1,
+       "explanation": "Be satisfied with là hài lòng với."
+      },
+      {
+       "prompt": "Chỗ trống (2)",
+       "options": [
+        "The machine is made in Italy.",
+        "It was a cold day in October.",
+        "It has only five questions.",
+        "Our center will be closed next week."
+       ],
+       "answer": 2,
+       "explanation": "Câu trước nhờ làm khảo sát ngắn, câu này nói rõ chỉ có năm câu hỏi."
+      },
+      {
+       "prompt": "Chỗ trống (3)",
+       "options": [
+        "as",
+        "similar",
+        "alike",
+        "like"
+       ],
+       "answer": 3,
+       "explanation": "Customers like you là những khách như bạn."
+      },
+      {
+       "prompt": "Chỗ trống (4)",
+       "options": [
+        "price",
+        "valuable",
+        "worth",
+        "cost"
+       ],
+       "answer": 2,
+       "explanation": "Worth + số tiền: trị giá 10 đô."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Sign at a swimming pool",
+     "summaryVi": "Bảng nội quy hồ bơi.",
+     "passage": "RIVERSIDE POOL - RULES\n\n- Take a shower before you enter the water.\n- Swimming caps must be worn in the main pool.\n- No running, no diving at the shallow end.\n- Children under 8 must be in the water with an adult.\n- Lanes 1 and 2 are for fast swimmers. Please choose the right lane.\n\nLost something? Ask at the ticket office. Items are kept for 30 days.",
+     "questions": [
+      {
+       "prompt": "What must swimmers do in the main pool?",
+       "options": [
+        "Wear a cap",
+        "Stay with a child",
+        "Swim in lanes 1 and 2",
+        "Show their ticket"
+       ],
+       "answer": 0,
+       "explanation": "Nội quy ghi phải đội mũ bơi ở hồ chính."
+      },
+      {
+       "prompt": "What is indicated about lost items?",
+       "options": [
+        "They are kept for a limited time.",
+        "They must be reported in writing.",
+        "They are left beside the pool.",
+        "They are sent to the owner."
+       ],
+       "answer": 0,
+       "explanation": "Đồ thất lạc được giữ 30 ngày."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Text message chain",
+     "summaryVi": "Nhắn tin về hoa cho lễ khai trương.",
+     "passage": "Gloria Mendes (11:05 A.M.)\nHi, Ken. The flowers have arrived, but they're all yellow. Didn't we order white?\n\nKen Fujita (11:07 A.M.)\nYes, we did. I have the order in front of me.\n\nGloria Mendes (11:08 A.M.)\nThe driver is still here. Should I send them back?\n\nKen Fujita (11:09 A.M.)\nThe opening is at two. There's no time.\n\nGloria Mendes (11:10 A.M.)\nThey do look cheerful, actually. And our logo has some yellow in it.\n\nKen Fujita (11:11 A.M.)\nThen let's keep them. I'll ask the shop for a discount.\n\nGloria Mendes (11:12 A.M.)\nGood idea. I'll start putting them on the tables.",
+     "questions": [
+      {
+       "prompt": "What is the problem with the flowers?",
+       "options": [
+        "They were sent to the wrong place.",
+        "They are the wrong color.",
+        "They are not fresh.",
+        "They arrived too late."
+       ],
+       "answer": 1,
+       "explanation": "Đặt hoa trắng mà giao hoa vàng."
+      },
+      {
+       "prompt": "At 11:09 A.M., what does Mr. Fujita mean when he writes, \"There's no time\"?",
+       "options": [
+        "The driver has to leave at once.",
+        "New flowers could not come before the event.",
+        "The event has already started.",
+        "He is too busy to look at the order."
+       ],
+       "answer": 1,
+       "explanation": "Khai trương lúc hai giờ nên không kịp đổi hoa."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Warranty card",
+     "summaryVi": "Phiếu bảo hành ấm điện.",
+     "passage": "BRIGHTWELL ELECTRIC KETTLE\nTWO-YEAR GUARANTEE\n\nIf your kettle stops working within two years of the date of purchase, we will repair or replace it free of charge.\n\nThis guarantee does not cover\n- damage caused by dropping the kettle\n- the use of the kettle in a business\n- the normal collection of minerals inside the kettle\n\nTo make a claim, send the kettle and a copy of your receipt to the address on the back of this card. Please do not return it to the store. Repairs usually take ten working days.",
+     "questions": [
+      {
+       "prompt": "When will the company repair a kettle for free?",
+       "options": [
+        "When it has been used in a hotel",
+        "When the customer has dropped it",
+        "When it breaks during normal use at home",
+        "When it is three years old"
+       ],
+       "answer": 2,
+       "explanation": "Bảo hành không gồm làm rơi hay dùng cho kinh doanh, và chỉ trong hai năm."
+      },
+      {
+       "prompt": "What must a customer send with the kettle?",
+       "options": [
+        "A letter from the store",
+        "Proof of purchase",
+        "The original box",
+        "Ten dollars for mailing"
+       ],
+       "answer": 1,
+       "explanation": "Phải gửi kèm bản sao hóa đơn."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "E-mail about a book order",
+     "summaryVi": "Thư về đơn đặt sách cho lớp học.",
+     "passage": "To: orders@fairviewbooks.example\nFrom: Simone Achterberg\nDate: August 19\nSubject: Order 5521\n\nHello,\n\nLast week I ordered 28 copies of \"World Geography, Book 2\" for my class. The box arrived this morning, and I was glad to see it so early, since school starts on September 2. Unfortunately, it contained 28 copies of Book 3.\n\nCould you please send the correct books as soon as possible? I will need them by August 30 at the latest, because I plan to write the students' names in them before the first day.\n\nI am happy to return the other books, but I would like you to send someone to collect them. The box weighs almost twenty kilograms, and I do not have a car.\n\nOne more thing: the package also included a map of the world that I had not ordered. If it was meant as a gift, thank you. My students will love it. If not, I will put it back in the box.\n\nBest regards,\nSimone Achterberg",
+     "questions": [
+      {
+       "prompt": "What is the main problem?",
+       "options": [
+        "Too few books were sent.",
+        "The wrong books were sent.",
+        "Some of the books were damaged.",
+        "The books arrived too late."
+       ],
+       "answer": 1,
+       "explanation": "Cô đặt Book 2 nhưng nhận Book 3."
+      },
+      {
+       "prompt": "What does Ms. Achterberg ask the company to do?",
+       "options": [
+        "Pick up a box from her",
+        "Write names in the books",
+        "Send a second map",
+        "Give her a larger discount"
+       ],
+       "answer": 0,
+       "explanation": "Cô nhờ cử người đến lấy thùng sách vì nặng và không có xe."
+      },
+      {
+       "prompt": "What does Ms. Achterberg say about the map?",
+       "options": [
+        "She is not sure whether it was a gift.",
+        "She has already sent it back.",
+        "She ordered it for her students.",
+        "She found a mistake in it."
+       ],
+       "answer": 0,
+       "explanation": "Nếu là quà thì cảm ơn, nếu không thì cô trả lại."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Article: The baker who sells out",
+     "summaryVi": "Bài báo về tiệm bánh bán hết trong hai giờ.",
+     "passage": "WINSLOW (October 30) - Most shop owners would be delighted to sell more. Joanna Reid is not one of them. Her bakery on Church Lane makes exactly 120 loaves a day, opens at eight, and closes when the last one is gone. On most days, that is before ten.\n\n\"People tell me to hire staff and bake 500,\" she says. \"But then I would be a manager. I want to be a baker.\"\n\nMs. Reid used to be a manager. For fourteen years she worked for a large food company, where, she says, she attended about nine meetings a week and touched no food at all. In 2021 she took a six-month course in France, sold her car, and bought a second-hand oven.\n\nHer income is about half of what it was, but she has no debts and is home by noon. She does not advertise. When bread is left over, which happens perhaps twice a month, she hangs it in bags on the door of the church for anyone who needs it.\n\nCustomers have learned to adapt. Some of them have formed a group whose members take turns to stand in line, each buying bread for five families. \"I met my husband in that line,\" says Holly Tran, one of the regulars. \"I'm glad that she never baked 500.\"",
+     "questions": [
+      {
+       "prompt": "What is the article mainly about?",
+       "options": [
+        "A new course for bakers in France",
+        "A bakery that needs more staff",
+        "A plan to open a second bakery",
+        "A baker who chooses to keep her business small"
+       ],
+       "answer": 3,
+       "explanation": "Bà Reid cố ý chỉ làm 120 ổ mỗi ngày."
+      },
+      {
+       "prompt": "What does Ms. Reid suggest about her former job?",
+       "options": [
+        "It had little to do with food.",
+        "It was located on Church Lane.",
+        "It required her to travel to France.",
+        "It was better than her present job."
+       ],
+       "answer": 0,
+       "explanation": "Bà dự chín cuộc họp một tuần và không hề chạm vào thức ăn."
+      },
+      {
+       "prompt": "What happens to bread that is not sold?",
+       "options": [
+        "It is used the next day.",
+        "It is taken to Ms. Reid's home.",
+        "It is given away.",
+        "It is sold at half price."
+       ],
+       "answer": 2,
+       "explanation": "Bà treo bánh ở cửa nhà thờ cho người cần."
+      },
+      {
+       "prompt": "Why is Ms. Tran glad that the bakery makes few loaves?",
+       "options": [
+        "She lives next to the bakery.",
+        "She prefers fresh bread to old bread.",
+        "She met someone important while waiting.",
+        "She is paid to stand in line."
+       ],
+       "answer": 2,
+       "explanation": "Cô gặp chồng mình khi xếp hàng mua bánh."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Online chat discussion",
+     "summaryVi": "Nhóm bàn về việc chuyển sang phần mềm mới.",
+     "passage": "Nora Fitzgerald [9:30 A.M.]\nGood morning. The new booking system goes live on Monday. Are we ready?\n\nIbrahim Sesay [9:31 A.M.]\nThe data has been copied, and I've tested it with twenty old bookings. Nineteen were perfect.\n\nNora Fitzgerald [9:32 A.M.]\nAnd the other one?\n\nIbrahim Sesay [9:33 A.M.]\nA customer with a very long name. The system cut off the last three letters. I've told the software company, and they'll fix it today.\n\nWendy Cho [9:34 A.M.]\nI'm more worried about people than names. Half of the front desk team hasn't finished the training.\n\nNora Fitzgerald [9:35 A.M.]\nWhy not? It's only an hour.\n\nWendy Cho [9:36 A.M.]\nWe've had a full house all week. No one could leave the desk.\n\nNora Fitzgerald [9:37 A.M.]\nFair enough. What if we wait a week?\n\nWendy Cho [9:38 A.M.]\nThat would help a lot. The hotel is almost empty after Sunday.\n\nIbrahim Sesay [9:39 A.M.]\nFine with me. I'll keep both systems running until then.",
+     "questions": [
+      {
+       "prompt": "Where do the writers most likely work?",
+       "options": [
+        "At a hospital",
+        "At a hotel",
+        "At a software company",
+        "At a language school"
+       ],
+       "answer": 1,
+       "explanation": "Họ nói về front desk, full house và \"the hotel is almost empty\"."
+      },
+      {
+       "prompt": "What does Mr. Sesay say about the test?",
+       "options": [
+        "It failed completely.",
+        "It has not been finished.",
+        "It showed one small error.",
+        "It was done by the software company."
+       ],
+       "answer": 2,
+       "explanation": "Hai mươi lượt thử chỉ có một tên dài bị cắt."
+      },
+      {
+       "prompt": "At 9:37 A.M., what does Ms. Fitzgerald mean when she writes, \"Fair enough\"?",
+       "options": [
+        "She thinks that the training was too long.",
+        "She believes that the system is good enough.",
+        "She wants to pay the staff more.",
+        "She accepts Ms. Cho's explanation."
+       ],
+       "answer": 3,
+       "explanation": "Cô hiểu lý do nhân viên chưa học được."
+      },
+      {
+       "prompt": "What will probably happen next week?",
+       "options": [
+        "Mr. Sesay will take a holiday.",
+        "The old system will be turned off on Monday.",
+        "The hotel will be full.",
+        "Staff will complete their training."
+       ],
+       "answer": 3,
+       "explanation": "Khách sạn vắng sau Chủ nhật nên có thời gian đào tạo."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Letter from a landlord",
+     "summaryVi": "Thư gửi người thuê về tiền thuê và sửa chữa.",
+     "passage": "Whitcombe Properties\n12 Hall Street, Eastmere\n\nNovember 1\n\nDear Ms. Laurent,\n\nYour rental agreement for Apartment 6B ends on January 31. You have been an excellent tenant, and we would be happy if you stayed.\n\nAs you know, costs have risen this year, and the rent for most of our apartments will increase by $60 a month. Because you have always paid on time, we are able to offer you an increase of only $25 if you sign a new agreement for two years. If you prefer an agreement for one year, the increase will be $45.\n\nYou mentioned that the bathroom window does not close well. We will replace it before the end of November, whatever you decide. The carpenter will call you to arrange a time.\n\nPlease let us know your decision by December 15. If you plan to leave, we are required by law to receive one month's notice in writing.\n\nYours sincerely,\nEdmund Whitcombe",
+     "questions": [
+      {
+       "prompt": "Why was the letter written?",
+       "options": [
+        "To offer a new rental agreement",
+        "To complain about late payments",
+        "To advertise a larger apartment",
+        "To ask Ms. Laurent to leave"
+       ],
+       "answer": 0,
+       "explanation": "Hợp đồng sắp hết hạn nên chủ nhà mời ký tiếp."
+      },
+      {
+       "prompt": "How much more will Ms. Laurent pay each month if she signs for two years?",
+       "options": [
+        "$25",
+        "$45",
+        "$60",
+        "$85"
+       ],
+       "answer": 0,
+       "explanation": "Ký hai năm chỉ tăng 25 đô."
+      },
+      {
+       "prompt": "What does Mr. Whitcombe say about the window?",
+       "options": [
+        "It will be replaced even if Ms. Laurent moves out.",
+        "It was broken by the carpenter.",
+        "It must be paid for by Ms. Laurent.",
+        "It will be repaired in January."
+       ],
+       "answer": 0,
+       "explanation": "\"Whatever you decide\" nghĩa là dù cô ở hay đi vẫn thay."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Web page: Night train",
+     "summaryVi": "Trang giới thiệu chuyến tàu đêm.",
+     "passage": "THE NORTHERN STAR\nSleep on the way!\n\nThe Northern Star leaves Calder at 9:45 P.M. every night except Saturday and arrives in Port Rowan at 7:20 A.M.\n\nSeat: $55\nBed in a four-person cabin: $95\nPrivate cabin for two: $260\n\nBreakfast is included for all passengers with a bed. The dining car is open until 11:30 P.M.\n\nYou may take two large bags per person. Bicycles travel for $10, but space is limited, so please reserve early.\n\nYou can get on the train from 9:00 P.M. In Port Rowan, you may stay in your cabin until 8:00 A.M.\n\nTickets are cheaper if you buy them at least three weeks ahead.",
+     "questions": [
+      {
+       "prompt": "What is included with a bed?",
+       "options": [
+        "A place for a bicycle",
+        "A dinner in the dining car",
+        "A private cabin",
+        "A morning meal"
+       ],
+       "answer": 3,
+       "explanation": "Khách có giường được ăn sáng miễn phí."
+      },
+      {
+       "prompt": "What is stated about the train?",
+       "options": [
+        "It carries only passengers with beds.",
+        "It does not run on Saturdays.",
+        "It arrives before six in the morning.",
+        "It has no place to eat."
+       ],
+       "answer": 1,
+       "explanation": "Tàu chạy mỗi đêm trừ thứ Bảy."
+      },
+      {
+       "prompt": "What are passengers with bicycles advised to do?",
+       "options": [
+        "Arrive before 9:00 P.M.",
+        "Book early",
+        "Pay on the train",
+        "Travel in a private cabin"
+       ],
+       "answer": 1,
+       "explanation": "Chỗ để xe đạp có hạn nên cần đặt sớm."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Memo: Mentoring program",
+     "summaryVi": "Thông báo về chương trình kèm cặp nhân viên mới.",
+     "passage": "To: Department heads\nFrom: Roxanne Meyer, Personnel\nDate: February 3\nSubject: Mentors for new employees\n\nLast year, almost a quarter of our new employees left within six months. When we asked them why, few mentioned money. Most said that they had not known whom to ask when they had a problem and that they had felt like a burden.\n\nFrom March, therefore, every new employee will have a mentor for the first half year. The mentor should not be the person's direct boss, since people are often afraid to show their boss what they do not understand. Mentors will meet their partners for thirty minutes a week, and this will count as working time.\n\nI am looking for forty volunteers with at least two years at the company. Please suggest people who are patient rather than people who know everything. They will attend a half-day course on February 24.\n\nSend me your suggestions by February 14.",
+     "questions": [
+      {
+       "prompt": "Why did many new employees leave?",
+       "options": [
+        "They had to work too many hours.",
+        "They were afraid of losing their jobs.",
+        "They did not get enough support.",
+        "They were not paid enough."
+       ],
+       "answer": 2,
+       "explanation": "Đa số nói không biết hỏi ai khi gặp khó khăn."
+      },
+      {
+       "prompt": "Why should a mentor not be the employee's boss?",
+       "options": [
+        "Employees do not like their bosses.",
+        "Bosses have not been at the company long enough.",
+        "Employees may not feel free to admit problems.",
+        "Bosses are usually too busy to help."
+       ],
+       "answer": 2,
+       "explanation": "Người ta thường ngại cho sếp thấy điều mình chưa hiểu."
+      },
+      {
+       "prompt": "What quality does Ms. Meyer think is most important in a mentor?",
+       "options": [
+        "Knowledge",
+        "Humor",
+        "Age",
+        "Patience"
+       ],
+       "answer": 3,
+       "explanation": "Bà nhấn mạnh cần người kiên nhẫn hơn là người biết mọi thứ."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Announcement at a university",
+     "summaryVi": "Thông báo buổi nói chuyện với nhà văn.",
+     "passage": "AN EVENING WITH IRIS CALLOWAY\n\nThe author of the best-selling novel \"The Salt Road\" will speak at Denby College on Thursday, March 13, at 7 P.M. in the Old Library.\n\nMs. Calloway studied chemistry at Denby and worked in a laboratory for ten years before she published her first book. She will talk about how science helped her to become a writer, and she will read from her new novel, which comes out in May.\n\nEntry is free for students and staff. Tickets for others cost $8 and can be bought at the door. There are only 150 seats, so come early.\n\nAfter the talk, Ms. Calloway will sign books. Copies of \"The Salt Road\" will be on sale at a special price of $12.",
+     "questions": [
+      {
+       "prompt": "What is indicated about Ms. Calloway?",
+       "options": [
+        "She works in the Old Library.",
+        "She teaches chemistry at the college.",
+        "She has written only one book.",
+        "She used to be a student at Denby College."
+       ],
+       "answer": 3,
+       "explanation": "Cô từng học hóa ở Denby."
+      },
+      {
+       "prompt": "What will happen during the talk?",
+       "options": [
+        "Part of a new book will be read aloud.",
+        "A science experiment will be shown.",
+        "Students will read their own stories.",
+        "Free books will be given to the audience."
+       ],
+       "answer": 0,
+       "explanation": "Cô sẽ đọc một đoạn tiểu thuyết sắp ra vào tháng Năm."
+      },
+      {
+       "prompt": "Who has to pay to attend the event?",
+       "options": [
+        "Members of the college staff",
+        "Students of chemistry",
+        "People who buy a book",
+        "People from outside the college"
+       ],
+       "answer": 3,
+       "explanation": "Sinh viên và nhân viên vào miễn phí, người ngoài trả 8 đô."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Price list and e-mail",
+     "summaryVi": "Bảng giá in ấn và thư đặt hàng.",
+     "passage": "QUICKPRINT - BUSINESS CARDS\n\nQuantity: 100 / 250 / 500\nStandard paper: $15 / $25 / $40\nThick paper: $22 / $38 / $60\nRecycled paper: $18 / $30 / $48\n\nPrinting on both sides: add $10 to any order\nReady in three working days. Next-day service: add $20\nFree delivery for orders over $50. Otherwise, delivery costs $6.\n---\nTo: orders@quickprint.example\nFrom: Naveen Pillai\nDate: May 13\nSubject: Business cards\n\nHello,\n\nI would like to order 250 business cards on recycled paper. My name and phone number should be on the front, and a small map to my shop should be on the back. I have attached both designs.\n\nI need the cards for a fair on Saturday the 18th. Today is Monday, so your normal service should be fast enough. I will come and collect them myself on Friday morning, as your shop is on my way to work.\n\nBefore you print, could you please send me a picture of how the cards will look? On my last order, from another company, the last number of my telephone was missing, and I had to correct every card by hand!\n\nThank you,\nNaveen Pillai",
+     "questions": [
+      {
+       "prompt": "What does the price list show?",
+       "options": [
+        "Thick paper costs more than recycled paper.",
+        "Cards cannot be ready in one day.",
+        "Recycled paper is the cheapest kind.",
+        "Delivery is free for every order."
+       ],
+       "answer": 0,
+       "explanation": "Mọi số lượng giấy dày đều đắt hơn giấy tái chế."
+      },
+      {
+       "prompt": "How much will Mr. Pillai's order cost?",
+       "options": [
+        "$30",
+        "$40",
+        "$46",
+        "$60"
+       ],
+       "answer": 1,
+       "explanation": "250 tấm giấy tái chế 30 đô, in hai mặt thêm 10 đô, tự đến lấy nên không có phí giao."
+      },
+      {
+       "prompt": "How will Mr. Pillai get his cards?",
+       "options": [
+        "They will be delivered to the fair.",
+        "A coworker will collect them.",
+        "They will be mailed to his shop.",
+        "He will pick them up."
+       ],
+       "answer": 3,
+       "explanation": "Ông tự đến lấy sáng thứ Sáu."
+      },
+      {
+       "prompt": "What does Mr. Pillai want to see before the cards are printed?",
+       "options": [
+        "A new price list",
+        "A map of the fair",
+        "A sample image",
+        "A receipt"
+       ],
+       "answer": 2,
+       "explanation": "Ông muốn xem trước hình tấm thẻ."
+      },
+      {
+       "prompt": "What happened to Mr. Pillai's last order?",
+       "options": [
+        "It was sent to the wrong person.",
+        "There was a mistake in it.",
+        "It arrived after the fair.",
+        "It was more expensive than expected."
+       ],
+       "answer": 1,
+       "explanation": "Lần trước số điện thoại bị thiếu số cuối."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B1",
+     "title": "Notice and e-mail",
+     "summaryVi": "Thông báo đợt thu gom đồ cũ và thư hỏi.",
+     "passage": "TOWN OF HADLEY\nSPRING COLLECTION OF LARGE ITEMS\n\nBetween April 7 and April 11, we will collect large items that do not fit in your trash can, such as sofas, beds, and tables.\n\n- Put items at the edge of the road after 6 P.M. on the evening before your collection day.\n- North side of the river: Tuesday. South side: Thursday.\n- No more than four items per home.\n- We cannot take tires, paint, or anything with a battery. Please bring these to the recycling center on Quarry Road.\n\nUseful furniture? Call Second Home at 555-0161. This local charity will collect items in good condition from inside your house at no cost.\n---\nTo: collections@hadley.example\nFrom: George Pappas\nDate: March 31\nSubject: Spring collection\n\nHello,\n\nI live on Willow Street, on the south side, and I would like to get rid of a sofa, two mattresses, and an old bathtub. Is the bathtub allowed? It is not on your list, but it certainly does not fit in my trash can!\n\nI also have a dining table with six chairs. My wife and I bought it when we got married, and it is still beautiful, but we are moving to a smaller place. I would hate to see it destroyed, so I was pleased to read about the charity. I will call them today.\n\nLastly, I have hurt my back and cannot carry heavy things. Do you know of anyone who could help me to take the items outside?\n\nThank you,\nGeorge Pappas",
+     "questions": [
+      {
+       "prompt": "When should Mr. Pappas put his items outside?",
+       "options": [
+        "On Thursday evening",
+        "On Tuesday morning",
+        "On Monday evening",
+        "On Wednesday evening"
+       ],
+       "answer": 3,
+       "explanation": "Phía nam thu gom thứ Năm nên để ra từ 6 giờ tối thứ Tư."
+      },
+      {
+       "prompt": "What should residents do with old paint?",
+       "options": [
+        "Call Second Home",
+        "Take it to a special center",
+        "Put it in the trash can",
+        "Leave it beside the road"
+       ],
+       "answer": 1,
+       "explanation": "Sơn phải mang tới trung tâm tái chế trên đường Quarry."
+      },
+      {
+       "prompt": "What is indicated about Second Home?",
+       "options": [
+        "It is run by the town.",
+        "It accepts broken items.",
+        "It does not charge for its service.",
+        "It sells new furniture."
+       ],
+       "answer": 2,
+       "explanation": "Tổ chức từ thiện đến lấy đồ miễn phí."
+      },
+      {
+       "prompt": "What will Mr. Pappas most likely do with his dining table?",
+       "options": [
+        "Leave it at the edge of the road",
+        "Give it to a charity",
+        "Sell it to a neighbor",
+        "Take it to his new home"
+       ],
+       "answer": 1,
+       "explanation": "Ông mừng khi biết có hội từ thiện và sẽ gọi hôm nay."
+      },
+      {
+       "prompt": "What does Mr. Pappas ask for?",
+       "options": [
+        "A larger trash can",
+        "The address of a doctor",
+        "Someone to carry his things",
+        "A new date for the collection"
+       ],
+       "answer": 2,
+       "explanation": "Ông đau lưng nên hỏi có ai giúp mang đồ ra ngoài không."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Article, e-mail, and schedule",
+     "summaryVi": "Bài báo về phiên chợ nông sản, thư và sơ đồ gian hàng.",
+     "passage": "SATURDAY MARKET TO RETURN\n\n(March 12) - After a break of three years, the farmers' market will return to Copley Square on April 6. It will take place every Saturday from 8 A.M. to 1 P.M. until the end of October.\n\nThe market closed in 2021, when the square was dug up to repair water pipes. \"People kept stopping me in the street to ask when it would be back,\" said organizer Bettina Schwartz.\n\nThere will be room for thirty stalls. Everything that is sold must be grown or made within eighty kilometers of the town. A stall costs $35 a day, and farmers who take part for the first time pay nothing in April.\n---\nTo: Bettina Schwartz\nFrom: Owen Llewellyn\nDate: March 18\nSubject: A stall at the market\n\nDear Ms. Schwartz,\n\nI make goat cheese on my farm in Pennock, about thirty kilometers from Copley Square. I have sold it to restaurants for years, but I have never had a stall at a market before. I would like to try it from the first Saturday.\n\nCheese has to be kept cold, so I would need electricity for a small fridge. I would also prefer a place in the shade.\n\nThere is one date when I cannot come, May 18, because my daughter is getting married. I imagine that the guests will be eating a lot of cheese!\n\nBest wishes,\nOwen Llewellyn\n---\nCOPLEY SQUARE MARKET - STALL PLAN FOR APRIL 6\n\nStalls 1-8 (sunny side): fruit and vegetables\nStalls 9-14 (center): bread, cakes, honey\nStalls 15-20 (under the trees, with electricity): 15 fish; 16 meat; 17 Llewellyn Goat Cheese; 18 ice cream; 19 and 20 coffee and juice\nStalls 21-30 (sunny side): flowers, soap, baskets\n\nPlease arrive by 7 A.M. All cars must leave the square by 7:45.",
+     "questions": [
+      {
+       "prompt": "Why was the market closed for three years?",
+       "options": [
+        "The stalls had become too expensive.",
+        "Too few people visited it.",
+        "The organizer had moved away.",
+        "Work was being done under the square."
+       ],
+       "answer": 3,
+       "explanation": "Quảng trường bị đào lên để sửa ống nước."
+      },
+      {
+       "prompt": "What is a rule of the market?",
+       "options": [
+        "Only food can be sold.",
+        "Stalls must be open until the evening.",
+        "Products must come from the local area.",
+        "Farmers must take part every week."
+       ],
+       "answer": 2,
+       "explanation": "Hàng phải được trồng hoặc làm trong vòng 80 km."
+      },
+      {
+       "prompt": "How much will Mr. Llewellyn pay for his stall on April 6?",
+       "options": [
+        "Nothing",
+        "$35",
+        "$70",
+        "$18"
+       ],
+       "answer": 0,
+       "explanation": "Ông tham gia lần đầu nên tháng Tư được miễn phí."
+      },
+      {
+       "prompt": "Why will Mr. Llewellyn miss one Saturday?",
+       "options": [
+        "He will deliver cheese to a restaurant.",
+        "He will be repairing his fridge.",
+        "He will be at another market.",
+        "He will attend a family event."
+       ],
+       "answer": 3,
+       "explanation": "Ngày 18 tháng 5 con gái ông cưới."
+      },
+      {
+       "prompt": "What does the plan show about Mr. Llewellyn's requests?",
+       "options": [
+        "They were both met.",
+        "He received electricity but no shade.",
+        "They were both refused.",
+        "He received shade but no electricity."
+       ],
+       "answer": 0,
+       "explanation": "Gian 17 nằm dưới tán cây và có điện."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Job posting, e-mail, and reply",
+     "summaryVi": "Tin tuyển hướng dẫn viên bảo tàng, thư ứng tuyển và trả lời.",
+     "passage": "MUSEUM GUIDE (PART-TIME)\nLindqvist Museum of the Sea\n\nWe are looking for a friendly person to lead tours for visitors of all ages.\n\nHours: Wednesday to Sunday, 10 A.M. - 2 P.M.\nPay: $21 an hour\n\nYou must\n- speak English and at least one other language\n- enjoy speaking to groups\n- be able to stand for four hours\n\nKnowledge of ships and the sea is welcome, but we will teach you everything that you need. Training lasts for two weeks and is paid.\n\nSend your resume to Carla Boone at jobs@lindqvistmuseum.example by May 5.\n---\nTo: Carla Boone\nFrom: Mateus Oliveira\nDate: April 28\nSubject: Museum guide\n\nDear Ms. Boone,\n\nI would like to apply for the position of guide. I am a retired ferry captain, and I speak English, Portuguese, and some Spanish. After thirty-four years at sea, I have more stories than my grandchildren want to hear, and I would be glad to find a new audience.\n\nI have no experience as a guide, but for ten years I trained young sailors, usually in groups of about twenty.\n\nI have to tell you that I sing in a choir on Sunday mornings. Would it be possible to begin at noon on that day?\n\nMy resume is attached.\n\nRespectfully,\nMateus Oliveira\n---\nTo: Mateus Oliveira\nFrom: Carla Boone\nDate: May 7\nSubject: Re: Museum guide\n\nDear Captain Oliveira,\n\nYour letter made everyone in the office smile. We would like to meet you on Monday, May 13, at 11 A.M. The museum is closed to the public on that day, so we will have time to walk around. Please choose any object in the main hall and tell us about it for five minutes, as if we were a group of ten-year-olds.\n\nAs for your question, we have found a simple answer. Another guide has asked for more hours and can lead the early tours on Sundays.\n\nI look forward to meeting you.\n\nCarla Boone",
+     "questions": [
+      {
+       "prompt": "What is stated about the job?",
+       "options": [
+        "New guides receive training.",
+        "Guides must know a lot about ships.",
+        "Guides are not paid during the first two weeks.",
+        "Guides work seven days a week."
+       ],
+       "answer": 0,
+       "explanation": "Có hai tuần đào tạo được trả lương."
+      },
+      {
+       "prompt": "What is suggested about Mr. Oliveira?",
+       "options": [
+        "He applied after the closing date.",
+        "He is looking for a full-time job.",
+        "He meets the language requirement.",
+        "He has worked in a museum before."
+       ],
+       "answer": 2,
+       "explanation": "Ông nói tiếng Anh, Bồ Đào Nha và một ít Tây Ban Nha."
+      },
+      {
+       "prompt": "Why does Mr. Oliveira mention young sailors?",
+       "options": [
+        "To show that he can speak to groups",
+        "To recommend them for the job",
+        "To ask whether they can visit the museum",
+        "To explain why he retired"
+       ],
+       "answer": 0,
+       "explanation": "Ông từng dạy nhóm khoảng hai mươi người nên quen nói trước nhóm."
+      },
+      {
+       "prompt": "What will Mr. Oliveira have to do on May 13?",
+       "options": [
+        "Sing with a choir",
+        "Give a short talk",
+        "Lead a tour for children",
+        "Bring an object from his ship"
+       ],
+       "answer": 1,
+       "explanation": "Ông chọn một hiện vật và nói về nó trong năm phút."
+      },
+      {
+       "prompt": "What does Ms. Boone suggest about Sundays?",
+       "options": [
+        "Mr. Oliveira must miss his choir.",
+        "Mr. Oliveira may start later.",
+        "The tours will be canceled.",
+        "The museum will be closed."
+       ],
+       "answer": 1,
+       "explanation": "Một hướng dẫn viên khác sẽ dẫn các tour sớm ngày Chủ nhật."
+      }
+     ]
+    },
+    {
+     "part": "READING_7",
+     "cefrLevel": "B2",
+     "title": "Web page, review, and reply",
+     "summaryVi": "Trang giới thiệu chuyến chèo thuyền, đánh giá của khách và phản hồi.",
+     "passage": "CLEARWATER KAYAK TOURS\n\nSunrise Tour: 2 hours, $40. Calm water, suitable for beginners.\nIsland Tour: 4 hours, $75. Includes a picnic lunch.\nNight Tour: 2 hours, $55. See the water glow! June to September only.\n\nEvery tour includes a guide, a life jacket, and a waterproof bag for your phone.\nParticipants must be at least 10 years old and able to swim.\nIf the weather is bad, we will offer you another date or your money back.\n---\nREVIEW BY MARGUERITE D.     3 stars out of 5\n\nI took this tour on August 9 with my son, who is twelve. Our guide, Felix, was wonderful. He knew the name of every bird, and he let us stop at a tiny beach to eat our sandwiches.\n\nHowever, two things disappointed us. The waterproof bag leaked, and my phone stopped working. And although we had been told to arrive at eight, we did not get into the water until ten to nine, because another group was late in returning the boats.\n---\nREPLY FROM CLEARWATER KAYAK TOURS\n\nDear Marguerite,\n\nThank you for your honest review. Felix was delighted to read your kind words.\n\nI am very sorry about your phone. We have checked all of our bags and thrown away eleven that were no longer safe. Please send us the bill for the repair, and we will pay it.\n\nYou are also right about the wait. Since August 15, we have left a full hour between tours. I would love to show you the difference: please come back with your son for a Night Tour as our guests.\n\nPilar Quintero, Owner",
+     "questions": [
+      {
+       "prompt": "What is a requirement for taking part in a tour?",
+       "options": [
+        "Bringing a waterproof bag",
+        "Being at least twelve years old",
+        "Having used a kayak before",
+        "Being able to swim"
+       ],
+       "answer": 3,
+       "explanation": "Người tham gia phải từ 10 tuổi và biết bơi."
+      },
+      {
+       "prompt": "Which tour did Marguerite most likely take?",
+       "options": [
+        "The Sunrise Tour",
+        "The Island Tour",
+        "A private tour for beginners",
+        "The Night Tour"
+       ],
+       "answer": 1,
+       "explanation": "Cô được ăn trưa bằng bánh mì trên bãi biển, chỉ Island Tour có bữa trưa dã ngoại."
+      },
+      {
+       "prompt": "What does Marguerite say about Felix?",
+       "options": [
+        "He arrived late for the tour.",
+        "He forgot to bring the lunch.",
+        "He knew a lot about birds.",
+        "He repaired her phone."
+       ],
+       "answer": 2,
+       "explanation": "Felix biết tên mọi loài chim."
+      },
+      {
+       "prompt": "What did the company do after it read the review?",
+       "options": [
+        "It lowered the price of its tours.",
+        "It got rid of some of its equipment.",
+        "It stopped lending bags to customers.",
+        "It hired another guide."
+       ],
+       "answer": 1,
+       "explanation": "Công ty bỏ mười một túi không còn an toàn."
+      },
+      {
+       "prompt": "What does Ms. Quintero offer Marguerite?",
+       "options": [
+        "A new phone",
+        "A free evening trip",
+        "A discount on a picnic lunch",
+        "A set of waterproof bags"
+       ],
+       "answer": 1,
+       "explanation": "Cô mời hai mẹ con đi Night Tour miễn phí."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
