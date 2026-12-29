@@ -434,6 +434,13 @@ Quản trị
 - `GET /leagues/current` thêm `nextRules`, `lastClosedWeek`; luật mới áp dụng từ tuần sau. Nhiệm vụ thêm `assigned30d`, `completed30d`, `PUT /quests/activate|deactivate/:id`.
 - `GET /users/:id` thêm `planValidUntil`, `suspendedReason`. Không khóa hoặc xóa được tài khoản `isAdmin`. `GET /system/settings` thêm `bankConfigured`.
 
+Nhập nhanh và nháp hàng loạt (quyền theo khu vực `vocabulary`, `question`)
+- `GET /vocabulary/drafts/status`, `GET /question/drafts/status` → `{ available }`. Chưa có khóa AI thì các lệnh sinh nháp trả 503 `AI_UNAVAILABLE`.
+- `POST /vocabulary/words/draft { topic, level, count ≤ 10, note?, avoid?[] }` → `{ items: [{ headword, partOfSpeech, meaningVi, definitionEn, ipaUs, ipaUk, exampleEn, exampleVi, cefrLevel }], skipped }`. Không lưu gì; bỏ từ đã có trong ngân hàng; từ loại lạ để trống.
+- `POST /question/questions/draft { …, questionType }` (một đáp án, nhiều đáp án, đúng sai, điền khuyết) → `{ items, skipped }`, mỗi dòng cùng dạng với `questions/import`; câu hỏng đáp án bị bỏ, phương án đã xáo thứ tự.
+- `POST /vocabulary/words/existing { headwords[] }` → `[{ headword, key, partOfSpeech, meaningVi }]`.
+- `POST /question/questions/import`: cột `correctKeys` ghi `B` hoặc `A,C`; đúng sai ghi `True`, `False`, `NG`; điền khuyết cách nhau `;` giữa các ô và `/` giữa các cách viết. Thiếu hoặc sai đáp án thì dòng đó bị từ chối.
+
 Trường thêm cho API v1 của quản trị
 - `exam/skills`, `exam/sections` lưu đủ `durationSeconds`, `questionCount`, `instructions`, `instructionsEn`; gửi `null` thì xóa, không gửi thì giữ. Sửa một PART ở `exam/sections` vẫn giữ cấp PART.
 - Trường tiếng Anh mới: chủ đề `descriptionEn`; đề thi `titleEn`, `descriptionEn`; huy hiệu `nameEn`, `descriptionEn`; nhóm câu và câu hỏi `instructionsEn`; bộ từ `descriptionEn`.

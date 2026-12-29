@@ -45,6 +45,7 @@ import { AdminQuestionController } from '../question/controllers/admin-question.
 import { RoleModule } from '../role';
 import { AdminRoleController } from '../role/controllers/admin-role.controller';
 import { StudioModule } from '../studio';
+import { AdminBulkDraftController } from '../studio/controllers/admin-bulk-draft.controller';
 import { AdminContentController } from '../studio/controllers/admin-content.controller';
 import { AdminCourseBuilderController } from '../studio/controllers/admin-course-builder.controller';
 import { SupportModule } from '../support';
@@ -57,6 +58,7 @@ import { AdminVocabularyController } from '../vocabulary/controllers/admin-vocab
   controllers: [
     // Phần 2.0 đứng trước để đường dẫn cố định không bị `:id` của v1 nuốt.
     AdminCourseBuilderController,
+    AdminBulkDraftController,
     AdminContentController,
     AdminBillingController,
     AdminCourseAccessController,

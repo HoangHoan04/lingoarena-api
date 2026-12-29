@@ -27,6 +27,21 @@ function teacherReply(prompt) {
     };
   }
   if (prompt.includes('câu trả lời nói')) return { correct: true, score: 85, feedback: 'Tốt', corrections: [] };
+  if (prompt.includes('Bạn chọn từ vựng')) {
+    const n = Date.now().toString(36);
+    const count = Number(/Chọn (\d+) từ/.exec(prompt)?.[1] || 1);
+    const word = (headword, partOfSpeech = 'noun') => ({ headword, partOfSpeech, meaningVi: `nghĩa của ${headword}`, definitionEn: `meaning of ${headword}`, ipaUs: '/x/', ipaUk: '/x/', exampleEn: `This is ${headword}.`, exampleVi: `Đây là ${headword}.` });
+    return { items: Array.from({ length: count }, (_, i) => word(`mock ${n} ${i}`, i ? 'noun' : 'lạ')) };
+  }
+  if (prompt.includes('Bạn viết câu hỏi luyện thi')) {
+    const n = Date.now().toString(36);
+    return {
+      items: [
+        { prompt: `She ___ home. ${n}`, options: [{ text: 'goes', correct: true }, { text: 'go', correct: false }, { text: 'going', correct: false }], answer: 'goes', explanation: 'Ngôi ba số ít.' },
+        { prompt: `Câu hỏng ${n}`, options: [{ text: 'a', correct: false }, { text: 'b', correct: false }] },
+      ],
+    };
+  }
   if (prompt.includes('Bạn soạn bài tập')) {
     return { items: [{ prompt: 'hello', options: [{ text: 'xin chào', correct: true }, { text: 'tạm biệt', correct: false }] }, { prompt: '', options: [] }] };
   }

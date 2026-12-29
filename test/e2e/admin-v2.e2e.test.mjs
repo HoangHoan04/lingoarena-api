@@ -110,6 +110,44 @@ describe('Soạn, duyệt, xuất bản', () => {
   });
 });
 
+describe('Nhập nhanh và nháp hàng loạt', () => {
+  test('nháp từ vựng chưa lưu, nhập xong thì bị báo đã có', async () => {
+    const draft = { topic: 'Du lịch', level: 'A2', count: 3, avoid: ['ticket'] };
+    const { items } = await ok('POST', '/admin/vocabulary/words/draft', draft, admin);
+    assert.equal(items.length, 3);
+    assert.equal(items[0].partOfSpeech, '', 'từ loại lạ phải để trống cho người soạn chọn');
+    const headwords = items.map(item => item.headword);
+    assert.deepEqual(await ok('POST', '/admin/vocabulary/words/existing', { headwords }, admin), []);
+    const rows = items.map((item, i) => ({ headword: item.headword, partOfSpeech: 'noun', meaningVi: item.meaningVi, definitionEn: item.definitionEn, rowIndex: i + 1 }));
+    const saved = await ok('POST', '/admin/vocabulary/words/import', { items: rows }, admin);
+    assert.equal(saved.success, 3, JSON.stringify(saved));
+    const found = await ok('POST', '/admin/vocabulary/words/existing', { headwords: [headwords[0].toUpperCase()] }, admin);
+    assert.equal(found.length, 1);
+    await refused(403, null, 'POST', '/admin/vocabulary/words/draft', draft, editor.token);
+    assert.notEqual((await call('POST', '/admin/vocabulary/words/draft', { ...draft, count: 50 }, admin)).status, 200);
+  });
+
+  test('nháp câu hỏi bỏ câu hỏng, nhập được câu điền khuyết', async () => {
+    const { items, skipped } = await ok('POST', '/admin/question/questions/draft', { topic: 'Hiện tại đơn', level: 'A2', count: 2, questionType: 'SINGLE_CHOICE' }, admin);
+    assert.equal(items.length, 1);
+    assert.equal(skipped, 1);
+    assert.equal(items[0][`option${items[0].correctKeys}`], 'goes');
+    const examTypeCode = (await call('GET', '/admin/question/lookups/exam-types', undefined, admin)).json[0].code;
+    const { json: saved } = await call('POST', '/admin/question/questions/import', {
+      items: [
+        { ...items[0], examTypeCode, rowIndex: 1 },
+        { examTypeCode, questionType: 'FILL_BLANK', prompt: `She ___ home ${uid}`, correctKeys: 'goes/walks', rowIndex: 2 },
+        { examTypeCode, questionType: 'SINGLE_CHOICE', prompt: `Thiếu đáp án ${uid}`, optionA: 'a', optionB: 'b', rowIndex: 3 },
+      ],
+    }, admin);
+    const row = n => saved.results.find(item => item.rowIndex === n);
+    assert.ok(row(1).success, JSON.stringify(saved));
+    assert.equal(row(3).success, false);
+    const question = await ok('GET', `/admin/question/questions/${row(2).id}`, undefined, admin);
+    assert.deepEqual(question.correctAnswerJson.accepted, [['goes', 'walks']]);
+  });
+});
+
 describe('Người dùng', () => {
   test('email che, xem đầy đủ thì có nhật ký', async () => {
     const page = await call('POST', '/admin/users/pagination', { skip: 0, take: 5, where: { keyword: learner.email } }, admin);

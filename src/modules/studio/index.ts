@@ -5,6 +5,7 @@ import { LexiconModule } from '../lexicon';
 import { UploadFileModule } from '../upload-file';
 import {
   AiDraftService,
+  BulkDraftService,
   CourseBuilderService,
   LibraryService,
   PublishService,
@@ -13,6 +14,7 @@ import {
 
 const providers = [
   AiDraftService,
+  BulkDraftService,
   CourseBuilderService,
   LibraryService,
   PublishService,

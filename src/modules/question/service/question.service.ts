@@ -16,6 +16,7 @@ import {
 } from '~/common/helpers';
 import { BusinessException } from '~/common/systems/exceptions';
 import { ExcelImportBatchDto, PaginationDto, UserDto } from '~/dto';
+import { readImportAnswer } from '../helpers/import-answer';
 import { ContentTaxonomyEntity, QuestionEntity, TaxonomyEntity } from '~/entities';
 import {
   ContentSegmentRepo,
@@ -1547,14 +1548,18 @@ export class QuestionService {
           ): row is { optionKey: string; content: string; isCorrect: boolean; sortOrder: number } =>
             Boolean(row),
         );
+      const questionType =
+        optionalText(item.questionType) || enumData.QUESTION_TYPE_CODE.SINGLE_CHOICE.code;
+      const prompt = requireText(item.prompt, 'Đề bài');
+      const correctAnswerJson = readImportAnswer(questionType, item.correctKeys, prompt, options);
       const created = await this.createQuestion(
         {
           examTypeId: examType.id,
           examStructureId: structure?.id,
           questionGroupId,
-          questionType:
-            optionalText(item.questionType) || enumData.QUESTION_TYPE_CODE.SINGLE_CHOICE.code,
-          prompt: requireText(item.prompt, 'Đề bài'),
+          questionType,
+          prompt,
+          correctAnswerJson,
           instructions: optionalText(item.instructions),
           explanation: optionalText(item.explanation),
           cefrLevel: optionalText(item.cefrLevel) || enumData.CEFR_LEVEL.B1.code,

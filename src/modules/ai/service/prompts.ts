@@ -58,6 +58,24 @@ Soạn {{count}} câu dạng {{type}} theo đúng mẫu JSON của một payload
 Ghi chú của người soạn: {{note}}
 Câu phải tự nhiên, có đúng một đáp án đúng, lựa chọn sai phải sai rõ ràng. Trả về JSON: {"items": [payload, ...]}.`,
   },
+  draft_words: {
+    name: 'Sinh nháp từ vựng',
+    variables: ['topic', 'level', 'count', 'pos', 'avoid', 'note'],
+    content: `Bạn chọn từ vựng tiếng Anh cho người Việt học. Chủ đề: {{topic}}. Trình độ CEFR: {{level}}.
+Chọn {{count}} từ hoặc cụm từ thông dụng, đúng chủ đề, đúng trình độ. Không dùng các từ này: {{avoid}}
+Ghi chú của người soạn: {{note}}
+partOfSpeech là một trong: {{pos}}. Nghĩa tiếng Việt ngắn gọn, đúng nghĩa trong chủ đề. Định nghĩa tiếng Anh tự viết, dễ hiểu ở trình độ này. Câu ví dụ tự nhiên, tự viết, có dùng từ đó. Phiên âm IPA đặt giữa hai dấu gạch chéo.
+Trả về JSON: {"items": [{"headword": string, "partOfSpeech": string, "meaningVi": string, "definitionEn": string, "ipaUs": string, "ipaUk": string, "exampleEn": string, "exampleVi": string}]}.`,
+  },
+  draft_questions: {
+    name: 'Sinh nháp câu hỏi',
+    variables: ['topic', 'level', 'count', 'type', 'shape', 'avoid', 'note'],
+    content: `Bạn viết câu hỏi luyện thi tiếng Anh cho người Việt. Chủ điểm: {{topic}}. Trình độ CEFR: {{level}}. Dạng câu: {{type}}.
+Viết {{count}} câu mới, không chép từ đề thi có thật. Không lặp lại các câu này: {{avoid}}
+Ghi chú của người soạn: {{note}}
+Đề bằng tiếng Anh tự nhiên. Đáp án phải chắc chắn đúng, lựa chọn sai phải sai rõ ràng. "explanation" bằng tiếng Việt, tối đa 40 từ.
+Trả về JSON: {"items": [...]}, mỗi phần tử có dạng {{shape}}.`,
+  },
   suggest_grading: {
     name: 'Gợi ý chấm cho giáo viên',
     variables: ['question', 'maxScore', 'answer'],
