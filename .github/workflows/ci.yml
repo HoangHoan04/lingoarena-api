@@ -70,6 +70,8 @@ jobs:
           fi
       - name: Nạp nội dung mở đầu
         run: node dist/seed/content --publish
+      - name: Nạp nội dung theo lô, chạy hai lần để chắc không trùng
+        run: node dist/seed/batches --publish && node dist/seed/batches --publish
       - name: Khởi động API (bản build) + máy chủ AI giả lập
         run: |
           node test/e2e/mock-ai-server.mjs > /tmp/mock-ai.log 2>&1 &

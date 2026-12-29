@@ -13,12 +13,11 @@ import { addTransactionalDataSource, initializeTransactionalContext } from 'type
 import { ExerciseEntity, LearnCourseEntity, UserEntity } from '../../entities';
 import { AppModule } from '../../app.module';
 import { CourseBuilderService, LibraryService, PublishService } from '../../modules/studio/service';
-import { toPinyin } from '../../modules/lexicon/service';
 import { dataSource } from '../../typeorm';
-import { buildLessons } from './builder';
 import { EN_A1 } from './en-a1';
+import { importUnitItems, seedUnit } from './seed-unit';
 import { SeedCourse } from './types';
-import { HANZI, ZH_HSK1 } from './zh-hsk1';
+import { ZH_HSK1 } from './zh-hsk1';
 
 dotenv.config();
 const SOURCE = 'LingoArena';
@@ -34,82 +33,28 @@ async function seedCourse(
     publisher: PublishService;
   },
 ) {
-  const { ds, builder, library, publisher } = services;
+  const { ds, builder, publisher } = services;
   if (await ds.getRepository(LearnCourseEntity).existsBy({ slug: seed.slug, isDeleted: false })) {
     console.log(`Bỏ qua ${seed.name}: đã có khóa này`);
     return;
   }
-  const rows: Record<string, any>[] = [];
-  for (const unit of seed.sections.flatMap(section => section.units)) {
-    for (const [key, ipa, vi, pos] of unit.words) {
-      const sample = unit.sentences.find(([text]) =>
-        text.replace(/\s+/g, '').toLowerCase().includes(key.replace(/\s+/g, '').toLowerCase()),
-      );
-      const text = sample && (seed.toLang === 'en' ? sample[0] : sample[0].replace(/\s+/g, ''));
-      rows.push({
-        kind: 'word',
-        key,
-        data: {
-          ...(seed.toLang === 'en' ? { ipa } : { pinyin: toPinyin(key) }),
-          pos,
-          examples: text ? [{ text, reading: toPinyin(text), translation: sample[1] }] : [],
-        },
-        translations: { vi },
-      });
-    }
-    for (const [text, vi] of unit.sentences) {
-      const key = seed.toLang === 'en' ? text : text.replace(/\s+/g, '');
-      rows.push({ kind: 'sentence', key, translations: { vi } });
-    }
-  }
-  if (seed.toLang === 'zh-Hans') {
-    for (const [key, vi, hanViet, strokes, radical, components, confusables] of HANZI) {
-      rows.push({
-        kind: 'char',
-        key,
-        data: { hanViet, strokes, radical, components, confusables },
-        translations: { vi },
-      });
-    }
-  }
-  const common = { language: seed.toLang, level: seed.level, source: SOURCE, license: 'Nội bộ' };
-  const imported = await library.importItems(
-    rows.map(row => ({ ...common, ...row })),
+  await importUnitItems(
+    services,
+    seed,
+    seed.sections.flatMap(section => section.units),
+    seed.level,
+    { source: SOURCE, license: 'Nội bộ' },
     user,
   );
-  if (imported.errors.length) throw new Error(JSON.stringify(imported.errors.slice(0, 5)));
-  const itemRows = await ds.query(
-    `SELECT id, key FROM learning_items WHERE language = $1 AND kind = 'word' AND "isDeleted" = false AND "ownerUserId" IS NULL`,
-    [seed.toLang],
-  );
-  const itemId = new Map<string, string>(itemRows.map((row: any) => [row.key, row.id]));
 
   const course = await builder.saveCourse(seed, user);
   let count = 0;
   for (const section of seed.sections) {
     const { id: sectionId } = await builder.saveSection({ ...section, courseId: course.id }, user);
     for (const unit of section.units) {
-      const { id: unitId } = await builder.saveUnit(
-        {
-          sectionId,
-          name: unit.name,
-          canDo: unit.canDo,
-          grammarTip: { blocks: unit.tips },
-          itemIds: unit.words.map(word => itemId.get(word[0])),
-        },
-        user,
-      );
-      for (const lesson of buildLessons(seed, unit)) {
-        const { id: lessonId } = await builder.saveLesson({ ...lesson, unitId }, user);
-        for (const { words, ...exercise } of lesson.exercises) {
-          await builder.saveExercise(
-            { ...exercise, lessonId, itemIds: words.map(word => itemId.get(word)) },
-            user,
-          );
-          count++;
-        }
-      }
-      if (!isPublish) await builder.submit('unit', unitId, user);
+      const made = await seedUnit(services, seed, unit, sectionId, user);
+      count += made.count;
+      if (!isPublish) await builder.submit('unit', made.unitId, user);
     }
   }
   if (isPublish) {

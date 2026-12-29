@@ -49,3 +49,19 @@ export class PrimaryBaseEntity {
   @VersionColumn({ default: 0 })
   version?: number;
 }
+
+/** Nội dung nạp theo lô: ghi nguồn, giấy phép và mã lô trên từng dòng để gỡ được cả nhóm. */
+export class ContentBaseEntity extends PrimaryBaseEntity {
+  @ApiPropertyOptional({ description: 'Nguồn nội dung' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  source?: string;
+
+  @ApiPropertyOptional({ description: 'Giấy phép của nguồn' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  license?: string;
+
+  @ApiPropertyOptional({ description: 'Mã lô nội dung, null nếu nhập tay' })
+  @Index()
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  batchCode?: string;
+}

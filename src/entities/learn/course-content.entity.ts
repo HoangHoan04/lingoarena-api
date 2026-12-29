@@ -1,5 +1,5 @@
 import { Column, Entity, Index } from 'typeorm';
-import { PrimaryBaseEntity } from '../base.entity';
+import { ContentBaseEntity, PrimaryBaseEntity } from '../base.entity';
 
 /**
  * Nội dung khóa học 2.0 (khóa → chặng → đơn vị → bài → câu).
@@ -57,7 +57,7 @@ export class LearnSectionEntity extends PrimaryBaseEntity {
 @Entity('learn_units')
 @Index('idx_learn_units_section', ['sectionId', 'sortOrder'])
 @Index('idx_learn_units_course', ['courseId'])
-export class LearnUnitEntity extends PrimaryBaseEntity {
+export class LearnUnitEntity extends ContentBaseEntity {
   @Column({ type: 'uuid' })
   courseId: string;
 
@@ -282,7 +282,7 @@ export class HanziCharacterEntity extends PrimaryBaseEntity {
 
 @Entity('graded_stories')
 @Index('idx_graded_stories_lang', ['language', 'level', 'status'])
-export class GradedStoryEntity extends PrimaryBaseEntity {
+export class GradedStoryEntity extends ContentBaseEntity {
   @Column({ type: 'varchar', length: 10 })
   language: string;
 
@@ -315,6 +315,59 @@ export class GradedStoryEntity extends PrimaryBaseEntity {
 
   @Column({ type: 'timestamptz', nullable: true })
   nativeApprovedAt?: Date;
+
+  /** Tác giả, họa sĩ: giấy phép CC bắt buộc hiện cho người đọc. */
+  @Column({ type: 'text', nullable: true })
+  credit?: string;
+
+  @Column({ type: 'text', nullable: true })
+  sourceUrl?: string;
+}
+
+/** Sổ ghi các lô nội dung đã nạp bằng `yarn seed:batches`. */
+@Entity('content_batches')
+@Index('uq_content_batches_code', ['code'], { unique: true })
+export class ContentBatchEntity extends PrimaryBaseEntity {
+  @Column({ type: 'varchar', length: 100 })
+  code: string;
+
+  /** vocabulary | deck | grammar | unit | story */
+  @Column({ type: 'varchar', length: 20 })
+  kind: string;
+
+  @Column({ type: 'varchar', length: 255 })
+  title: string;
+
+  @Column({ type: 'varchar', length: 255 })
+  source: string;
+
+  @Column({ type: 'varchar', length: 100 })
+  license: string;
+
+  /** Mã băm của tệp lô: tệp đổi thì lần sau nạp lại từ đầu. */
+  @Column({ type: 'varchar', length: 64 })
+  checksum: string;
+
+  @Column({ type: 'int', default: 0 })
+  totalRows: number;
+
+  /** Số dòng đã xử lý, cũng là chỗ làm tiếp khi đứt giữa chừng. */
+  @Column({ type: 'int', default: 0 })
+  doneRows: number;
+
+  /** Dòng bỏ qua vì đã có mục nhập tay hoặc mục đã được quản trị viên sửa. */
+  @Column({ type: 'int', default: 0 })
+  skippedRows: number;
+
+  /** RUNNING | DONE | FAILED | REMOVED */
+  @Column({ type: 'varchar', length: 20, default: 'RUNNING' })
+  status: string;
+
+  @Column({ type: 'text', nullable: true })
+  error?: string;
+
+  @Column({ type: 'timestamptz', nullable: true })
+  finishedAt?: Date;
 }
 
 @Entity('content_reviews')

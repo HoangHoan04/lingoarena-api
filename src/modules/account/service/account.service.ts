@@ -200,6 +200,15 @@ export class AccountService {
              WHEN 'grammar' THEN 'Ngữ pháp' WHEN 'sound' THEN 'Phát âm' ELSE 'Câu mẫu' END AS kind, count(*) AS n
          FROM learning_items WHERE "isDeleted" = false AND "ownerUserId" IS NULL AND source IS NOT NULL
          GROUP BY 1, 2, 3
+         UNION ALL
+         SELECT source, license, 'Từ điển', count(*) FROM vocabularies
+         WHERE "isDeleted" = false AND source IS NOT NULL GROUP BY 1, 2
+         UNION ALL
+         SELECT source, license, 'Truyện', count(*) FROM graded_stories
+         WHERE "isDeleted" = false AND source IS NOT NULL GROUP BY 1, 2
+         UNION ALL
+         SELECT source, license, 'Ngữ pháp', count(*) FROM grammar_topics
+         WHERE "isDeleted" = false AND source IS NOT NULL GROUP BY 1, 2
        ) x GROUP BY 1, 2 ORDER BY count DESC`,
     );
     // Thư viện và bộ dữ liệu đi kèm ứng dụng, không nằm trong bảng nội dung.

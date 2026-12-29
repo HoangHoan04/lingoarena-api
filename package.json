@@ -38,6 +38,7 @@
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "seed:content": "node dist/seed/content",
     "seed:seo": "node dist/seed/seo",
+    "seed:batches": "node dist/seed/batches",
     "test:mock-ai": "node test/e2e/mock-ai-server.mjs"
   },
   "dependencies": {

@@ -71,7 +71,8 @@ export class LexiconService {
       meaningEn: word.definitionEn,
       audioUrls: [word.audioUsUrl, word.audioUkUrl].filter(Boolean),
       data: { pos: word.partOfSpeech, examples, collocations: word.collocationsJson || [] },
-      source: 'LingoArena',
+      source: word.source || 'LingoArena',
+      license: word.license,
       legacyVocabularyId: word.id,
       searchText: buildSearchText({ key: word.headword, meaningVi: word.meaningVi }),
     };

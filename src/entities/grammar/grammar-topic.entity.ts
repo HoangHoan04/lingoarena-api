@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
 import { enumData } from '~/common/enums/base.enum';
-import { PrimaryBaseEntity } from '../base.entity';
+import { ContentBaseEntity } from '../base.entity';
 import { GrammarStructureEntity } from './grammar-structure.entity';
 
 /** Bảng `grammar_topics` — chủ đề ngữ pháp, phân cấp bằng `parentId`. */
@@ -11,7 +11,7 @@ import { GrammarStructureEntity } from './grammar-structure.entity';
   where: '"isDeleted" = false',
 })
 @Index('idx_grammar_topics_parent', ['parentId'])
-export class GrammarTopicEntity extends PrimaryBaseEntity {
+export class GrammarTopicEntity extends ContentBaseEntity {
   @ApiPropertyOptional({ description: 'Chủ đề cha, null nếu là gốc' })
   @Column({ type: 'uuid', nullable: true })
   parentId?: string;

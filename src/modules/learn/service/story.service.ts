@@ -46,6 +46,7 @@ export class StoryService {
       language: row.language,
       level: row.level,
       icon: row.icon || undefined,
+      coverUrl: row.pages.find(page => page.imageUrl)?.imageUrl,
       knownPercent:
         userId && total
           ? Math.round((100 * row.itemIds.filter(id => known.has(id)).length) / total)
@@ -108,7 +109,11 @@ export class StoryService {
     const items = await this.lexicon.byIds(row.itemIds);
     return {
       ...this.card(row, known, Boolean(done), userId),
+      credit: row.credit || undefined,
+      license: row.license || undefined,
+      sourceUrl: row.sourceUrl || undefined,
       pages: row.pages.map(page => ({
+        imageUrl: page.imageUrl || undefined,
         sentences: page.sentences.map((sentence: any) => ({
           ...sentence,
           lang: row.language,

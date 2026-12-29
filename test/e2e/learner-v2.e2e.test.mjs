@@ -165,6 +165,7 @@ describe('Xếp lớp', () => {
     while (!step.done && count < 60) {
       step = await ok('POST', `/user/placement/${id}/answer`, { exerciseId: step.exercise.id, answer: { skipped: true }, durationMs: 1000 + count }, user.token);
       count++;
+      await new Promise(resolve => setTimeout(resolve, 100)); // khóa dài thì nhiều câu, tránh bị chặn vì quá nhanh
     }
     assert.equal(step.done, true);
     const mine = await ok('POST', `/user/placement/${id}/accept`, { startFrom: 'RESULT' }, user.token);

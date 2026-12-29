@@ -10,6 +10,11 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
 - Quản trị phần B: `studio` (soạn, duyệt, xuất bản), `operations` (giải đấu, nhiệm vụ, AI, người dùng, hệ thống, phân tích), `billing`.
 - 25 mục bổ sung cho màn quản trị cũ.
 - Nội dung mở đầu tiếng Anh A1, tiếng Trung HSK 1: `src/seed/content`, nạp bằng `yarn seed:content --publish`.
+- Nội dung A1, A2 theo lô (29/12/2026): 2.570 từ, 44 bộ từ, 42 chủ đề ngữ pháp, 30 đơn vị, 29 truyện. Tệp ở `src/assets/content/*.json`, nạp bằng `yarn seed:batches --publish` sau `yarn seed:content --publish`.
+  - Bỏ `--publish` thì truyện và đơn vị vào hàng chờ duyệt. `--check` chỉ kiểm tệp. `--only=en-a1` chỉ nạp các lô có mã bắt đầu như vậy.
+  - Chạy lại không tạo bản trùng, đứt giữa chừng thì làm tiếp, không ghi đè mục quản trị viên đã sửa. Riêng đơn vị đã nạp thì sửa trong trang soạn, đổi tệp không cập nhật.
+  - Gỡ: `--remove=<mã lô>` hoặc `--remove-license="CC BY"`. Mỗi mục ghi nguồn, giấy phép và mã lô.
+  - Nguồn: danh sách từ và cấp độ CEFR-J, phiên âm CMU, 16 truyện tranh African Storybook (CC BY, tên tác giả hiện trong trang đọc, tranh ở `public/stories` của lingoarena-customer). Nghĩa, câu ví dụ, ngữ pháp, bài học và 13 truyện còn lại do Claude soạn, chưa có giáo viên đọc lại.
 - Mở trang từ vựng cho Google: `yarn seed:seo` (mặc định tới 500 từ, thêm `--limit` để nâng), chạy lại sau mỗi lần nạp từ. Chỉ chọn từ có phiên âm, nghĩa, trình độ, hai ví dụ và cụm từ hoặc giải nghĩa.
 - Test e2e: `api`, `learner-v2`, `admin-v2`, `classroom-v2`, `arena-v2`.
 
@@ -37,4 +42,4 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
 
 ## Chạy thử tại máy
 
-`yarn migration:run && yarn build && node dist/seed/content --publish`, rồi bật API như trong `.github/workflows/ci.yml` (cần `BANK_WEBHOOK_SECRET=ci-bank-secret`), sau đó `yarn test:e2e`. Chạy lại trong vòng một phút sẽ vướng giới hạn tần suất.
+`yarn migration:run && yarn build && node dist/seed/content --publish && node dist/seed/batches --publish`, rồi bật API như trong `.github/workflows/ci.yml` (cần `BANK_WEBHOOK_SECRET=ci-bank-secret`), sau đó `yarn test:e2e`. Chạy lại trong vòng một phút sẽ vướng giới hạn tần suất.

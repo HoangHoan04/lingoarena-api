@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { enumData } from '~/common/enums/base.enum';
-import { PrimaryBaseEntity } from '../base.entity';
+import { ContentBaseEntity } from '../base.entity';
 import { VocabularyRelationEntity } from './vocabulary-relation.entity';
 
 /**
@@ -20,7 +20,7 @@ import { VocabularyRelationEntity } from './vocabulary-relation.entity';
 })
 @Index('idx_vocabularies_norm_word', ['normalizedWord'])
 @Index('idx_vocabularies_cefr_level', ['cefrLevel'])
-export class VocabularyEntity extends PrimaryBaseEntity {
+export class VocabularyEntity extends ContentBaseEntity {
   @ApiProperty({ description: 'Từ vựng gốc' })
   @Column({ type: 'varchar', length: 100 })
   headword: string;

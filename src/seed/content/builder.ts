@@ -77,7 +77,7 @@ export function toneVariants(syllable: string): { variants: string[]; tone: numb
 }
 
 /** Sinh các bài của một đơn vị từ từ, câu và hội thoại soạn sẵn. */
-export function buildLessons(course: SeedCourse, unit: SeedUnit): DraftLesson[] {
+export function buildLessons(course: Pick<SeedCourse, 'toLang'>, unit: SeedUnit): DraftLesson[] {
   const isChinese = course.toLang === 'zh-Hans';
   const others = (word: SeedWord, count: number) => {
     const index = unit.words.indexOf(word);

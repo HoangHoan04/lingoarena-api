@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Column, Entity, Index, OneToMany } from 'typeorm';
 import { enumData } from '~/common/enums/base.enum';
-import { PrimaryBaseEntity } from '../base.entity';
+import { ContentBaseEntity } from '../base.entity';
 import { VocabularyDeckItemEntity } from './vocabulary-deck-item.entity';
 
 /**
@@ -17,7 +17,7 @@ import { VocabularyDeckItemEntity } from './vocabulary-deck-item.entity';
 })
 @Index('idx_vocabulary_decks_owner', ['ownerType', 'ownerId'])
 @Index('idx_vocabulary_decks_visibility', ['visibility'])
-export class VocabularyDeckEntity extends PrimaryBaseEntity {
+export class VocabularyDeckEntity extends ContentBaseEntity {
   @ApiProperty({ enum: enumData.VOCAB_DECK_OWNER_TYPE, description: 'Loại chủ sở hữu' })
   @Column({ type: 'varchar', length: 20, default: enumData.VOCAB_DECK_OWNER_TYPE.SYSTEM.code })
   ownerType: string;
