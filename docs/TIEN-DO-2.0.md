@@ -10,6 +10,7 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
 - Quản trị phần B: `studio` (soạn, duyệt, xuất bản), `operations` (giải đấu, nhiệm vụ, AI, người dùng, hệ thống, phân tích), `billing`.
 - 25 mục bổ sung cho màn quản trị cũ.
 - Nội dung mở đầu tiếng Anh A1, tiếng Trung HSK 1: `src/seed/content`, nạp bằng `yarn seed:content --publish`.
+- Mở trang từ vựng cho Google: `yarn seed:seo` (mặc định tới 500 từ, thêm `--limit` để nâng), chạy lại sau mỗi lần nạp từ. Chỉ chọn từ có phiên âm, nghĩa, trình độ, hai ví dụ và cụm từ hoặc giải nghĩa.
 - Test e2e: `api`, `learner-v2`, `admin-v2`, `classroom-v2`, `arena-v2`.
 
 ## Chưa có hoặc chưa kiểm chứng

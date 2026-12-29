@@ -37,6 +37,7 @@
     "migration:show:dist": "typeorm -d dist/typeorm/typeorm.config.js migration:show",
     "lint:fix": "eslint \"src/**/*.ts\" --fix",
     "seed:content": "node dist/seed/content",
+    "seed:seo": "node dist/seed/seo",
     "test:mock-ai": "node test/e2e/mock-ai-server.mjs"
   },
   "dependencies": {

@@ -210,6 +210,8 @@ Person = { userId, username?, name, avatarUrl? }
 | POST | `/user/stories/:id/complete` | `{ answers: string[], durationMs }` → `{ xp, correct, total, addedItems }` |
 | GET | `/user/pronunciation/overview?lang=en` | `{ sounds: [{ sound, examples: string[], commonMistake?, score: number\|null, count }], todayCount, dailyLimit: number\|null, assessment }` |
 | GET | `/user/pronunciation/ipa` **(mở)** | `[{ symbol, type:'vowel'\|'consonant', example, tip? }]` (44 âm) |
+| GET | `/user/seo/words` **(mở)** | `[{ slug, headword, meaningVi, cefrLevel, updatedAt }]`: các từ đã mở cho công cụ tìm kiếm |
+| GET | `/user/seo/words/{slug}` **(mở)** | `{ slug, isIndexed, updatedAt, entries: VocabWord[], others: [{ headword, meaningVi }], more: [{ slug, headword, meaningVi, cefrLevel }] }`. Từ chưa mở vẫn trả về, `isIndexed` là `false` |
 | GET | `/user/pronunciation/sentences?lang=&sound=&limit=5` | `Text[]` |
 | POST | `/user/pronunciation/assess` | `{ text, lang, audioBase64?, mimeType?, transcript?, durationMs?, keepRecording? }` → `PronResult & { id, remaining }` |
 | POST | `/user/writing/submissions` | `{ language, promptTitle, promptText, examCode?, taskType?, assessmentId?, content, minWords? }` → `Submission`, chấm nền |

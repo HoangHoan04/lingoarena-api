@@ -35,6 +35,8 @@ import { LearningModule } from '../learning';
 import { UserLearningController } from '../learning/controllers/user-learning.controller';
 import { LexiconModule } from '../lexicon';
 import { UserLexiconController } from '../lexicon/controllers/user-lexicon.controller';
+import { SeoModule } from '../seo';
+import { UserSeoController } from '../seo/controllers';
 import { MediaModule } from '../media';
 import { UserMediaController } from '../media/controllers/user-media.controller';
 import { MemoryModule } from '../memory';
@@ -62,6 +64,7 @@ import { ZaloModule } from '../zalo';
     UserAccountController,
     UserEngagementController,
     UserLexiconController,
+    UserSeoController,
     UserReviewController,
     UserLearnController,
     UserAiController,
@@ -92,6 +95,7 @@ import { ZaloModule } from '../zalo';
     BillingModule,
     LearnModule,
     LexiconModule,
+    SeoModule,
     MemoryModule,
     AuthModule,
     ZaloModule,

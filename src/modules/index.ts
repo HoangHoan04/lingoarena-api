@@ -27,6 +27,7 @@ export * from './organization';
 export * from './platform';
 export * from './question';
 export * from './role/';
+export * from './seo';
 export * from './studio';
 export * from './support';
 export * from './translate';

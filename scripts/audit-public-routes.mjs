@@ -30,6 +30,7 @@ const PUBLIC = [
   /^GET \/api\/user\/(dictionary|hanzi)\//,
   /^(GET \/api\/user\/stories\/\{id\}|POST \/api\/user\/stories\/pagination)$/,
   /^GET \/api\/user\/pronunciation\/ipa$/,
+  /^GET \/api\/user\/seo\/words(\/\{slug\})?$/,
   /^GET \/api\/user\/billing\/plans$/,
 ];
 

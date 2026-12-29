@@ -20,6 +20,7 @@ export * from './notification';
 export * from './organization';
 export * from './platform';
 export * from './question';
+export * from './seo';
 export * from './support';
 export * from './taxonomy';
 export * from './vocabulary';
