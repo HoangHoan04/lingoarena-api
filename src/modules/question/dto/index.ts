@@ -702,6 +702,13 @@ export class ReviewQuestionDto {
 }
 
 export class StartPracticeDto {
+  @ApiPropertyOptional({
+    description: 'Luyện trọn một đề, đúng thứ tự trong đề. Bỏ qua các lọc khác',
+  })
+  @IsOptional()
+  @IsUUID()
+  assessmentId?: string;
+
   @ApiPropertyOptional()
   @IsOptional()
   @IsUUID()

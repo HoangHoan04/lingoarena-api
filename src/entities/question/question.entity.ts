@@ -14,6 +14,7 @@ import { QuestionOptionEntity } from './question-option.entity';
  * Lịch sử chỉnh sửa được ghi qua `action_logs`, không dùng bảng version riêng.
  */
 @Entity('questions')
+@Index('idx_questions_batch', ['batchCode'])
 @Index('idx_questions_question_type', ['questionType'])
 @Index('idx_questions_exam_type', ['examTypeId'])
 @Index('idx_questions_exam_structure', ['examStructureId'])
@@ -140,6 +141,18 @@ export class QuestionEntity extends PrimaryBaseEntity {
   @ApiPropertyOptional({ description: 'Dữ liệu phụ: evidenceSegmentIndex, targetStructure...' })
   @Column({ type: 'jsonb', nullable: true })
   metaJson?: Record<string, unknown>;
+
+  @ApiPropertyOptional({ description: 'Nguồn nội dung' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  source?: string;
+
+  @ApiPropertyOptional({ description: 'Giấy phép nội dung' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  license?: string;
+
+  @ApiPropertyOptional({ description: 'Mã lô đã nạp nội dung này' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  batchCode?: string;
 
   // ── Relations ──────────────────────────────────────────────────────────────
 

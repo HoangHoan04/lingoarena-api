@@ -16,6 +16,7 @@ import { QuestionEntity } from './question.entity';
  * File phụ (nhiều ảnh / audio) nối qua `media_attachments`.
  */
 @Entity('question_groups')
+@Index('idx_question_groups_batch', ['batchCode'])
 @Index('idx_question_groups_stimulus_type', ['stimulusType'])
 @Index('idx_question_groups_exam_type', ['examTypeId'])
 export class QuestionGroupEntity extends PrimaryBaseEntity {
@@ -100,6 +101,18 @@ export class QuestionGroupEntity extends PrimaryBaseEntity {
   })
   @Column({ type: 'jsonb', nullable: true })
   keyVocabJson?: Record<string, unknown>[];
+
+  @ApiPropertyOptional({ description: 'Nguồn nội dung' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  source?: string;
+
+  @ApiPropertyOptional({ description: 'Giấy phép nội dung' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  license?: string;
+
+  @ApiPropertyOptional({ description: 'Mã lô đã nạp nội dung này' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  batchCode?: string;
 
   @ManyToOne(() => ExamTypeEntity, { onDelete: 'SET NULL', nullable: true })
   @JoinColumn({ name: 'examTypeId' })

@@ -3,7 +3,12 @@ import { DataSource, In, ObjectLiteral, Repository } from 'typeorm';
 import { runInTransaction } from 'typeorm-transactional';
 import { enumData } from '../../common/enums/base.enum';
 import {
+  AssessmentEntity,
+  AssessmentItemEntity,
+  AssessmentSectionEntity,
   ContentBatchEntity,
+  ExamStructureEntity,
+  ExamTypeEntity,
   ExerciseEntity,
   GradedStoryEntity,
   GrammarStructureEntity,
@@ -12,6 +17,9 @@ import {
   LearnLessonEntity,
   LearnSectionEntity,
   LearnUnitEntity,
+  QuestionEntity,
+  QuestionGroupEntity,
+  QuestionOptionEntity,
   VocabularyDeckEntity,
   VocabularyDeckItemEntity,
   VocabularyEntity,
@@ -21,26 +29,39 @@ import { PublishService } from '../../modules/studio/service';
 import { normalizeHeadword } from '../../modules/vocabulary/helpers/vocab.helper';
 import { importUnitItems, seedUnit, SeedServices } from '../content/seed-unit';
 import { SeedUnit } from '../content/types';
-import { ContentBatch, DeckRow, GrammarRow, StoryRow, UnitBatch, VocabularyRow } from './types';
+import {
+  ContentBatch,
+  DeckRow,
+  ExamBatch,
+  ExamRow,
+  GrammarRow,
+  StoryRow,
+  UnitBatch,
+  VocabularyRow,
+} from './types';
 
 /** Người sửa cuối là chính lệnh nạp: dòng còn dấu này thì được phép cập nhật khi lô đổi. */
 export const BATCH_ACTOR = 'content-batch';
 const PAUSE_MS = 100;
-const CHUNK = { vocabulary: 200, deck: 20, grammar: 10, story: 10, unit: 1 };
+const CHUNK = { vocabulary: 200, deck: 20, grammar: 10, story: 10, unit: 1, exam: 1 };
 
 export type LoadOptions = { publish: boolean; user: any; log: (line: string) => void };
 type Services = SeedServices & { lexicon: LexiconService; publisher: PublishService };
+
+const DIFFICULTY: Record<string, number> = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 5 };
 
 const pause = () => new Promise(resolve => setTimeout(resolve, PAUSE_MS));
 export const checksumOf = (batch: ContentBatch) =>
   createHash('sha256').update(JSON.stringify(batch)).digest('hex');
 
-const TABLES: Record<ContentBatch['kind'], any> = {
-  vocabulary: VocabularyEntity,
-  deck: VocabularyDeckEntity,
-  grammar: GrammarTopicEntity,
-  story: GradedStoryEntity,
-  unit: LearnUnitEntity,
+/** Bảng giữ mã lô của từng loại, bảng đầu là mục được đếm. */
+const TABLES: Record<ContentBatch['kind'], any[]> = {
+  vocabulary: [VocabularyEntity],
+  deck: [VocabularyDeckEntity],
+  grammar: [GrammarTopicEntity],
+  story: [GradedStoryEntity],
+  unit: [LearnUnitEntity],
+  exam: [AssessmentEntity, QuestionGroupEntity, QuestionEntity],
 };
 
 export class BatchLoader {
@@ -109,11 +130,16 @@ export class BatchLoader {
     const row = await this.ledger().findOneBy({ code });
     if (!row) throw new Error(`Chưa từng nạp lô ${code}`);
     const affected = await runInTransaction(async () => {
-      const repo = this.ds.getRepository(TABLES[row.kind as ContentBatch['kind']]);
-      const result = await repo.update(
-        { batchCode: code, isDeleted: false },
-        { isDeleted: true, deletedAt: new Date(), deletedBy: BATCH_ACTOR },
-      );
+      const counts: number[] = [];
+      for (const table of TABLES[row.kind as ContentBatch['kind']]) {
+        const result = await this.ds
+          .getRepository(table)
+          .update(
+            { batchCode: code, isDeleted: false },
+            { isDeleted: true, deletedAt: new Date(), deletedBy: BATCH_ACTOR },
+          );
+        counts.push(result.affected);
+      }
       if (row.kind === 'story' || row.kind === 'unit') {
         await this.ds.query(
           `UPDATE content_reviews SET "isDeleted" = true WHERE status = 'PENDING' AND "isDeleted" = false
@@ -126,18 +152,20 @@ export class BatchLoader {
         );
       }
       await this.ledger().update({ code }, { status: 'REMOVED', doneRows: 0 });
-      return result.affected;
+      return counts[0];
     });
     return { affected, kind: row.kind };
   }
 
   private async restore(batch: ContentBatch) {
-    await this.ds
-      .getRepository(TABLES[batch.kind])
-      .update(
-        { batchCode: batch.code, deletedBy: BATCH_ACTOR },
-        { isDeleted: false, deletedAt: null, deletedBy: null },
-      );
+    for (const table of TABLES[batch.kind]) {
+      await this.ds
+        .getRepository(table)
+        .update(
+          { batchCode: batch.code, deletedBy: BATCH_ACTOR },
+          { isDeleted: false, deletedAt: null, deletedBy: null },
+        );
+    }
   }
 
   private chunk(batch: ContentBatch, items: any[], offset: number, options: LoadOptions) {
@@ -145,6 +173,7 @@ export class BatchLoader {
     if (batch.kind === 'deck') return this.decks(batch, items);
     if (batch.kind === 'grammar') return this.grammar(batch, items, options);
     if (batch.kind === 'story') return this.stories(batch, items, options);
+    if (batch.kind === 'exam') return this.exam(batch, items[0]);
     return this.unit(batch, items[0], offset, options);
   }
 
@@ -348,6 +377,141 @@ export class BatchLoader {
     options.log(
       `  ${batch.code} ${offset + 1}/${batch.items.length}: ${unit.name}, ${made.count} câu`,
     );
+    return 0;
+  }
+
+  /** Nút trong cây cấu trúc kỳ thi. Quản trị viên đã nhập thì dùng nút của họ, không ghi đè. */
+  private async structure(
+    examTypeId: string,
+    parentId: string,
+    row: Pick<ExamStructureEntity, 'code' | 'name' | 'nodeType'> & Partial<ExamStructureEntity>,
+  ) {
+    const repo = this.ds.getRepository(ExamStructureEntity);
+    const old = await repo.findOneBy({ examTypeId, code: row.code, isDeleted: false });
+    return old || repo.save(repo.create({ ...row, examTypeId, parentId, createdBy: BATCH_ACTOR }));
+  }
+
+  /** Một đề: cấu trúc phần thi, đoạn đọc, câu hỏi, rồi đề và danh sách câu. */
+  private async exam(batch: ExamBatch, test: ExamRow) {
+    const { ds } = this;
+    const assessments = ds.getRepository(AssessmentEntity);
+    const old = await assessments.findBy({ slug: test.slug });
+    const row = this.target(assessments, old, batch.code);
+    if (!row) return 1;
+    const type = await ds
+      .getRepository(ExamTypeEntity)
+      .findOneBy({ code: batch.exam, isDeleted: false });
+    if (!type) throw new Error(`Chưa có kỳ thi ${batch.exam}, hãy chạy migration trước`);
+    const { SKILL, PART } = enumData.EXAM_NODE_TYPE;
+    const examTypeId = type.id;
+    const skill = await this.structure(examTypeId, null, { ...batch.skill, nodeType: SKILL.code });
+    const parts = new Map<string, ExamStructureEntity>();
+    for (const part of batch.parts) {
+      const node = { ...part, nodeType: PART.code, sortOrder: part.partNumber };
+      parts.set(part.code, await this.structure(examTypeId, skill.id, node));
+    }
+
+    const assessment = await assessments.save(
+      Object.assign(row, this.origin(batch), {
+        slug: test.slug,
+        title: test.title,
+        description: test.description,
+        durationSeconds: test.durationSeconds,
+        examTypeId,
+        examStructureId: skill.id,
+        assessmentType: enumData.ASSESSMENT_TYPE.SECTION_TEST.code,
+      }),
+    );
+    const sections = ds.getRepository(AssessmentSectionEntity);
+    const section =
+      (await sections.findOneBy({ assessmentId: assessment.id, isDeleted: false })) ||
+      (await sections.save(
+        sections.create({
+          assessmentId: assessment.id,
+          examStructureId: skill.id,
+          title: batch.skill.name,
+          durationSeconds: test.durationSeconds,
+          createdBy: BATCH_ACTOR,
+        }),
+      ));
+
+    const questions = ds.getRepository(QuestionEntity);
+    const options = ds.getRepository(QuestionOptionEntity);
+    const groups = ds.getRepository(QuestionGroupEntity);
+    const items = ds.getRepository(AssessmentItemEntity);
+    const known = (await questions.find({ where: { batchCode: batch.code } })).filter(
+      question => question.metaJson?.test === test.slug,
+    );
+    let number = 0;
+    for (const group of test.groups) {
+      const common = {
+        ...this.origin(batch),
+        examTypeId,
+        examStructureId: parts.get(group.part).id,
+        cefrLevel: group.cefrLevel,
+      };
+      const { instructions } = batch.parts.find(part => part.code === group.part);
+      const mates = group.questions.map((_, i) =>
+        known.find(question => question.metaJson.number === number + i + 1),
+      );
+      let questionGroupId = mates.find(mate => mate?.questionGroupId)?.questionGroupId;
+      if (group.passage) {
+        const same = questionGroupId ? await groups.findOneBy({ id: questionGroupId }) : null;
+        if (!same || (!same.isDeleted && same.updatedBy === BATCH_ACTOR)) {
+          const saved = await groups.save(
+            Object.assign(same || groups.create({ createdBy: BATCH_ACTOR }), common, {
+              stimulusType: enumData.STIMULUS_TYPE.PASSAGE.code,
+              title: group.title,
+              summaryVi: group.summaryVi,
+              passageText: group.passage,
+              instructions,
+              wordCount: group.passage.split(/\s+/).filter(word => /\w/.test(word)).length,
+              recommendedTimeMin: Math.ceil(
+                (test.durationSeconds / 60 / batch.skill.questionCount) * group.questions.length,
+              ),
+            }),
+          );
+          questionGroupId = saved.id;
+        }
+      }
+      for (const [i, item] of group.questions.entries()) {
+        number++;
+        const mate = mates[i];
+        if (mate && (mate.isDeleted || mate.updatedBy !== BATCH_ACTOR)) continue;
+        const keys = item.options.map((_, index) => String.fromCharCode(65 + index));
+        const question = await questions.save(
+          Object.assign(mate || questions.create({ createdBy: BATCH_ACTOR }), common, {
+            questionGroupId: group.passage ? questionGroupId : null,
+            questionType: enumData.QUESTION_TYPE_CODE.SINGLE_CHOICE.code,
+            questionNumber: number,
+            difficultyLevel: DIFFICULTY[group.cefrLevel] || 3,
+            prompt: item.prompt,
+            instructions: group.passage ? null : instructions,
+            explanation: item.explanation,
+            correctAnswerJson: { optionKey: keys[item.answer] },
+            metaJson: { test: test.slug, number },
+          }),
+        );
+        const existing = mate ? await options.findBy({ questionId: question.id }) : [];
+        await options.save(
+          item.options.map((content, index) =>
+            Object.assign(
+              existing.find(option => option.optionKey === keys[index]) ||
+                options.create({ questionId: question.id, optionKey: keys[index] }),
+              { content, isCorrect: index === item.answer, sortOrder: index },
+            ),
+          ),
+        );
+        if (!mate) {
+          await items.insert({
+            assessmentSectionId: section.id,
+            questionId: question.id,
+            points: 1,
+            sortOrder: number,
+          });
+        }
+      }
+    }
     return 0;
   }
 

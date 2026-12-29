@@ -1,0 +1,1022 @@
+{
+ "code": "vstep-doc-02",
+ "kind": "exam",
+ "title": "VSTEP Đọc, lô 2",
+ "level": "B2",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "VSTEP",
+ "skill": {
+  "code": "READING",
+  "name": "Đọc",
+  "nameEn": "Reading",
+  "questionCount": 40,
+  "durationSeconds": 3600
+ },
+ "parts": [
+  {
+   "code": "READING_1",
+   "name": "Bài đọc 1",
+   "nameEn": "Passage 1",
+   "partNumber": 1,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_2",
+   "name": "Bài đọc 2",
+   "nameEn": "Passage 2",
+   "partNumber": 2,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_3",
+   "name": "Bài đọc 3",
+   "nameEn": "Passage 3",
+   "partNumber": 3,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_4",
+   "name": "Bài đọc 4",
+   "nameEn": "Passage 4",
+   "partNumber": 4,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "vstep-doc-de-4",
+   "title": "VSTEP Đọc, đề 4",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "My Grandmother's Kitchen",
+     "summaryVi": "Một người học nấu món cá kho từ bà.",
+     "passage": "My grandmother never used a recipe. When I asked her how much fish sauce she put in her braised fish, she would say, \"Enough.\" When I asked how long it should cook, she would answer, \"Until it is ready.\" I found these answers very annoying. I was twenty-six, I worked as an accountant, and I liked numbers.\n\nTwo years ago, she turned eighty-five, and I realized that if I did not learn to cook her dishes soon, they would disappear with her. So I began to visit her every Saturday with a notebook, a kitchen scale and a clock.\n\nThe first Saturday was a comedy. Each time she reached for the salt, I shouted \"Wait!\" and made her drop it on the scale first. She thought that this was the funniest thing she had ever seen. By lunchtime, I had three pages of numbers, and the fish was burned, because I had been writing instead of watching.\n\nThe following week, she took my notebook and put it on top of the cupboard, where I could not reach it. \"Today you use your nose,\" she said. She made me stand by the pot and tell her when the smell changed. At first I noticed nothing. Then, after about twenty minutes, the sharp smell of the sauce became something softer and sweeter. \"There,\" she said. \"That is what 'ready' means.\"\n\nAfter that, I learned quickly. I learned that the sound of the oil tells you when it is hot, and that fish bought on a rainy day needs more time. I learned other things as well. While we peeled onions, she told me about the year of the great flood, and about my grandfather, who had asked her to marry him over a bowl of noodles. I had known her all my life, and I had never heard these stories.\n\nShe died last spring, quietly, in her own bed. After the funeral, the family came back to her house, and nobody knew what to say. I went into the kitchen and cooked the fish. I did not measure anything. When I carried the pot to the table, my uncle closed his eyes and breathed in, and then he began to smile.\n\nThe notebook is still on top of the cupboard. I could reach it with a chair, but I have decided to leave it there.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Looking after a sick relative",
+        "Writing a book of traditional family recipes",
+        "Learning to cook from a family member",
+        "Opening a traditional restaurant"
+       ],
+       "answer": 2,
+       "explanation": "Bài kể người viết học nấu ăn với bà vào các thứ Bảy."
+      },
+      {
+       "prompt": "Why did the grandmother's answers annoy the writer?",
+       "options": [
+        "They were impolite.",
+        "They were not exact.",
+        "They were wrong.",
+        "They were too long."
+       ],
+       "answer": 1,
+       "explanation": "Người viết thích con số, còn bà chỉ nói đủ hoặc khi nào chín thì thôi."
+      },
+      {
+       "prompt": "Why did the writer start visiting every Saturday?",
+       "options": [
+        "To help with the housework",
+        "To learn the dishes before it was too late",
+        "To celebrate a birthday",
+        "To check the family's accounts with her help"
+       ],
+       "answer": 1,
+       "explanation": "Bà đã 85 tuổi, người viết sợ các món ăn sẽ mất theo bà."
+      },
+      {
+       "prompt": "What happened on the first Saturday?",
+       "options": [
+        "The food was spoiled.",
+        "The writer forgot the notebook.",
+        "The grandmother became angry.",
+        "The scale was broken."
+       ],
+       "answer": 0,
+       "explanation": "Cá bị cháy vì người viết mải ghi chép mà không trông nồi."
+      },
+      {
+       "prompt": "Why did the grandmother put the notebook on top of the cupboard?",
+       "options": [
+        "She was afraid that it would burn or get dirty.",
+        "She wanted the writer to use the senses instead.",
+        "She wanted to read it later.",
+        "She did not have a table."
+       ],
+       "answer": 1,
+       "explanation": "Bà nói hôm nay dùng mũi, tức học bằng giác quan thay vì ghi chép."
+      },
+      {
+       "prompt": "The word \"sharp\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "clever",
+        "sudden",
+        "thin",
+        "strong"
+       ],
+       "answer": 3,
+       "explanation": "Sharp smell là mùi nồng, gắt, gần nghĩa với strong."
+      },
+      {
+       "prompt": "Which of the following did the writer learn from the grandmother?",
+       "options": [
+        "How to sell fish on a day when it is raining",
+        "How to know when oil is hot by listening",
+        "How to make noodles",
+        "How to choose the best onions"
+       ],
+       "answer": 1,
+       "explanation": "The sound of the oil tells you when it is hot: nghe tiếng dầu để biết dầu đã nóng."
+      },
+      {
+       "prompt": "The phrase \"these stories\" in paragraph 5 refers to",
+       "options": [
+        "events from the grandmother's life",
+        "jokes about cooking",
+        "tales in an old children's book",
+        "news about the weather"
+       ],
+       "answer": 0,
+       "explanation": "Đó là chuyện năm lụt lớn và chuyện ông cầu hôn bà."
+      },
+      {
+       "prompt": "Why did the uncle smile?",
+       "options": [
+        "He was hungry after a long trip.",
+        "He had taught the writer to cook the dish.",
+        "The smell reminded him of his mother's cooking.",
+        "The writer told a funny story."
+       ],
+       "answer": 2,
+       "explanation": "Chú nhắm mắt hít mùi món cá quen thuộc của bà nên mỉm cười."
+      },
+      {
+       "prompt": "What does the last paragraph suggest?",
+       "options": [
+        "The writer no longer needs written instructions.",
+        "The writer has lost the notebook.",
+        "The writer is too short to reach the notebook.",
+        "The writer wants someone else to have the notebook."
+       ],
+       "answer": 0,
+       "explanation": "Người viết đã nấu được bằng cảm nhận nên để yên cuốn sổ ở đó."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Salt: More Than a Flavor",
+     "summaryVi": "Muối từng quý và quan trọng thế nào.",
+     "passage": "Today a packet of salt is among the cheapest things in a supermarket, and doctors spend a good deal of energy persuading us to eat less of it. For most of human history, the situation was the reverse. Salt was hard to obtain, and life without it was barely possible.\n\nIts importance lay less in its taste than in what it does to food. Before refrigerators, meat and fish went bad within days. Covered in salt, they could be kept for months, because salt draws out the water that bacteria need in order to grow. This simple fact made long sea voyages possible, fed armies, and allowed people who lived through hard winters to survive on what they had caught or killed in autumn. The cod that European fishermen brought back from the coast of Newfoundland was worth crossing an ocean for only because it could be salted.\n\nSomething so necessary was bound to attract the attention of governments. A tax on salt is almost perfect from a ruler's point of view, since nobody can avoid buying the product. China controlled the sale of salt for much of its history and used the income to pay for its armies. In France, an unpopular salt tax known as the gabelle varied greatly from one region to another, which made smuggling a profitable, if dangerous, career. The tax was one of the many complaints that led up to the revolution of 1789.\n\nThe most famous protest of all took place in British India. In 1930 Mahatma Gandhi walked about 390 kilometers to the sea, where he picked up a lump of natural salt from the shore. By doing so, he broke a law that forbade Indians to collect or sell salt themselves. Some of his friends had doubted whether such an ordinary substance could excite the public. Gandhi understood that this was precisely its strength: rich or poor, everyone needed it, and everyone could see that the law was unjust. Tens of thousands were arrested in the months that followed.\n\nSalt also survives in our language. The English word \"salary\" comes from the Latin word for salt, although the common story that Roman soldiers were paid in salt has little evidence behind it. More likely, the term referred to money connected in some way with salt. Either way, the word is a small reminder of a time when the white powder on our tables was worth fighting for.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Salt should be taxed more heavily by governments.",
+        "Salt is harmful to health.",
+        "Salt has played an important part in history.",
+        "Salt was discovered by fishermen."
+       ],
+       "answer": 2,
+       "explanation": "Bài kể vai trò của muối trong bảo quản thức ăn, thuế khóa, biểu tình và ngôn ngữ."
+      },
+      {
+       "prompt": "What does the writer mean by \"the situation was the reverse\"?",
+       "options": [
+        "Doctors knew little about food.",
+        "Food contained too much salt.",
+        "Salt was sold only in shops owned by rulers.",
+        "People had trouble getting enough salt."
+       ],
+       "answer": 3,
+       "explanation": "Ngày nay muối rẻ và thừa, còn trước đây muối khó kiếm."
+      },
+      {
+       "prompt": "According to paragraph 2, how does salt keep food from going bad?",
+       "options": [
+        "By adding bacteria",
+        "By making it colder",
+        "By improving its taste",
+        "By removing water"
+       ],
+       "answer": 3,
+       "explanation": "Muối hút nước ra, mà vi khuẩn cần nước để phát triển."
+      },
+      {
+       "prompt": "Why does the writer mention cod from Newfoundland?",
+       "options": [
+        "To show that European waters had no fish",
+        "To describe the diet of armies",
+        "As an example of food that could travel far because of salt",
+        "To explain why sea voyages were so dangerous for fishermen then"
+       ],
+       "answer": 2,
+       "explanation": "Cá chỉ đáng vượt đại dương vì có thể ướp muối để mang về."
+      },
+      {
+       "prompt": "The phrase \"was bound to\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "was certain to",
+        "was unable to",
+        "was tied to",
+        "was asked to"
+       ],
+       "answer": 0,
+       "explanation": "Be bound to do something là chắc chắn sẽ xảy ra."
+      },
+      {
+       "prompt": "Why was salt a good thing to tax?",
+       "options": [
+        "Everyone had to buy it.",
+        "It was produced in one place.",
+        "Only rich people used it.",
+        "It was easy to transport."
+       ],
+       "answer": 0,
+       "explanation": "Không ai tránh được việc mua muối."
+      },
+      {
+       "prompt": "What encouraged smuggling in France?",
+       "options": [
+        "The army needed more salt than other people.",
+        "Salt was brought from China.",
+        "The revolution had begun.",
+        "The tax was not the same everywhere."
+       ],
+       "answer": 3,
+       "explanation": "Thuế khác nhau nhiều giữa các vùng nên buôn lậu có lời."
+      },
+      {
+       "prompt": "Why did Gandhi choose salt for his protest?",
+       "options": [
+        "His friends advised him to do so.",
+        "It was difficult to find in India.",
+        "It mattered to people of every class.",
+        "It was important to his own business."
+       ],
+       "answer": 2,
+       "explanation": "Giàu hay nghèo ai cũng cần muối nên ai cũng thấy luật đó bất công."
+      },
+      {
+       "prompt": "The word \"it\" in paragraph 5, in the phrase \"has little evidence behind it,\" refers to",
+       "options": [
+        "the salt",
+        "the Latin word",
+        "the common story",
+        "the salary"
+       ],
+       "answer": 2,
+       "explanation": "Chủ ngữ là the common story: câu chuyện lính La Mã được trả lương bằng muối."
+      },
+      {
+       "prompt": "What does the writer say about Roman soldiers?",
+       "options": [
+        "It is doubtful that they were paid in salt.",
+        "They received more salt than other people.",
+        "They were the first to use the word \"salary.\"",
+        "They fought wars over salt."
+       ],
+       "answer": 0,
+       "explanation": "Chuyện lính được trả bằng muối có rất ít bằng chứng."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Loved to Death",
+     "summaryVi": "Khi điểm du lịch quá đông khách.",
+     "passage": "On a summer morning in Venice, before the first cruise passengers and day-trippers arrive, it is still possible to hear footsteps on the stone. By eleven o'clock, some of the narrow streets are so crowded that residents carrying shopping bags have to take a longer way home. The number of people living in the historic center has dropped from about 175,000 in the early 1950s to under 50,000. Butchers and hardware stores have become souvenir shops, because a tourist needs a mask or a magnet but seldom a hammer.\n\nVenice is an extreme case, yet it is not alone. Several islands, beaches and old towns around the world have found themselves in the same position: they depend on visitors for their income and are at the same time being worn out by them. The word \"overtourism,\" which was hardly used before 2016, now appears regularly in the news.\n\nWhat lies behind the increase? Cheap flights and online booking have put travel within the reach of many more people, which is in itself a welcome development. Social media adds a new element. A photograph of a quiet lake can be seen by millions, and within a season the lake is no longer quiet. Visitors also tend to come at the same time and to want the same view. A country may have hundreds of charming villages, but the crowd gathers in five.\n\nLocal governments have tried various remedies. In 2018 Thailand closed Maya Bay, made famous by a film, and kept it shut for more than three years so that its coral could recover. When it reopened, the number of visitors was limited and boats were no longer allowed to enter the bay. In 2024 Venice began to charge people who come only for the day a small fee on the busiest dates. Critics reply that a few euros will not discourage anyone who has already paid for a flight, and that charging at the gate makes a living city look like a museum.\n\nPerhaps the most promising approach is to spread visitors more evenly, in both space and time. This requires patience, and it also asks something of the travelers themselves. Those who are willing to come in November, to stay for four nights rather than four hours, and to spend their money in a family restaurant do far less damage and leave far more behind. They are also likely to have a better time. After all, few people dream of standing in a line.",
+     "questions": [
+      {
+       "prompt": "What is the main topic of the passage?",
+       "options": [
+        "The history of tourism in Venice",
+        "How to plan a cheap holiday to islands, beaches and old towns",
+        "Why people should stop traveling",
+        "Problems caused by too many tourists and possible solutions"
+       ],
+       "answer": 3,
+       "explanation": "Bài nêu tác hại của quá tải du lịch, nguyên nhân và các cách xử lý."
+      },
+      {
+       "prompt": "Why does the writer mention hammers in paragraph 1?",
+       "options": [
+        "To show that tools have become too expensive for most residents",
+        "To show that shops now serve tourists rather than residents",
+        "To suggest that buildings need repairs",
+        "To explain how souvenirs are made"
+       ],
+       "answer": 1,
+       "explanation": "Du khách không mua búa nên cửa hàng đồ kim khí nhường chỗ cho tiệm quà lưu niệm."
+      },
+      {
+       "prompt": "What has happened to the population of Venice's historic center?",
+       "options": [
+        "It has risen because of tourism.",
+        "It has doubled since the 1950s.",
+        "It has fallen by more than half.",
+        "It has stayed the same."
+       ],
+       "answer": 2,
+       "explanation": "Từ khoảng 175.000 còn dưới 50.000 người."
+      },
+      {
+       "prompt": "The phrase \"worn out\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "dressed",
+        "replaced",
+        "forgotten",
+        "damaged"
+       ],
+       "answer": 3,
+       "explanation": "Being worn out by them là bị hao mòn, hư hại vì du khách."
+      },
+      {
+       "prompt": "According to paragraph 3, what effect can social media have?",
+       "options": [
+        "It can quickly make a quiet place crowded.",
+        "It can make flights cheaper.",
+        "It can improve the quality of photographs.",
+        "It can help villages attract fewer visitors."
+       ],
+       "answer": 0,
+       "explanation": "Một tấm ảnh hồ vắng được hàng triệu người xem và chỉ một mùa sau hồ hết vắng."
+      },
+      {
+       "prompt": "Why was Maya Bay closed?",
+       "options": [
+        "To repair the boats",
+        "To make a film there",
+        "To build a new harbor",
+        "To let nature recover"
+       ],
+       "answer": 3,
+       "explanation": "Vịnh đóng cửa hơn ba năm để san hô hồi phục."
+      },
+      {
+       "prompt": "What do critics say about the fee in Venice?",
+       "options": [
+        "It is used to support museums instead of residents.",
+        "It should be paid by residents.",
+        "It is too high for most tourists.",
+        "It is too small to change people's plans."
+       ],
+       "answer": 3,
+       "explanation": "Vài euro không làm nản lòng người đã trả tiền vé máy bay."
+      },
+      {
+       "prompt": "The word \"remedies\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "mistakes",
+        "solutions",
+        "medicines",
+        "taxes"
+       ],
+       "answer": 1,
+       "explanation": "Remedies ở đây là biện pháp khắc phục."
+      },
+      {
+       "prompt": "Which of the following travelers would the writer approve of most?",
+       "options": [
+        "Someone who takes photographs of quiet lakes",
+        "Someone who stays several nights outside the busy season",
+        "Someone who arrives on a cruise for a few hours",
+        "Someone who visits five famous villages in a day"
+       ],
+       "answer": 1,
+       "explanation": "Người viết khen người đến vào tháng 11, ở bốn đêm và ăn ở quán gia đình."
+      },
+      {
+       "prompt": "What does the last sentence suggest?",
+       "options": [
+        "Popular places are always worth the long wait.",
+        "People enjoy waiting with others.",
+        "Few people can afford to travel.",
+        "Avoiding crowds makes a trip more enjoyable."
+       ],
+       "answer": 3,
+       "explanation": "Chẳng mấy ai mơ được đứng xếp hàng, nên tránh đông thì chuyến đi vui hơn."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Whose Treasures?",
+     "summaryVi": "Tranh luận về việc bảo tàng trả lại hiện vật.",
+     "passage": "Walk through any of the great museums of Europe and you will encounter objects whose journey there is described, if at all, in a few discreet words: \"acquired in 1897,\" for instance. Behind such phrases may lie a purchase, a gift, or an armed raid. The Benin Bronzes, thousands of finely worked metal plaques and sculptures from what is now Nigeria, belong to the last category. British troops seized them when they captured Benin City in 1897, and the pieces were subsequently sold to collections all over the world.\n\nFor decades, requests for the return of such objects met with polite refusal. Museums argued that they were guardians rather than owners, preserving the achievements of humanity for everyone. A visitor to London or Berlin, they pointed out, could walk from Egypt to China in an afternoon and see how civilizations had influenced one another. Send everything home, and this conversation between cultures would fall silent. It was also suggested, sometimes less than tactfully, that the objects were safer where they were.\n\nThese arguments are not negligible, but they have worn thin. That a collection serves the whole world is a claim made most readily by those who live close to it; a student in Lagos needs a visa and an air ticket to benefit from it. As for safety, European museums have suffered thefts, fires and wartime bombing of their own. And few would accept the same reasoning in private life. A man who takes excellent care of a stolen bicycle has not thereby become its owner.\n\nOpinion has shifted accordingly. In 2017 the French president declared that African heritage could not remain solely in European museums, and in 2022 Germany transferred ownership of more than a thousand Benin objects to Nigeria. Significantly, many of them did not immediately leave. Under the agreement, some remain on display in Germany as loans, and it is now the lender in Nigeria who sets the terms. The arrangement suggests that returning an object and sharing it need not be opposites.\n\nDifficult cases remain. Records are often incomplete, borders have moved, and it is not always obvious who the rightful heir is: a modern state, a royal family or a village. Nor was every object in a foreign museum stolen; many were bought fairly or made for sale. What can no longer be defended is silence. A label that tells the whole story of how a thing arrived may be a modest beginning, yet it obliges both the museum and its visitors to look at more than the craftsmanship.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How metal sculptures were made in Benin",
+        "The debate over returning objects taken from other countries",
+        "How European museums protect their collections from thieves and fire",
+        "The best museums to visit in Europe"
+       ],
+       "answer": 1,
+       "explanation": "Bài bàn về việc trả lại hiện vật bị lấy đi, các lý lẽ và thay đổi gần đây."
+      },
+      {
+       "prompt": "What does the writer suggest about phrases such as \"acquired in 1897\"?",
+       "options": [
+        "They may hide an uncomfortable truth.",
+        "They give visitors too much information.",
+        "They are usually incorrect.",
+        "They are written by the original owners."
+       ],
+       "answer": 0,
+       "explanation": "Vài chữ kín đáo như vậy có thể che đi một cuộc cướp phá có vũ trang."
+      },
+      {
+       "prompt": "The word \"seized\" in paragraph 1 is closest in meaning to",
+       "options": [
+        "found by chance",
+        "carefully studied",
+        "took by force",
+        "bought cheaply"
+       ],
+       "answer": 2,
+       "explanation": "Seized là chiếm lấy bằng vũ lực."
+      },
+      {
+       "prompt": "According to paragraph 2, what did museums claim?",
+       "options": [
+        "Their collections belong to local governments.",
+        "Visitors were interested only in Egypt and China.",
+        "Most objects had been bought at a fair price.",
+        "Their collections allow people to compare cultures."
+       ],
+       "answer": 3,
+       "explanation": "Khách có thể đi từ Ai Cập sang Trung Quốc trong một buổi chiều và thấy các nền văn minh ảnh hưởng nhau."
+      },
+      {
+       "prompt": "What does the phrase \"have worn thin\" in paragraph 3 mean?",
+       "options": [
+        "have been repeated by students",
+        "have become less convincing",
+        "have become more popular",
+        "have been carefully proved"
+       ],
+       "answer": 1,
+       "explanation": "Lý lẽ worn thin là lý lẽ không còn sức thuyết phục."
+      },
+      {
+       "prompt": "Why does the writer mention a student in Lagos?",
+       "options": [
+        "To show that not everyone can easily see these collections",
+        "To show that Nigerians travel to Europe often",
+        "To suggest that students should study art abroad",
+        "To give an example of a request that museums finally accepted"
+       ],
+       "answer": 0,
+       "explanation": "Sinh viên ở Lagos cần thị thực và vé máy bay mới xem được, nên bộ sưu tập không thật sự phục vụ cả thế giới."
+      },
+      {
+       "prompt": "What is the purpose of the example of the stolen bicycle?",
+       "options": [
+        "To suggest that museums should charge less than they do at present",
+        "To argue that taking good care of something does not make it yours",
+        "To compare private and public transport",
+        "To show that theft is increasing in Europe"
+       ],
+       "answer": 1,
+       "explanation": "Giữ gìn xe đạp ăn cắp thật tốt cũng không biến người giữ thành chủ."
+      },
+      {
+       "prompt": "What is unusual about the agreement between Germany and Nigeria?",
+       "options": [
+        "Germany paid Nigeria for the objects.",
+        "The objects were returned to London.",
+        "Some objects are owned by Nigeria but still shown in Germany.",
+        "All the objects had to be taken out of Germany immediately."
+       ],
+       "answer": 2,
+       "explanation": "Quyền sở hữu đã chuyển cho Nigeria, một số hiện vật ở lại Đức dưới dạng cho mượn."
+      },
+      {
+       "prompt": "Which difficulty is mentioned in the last paragraph?",
+       "options": [
+        "Objects are too heavy to transport.",
+        "Museums cannot afford new labels.",
+        "It may be unclear who should receive an object.",
+        "Modern states are not interested in old objects."
+       ],
+       "answer": 2,
+       "explanation": "Không phải lúc nào cũng rõ ai là người thừa kế: nhà nước, hoàng tộc hay ngôi làng."
+      },
+      {
+       "prompt": "What does the writer think museums should do at the very least?",
+       "options": [
+        "Be open about how they obtained their objects",
+        "Stop accepting or buying objects from other countries",
+        "Show only objects made for sale",
+        "Return everything that they own"
+       ],
+       "answer": 0,
+       "explanation": "Điều không thể bào chữa nữa là sự im lặng, ít nhất nhãn phải kể đủ câu chuyện."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-5",
+   "title": "VSTEP Đọc, đề 5",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "Forty-Two Kilometers",
+     "summaryVi": "Một thủ thư kể chuyện lần đầu chạy marathon.",
+     "passage": "I am not a natural runner. At school, I was always one of the last to be chosen for any team, and I used to hide in the library during sports lessons. Perhaps that is why I became a librarian. So when I told my colleagues that I was going to run a marathon, they thought that I was joking.\n\nThe idea came from a doctor. At the age of thirty-nine, I could not climb the stairs to my apartment without stopping. The doctor did not mention marathons, of course. He told me to walk for thirty minutes a day. I did that for two months, and then one morning, because I was late for the bus, I ran. It was only two hundred meters, and I had to sit down afterwards, but I had caught the bus.\n\nAfter that, I ran a little each day. I downloaded a training plan, but I soon stopped following it, because it made me feel guilty every time I missed a day. Instead, I joined a group that met in the park on Sundays. They were teachers, drivers and a retired nurse called Bich, who was sixty-one and faster than all of us. \"Do not think about the distance,\" she used to say. \"Think about the next tree.\"\n\nEighteen months later, I stood at the start of my first marathon with four thousand other people. For the first twenty kilometers I felt wonderful. At thirty, my legs became so heavy that I was sure I could not go on. I stopped and walked. A small girl at the side of the road was holding out pieces of orange. She looked at me seriously and said, \"My mother is behind you. You should hurry.\" I laughed so much that I started running again.\n\nI finished in five hours and twenty-six minutes. The winner had already gone home, had a shower and probably eaten lunch. Bich was waiting for me behind the line with a bottle of water. I cried, which surprised me, and then I called my doctor's office and left a rather confused message.\n\nI have not become a different person. I still prefer books to sports, and I will never win a race. But I take the stairs now without thinking about it. And when a problem at work seems too big, I hear Bich's voice, and I look for the next tree.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How an unfit person came to run a marathon",
+        "How to win a long race",
+        "Why libraries should offer sports lessons",
+        "The dangers of running at an older age"
+       ],
+       "answer": 0,
+       "explanation": "Bài kể một người yếu thể lực dần dần chạy được marathon."
+      },
+      {
+       "prompt": "What does paragraph 1 suggest about the writer as a child?",
+       "options": [
+        "He or she wanted to be a teacher.",
+        "He or she disliked sports.",
+        "He or she was the best runner at school.",
+        "He or she played in several teams."
+       ],
+       "answer": 1,
+       "explanation": "Người viết trốn vào thư viện trong giờ thể dục."
+      },
+      {
+       "prompt": "What did the doctor advise the writer to do?",
+       "options": [
+        "Stop using the stairs",
+        "Train for a race",
+        "Walk every day",
+        "Join a running group"
+       ],
+       "answer": 2,
+       "explanation": "Bác sĩ bảo đi bộ ba mươi phút mỗi ngày, không nhắc gì tới marathon."
+      },
+      {
+       "prompt": "Why did the writer first run?",
+       "options": [
+        "To follow a training plan",
+        "To please a doctor",
+        "To join some friends",
+        "To catch a bus"
+       ],
+       "answer": 3,
+       "explanation": "Sáng đó trễ xe buýt nên người viết chạy."
+      },
+      {
+       "prompt": "Why did the writer stop using the training plan?",
+       "options": [
+        "It was meant for older people.",
+        "It was too expensive.",
+        "It made him or her feel bad.",
+        "It was too easy."
+       ],
+       "answer": 2,
+       "explanation": "Mỗi lần bỏ một ngày tập lại thấy có lỗi nên người viết bỏ kế hoạch đó."
+      },
+      {
+       "prompt": "What did Bich mean by \"Think about the next tree\"?",
+       "options": [
+        "Concentrate on one small step at a time.",
+        "Rest under every tree.",
+        "Look at the nature around you while you run.",
+        "Remember the way back."
+       ],
+       "answer": 0,
+       "explanation": "Đừng nghĩ cả quãng đường, chỉ nghĩ tới mục tiêu nhỏ ngay trước mắt."
+      },
+      {
+       "prompt": "What made the writer start running again after thirty kilometers?",
+       "options": [
+        "A message from a colleague",
+        "A funny remark from a child",
+        "A drink of water",
+        "A piece of advice from Bich"
+       ],
+       "answer": 1,
+       "explanation": "Cô bé nói mẹ mình đang ở ngay phía sau, câu đó khiến người viết bật cười và chạy tiếp."
+      },
+      {
+       "prompt": "Why does the writer mention the winner in paragraph 5?",
+       "options": [
+        "To describe a friend",
+        "To complain about the race",
+        "To show how slow his or her own time was",
+        "To explain who had organized the lunch after the race"
+       ],
+       "answer": 2,
+       "explanation": "Người thắng đã về nhà tắm rửa, cho thấy người viết về đích rất lâu sau đó."
+      },
+      {
+       "prompt": "The word \"confused\" in paragraph 5 is closest in meaning to",
+       "options": [
+        "short",
+        "polite",
+        "angry",
+        "unclear"
+       ],
+       "answer": 3,
+       "explanation": "A confused message là lời nhắn lộn xộn, không rõ ràng."
+      },
+      {
+       "prompt": "What can be inferred from the last paragraph?",
+       "options": [
+        "The writer hopes to run faster and win the next marathon.",
+        "Bich now works at the library.",
+        "The writer has given up reading.",
+        "Running has helped the writer deal with other difficulties."
+       ],
+       "answer": 3,
+       "explanation": "Khi gặp việc khó, người viết nhớ lời Bích và làm từng bước nhỏ."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "The Grass That Builds Houses",
+     "summaryVi": "Tre là loại cây gì và dùng làm gì.",
+     "passage": "Few plants are as useful as bamboo, and few are so often misunderstood. Although it can reach thirty meters in height and is commonly cut and sold like timber, bamboo is not a tree. It is a grass, a relative of rice and wheat. This is why it grows in such an unusual way. A tree becomes thicker year after year, but a bamboo stem comes out of the ground with the full width that it will ever have. It then simply shoots upward. Some species have been measured growing nearly a meter in a single day.\n\nSpeed is not its only advantage. When a tree is cut down, it usually has to be replaced by a new one, and decades pass before that can be used. Bamboo sends up fresh stems from the same underground roots, so it can be harvested again and again without being replanted. The roots also hold the soil together, which makes the plant valuable on steep hillsides where heavy rain might otherwise wash the earth away.\n\nPeople in Asia have taken advantage of these qualities for thousands of years. Bamboo has been turned into baskets, boats, musical instruments, water pipes and paper, and its young shoots are eaten. In Hong Kong, workers have long used bamboo poles rather than steel to build the frames that surround tall buildings under construction, as the poles are light, cheap and surprisingly strong.\n\nIn recent years, bamboo has also become fashionable in the West, where it is promoted as an environmentally friendly material. Some of the claims should be treated with caution. Bamboo floors and kitchen boards are generally a sensible choice, although the glue that holds them together and the distance they travel must be taken into account. \"Bamboo\" clothing is another matter. To produce a soft fabric, the plant is normally dissolved with strong chemicals, and by the end of the process the material is little different from ordinary viscose made from wood.\n\nNor is bamboo suitable everywhere. Certain types spread so aggressively that they invade neighboring gardens and forests, pushing out local plants, and they are extremely difficult to remove. Builders, too, have to respect its limits: untreated bamboo is quickly attacked by insects and rots when it stays wet. Those who know the material well use it with care, keeping its feet dry and its head covered, as an old saying goes. Treated in this way, a bamboo house can last for decades.",
+     "questions": [
+      {
+       "prompt": "What is the main purpose of the passage?",
+       "options": [
+        "To persuade people to buy bamboo clothing",
+        "To describe the advantages and limits of bamboo",
+        "To teach readers how to build a bamboo house",
+        "To compare Asian and Western buildings"
+       ],
+       "answer": 1,
+       "explanation": "Bài nêu ưu điểm, công dụng và cả giới hạn của tre."
+      },
+      {
+       "prompt": "What does paragraph 1 say about a bamboo stem?",
+       "options": [
+        "It is cut before it is a meter high.",
+        "It grows more slowly than a tree.",
+        "It does not become thicker as it grows.",
+        "It becomes wider every year."
+       ],
+       "answer": 2,
+       "explanation": "Thân tre nhô khỏi mặt đất đã có bề rộng tối đa, sau đó chỉ cao lên."
+      },
+      {
+       "prompt": "The word \"that\" in paragraph 2, in the phrase \"before that can be used,\" refers to",
+       "options": [
+        "the soil",
+        "the new tree",
+        "the bamboo stem",
+        "the underground root"
+       ],
+       "answer": 1,
+       "explanation": "Phải mất nhiều chục năm cây mới trồng thay mới dùng được."
+      },
+      {
+       "prompt": "Why is bamboo useful on steep hillsides?",
+       "options": [
+        "Its roots prevent the soil from being washed away.",
+        "It needs very little rain.",
+        "It blocks strong winds.",
+        "It is easy to cut in places where trees cannot grow."
+       ],
+       "answer": 0,
+       "explanation": "Rễ tre giữ đất, tránh bị mưa lớn cuốn trôi."
+      },
+      {
+       "prompt": "Why does the writer mention Hong Kong?",
+       "options": [
+        "To explain where bamboo was first grown and sold as timber",
+        "To show that steel is no longer used",
+        "To describe a type of musical instrument",
+        "To give an example of bamboo's strength in construction"
+       ],
+       "answer": 3,
+       "explanation": "Công nhân dùng sào tre làm giàn giáo cho nhà cao tầng vì nhẹ, rẻ và bền."
+      },
+      {
+       "prompt": "The word \"promoted\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "criticized",
+        "tested",
+        "improved",
+        "advertised"
+       ],
+       "answer": 3,
+       "explanation": "Is promoted as là được quảng bá là."
+      },
+      {
+       "prompt": "What does the writer say about clothing made from bamboo?",
+       "options": [
+        "It is stronger than other clothing.",
+        "It is not as natural as it sounds.",
+        "It is cheaper to produce than wood.",
+        "It lasts longer than cotton."
+       ],
+       "answer": 1,
+       "explanation": "Tre bị hòa tan bằng hóa chất mạnh, thành phẩm gần như viscose thường."
+      },
+      {
+       "prompt": "According to paragraph 5, what is a problem with some types of bamboo?",
+       "options": [
+        "They cannot live in gardens.",
+        "They spread and damage other plants.",
+        "They grow only in forests that are very wet.",
+        "They attract large animals."
+       ],
+       "answer": 1,
+       "explanation": "Một số loại lan rất mạnh, lấn át cây bản địa."
+      },
+      {
+       "prompt": "What does the old saying \"keeping its feet dry and its head covered\" advise builders to do?",
+       "options": [
+        "Cut bamboo in the dry season",
+        "Wear suitable clothing",
+        "Build small houses",
+        "Protect bamboo from water"
+       ],
+       "answer": 3,
+       "explanation": "Tre mục khi bị ẩm nên chân cột phải khô và phía trên phải có mái che."
+      },
+      {
+       "prompt": "What can be inferred from the passage?",
+       "options": [
+        "Bamboo is a good material if it is used properly.",
+        "Bamboo products are always better for the environment.",
+        "Bamboo houses are unsafe.",
+        "Bamboo will soon replace steel completely."
+       ],
+       "answer": 0,
+       "explanation": "Người viết khen tre nhưng nhắc phải dùng đúng cách, khi đó nhà tre bền hàng chục năm."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Pen or Keyboard?",
+     "summaryVi": "Viết tay và gõ phím khi ghi bài.",
+     "passage": "In a modern lecture hall, the sound of scratching pens has largely been replaced by the soft clicking of keys. The change seems natural. Most students type much faster than they write, and typed notes are easy to search, share and correct. If the purpose of taking notes were merely to produce a record, there would be little to discuss.\n\nBut notes have a second purpose, which is to make the person who takes them think. In 2014 two American psychologists, Pam Mueller and Daniel Oppenheimer, published a study with a memorable title: \"The Pen Is Mightier Than the Keyboard.\" Students watched recorded talks and took notes either by hand or on a laptop. Both groups did equally well when they were asked about facts. When the questions required an understanding of ideas, however, those who had written by hand did better.\n\nThe researchers offered an explanation. Because typing is fast, laptop users tended to copy down the speaker's words exactly, almost without thinking. Those with pens could not keep up, so they were forced to listen, choose what mattered and express it in their own words. In other words, the slowness of handwriting was not a weakness but a benefit.\n\nThe study received enormous attention, and some teachers banned laptops from their classrooms. Later research has made the picture less clear. When other scientists repeated the experiment, the advantage of handwriting was smaller, and in some cases it could not be found at all. It is also worth remembering that the students in these experiments were usually tested after a short time and often without a chance to study their notes, which is hardly how notes are used in real life.\n\nThere is stronger evidence in the case of young children. Those who learn letters by writing them recognize them better afterwards than those who only press a key, probably because forming a shape by hand leaves a clearer trace in the brain. For this reason, several countries that had reduced handwriting lessons have since brought them back.\n\nFor adults, the sensible conclusion may be that the tool matters less than the way it is used. A student who types a few thoughtful sentences will learn more than one who fills ten pages by hand without paying attention. If you find that your fingers are moving while your mind is somewhere else, it is probably time to slow down, whatever you are holding.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why students should not use laptops outside lectures",
+        "How to type more quickly",
+        "How different ways of taking notes affect learning",
+        "The history of the pen"
+       ],
+       "answer": 2,
+       "explanation": "Bài so sánh ghi bài bằng tay và bằng máy, ảnh hưởng tới việc hiểu bài."
+      },
+      {
+       "prompt": "What advantage of typed notes is mentioned in paragraph 1?",
+       "options": [
+        "They look more attractive.",
+        "They contain fewer mistakes.",
+        "They are easy to search.",
+        "They take up less space."
+       ],
+       "answer": 2,
+       "explanation": "Đoạn 1 nêu ghi chú gõ máy dễ tìm, chia sẻ và sửa."
+      },
+      {
+       "prompt": "In the 2014 study, how did the two groups differ?",
+       "options": [
+        "Students with laptops remembered more facts.",
+        "Students with pens understood ideas better.",
+        "Students with pens watched longer talks.",
+        "Students with laptops asked more questions."
+       ],
+       "answer": 1,
+       "explanation": "Hai nhóm ngang nhau về dữ kiện, nhóm viết tay hơn ở câu hỏi cần hiểu ý."
+      },
+      {
+       "prompt": "The phrase \"keep up\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "write as fast as the speaker talked",
+        "stay awake during the talk",
+        "hold the pen correctly",
+        "continue studying at home"
+       ],
+       "answer": 0,
+       "explanation": "Could not keep up là không viết kịp lời người nói."
+      },
+      {
+       "prompt": "According to the researchers, why was handwriting helpful?",
+       "options": [
+        "It allowed students to record every word of the talk.",
+        "It made the notes easier to read.",
+        "It was more relaxing than typing.",
+        "It made students choose and rephrase information."
+       ],
+       "answer": 3,
+       "explanation": "Viết chậm nên phải lắng nghe, chọn ý chính và diễn đạt bằng lời của mình."
+      },
+      {
+       "prompt": "What did later research show?",
+       "options": [
+        "The benefit of handwriting may be smaller than first reported.",
+        "The first study was never published.",
+        "Laptops are always better for students.",
+        "Handwriting improves the memory of facts but not the understanding of ideas."
+       ],
+       "answer": 0,
+       "explanation": "Khi làm lại thí nghiệm, lợi thế của viết tay nhỏ hơn hoặc không thấy."
+      },
+      {
+       "prompt": "What criticism does the writer make of the experiments?",
+       "options": [
+        "They were too expensive to repeat.",
+        "They tested only young children who could not yet write.",
+        "They did not reflect how students normally use notes.",
+        "They included too many students."
+       ],
+       "answer": 2,
+       "explanation": "Người học được kiểm tra ngay và không được xem lại ghi chú, khác với đời thật."
+      },
+      {
+       "prompt": "The word \"them\" in paragraph 5, in the phrase \"brought them back,\" refers to",
+       "options": [
+        "several countries",
+        "young children",
+        "letters",
+        "handwriting lessons"
+       ],
+       "answer": 3,
+       "explanation": "Các nước từng giảm giờ tập viết nay đưa giờ đó trở lại."
+      },
+      {
+       "prompt": "Why is handwriting useful for young children?",
+       "options": [
+        "It makes them sit quietly.",
+        "It helps them recognize letters.",
+        "It keeps them away from computers.",
+        "It teaches them to type later."
+       ],
+       "answer": 1,
+       "explanation": "Trẻ học chữ bằng cách viết thì sau đó nhận mặt chữ tốt hơn."
+      },
+      {
+       "prompt": "Which statement would the writer most likely agree with?",
+       "options": [
+        "Adults should give up typing and return to writing with pens.",
+        "Ten pages of notes are better than one.",
+        "Paying attention is more important than the tool you use.",
+        "Laptops should be banned in all classrooms."
+       ],
+       "answer": 2,
+       "explanation": "The tool matters less than the way it is used: chú tâm quan trọng hơn dụng cụ."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "The Power of Expectation",
+     "summaryVi": "Hiệu ứng giả dược và điều nó dạy ta.",
+     "passage": "In a typical clinical trial, half the volunteers receive a new drug and half receive a placebo, a pill that looks identical but contains nothing active. The purpose of the arrangement is to find out how much of any improvement is due to the drug itself. What has long intrigued doctors is that the second group so often improves as well. People given nothing but sugar report less pain, sleep better and feel less anxious. The phenomenon is known as the placebo effect, and it is as frequently exaggerated as it is dismissed.\n\nPart of what passes for the placebo effect is nothing of the kind. Many complaints, from colds to back pain, come and go of their own accord. Since people tend to seek help when they feel at their worst, they are likely to feel better a week later whatever is done to them. To separate this natural recovery from a genuine response, researchers need a third group that receives no treatment at all, and surprisingly few studies include one.\n\nWhen they do, a real effect generally remains, though it is confined to certain areas. It is strongest for symptoms that depend on how the brain interprets signals from the body, such as pain and nausea. It can be measured, too: experiments have shown that a placebo can cause the brain to release its own natural painkillers, and that the relief disappears if a drug that blocks those substances is given. On the other hand, there is no good evidence that placebos shrink tumors or cure infections. Expectation can turn down the volume of an alarm; it cannot put out the fire.\n\nThe details of treatment turn out to matter in curious ways. Two pills tend to work better than one, injections better than pills, and an expensive-looking box better than a plain one. Most important of all is the person who hands over the medicine. A doctor who listens and expresses confidence obtains better results than one who stares at a screen, even when the prescription is the same.\n\nThis presents a dilemma. If placebos help, may doctors prescribe them? To do so in secret is to deceive the patient, and trust, once lost, is hard to recover. Some recent studies have therefore tried an unlikely alternative: telling patients openly that the pills contain no medicine. Remarkably, some patients with chronic conditions such as irritable bowel syndrome still reported improvement. The findings are preliminary and should be handled with care. But they point to a conclusion that requires no pills at all. The attention, time and explanation that surround a treatment are not mere decoration. They are part of the treatment.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "What the placebo effect can and cannot do",
+        "How new drugs are produced",
+        "How to choose a good doctor",
+        "Why patients should avoid taking medicine"
+       ],
+       "answer": 0,
+       "explanation": "Bài giải thích hiệu ứng giả dược thật sự là gì, mạnh ở đâu và giới hạn ở đâu."
+      },
+      {
+       "prompt": "Why is a placebo used in clinical trials?",
+       "options": [
+        "To reduce the volunteers' anxiety",
+        "To make the trial less expensive",
+        "To cure the volunteers who do not receive the real drug",
+        "To discover how much the drug itself contributes"
+       ],
+       "answer": 3,
+       "explanation": "So hai nhóm để biết bao nhiêu phần cải thiện là nhờ chính loại thuốc."
+      },
+      {
+       "prompt": "What does the writer mean by saying that the effect \"is as frequently exaggerated as it is dismissed\"?",
+       "options": [
+        "Doctors around the world disagree about its name.",
+        "It is stronger than most drugs.",
+        "People either overestimate it or ignore it.",
+        "People rarely talk about it."
+       ],
+       "answer": 2,
+       "explanation": "Người thì thổi phồng, người thì gạt đi, cả hai đều phổ biến như nhau."
+      },
+      {
+       "prompt": "The phrase \"of their own accord\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "without any outside help",
+        "with a doctor's permission",
+        "for unknown people",
+        "at the same time"
+       ],
+       "answer": 0,
+       "explanation": "Come and go of their own accord là tự đến rồi tự hết."
+      },
+      {
+       "prompt": "Why is a third group needed in some studies?",
+       "options": [
+        "To compare young and old patients",
+        "To measure how many people recover naturally",
+        "To replace volunteers who leave",
+        "To test a second drug"
+       ],
+       "answer": 1,
+       "explanation": "Nhóm không điều trị cho biết bao nhiêu người tự khỏi."
+      },
+      {
+       "prompt": "According to paragraph 3, what shows that the placebo effect is physically real?",
+       "options": [
+        "Infections disappear more quickly than with real drugs.",
+        "The brain releases natural substances that reduce pain.",
+        "Patients can hear better.",
+        "Tumors become smaller."
+       ],
+       "answer": 1,
+       "explanation": "Não tiết ra chất giảm đau tự nhiên, và tác dụng mất khi các chất đó bị chặn."
+      },
+      {
+       "prompt": "What does the writer mean by \"it cannot put out the fire\"?",
+       "options": [
+        "Placebos can be dangerous.",
+        "Placebos work too slowly to be used in an emergency.",
+        "Placebos do not remove the cause of a disease.",
+        "Placebos do not reduce pain."
+       ],
+       "answer": 2,
+       "explanation": "Giả dược làm dịu triệu chứng (chuông báo) nhưng không chữa nguyên nhân (đám cháy)."
+      },
+      {
+       "prompt": "The word \"one\" in paragraph 4, in the phrase \"than one who stares at a screen,\" refers to",
+       "options": [
+        "a doctor",
+        "a pill",
+        "a patient",
+        "a box"
+       ],
+       "answer": 0,
+       "explanation": "A doctor who listens ... than one who stares at a screen, tức một bác sĩ khác."
+      },
+      {
+       "prompt": "What is the dilemma described in the last paragraph?",
+       "options": [
+        "Patients want placebos, but doctors refuse to provide them for free.",
+        "Doctors trust placebos, but patients do not.",
+        "Placebos are effective, but they are too expensive.",
+        "Placebos may help patients, but giving them secretly is dishonest."
+       ],
+       "answer": 3,
+       "explanation": "Giả dược có ích, nhưng kê lén là lừa bệnh nhân."
+      },
+      {
+       "prompt": "What conclusion does the writer draw at the end?",
+       "options": [
+        "The way patients are cared for has value in itself.",
+        "Explanations make treatment take too long.",
+        "Doctors should always give pills without medicine.",
+        "Recent studies have solved the problem completely."
+       ],
+       "answer": 0,
+       "explanation": "Sự quan tâm, thời gian và lời giải thích cũng là một phần của việc chữa trị."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

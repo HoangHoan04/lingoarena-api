@@ -5,6 +5,7 @@ import { ContentBatch } from './types';
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const PARTS = Object.values(enumData.PART_OF_SPEECH).map(item => item.code as string);
 const MAX_ABOVE_LEVEL = 0.1;
+const MAX_SAME_ANSWER = 0.4;
 
 export type BatchIssue = { code: string; item: string; message: string };
 export type ValidationResult = { errors: BatchIssue[]; warnings: BatchIssue[] };
@@ -186,6 +187,47 @@ export function validateBatches(batches: ContentBatch[]): ValidationResult {
         }
         const text = story.pages.flatMap(page => page.sentences.map(line => line.text)).join(' ');
         readable(story.title, text, story.level, story.words);
+      }
+    } else if (batch.kind === 'exam') {
+      need('lô', { 'mã kỳ thi': batch.exam, 'kỹ năng': batch.skill?.code });
+      for (const test of batch.items) {
+        need(test.slug, { 'đường dẫn': test.slug, tên: test.title, 'mô tả': test.description });
+        unique(slugs, `exam:${test.slug}`, test.slug);
+        if (!(test.durationSeconds > 0)) fail(test.slug, 'Thiếu thời gian làm bài');
+        const places = [0, 0, 0, 0];
+        const counts = new Map(batch.parts.map(part => [part.code, 0]));
+        let number = 0;
+        for (const group of test.groups) {
+          if (!counts.has(group.part)) fail(test.slug, `Phần lạ: ${group.part}`);
+          counts.set(group.part, counts.get(group.part) + group.questions.length);
+          if (group.passage) need(test.slug, { 'tên bài đọc': group.title });
+          for (const row of group.questions) {
+            number++;
+            const item = `${test.slug} câu ${number}`;
+            need(item, { 'câu hỏi': row.prompt, 'giải thích': row.explanation });
+            const texts = new Set(row.options.map(text => text.trim().toLowerCase()));
+            if (row.options.length !== 4 || texts.size !== 4 || texts.has('')) {
+              fail(item, 'Cần đúng 4 lựa chọn khác nhau');
+            }
+            if (!row.options[row.answer]) fail(item, 'Đáp án nằm ngoài các lựa chọn');
+            else places[row.answer]++;
+          }
+        }
+        for (const part of batch.parts) {
+          if (counts.get(part.code) !== part.questionCount) {
+            fail(
+              test.slug,
+              `${part.name} có ${counts.get(part.code)} câu, cần ${part.questionCount}`,
+            );
+          }
+        }
+        if (number >= 20 && Math.max(...places) > number * MAX_SAME_ANSWER) {
+          warnings.push({
+            code: batch.code,
+            item: test.slug,
+            message: `Đáp án dồn vào một vị trí: ${places.join('/')}`,
+          });
+        }
       }
     } else {
       for (const unit of batch.items) {

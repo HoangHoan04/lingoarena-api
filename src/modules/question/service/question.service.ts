@@ -58,6 +58,7 @@ import {
   QUESTION_ENTITY_TYPE,
   QUESTION_TYPE_ENUM_LOCKED,
   buildQuestionPayload,
+  pickPracticeIds,
   deriveCorrectAnswer,
   gradeAnswer,
   listQuestionTypes,
@@ -978,8 +979,7 @@ export class QuestionService {
     );
   }
 
-  async paginationQuestions(body: PaginationDto<FilterQuestionDto>, publicOnly = false) {
-    const { skip = 0, take = 20, where = {} as FilterQuestionDto } = body;
+  private filterQuestions(where: FilterQuestionDto, publicOnly: boolean) {
     const qb = this.questionRepo
       .createQueryBuilder('q')
       .leftJoinAndSelect('q.examType', 'examType')
@@ -1021,8 +1021,12 @@ export class QuestionService {
         { ctType: QUESTION_ENTITY_TYPE, topicId: where.topicId },
       );
     }
+    return qb;
+  }
 
-    const [rows, total] = await qb
+  async paginationQuestions(body: PaginationDto<FilterQuestionDto>, publicOnly = false) {
+    const { skip = 0, take = 20, where = {} as FilterQuestionDto } = body;
+    const [rows, total] = await this.filterQuestions(where, publicOnly)
       .orderBy('q.createdAt', 'DESC')
       .skip(skip)
       .take(take || 20)
@@ -1233,13 +1237,23 @@ export class QuestionService {
     return this.findQuestion(id);
   }
 
+  private async assessmentQuestionIds(assessmentId: string): Promise<string[]> {
+    const rows: { questionId: string }[] = await this.questionRepo.query(
+      `SELECT i."questionId" FROM assessment_items i
+         JOIN assessment_sections s ON s.id = i."assessmentSectionId" AND s."isDeleted" = false
+         JOIN assessments a ON a.id = s."assessmentId" AND a."isDeleted" = false
+       WHERE a.id = $1 AND i."isDeleted" = false
+       ORDER BY s."sortOrder", i."sortOrder"`,
+      [assessmentId],
+    );
+    return rows.map(row => row.questionId);
+  }
+
   async startPractice(dto: StartPracticeDto) {
     const limit = Math.min(Math.max(dto.limit || 10, 1), 30);
-    const result = await this.paginationQuestions(
-      {
-        skip: 0,
-        take: 80,
-        where: {
+    const filter: FilterQuestionDto = dto.assessmentId
+      ? {}
+      : {
           examTypeId: dto.examTypeId,
           examStructureId: dto.examStructureId,
           examSkillId: dto.examSkillId,
@@ -1249,17 +1263,30 @@ export class QuestionService {
           topicId: dto.topicId,
           cefrLevel: dto.cefrLevel,
           difficultyLevel: dto.difficultyLevel,
-        },
-      },
-      true,
-    );
-    const autoGrade = result.data.filter(
-      item => item.questionType?.code && AUTO_GRADE_TYPES.includes(item.questionType.code),
-    );
-    const shuffled = autoGrade.sort(() => Math.random() - 0.5).slice(0, limit);
+        };
+    const query = this.filterQuestions(filter, true).andWhere('q.questionType IN (:...autoGrade)', {
+      autoGrade: AUTO_GRADE_TYPES,
+    });
+    // Chọn trên danh sách mã trước, chỉ đọc đủ nội dung của những câu được chọn.
+    const ids = dto.assessmentId
+      ? await this.assessmentQuestionIds(dto.assessmentId)
+      : pickPracticeIds(
+          await query
+            .clone()
+            .select(['q.id', 'q.questionGroupId', 'q.questionNumber'])
+            .orderBy('q.questionNumber', 'ASC')
+            .getMany(),
+          limit,
+        );
+    const rows = ids.length ? await query.andWhere('q.id IN (:...ids)', { ids }).getMany() : [];
+    await this.attachTaxonomies(rows);
+    const items = ids
+      .map(id => rows.find(row => row.id === id))
+      .filter(Boolean)
+      .map(row => buildQuestionPayload(row, true));
     return {
       message: this.i18n.commonTranslate('find_success'),
-      data: { items: shuffled, total: shuffled.length },
+      data: { items, total: items.length },
     };
   }
 

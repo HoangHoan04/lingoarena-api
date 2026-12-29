@@ -13,6 +13,7 @@ import { AssessmentSectionEntity } from './assessment-section.entity';
  * `resourceType = assessment` (resourceId = id đề) hoặc `all_access`.
  */
 @Entity('assessments')
+@Index('idx_assessments_batch', ['batchCode'])
 @Index('uq_assessments_slug_alive', ['slug'], {
   unique: true,
   where: '"isDeleted" = false',
@@ -102,6 +103,18 @@ export class AssessmentEntity extends PrimaryBaseEntity {
   @ApiPropertyOptional({ description: 'Người tạo đề' })
   @Column({ type: 'uuid', nullable: true })
   createdByUserId?: string;
+
+  @ApiPropertyOptional({ description: 'Nguồn nội dung' })
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  source?: string;
+
+  @ApiPropertyOptional({ description: 'Giấy phép nội dung' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  license?: string;
+
+  @ApiPropertyOptional({ description: 'Mã lô đã nạp nội dung này' })
+  @Column({ type: 'varchar', length: 100, nullable: true })
+  batchCode?: string;
 
   @ManyToOne(() => ExamTypeEntity, { onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'examTypeId' })

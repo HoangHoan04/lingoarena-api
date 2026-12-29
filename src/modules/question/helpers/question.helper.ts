@@ -133,6 +133,30 @@ export function deriveCorrectAnswer(
   return asRecord(correctAnswerJson);
 }
 
+/**
+ * Chọn ngẫu nhiên câu luyện tập. Các câu dùng chung đoạn đọc, đoạn nghe luôn đi cùng nhau
+ * và giữ thứ tự, để người học không phải đọc lại một đoạn cho từng câu.
+ */
+export function pickPracticeIds(
+  rows: { id?: string; questionGroupId?: string }[],
+  limit: number,
+  random: () => number = Math.random,
+): string[] {
+  const units = new Map<string, string[]>();
+  for (const { id, questionGroupId } of rows) {
+    const key = questionGroupId || id;
+    units.set(key, [...(units.get(key) || []), id]);
+  }
+  const shuffled = [...units.values()]
+    .map(ids => ({ ids, order: random() }))
+    .sort((a, b) => a.order - b.order);
+  const picked: string[] = [];
+  for (const { ids } of shuffled) {
+    if (picked.length + ids.length <= limit) picked.push(...ids);
+  }
+  return picked.length ? picked : (shuffled[0]?.ids || []).slice(0, limit);
+}
+
 function structureShape(item?: any) {
   if (!item) return null;
   return {

@@ -4,7 +4,7 @@ import { ContentBatch } from './types';
 
 const DIR = join(__dirname, '../../assets/content');
 /** Từ điển trước, rồi tới phần dùng từ điển. */
-const ORDER: ContentBatch['kind'][] = ['vocabulary', 'deck', 'grammar', 'unit', 'story'];
+const ORDER: ContentBatch['kind'][] = ['vocabulary', 'deck', 'grammar', 'unit', 'story', 'exam'];
 
 export function readBatches(dir = DIR): ContentBatch[] {
   return readdirSync(dir)

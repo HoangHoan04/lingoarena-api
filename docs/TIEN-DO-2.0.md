@@ -14,6 +14,11 @@ Sổ để phiên sau đọc rồi làm tiếp. Hợp đồng: `docs/api-2.0.md`
   - Bỏ `--publish` thì truyện và đơn vị vào hàng chờ duyệt. `--check` chỉ kiểm tệp. `--only=en-a1` chỉ nạp các lô có mã bắt đầu như vậy.
   - Chạy lại không tạo bản trùng, đứt giữa chừng thì làm tiếp, không ghi đè mục quản trị viên đã sửa. Riêng đơn vị đã nạp thì sửa trong trang soạn, đổi tệp không cập nhật.
   - Gỡ: `--remove=<mã lô>` hoặc `--remove-license="CC BY"`. Mỗi mục ghi nguồn, giấy phép và mã lô.
+- Nội dung B1 (29/12/2026): 2.436 từ (mỗi từ 1 ví dụ), 16 bộ từ, 20 chủ đề ngữ pháp, 20 đơn vị, 20 truyện (7 truyện tranh).
+- Đề luyện thi tự soạn (29/12/2026): 2 đề TOEIC Reading 100 câu, 5 đề VSTEP Đọc 40 câu, câu nào cũng có giải thích. Loại lô `exam`, cần migration `1788491100000`.
+  - Đề không có hàng chờ duyệt: nạp xong là người học thấy ngay, kể cả khi bỏ `--publish`. Lệnh nạp tự thêm nhánh Reading của TOEIC và VSTEP vào cấu trúc kỳ thi nếu chưa có, nhánh quản trị viên đã nhập thì giữ nguyên.
+  - `POST /user/question/practice/start` giữ các câu chung đoạn đọc đi cùng nhau, và nhận thêm `assessmentId` để luyện trọn một đề.
+  - Chưa quy ra điểm TOEIC hay bậc VSTEP, chỉ báo số câu đúng. Chưa có phần nghe. Chưa có giáo viên đọc lại.
   - Nguồn: danh sách từ và cấp độ CEFR-J, phiên âm CMU, 16 truyện tranh African Storybook (CC BY, tên tác giả hiện trong trang đọc, tranh ở `public/stories` của lingoarena-customer). Nghĩa, câu ví dụ, ngữ pháp, bài học và 13 truyện còn lại do Claude soạn, chưa có giáo viên đọc lại.
 - Mở trang từ vựng cho Google: `yarn seed:seo` (mặc định tới 500 từ, thêm `--limit` để nâng), chạy lại sau mỗi lần nạp từ. Chỉ chọn từ có phiên âm, nghĩa, trình độ, hai ví dụ và cụm từ hoặc giải nghĩa.
 - Test e2e: `api`, `learner-v2`, `admin-v2`, `classroom-v2`, `arena-v2`.

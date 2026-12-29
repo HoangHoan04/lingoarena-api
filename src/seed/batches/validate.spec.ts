@@ -67,3 +67,38 @@ test('dạng gốc của từ đã chia', () => {
   expect(baseForms('studies')).toContain('study');
   expect(baseForms('making')).toContain('make');
 });
+
+test('bắt đề thi thiếu câu, đáp án sai và lựa chọn trùng', () => {
+  const question = (over = {}) => ({
+    prompt: 'She ___ tea.',
+    options: ['likes', 'like', 'liking', 'liked to'],
+    answer: 0,
+    explanation: 'Chủ ngữ số ít.',
+    ...over,
+  });
+  const exam = (questions: any[]) =>
+    batch(
+      [
+        {
+          slug: 'de-thu',
+          title: 'Đề thử',
+          description: 'Đề thử',
+          durationSeconds: 60,
+          groups: [{ part: 'P1', cefrLevel: 'B1', questions }],
+        },
+      ],
+      {
+        kind: 'exam',
+        exam: 'TOEIC',
+        skill: { code: 'READING' },
+        parts: [{ code: 'P1', name: 'Part 1', questionCount: 1 }],
+      },
+    );
+  expect(messages(exam([question()]))).toEqual([]);
+  expect(messages(exam([question(), question()]))).toEqual(['Part 1 có 2 câu, cần 1']);
+  expect(messages(exam([question({ answer: 4 })]))).toEqual(['Đáp án nằm ngoài các lựa chọn']);
+  expect(messages(exam([question({ options: ['a', 'A', 'b', 'c'] })]))).toEqual([
+    'Cần đúng 4 lựa chọn khác nhau',
+  ]);
+  expect(messages(exam([question({ explanation: '' })]))).toEqual(['Thiếu giải thích']);
+});

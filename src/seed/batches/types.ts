@@ -53,6 +53,32 @@ export type StoryRow = {
   questions: { question: string; options: { text: string; correct: boolean }[] }[];
 };
 
+export type ExamPartRow = {
+  code: string;
+  name: string;
+  nameEn: string;
+  partNumber: number;
+  questionCount: number;
+  instructions: string;
+};
+/** Một đề. Câu trong đề đánh số liên tục theo thứ tự nhóm. */
+export type ExamRow = {
+  slug: string;
+  title: string;
+  description: string;
+  cefrLevel: string;
+  durationSeconds: number;
+  groups: {
+    part: string;
+    cefrLevel: string;
+    /** Không có đoạn đọc thì các câu trong nhóm là câu lẻ. */
+    title?: string;
+    summaryVi?: string;
+    passage?: string;
+    questions: { prompt: string; options: string[]; answer: number; explanation: string }[];
+  }[];
+};
+
 type Base<K extends string, T> = {
   code: string;
   kind: K;
@@ -66,9 +92,16 @@ export type UnitBatch = Base<'unit', SeedUnit> & {
   course: string;
   section: { name: string; description: string };
 };
+export type ExamBatch = Base<'exam', ExamRow> & {
+  /** Mã kỳ thi, ví dụ TOEIC. */
+  exam: string;
+  skill: Omit<ExamPartRow, 'partNumber' | 'instructions'> & { durationSeconds: number };
+  parts: ExamPartRow[];
+};
 export type ContentBatch =
   | Base<'vocabulary', VocabularyRow>
   | Base<'deck', DeckRow>
   | Base<'grammar', GrammarRow>
   | Base<'story', StoryRow>
-  | UnitBatch;
+  | UnitBatch
+  | ExamBatch;

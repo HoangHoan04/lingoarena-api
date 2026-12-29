@@ -1,0 +1,1507 @@
+{
+ "code": "vstep-doc-01",
+ "kind": "exam",
+ "title": "VSTEP Đọc, lô 1",
+ "level": "B2",
+ "source": "LingoArena tự soạn",
+ "license": "LingoArena",
+ "exam": "VSTEP",
+ "skill": {
+  "code": "READING",
+  "name": "Đọc",
+  "nameEn": "Reading",
+  "questionCount": 40,
+  "durationSeconds": 3600
+ },
+ "parts": [
+  {
+   "code": "READING_1",
+   "name": "Bài đọc 1",
+   "nameEn": "Passage 1",
+   "partNumber": 1,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_2",
+   "name": "Bài đọc 2",
+   "nameEn": "Passage 2",
+   "partNumber": 2,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_3",
+   "name": "Bài đọc 3",
+   "nameEn": "Passage 3",
+   "partNumber": 3,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  },
+  {
+   "code": "READING_4",
+   "name": "Bài đọc 4",
+   "nameEn": "Passage 4",
+   "partNumber": 4,
+   "questionCount": 10,
+   "instructions": "Đọc bài rồi chọn câu trả lời đúng nhất."
+  }
+ ],
+ "items": [
+  {
+   "slug": "vstep-doc-de-1",
+   "title": "VSTEP Đọc, đề 1",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Night Market Stall",
+     "summaryVi": "Một sinh viên kể về mùa hè phụ bán hàng ở chợ đêm.",
+     "passage": "The summer I turned nineteen, my aunt broke her wrist and could not run her stall at the night market. She sold phone cases, sunglasses and small toys, and she earned most of her yearly income between June and August. I had just finished my first year at university and had planned to spend two months at the beach with my friends. Instead, I found myself standing behind a folding table under a yellow lamp.\n\nThe first week was terrible. I knew the price of everything, but I had no idea how to talk to strangers. When customers picked something up, I stayed silent or, even worse, told them it was \"quite good.\" They smiled politely and walked away. By the end of the seventh night, I had sold less than my aunt usually sold in one evening.\n\nAn old man who sold roasted corn next to me had been watching. \"You stand like a guard,\" he said. \"People don't buy from guards.\" He told me to stop looking at my phone, to greet children before their parents, and to ask questions rather than describe the goods. His advice sounded too simple, but I had nothing to lose.\n\nThe next evening I asked a woman who the sunglasses were for. She told me about her son, who was going to work on a fishing boat, and we spent ten minutes choosing a pair that would not slip off. She bought two. After that, I began to enjoy the work. I learned that some people came to the market only because they were lonely, and that a short conversation could matter more to them than a low price.\n\nWhen my aunt returned in August, she looked at the account book twice. The stall had not made more money than in other years, but it had not made less either, and she had expected a disaster. She offered me part of the profit. I took it, though I felt that I should have shared it with the man who sold corn. When I went to thank him, he only laughed and gave me a piece of corn.\n\nI am now in my final year, studying marketing. My professors explain customer behavior with charts and long words. I listen carefully, but in my mind I always see a yellow lamp and a folding table.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "A lesson that the writer learned from a summer job",
+        "A holiday that the writer spent at the beach with friends",
+        "The best way to start a small business",
+        "The problems of night markets in big cities"
+       ],
+       "answer": 0,
+       "explanation": "Cả bài kể người viết đã học được cách nói chuyện với khách qua công việc mùa hè."
+      },
+      {
+       "prompt": "Why did the writer work at the market?",
+       "options": [
+        "He or she needed money for university.",
+        "The beach was too crowded.",
+        "A relative was injured.",
+        "A professor suggested it."
+       ],
+       "answer": 2,
+       "explanation": "Người dì bị gãy cổ tay nên không trông quầy được."
+      },
+      {
+       "prompt": "What does paragraph 1 suggest about the aunt's stall?",
+       "options": [
+        "It was open from early morning until night.",
+        "It had just been opened.",
+        "It sold mostly food.",
+        "It was busiest in the summer."
+       ],
+       "answer": 3,
+       "explanation": "Phần lớn thu nhập cả năm của dì đến từ tháng 6 đến tháng 8."
+      },
+      {
+       "prompt": "Why did the writer sell so little in the first week?",
+       "options": [
+        "He or she could not remember the prices of the goods.",
+        "Few people came to the market.",
+        "He or she did not know how to speak to customers.",
+        "The goods were of poor quality."
+       ],
+       "answer": 2,
+       "explanation": "Người viết biết giá mọi thứ nhưng không biết nói chuyện với người lạ."
+      },
+      {
+       "prompt": "What does the old man mean when he says, \"You stand like a guard\"?",
+       "options": [
+        "The writer is protecting the goods well.",
+        "The writer should stand up straight.",
+        "The writer does not look friendly.",
+        "The writer looks strong."
+       ],
+       "answer": 2,
+       "explanation": "Đứng như lính gác nghĩa là trông lạnh lùng, không thân thiện nên khách không muốn mua."
+      },
+      {
+       "prompt": "Which of the following did the old man advise the writer to do?",
+       "options": [
+        "Describe the goods in detail",
+        "Speak to parents before children",
+        "Lower the prices",
+        "Ask customers questions"
+       ],
+       "answer": 3,
+       "explanation": "Ông khuyên hỏi khách thay vì mô tả hàng, và chào trẻ em trước cha mẹ."
+      },
+      {
+       "prompt": "The word \"slip\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "break",
+        "slide",
+        "turn",
+        "cut"
+       ],
+       "answer": 1,
+       "explanation": "Slip off ở đây là tuột khỏi mặt, gần nghĩa nhất với slide."
+      },
+      {
+       "prompt": "The word \"it\" in paragraph 5, in the sentence \"I took it, though I felt that I should have shared it,\" refers to",
+       "options": [
+        "the corn",
+        "the stall",
+        "the account book",
+        "part of the profit"
+       ],
+       "answer": 3,
+       "explanation": "Câu trước nói dì đưa một phần tiền lời, nên it là part of the profit."
+      },
+      {
+       "prompt": "How did the aunt most likely feel when she looked at the account book?",
+       "options": [
+        "Rather angry",
+        "Deeply disappointed",
+        "Pleasantly surprised",
+        "Completely bored"
+       ],
+       "answer": 2,
+       "explanation": "Dì tưởng sẽ thua lỗ nặng nhưng tiền lời vẫn như mọi năm, và dì xem sổ tới hai lần."
+      },
+      {
+       "prompt": "What can be inferred from the last paragraph?",
+       "options": [
+        "The writer has forgotten the summer job.",
+        "The writer plans to return to the market after leaving university.",
+        "The writer finds the lectures useless.",
+        "The writer values practical experience as well as study."
+       ],
+       "answer": 3,
+       "explanation": "Người viết vẫn chăm chú nghe giảng nhưng luôn nhớ tới quầy hàng, tức coi trọng cả trải nghiệm thật."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Trees in the City",
+     "summaryVi": "Lợi ích và khó khăn của việc trồng cây trong thành phố.",
+     "passage": "On a hot afternoon, anyone who walks from an open parking lot into a tree-lined street can feel the difference at once. Trees cool the air in two ways. Their leaves block sunlight before it reaches the ground, and they release water vapor, which takes heat from the surrounding air as it forms. In large cities, where concrete and asphalt store heat during the day and give it back at night, this effect can make a real difference to people's health.\n\nCooling is only one of the services that urban trees provide. Their roots help rainwater sink into the soil, so drains are less likely to overflow during storms. Their leaves catch some of the dust in the air. Streets with mature trees also tend to be quieter and more pleasant to walk along, and shop owners often report that customers stay longer in shaded areas.\n\nWith so many advantages, it may seem strange that cities do not simply plant as many trees as they can. The difficulty is that a tree is not a piece of street furniture. It is a living thing that needs space, water and care, particularly in its first few years. Many young trees planted along busy roads die early because their roots are trapped in small holes surrounded by hard, dry soil. A city that announces the planting of ten thousand trees may have far fewer than that five years later.\n\nChoosing the right species is equally important. If a city plants only one kind of tree, a single disease or insect can destroy nearly all of them. This is not merely a theory. In the twentieth century, Dutch elm disease killed millions of elms in Europe and North America, leaving whole streets bare. For this reason, planners now recommend a mixture of species, including some that can stand the hotter and drier summers expected in the future.\n\nThere is also the question of fairness. In many cities, wealthy districts have far more trees than poor ones, which means that the people who are least able to pay for air conditioning live in the hottest streets. Some city governments have therefore begun to use temperature maps to decide where new trees are needed most. Planting trees in this way is slower and more expensive than filling parks that are already green, but it brings the greatest benefit to those who need it.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Urban trees are valuable, but planting them requires careful planning.",
+        "Planting trees in cities is a waste of money.",
+        "Cities should replace their parks with streets lined with mature trees.",
+        "Trees are the cheapest way to cool a city."
+       ],
+       "answer": 0,
+       "explanation": "Hai đoạn đầu nêu lợi ích, ba đoạn sau nêu những điều phải tính kỹ."
+      },
+      {
+       "prompt": "According to paragraph 1, how do trees cool the air?",
+       "options": [
+        "By making the wind blow faster",
+        "By giving shade and releasing water vapor",
+        "By taking in dust and storing it in the leaves",
+        "By storing heat during the day"
+       ],
+       "answer": 1,
+       "explanation": "Lá chắn nắng và cây nhả hơi nước, hơi nước lấy nhiệt từ không khí."
+      },
+      {
+       "prompt": "Which of the following is NOT mentioned as a benefit of urban trees?",
+       "options": [
+        "They reduce flooding.",
+        "They attract customers to stay longer.",
+        "They make streets quieter.",
+        "They increase the price of houses."
+       ],
+       "answer": 3,
+       "explanation": "Bài không nói gì về giá nhà."
+      },
+      {
+       "prompt": "The word \"mature\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "carefully cut",
+        "fully grown",
+        "recently planted",
+        "very rare"
+       ],
+       "answer": 1,
+       "explanation": "Mature trees là cây đã trưởng thành, đã lớn hẳn."
+      },
+      {
+       "prompt": "What does the writer mean by saying that \"a tree is not a piece of street furniture\"?",
+       "options": [
+        "A tree is more beautiful than a bench.",
+        "Trees should not be planted on streets.",
+        "A tree must be looked after.",
+        "Trees cost less than furniture."
+       ],
+       "answer": 2,
+       "explanation": "Ngay câu sau giải thích cây là vật sống, cần chỗ, nước và sự chăm sóc."
+      },
+      {
+       "prompt": "According to paragraph 3, why do many young trees die?",
+       "options": [
+        "They are damaged by shoppers.",
+        "Their roots do not have enough room.",
+        "They receive too much rain.",
+        "They are planted too close to parks."
+       ],
+       "answer": 1,
+       "explanation": "Rễ bị kẹt trong hố nhỏ, xung quanh là đất cứng và khô."
+      },
+      {
+       "prompt": "Why does the writer mention Dutch elm disease?",
+       "options": [
+        "To show the danger of planting only one species",
+        "To explain why elms are popular",
+        "To compare Europe with North America",
+        "To argue that old trees should be cut down and replaced"
+       ],
+       "answer": 0,
+       "explanation": "Bệnh này là ví dụ cho việc cả hàng cây chết khi chỉ trồng một loài."
+      },
+      {
+       "prompt": "The word \"stand\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "rise",
+        "support",
+        "place",
+        "survive"
+       ],
+       "answer": 3,
+       "explanation": "Stand hot summers nghĩa là chịu được mùa hè nóng."
+      },
+      {
+       "prompt": "The word \"ones\" in paragraph 5 refers to",
+       "options": [
+        "people",
+        "trees",
+        "districts",
+        "cities"
+       ],
+       "answer": 2,
+       "explanation": "Wealthy districts ... poor ones, tức poor districts."
+      },
+      {
+       "prompt": "What does the last paragraph suggest about using temperature maps?",
+       "options": [
+        "It shows which parks are the greenest.",
+        "It helps poorer areas get more trees.",
+        "It is popular with wealthy residents.",
+        "It makes tree planting cheaper."
+       ],
+       "answer": 1,
+       "explanation": "Bản đồ nhiệt chỉ ra nơi cần cây nhất, thường là khu nghèo và nóng nhất."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "The Truth About Multitasking",
+     "summaryVi": "Vì sao làm nhiều việc cùng lúc thường kém hiệu quả.",
+     "passage": "Many job advertisements ask for people who are \"good at multitasking.\" The word was first used to describe computers that appeared to run several programs at once. Interestingly, the early machines did nothing of the kind. They moved so quickly from one program to another that users did not notice the gaps. The human brain, it turns out, works in a rather similar way, except that it is much slower and we fail to notice what we lose.\n\nSome combinations are certainly possible. Most adults can walk and talk, or fold clothes while listening to the radio. This is because one of the activities is so familiar that it needs almost no attention. Trouble begins when both tasks require thought. Try writing an e-mail while following a serious conversation, and you will probably do both badly. What feels like doing two things at once is, in fact, rapid switching between them.\n\nEach switch has a price. The brain must put aside the rules of the first task and call up those of the second. In laboratory experiments, people who alternate between two types of problem take longer and make more mistakes than people who finish one type before starting the other. The loss may be only a fraction of a second each time, but over a working day filled with messages and calls, it adds up. Many people also find that part of their attention stays behind with the unfinished task.\n\nPerhaps the most surprising finding concerns people who multitask constantly. One might expect them to become better with practice. In a well-known study published in 2009, researchers at Stanford University compared students who often used several media at the same time with students who rarely did so. The heavy users were actually worse at ignoring unimportant information and slower to switch between tasks. The study could not show which came first: multitasking may weaken concentration, or people who are easily distracted may be more likely to multitask.\n\nNone of this means that we should feel guilty about listening to music while we wash the dishes. The lesson is more modest. When a task truly matters, it is worth closing the other windows, on the screen and in the mind. Those who claim to have no time for this may find that they have more of it than they thought.",
+     "questions": [
+      {
+       "prompt": "What is the main purpose of the passage?",
+       "options": [
+        "To teach readers how to multitask well",
+        "To explain why multitasking is less effective than people think",
+        "To persuade companies to change the wording of their job advertisements",
+        "To describe the history of computers"
+       ],
+       "answer": 1,
+       "explanation": "Bài chứng minh làm nhiều việc cùng lúc thật ra là chuyển qua chuyển lại và gây hao tổn."
+      },
+      {
+       "prompt": "What does the writer say about early computers?",
+       "options": [
+        "They switched rapidly between programs.",
+        "They could truly run many programs at once.",
+        "They were slower than the human brain.",
+        "They often lost information."
+       ],
+       "answer": 0,
+       "explanation": "Máy tính thời đầu chỉ chuyển nhanh giữa các chương trình nên người dùng không nhận ra."
+      },
+      {
+       "prompt": "According to paragraph 2, why can people walk and talk at the same time?",
+       "options": [
+        "They have practiced doing both together at work.",
+        "Talking is easier than writing.",
+        "Both activities use the same part of the brain.",
+        "Walking requires very little attention."
+       ],
+       "answer": 3,
+       "explanation": "Một trong hai việc quá quen thuộc nên hầu như không cần chú ý."
+      },
+      {
+       "prompt": "The word \"alternate\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "compete",
+        "work together",
+        "go back and forth",
+        "choose carefully"
+       ],
+       "answer": 2,
+       "explanation": "Alternate between là luân phiên, làm qua làm lại giữa hai việc."
+      },
+      {
+       "prompt": "The word \"it\" in paragraph 3, in the phrase \"it adds up,\" refers to",
+       "options": [
+        "the brain",
+        "a working day",
+        "attention",
+        "the loss"
+       ],
+       "answer": 3,
+       "explanation": "Chủ ngữ của câu là the loss: khoản thời gian mất đi mỗi lần sẽ cộng dồn lại."
+      },
+      {
+       "prompt": "What was surprising about the study at Stanford University?",
+       "options": [
+        "Frequent multitaskers were faster at switching tasks.",
+        "Students rarely used several media at once.",
+        "Practice improved everyone's results.",
+        "Frequent multitaskers performed worse than others."
+       ],
+       "answer": 3,
+       "explanation": "Người thường xuyên làm nhiều việc lại kém hơn, trái với dự đoán là càng luyện càng giỏi."
+      },
+      {
+       "prompt": "What question did the study leave unanswered?",
+       "options": [
+        "Whether some students are better at ignoring information",
+        "Whether multitasking causes poor concentration",
+        "Whether students use media while studying",
+        "Whether tasks can be done in a laboratory"
+       ],
+       "answer": 1,
+       "explanation": "Nghiên cứu không cho biết cái nào có trước: làm nhiều việc gây kém tập trung hay ngược lại."
+      },
+      {
+       "prompt": "The word \"modest\" in paragraph 5 is closest in meaning to",
+       "options": [
+        "limited",
+        "cheap",
+        "shy",
+        "old-fashioned"
+       ],
+       "answer": 0,
+       "explanation": "The lesson is more modest nghĩa là bài học chỉ ở mức vừa phải, không cực đoan."
+      },
+      {
+       "prompt": "What does the writer advise readers to do?",
+       "options": [
+        "Focus on one thing when a task is important",
+        "Never listen to music while working",
+        "Avoid using computers in the evening",
+        "Reply to messages as quickly as possible"
+       ],
+       "answer": 0,
+       "explanation": "Khi việc thật sự quan trọng thì nên đóng các cửa sổ khác lại."
+      },
+      {
+       "prompt": "What does the last sentence of the passage imply?",
+       "options": [
+        "Busy people should work longer hours.",
+        "Concentrating on one task can save time.",
+        "Time cannot be measured correctly.",
+        "Most people waste time closing windows."
+       ],
+       "answer": 1,
+       "explanation": "Người nói không có thời gian có thể thấy mình dư thời gian hơn khi tập trung."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "When a Language Falls Silent",
+     "summaryVi": "Vì sao nhiều ngôn ngữ biến mất và nỗ lực giữ chúng.",
+     "passage": "Of the roughly seven thousand languages spoken today, linguists estimate that a large proportion, perhaps as many as half, may have disappeared by the end of this century. Languages have always come and gone; nobody now asks for bread in Hittite. What is new is the pace. A language seldom vanishes because its speakers die. Far more often, it is abandoned one conversation at a time, as parents decide, usually with the best of intentions, to raise their children in the tongue that promises schooling and employment.\n\nIt is tempting to see this as a harmless, even beneficial, process. If everyone shared a handful of languages, the argument runs, trade would be simpler and misunderstanding rarer. Yet the claim does not withstand much scrutiny. Some of the bitterest conflicts in history have been fought between people who understood one another perfectly well. Nor does learning a major language require giving up a minor one. In much of the world, moving between three or four languages in the course of a day is unremarkable.\n\nWhat, then, is lost? Part of the answer is knowledge. The vocabulary of a small community may record distinctions between plants, soils or types of sea ice that outsiders have never noticed. Part of it is scientific: languages that work in unfamiliar ways have repeatedly overturned confident theories about what all human languages must have in common. But for the communities themselves, the loss is of a more intimate kind. Jokes, prayers and lullabies rarely survive translation, and grandchildren may find that they can no longer fully talk to their own grandparents.\n\nRevival is difficult but not impossible. Hebrew, for centuries used chiefly for prayer and scholarship, became the everyday language of millions. In New Zealand, Maori-speaking elders began running preschools known as \"language nests\" in the 1980s, and the model has since been copied from Hawaii to Finland. Such successes have something in common. Recordings and dictionaries, however admirable, do not by themselves keep a language alive; they preserve it in the way that a museum preserves a butterfly. A language lives only when children quarrel, daydream and tell secrets in it.\n\nThat is why outsiders, linguists included, must be cautious. They can offer training, funds and archives, but the decision to pass a language on is made at kitchen tables. No one is entitled to insist that a poor family bear the cost of diversity for the sake of the rest of the world. What can reasonably be demanded is that the choice be a genuine one, and that no child be made to feel that the language of home is something to be ashamed of.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly concerned with?",
+       "options": [
+        "Why translation between small and large languages is so difficult",
+        "Why languages are dying out and what can be done about it",
+        "How children learn several languages at once",
+        "Which languages will be spoken in the next century"
+       ],
+       "answer": 1,
+       "explanation": "Bài nói về nguyên nhân ngôn ngữ biến mất, điều mất đi và cách khôi phục."
+      },
+      {
+       "prompt": "According to paragraph 1, how do most languages disappear today?",
+       "options": [
+        "Parents stop using them with their children.",
+        "Governments make them illegal.",
+        "Their speakers die in wars or natural disasters.",
+        "They slowly change into other languages."
+       ],
+       "answer": 0,
+       "explanation": "Cha mẹ chọn nuôi con bằng ngôn ngữ hứa hẹn việc học và việc làm."
+      },
+      {
+       "prompt": "Why does the writer mention Hittite?",
+       "options": [
+        "As an example of a language that is no longer spoken",
+        "To show that bread has a long history",
+        "As an example of a language that has been revived",
+        "To show how quickly languages are vanishing now"
+       ],
+       "answer": 0,
+       "explanation": "Nobody now asks for bread in Hittite là ví dụ rằng ngôn ngữ xưa nay vẫn có lúc mất đi."
+      },
+      {
+       "prompt": "The word \"scrutiny\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "heavy pressure",
+        "public anger",
+        "close examination",
+        "long delay"
+       ],
+       "answer": 2,
+       "explanation": "Not withstand scrutiny nghĩa là không đứng vững khi xem xét kỹ."
+      },
+      {
+       "prompt": "What is the writer's response to the idea that fewer languages would bring peace?",
+       "options": [
+        "Trade is more important than peace.",
+        "People who share a language still fight one another.",
+        "It has been proved by history.",
+        "Speakers of minor languages have caused most conflicts."
+       ],
+       "answer": 1,
+       "explanation": "Nhiều cuộc xung đột gay gắt nhất xảy ra giữa những người hiểu nhau hoàn toàn."
+      },
+      {
+       "prompt": "According to paragraph 3, how have small languages been useful to science?",
+       "options": [
+        "They have shown that some theories about language were wrong.",
+        "They have helped scientists discover sea ice.",
+        "They have proved that all languages are alike.",
+        "They have made translation more accurate."
+       ],
+       "answer": 0,
+       "explanation": "Những ngôn ngữ khác lạ đã nhiều lần lật đổ các lý thuyết tưởng chắc chắn."
+      },
+      {
+       "prompt": "What do the language nests in New Zealand and the revival of Hebrew have in common?",
+       "options": [
+        "The language had never been written down before then.",
+        "They depended mainly on dictionaries.",
+        "They began in the same decade.",
+        "The language came to be used in everyday life."
+       ],
+       "answer": 3,
+       "explanation": "Điểm chung của các thành công là ngôn ngữ được dùng hằng ngày, nhất là với trẻ em."
+      },
+      {
+       "prompt": "Why does the writer compare recordings to a butterfly in a museum?",
+       "options": [
+        "To suggest that something preserved is not necessarily alive",
+        "To argue that museums should collect more recordings of languages",
+        "To show that recordings are easily damaged",
+        "To suggest that recordings are beautiful"
+       ],
+       "answer": 0,
+       "explanation": "Ghi âm giữ lại hình thức nhưng không làm ngôn ngữ sống, giống con bướm trong bảo tàng."
+      },
+      {
+       "prompt": "The word \"bear\" in paragraph 5 is closest in meaning to",
+       "options": [
+        "carry away",
+        "reduce",
+        "accept",
+        "hide"
+       ],
+       "answer": 2,
+       "explanation": "Bear the cost là gánh, chấp nhận chịu chi phí."
+      },
+      {
+       "prompt": "Which statement best describes the writer's attitude in the last paragraph?",
+       "options": [
+        "It is too late to help small languages.",
+        "Linguists should decide which languages to save.",
+        "Families should be free to choose, without shame or pressure.",
+        "Poor families have a duty to keep their languages for everyone else."
+       ],
+       "answer": 2,
+       "explanation": "Người viết cho rằng quyền chọn thuộc về gia đình, miễn đó là lựa chọn thật và không bị xấu hổ."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-2",
+   "title": "VSTEP Đọc, đề 2",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "A Year Without New Clothes",
+     "summaryVi": "Một người thử không mua quần áo mới suốt một năm.",
+     "passage": "Last January, while I was looking for a pair of socks, a shelf in my wardrobe broke and everything fell on my head. As I sat on the floor among the shirts, I counted them. There were forty-one. I wore perhaps nine. That afternoon I made a promise to myself: I would not buy any new clothes for one year.\n\nI set three rules. I could buy underwear and socks if I needed them. I could accept clothes from friends, and I could buy second-hand items, but no more than one a month. My sister gave me until March.\n\nThe first two months were surprisingly easy, mostly because I stayed away from shopping centers. Online shops were a bigger problem. They sent me messages almost every day about sales that would \"end at midnight.\" In the end, I removed my address from all of their lists, and my mornings became calmer at once.\n\nIn April, the zip on my favorite jacket stopped working. In the past, I would have thrown the jacket away. Now I had to find somebody who could repair it. Two streets from my home, I discovered a tiny shop that I had walked past for years. Mrs. Lan, the owner, replaced the zip for less than the price of a sandwich. She also taught me how to sew on a button, which I am embarrassed to say I had never done.\n\nSomething else changed, too. Because I had fewer choices, I got dressed faster. I started to notice which clothes I really liked: simple ones, in dark colors, made of cotton. Most of the others I gave to a charity. Nobody at work ever asked why I was wearing the same blue shirt again. I do not think that anyone noticed.\n\nWhen the year ended, my friends expected me to celebrate with a big shopping trip. I did go to the shopping center, and I walked around for an hour. Then I went home with nothing except a cup of coffee. It was not that I was being strong. I just could not find anything that I liked more than what I already had.\n\nI have calculated that I saved enough money to pay for a short holiday. But that is not what I tell people when they ask. I tell them about Mrs. Lan and her shop.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "Why second-hand clothes are usually of poor quality",
+        "What the writer learned by not buying new clothes",
+        "How the writer started a clothing business",
+        "How to organize a wardrobe"
+       ],
+       "answer": 1,
+       "explanation": "Bài kể một năm không mua đồ mới và những thay đổi người viết nhận ra."
+      },
+      {
+       "prompt": "What made the writer decide to stop buying clothes?",
+       "options": [
+        "Discovering how many unused clothes he or she had",
+        "Losing a lot of money",
+        "Receiving advice from a sister",
+        "Reading an article about the clothing industry online"
+       ],
+       "answer": 0,
+       "explanation": "Người viết đếm được 41 chiếc áo mà chỉ mặc khoảng chín chiếc."
+      },
+      {
+       "prompt": "Which of the following was allowed under the writer's rules?",
+       "options": [
+        "Buying a new jacket in winter",
+        "Buying a new shirt in a sale",
+        "Buying one second-hand item in a month",
+        "Buying three used items a month"
+       ],
+       "answer": 2,
+       "explanation": "Quy tắc cho mua đồ cũ, không quá một món mỗi tháng."
+      },
+      {
+       "prompt": "What does the sentence \"My sister gave me until March\" mean?",
+       "options": [
+        "The sister lent the writer money until March.",
+        "The sister wanted her clothes back in March.",
+        "The sister thought the writer would fail by March.",
+        "The sister would join the writer in the plan in March."
+       ],
+       "answer": 2,
+       "explanation": "Người chị (em) đoán rằng người viết chỉ giữ được lời hứa tới tháng 3."
+      },
+      {
+       "prompt": "How did the writer deal with online shops?",
+       "options": [
+        "By shopping only at midnight",
+        "By stopping their messages",
+        "By writing to complain",
+        "By buying only during sales"
+       ],
+       "answer": 1,
+       "explanation": "Người viết xóa địa chỉ của mình khỏi mọi danh sách gửi tin."
+      },
+      {
+       "prompt": "What does the writer suggest about Mrs. Lan's shop?",
+       "options": [
+        "It sold sandwiches as well.",
+        "It had been there for a long time without being noticed.",
+        "It charged much more than other shops for small repairs.",
+        "It was opened in April."
+       ],
+       "answer": 1,
+       "explanation": "Người viết đã đi ngang qua đó nhiều năm mà không để ý."
+      },
+      {
+       "prompt": "The word \"embarrassed\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "proud",
+        "frightened",
+        "tired",
+        "ashamed"
+       ],
+       "answer": 3,
+       "explanation": "Embarrassed là ngượng, xấu hổ, gần nghĩa nhất với ashamed."
+      },
+      {
+       "prompt": "The word \"ones\" in paragraph 5 refers to",
+       "options": [
+        "colors",
+        "buttons",
+        "choices",
+        "clothes"
+       ],
+       "answer": 3,
+       "explanation": "Simple ones thay cho clothes vừa nhắc ở câu trước."
+      },
+      {
+       "prompt": "Why did the writer buy no clothes at the end of the year?",
+       "options": [
+        "He or she was satisfied with the clothes at home.",
+        "He or she had no money left.",
+        "Friends had advised him or her not to buy anything.",
+        "The shops were too crowded."
+       ],
+       "answer": 0,
+       "explanation": "Không thấy món nào thích hơn những thứ đang có."
+      },
+      {
+       "prompt": "What does the last paragraph suggest?",
+       "options": [
+        "Meeting Mrs. Lan mattered more to the writer than saving money.",
+        "The writer now works in Mrs. Lan's shop.",
+        "People are not interested in the writer's story.",
+        "The writer has already gone on holiday."
+       ],
+       "answer": 0,
+       "explanation": "Khi được hỏi, người viết kể về bà Lan chứ không kể số tiền tiết kiệm."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Sleep and Memory",
+     "summaryVi": "Giấc ngủ giúp bộ não giữ lại điều đã học.",
+     "passage": "Students who stay up all night before an examination usually believe that they are making a sensible trade: a few hours of rest in return for a few more pages of notes. Research on sleep suggests that it is a poor bargain. The sleeping brain is far from idle, and one of its main jobs seems to be deciding what to do with the events of the day.\n\nNew memories are fragile. When we first learn a telephone number or a set of foreign words, the information is held in a form that is easily disturbed. During sleep, particularly the deep sleep that is most common in the first half of the night, the brain appears to replay recent experiences. Scientists have observed that groups of cells which were active while an animal was learning its way through a maze become active again, in the same order, while it sleeps. This replay is thought to strengthen the memory and to connect it with older knowledge.\n\nSleep also seems to help the brain select. We do not need to remember the color of every car we passed on the way to work, and it would be a burden if we did. In several experiments, volunteers remembered information better after sleep if they had been told that they would be tested on it. In other words, the brain does not store everything equally but gives priority to what is likely to be useful.\n\nGoing without sleep does harm in the other direction as well. After a sleepless night, people find it harder to take in new facts the following day. The part of the brain that receives new memories works less effectively, rather like a mailbox that is too full to accept any more letters.\n\nWhat does this mean in practice? First, study that is spread over several days, with normal sleep in between, is more effective than the same number of hours packed into one night. Second, a short nap can be useful, although it should not be so long or so late that it spoils the night's rest. Finally, it helps to review difficult material in the evening and then leave it alone. There is no guarantee that everything will be there in the morning, and sleep cannot replace study. But a student who closes the book at eleven o'clock is not being lazy. The work is simply continuing without them.",
+     "questions": [
+      {
+       "prompt": "What would be the best title for the passage?",
+       "options": [
+        "Why Students Fail Examinations",
+        "The Dangers of Short Naps",
+        "How Sleep Helps Us Learn",
+        "How Animals Find Their Way"
+       ],
+       "answer": 2,
+       "explanation": "Cả bài giải thích giấc ngủ giúp củng cố, chọn lọc trí nhớ và áp dụng vào việc học."
+      },
+      {
+       "prompt": "What does the writer mean by \"it is a poor bargain\"?",
+       "options": [
+        "Examinations are not worth taking.",
+        "Notes are too expensive to buy.",
+        "Students should pay for extra lessons.",
+        "Students lose more than they gain."
+       ],
+       "answer": 3,
+       "explanation": "Đổi giấc ngủ lấy vài trang vở là cuộc đổi chác lỗ."
+      },
+      {
+       "prompt": "The word \"idle\" in paragraph 1 is closest in meaning to",
+       "options": [
+        "healthy",
+        "confused",
+        "inactive",
+        "empty"
+       ],
+       "answer": 2,
+       "explanation": "Far from idle nghĩa là không hề nghỉ ngơi. Idle là không hoạt động."
+      },
+      {
+       "prompt": "What did scientists observe about animals in a maze?",
+       "options": [
+        "The same brain cells were active again during sleep.",
+        "They slept more deeply after getting lost in the maze.",
+        "They forgot the maze after one night.",
+        "They learned faster when they were tired."
+       ],
+       "answer": 0,
+       "explanation": "Các nhóm tế bào hoạt động lúc học đường đi lại hoạt động theo đúng thứ tự khi con vật ngủ."
+      },
+      {
+       "prompt": "The word \"it\" in paragraph 3, in the phrase \"it would be a burden,\" refers to",
+       "options": [
+        "going to work",
+        "sleeping at night",
+        "remembering every car's color",
+        "taking part in an experiment"
+       ],
+       "answer": 2,
+       "explanation": "It chỉ việc phải nhớ màu của mọi chiếc xe đã gặp."
+      },
+      {
+       "prompt": "What do the experiments in paragraph 3 show?",
+       "options": [
+        "The brain tends to keep information that will be needed.",
+        "All information is stored in the same way during the night.",
+        "People remember colors better than facts.",
+        "Tests make it difficult to sleep."
+       ],
+       "answer": 0,
+       "explanation": "Người biết trước mình sẽ được kiểm tra thì nhớ tốt hơn sau khi ngủ."
+      },
+      {
+       "prompt": "Why does the writer mention a mailbox?",
+       "options": [
+        "To describe how old memories are lost",
+        "To show how memories travel from one person to another",
+        "To recommend writing down new facts",
+        "To explain why a tired brain takes in less information"
+       ],
+       "answer": 3,
+       "explanation": "Bộ não thiếu ngủ giống hộp thư đầy, không nhận thêm thư được nữa."
+      },
+      {
+       "prompt": "Which of the following does the writer recommend?",
+       "options": [
+        "Reading notes all night",
+        "Studying over several days",
+        "Learning new material in the morning only",
+        "Taking long naps in the evening"
+       ],
+       "answer": 1,
+       "explanation": "Học rải ra nhiều ngày, có ngủ bình thường xen giữa, hiệu quả hơn dồn vào một đêm."
+      },
+      {
+       "prompt": "What does the writer admit about sleep?",
+       "options": [
+        "It affects students more than others.",
+        "It cannot take the place of studying.",
+        "It is less important than review.",
+        "It makes some people lazy."
+       ],
+       "answer": 1,
+       "explanation": "Người viết nói rõ sleep cannot replace study."
+      },
+      {
+       "prompt": "What does the last sentence of the passage mean?",
+       "options": [
+        "The student should get up and continue working until late.",
+        "The examination has already started.",
+        "Other students are still studying.",
+        "The brain goes on working on the material during sleep."
+       ],
+       "answer": 3,
+       "explanation": "Việc học vẫn tiếp diễn trong não khi người học đã ngủ."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "The Story of Coffee",
+     "summaryVi": "Hành trình của cà phê từ Ethiopia ra khắp thế giới.",
+     "passage": "According to a popular legend, coffee was discovered by an Ethiopian goatherd who noticed that his animals became unusually lively after eating the red berries of a certain bush. The tale was written down long after the event it claims to describe, and few historians take it seriously. What is known is that the coffee plant grows wild in the forests of Ethiopia, and that by the fifteenth century people in Yemen, across the Red Sea, were roasting the seeds and preparing a drink from them.\n\nFrom Yemen, coffee traveled with merchants and pilgrims throughout the Islamic world. It was sold in special houses where men gathered to play chess, listen to stories and exchange news. Rulers sometimes regarded these places with suspicion, since people who meet to drink may also meet to complain. In 1511 the governor of Mecca ordered the coffeehouses closed, but the ban did not last.\n\nWhen coffee reached Europe in the seventeenth century, the pattern was repeated. In London, coffeehouses became known as \"penny universities,\" because for the price of a cup anyone who was decently dressed could sit down and join a discussion. Different houses attracted different professions. One, owned by Edward Lloyd, was popular with sailors and ship owners, and the insurance business that grew up there still carries his name.\n\nFor a long time, the supply was limited to Yemen, whose traders guarded their plants carefully. By the end of the seventeenth century, however, the Dutch had succeeded in growing coffee in Java, and other European powers soon established plantations in their own colonies. The drink that had encouraged free conversation in London was now being produced, in the Caribbean and Brazil, largely by enslaved people. This part of the story is less often printed on the packet.\n\nToday coffee is grown in more than fifty countries, and Vietnam, which began large-scale production only in the late twentieth century, has become the second-largest producer after Brazil. Yet the crop faces an uncertain future. The arabica plant, which supplies the more delicate flavors, prefers cool highlands, and rising temperatures are reducing the area where it can be grown. Researchers are now studying wild varieties in search of plants that tolerate heat. The answer to the industry's problem may lie, once again, in the forests of Ethiopia.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "How to prepare coffee in different countries",
+        "How coffee plants are protected from disease",
+        "How coffee spread and developed over time",
+        "Why coffee is good for health"
+       ],
+       "answer": 2,
+       "explanation": "Bài đi theo hành trình của cà phê từ Ethiopia, Yemen, châu Âu tới ngày nay."
+      },
+      {
+       "prompt": "What does the writer suggest about the legend of the goatherd?",
+       "options": [
+        "It is probably not true.",
+        "It explains how coffee is roasted.",
+        "It was written by a historian.",
+        "It is told only in Yemen."
+       ],
+       "answer": 0,
+       "explanation": "Câu chuyện được ghi lại rất lâu về sau và ít nhà sử học tin."
+      },
+      {
+       "prompt": "Why did some rulers distrust coffeehouses?",
+       "options": [
+        "Merchants refused to pay taxes.",
+        "Chess was not allowed.",
+        "People might criticize them there.",
+        "Coffee was too expensive."
+       ],
+       "answer": 2,
+       "explanation": "People who meet to drink may also meet to complain: họ sợ dân tụ tập phàn nàn."
+      },
+      {
+       "prompt": "The word \"ban\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "public meeting",
+        "official order against something",
+        "large group",
+        "religious holiday"
+       ],
+       "answer": 1,
+       "explanation": "Ban là lệnh cấm, ở đây là lệnh đóng cửa quán cà phê."
+      },
+      {
+       "prompt": "Why were London coffeehouses called \"penny universities\"?",
+       "options": [
+        "They were owned by universities.",
+        "Students received free coffee.",
+        "Professors from the universities taught classes in them.",
+        "People could take part in discussions at low cost."
+       ],
+       "answer": 3,
+       "explanation": "Chỉ với giá một cốc cà phê, ai cũng có thể ngồi xuống tham gia bàn luận."
+      },
+      {
+       "prompt": "What is said about Edward Lloyd's coffeehouse?",
+       "options": [
+        "It served only sailors.",
+        "It led to a business that exists today.",
+        "It was the first one in London.",
+        "It was closed by the government after a protest."
+       ],
+       "answer": 1,
+       "explanation": "Ngành bảo hiểm hình thành ở đó đến nay vẫn mang tên ông."
+      },
+      {
+       "prompt": "The word \"guarded\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "sold",
+        "watered",
+        "hid from view",
+        "protected"
+       ],
+       "answer": 3,
+       "explanation": "Guarded their plants carefully là giữ gìn, bảo vệ cây rất kỹ để không bị lấy giống."
+      },
+      {
+       "prompt": "Why does the writer say, \"This part of the story is less often printed on the packet\"?",
+       "options": [
+        "To show that the information about the Caribbean is not correct",
+        "To suggest that coffee packets should be recycled",
+        "To point out that an unpleasant fact is usually not mentioned",
+        "To complain that packets are too small"
+       ],
+       "answer": 2,
+       "explanation": "Việc cà phê từng do người nô lệ trồng là sự thật khó chịu nên ít được nhắc."
+      },
+      {
+       "prompt": "What is stated about coffee in Vietnam?",
+       "options": [
+        "It is grown in greater amounts than in Brazil.",
+        "It became a major crop fairly recently.",
+        "It is mainly arabica.",
+        "It was introduced by the Dutch."
+       ],
+       "answer": 1,
+       "explanation": "Việt Nam chỉ sản xuất lớn từ cuối thế kỷ 20 và nay đứng thứ hai sau Brazil."
+      },
+      {
+       "prompt": "Why may the forests of Ethiopia be important in the future?",
+       "options": [
+        "They attract many tourists.",
+        "They are cooler than other places.",
+        "They may contain plants that can stand higher temperatures.",
+        "They can be turned into large plantations of a new kind of tree."
+       ],
+       "answer": 2,
+       "explanation": "Nhà nghiên cứu tìm giống hoang dã chịu được nóng, và cây cà phê hoang mọc ở Ethiopia."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Too Much Choice",
+     "summaryVi": "Có nhiều lựa chọn chưa chắc làm ta hài lòng hơn.",
+     "passage": "Economists have traditionally regarded choice as an unqualified good. If a shop that offered six kinds of jam begins to offer twenty-four, no customer can be worse off, for those who were happy with the original six can simply ignore the rest. The reasoning is elegant. Whether it describes actual human beings is another matter.\n\nIn 2000 the psychologists Sheena Iyengar and Mark Lepper reported an experiment that has since become famous. Shoppers in a Californian food store were invited to taste jams from a display of either six or twenty-four varieties. The larger display drew more people, but when it came to buying, the result was reversed: about thirty percent of those who had seen the small display went on to purchase a jar, against only three percent of those who had seen the large one. Abundance, it seemed, attracted attention while paralyzing decision.\n\nThe finding was seized upon by journalists, managers and authors of self-help books, and \"choice overload\" was soon being blamed for everything from unhappy marriages to low pension savings. Science, however, is seldom so obliging. When other researchers attempted similar experiments, some obtained the same result, while others found no effect at all, or even the opposite. A review published in 2010, which combined the results of fifty experiments, put the average effect at close to zero.\n\nIt would be a mistake, though, to conclude that the original study was simply wrong. An average may conceal as much as it reveals. Later analyses suggest that large selections do cause difficulty under certain conditions: when the options are hard to compare, when people do not know what they want, and when they must decide quickly. A coffee enthusiast faced with forty types of bean is in heaven; a visitor who merely wants something hot is not. The number of options, in other words, matters less than the relation between the options and the person choosing.\n\nThere is a further lesson here, and it concerns less the psychology of shopping than the way in which research reaches the public. A striking result from a single study makes a better story than a cautious summary of fifty. Yet it is the summary that deserves our confidence. Readers who encounter a surprising claim about human nature might do well to treat it as they would a new brand of jam: with interest, certainly, but after a small taste rather than by the case.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "The mistakes made by economists and shop owners in the year 2000",
+        "An idea about choice and how research has changed our view of it",
+        "The reasons why people buy jam",
+        "The best way to arrange products in a store"
+       ],
+       "answer": 1,
+       "explanation": "Bài trình bày ý tưởng quá nhiều lựa chọn gây khó và các nghiên cứu sau đó điều chỉnh nó."
+      },
+      {
+       "prompt": "What does the word \"unqualified\" in paragraph 1 mean?",
+       "options": [
+        "without any limits",
+        "not suitable",
+        "without training",
+        "not legal"
+       ],
+       "answer": 0,
+       "explanation": "An unqualified good là điều tốt tuyệt đối, không kèm điều kiện nào."
+      },
+      {
+       "prompt": "What does the writer suggest in the last sentence of paragraph 1?",
+       "options": [
+        "The theory is too difficult to understand.",
+        "Economists do not care about customers.",
+        "People may not behave as the theory predicts.",
+        "The theory has been proved by experiments."
+       ],
+       "answer": 2,
+       "explanation": "Whether it describes actual human beings is another matter: lý thuyết đẹp nhưng chưa chắc đúng với người thật."
+      },
+      {
+       "prompt": "What did the experiment in the food store show?",
+       "options": [
+        "The large display attracted more people but led to fewer purchases.",
+        "Most people preferred familiar jams.",
+        "People who tasted many kinds bought more jam than those who tasted few.",
+        "The small display attracted more people."
+       ],
+       "answer": 0,
+       "explanation": "Quầy 24 loại hút nhiều người hơn nhưng chỉ 3 phần trăm mua, so với 30 phần trăm."
+      },
+      {
+       "prompt": "The word \"paralyzing\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "speeding up",
+        "explaining",
+        "improving",
+        "preventing"
+       ],
+       "answer": 3,
+       "explanation": "Paralyzing decision là làm tê liệt, khiến người ta không quyết định được."
+      },
+      {
+       "prompt": "What does the writer mean by saying that science \"is seldom so obliging\"?",
+       "options": [
+        "Scientists dislike journalists.",
+        "Research rarely gives such simple answers.",
+        "Scientists are often impolite to journalists.",
+        "Research takes too much time."
+       ],
+       "answer": 1,
+       "explanation": "Các thí nghiệm sau cho kết quả trái nhau chứ không gọn gàng như báo chí kể."
+      },
+      {
+       "prompt": "What did the 2010 review find?",
+       "options": [
+        "On average, the number of options made almost no difference.",
+        "The original experiment had never taken place.",
+        "Choice overload affected most people.",
+        "All fifty experiments produced the same result as the original one."
+       ],
+       "answer": 0,
+       "explanation": "Tác động trung bình của năm mươi thí nghiệm gần bằng không."
+      },
+      {
+       "prompt": "According to paragraph 4, who would most likely have trouble with a large selection?",
+       "options": [
+        "A person who enjoys comparing similar products carefully",
+        "An expert who has plenty of time",
+        "A customer who always buys the same item",
+        "A person who does not know what he or she wants"
+       ],
+       "answer": 3,
+       "explanation": "Khó khăn xuất hiện khi người chọn không biết mình muốn gì hoặc phải quyết nhanh."
+      },
+      {
+       "prompt": "Why does the writer mention a coffee enthusiast?",
+       "options": [
+        "To prove that forty options are too many",
+        "To show that coffee is more popular than jam",
+        "To criticize people who spend too much",
+        "To show that the effect depends on the person"
+       ],
+       "answer": 3,
+       "explanation": "Người mê cà phê thích 40 loại hạt, người chỉ muốn đồ uống nóng thì không: tùy người chọn."
+      },
+      {
+       "prompt": "What advice does the writer give in the last paragraph?",
+       "options": [
+        "Do not fully trust a single surprising study.",
+        "Pay more attention to striking stories.",
+        "Buy only small amounts of new products.",
+        "Avoid reading summaries of research."
+       ],
+       "answer": 0,
+       "explanation": "Nên đón nhận kết quả gây ngạc nhiên một cách dè dặt, như nếm thử trước khi mua cả thùng."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vstep-doc-de-3",
+   "title": "VSTEP Đọc, đề 3",
+   "description": "40 câu tự soạn theo cấu trúc phần Đọc của VSTEP, 60 phút. Có giải thích cho từng câu sau khi nộp bài.",
+   "cefrLevel": "B2",
+   "durationSeconds": 3600,
+   "groups": [
+    {
+     "part": "READING_1",
+     "cefrLevel": "B1",
+     "title": "The Evening Class",
+     "summaryVi": "Một người thợ sửa xe đi học lớp buổi tối ở tuổi bốn mươi.",
+     "passage": "Mr. Hai repairs motorbikes on a busy corner of the town where he was born. He is forty-three, and until last year he had not been inside a classroom for almost thirty years. He left school at fourteen, when his father became ill, and he never went back. \"I always told my children that education was important,\" he says. \"Then one day my daughter asked me why I had stopped. I did not have a good answer.\"\n\nHis daughter, Thu, found the evening class for him. It is held three nights a week in a primary school, where the chairs are far too small for adults. There are eighteen students. The youngest is nineteen and sells vegetables; the oldest is a grandmother of sixty-eight who wants to read stories to her grandchildren. Most of them come straight from work, and some bring their dinner in plastic boxes.\n\nAt first, Mr. Hai sat at the back and hoped that nobody would speak to him. Reading was not a problem, but he had forgotten nearly all his mathematics, and his handwriting embarrassed him. The teacher, Ms. Diep, never asked him to come to the front. Instead, she noticed that he could work out the cost of a repair in his head, faster than she could do it on paper. She asked him to show the class how he did it. \"That was the night I moved to the second row,\" he says.\n\nStudying is not easy after ten hours of work. During the rainy season, when many engines break down, he missed almost three weeks of lessons. He thought about giving up, but his classmates took turns copying their notes for him. In return, he now repairs their motorbikes for free on Sunday mornings.\n\nNext June, Mr. Hai will take the examination for his lower secondary certificate. He does not expect it to change his job. He likes engines, and he has plenty of customers. But he has already changed one thing in his shop. Beside the tools, there is a small shelf with a dictionary, a mathematics book and a pair of reading glasses. When there are no customers, he studies there, and children who walk past on their way home from school sometimes stop to ask him for help with their homework.\n\n\"The first time a boy asked me, I was afraid,\" he says, laughing. \"Then I looked at the problem and I knew the answer. I think I was happier than he was.\"",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "A teacher who opens a school for poor children",
+        "A father who helps his daughter with homework",
+        "A man who returns to studying as an adult",
+        "The difficulties of repairing motorbikes"
+       ],
+       "answer": 2,
+       "explanation": "Bài kể về ông Hải đi học lại ở tuổi hơn bốn mươi."
+      },
+      {
+       "prompt": "Why did Mr. Hai leave school?",
+       "options": [
+        "He wanted to open his own shop.",
+        "There was a problem in his family.",
+        "He did not like mathematics.",
+        "The school was too far away."
+       ],
+       "answer": 1,
+       "explanation": "Ông nghỉ học năm 14 tuổi khi cha bị bệnh."
+      },
+      {
+       "prompt": "What made Mr. Hai think about going back to school?",
+       "options": [
+        "A letter from the school",
+        "A question from his daughter",
+        "A problem in his business",
+        "Advice from a customer"
+       ],
+       "answer": 1,
+       "explanation": "Con gái hỏi vì sao ông nghỉ học và ông không có câu trả lời thỏa đáng."
+      },
+      {
+       "prompt": "What do we learn about the students in the class?",
+       "options": [
+        "They are of very different ages.",
+        "They live far from the school.",
+        "They have never learned to read.",
+        "They all work in the market."
+       ],
+       "answer": 0,
+       "explanation": "Người trẻ nhất 19 tuổi, người lớn nhất 68 tuổi."
+      },
+      {
+       "prompt": "The phrase \"work out\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "practice",
+        "reduce",
+        "pay",
+        "calculate"
+       ],
+       "answer": 3,
+       "explanation": "Work out the cost là tính ra chi phí."
+      },
+      {
+       "prompt": "Why did Mr. Hai move to the second row?",
+       "options": [
+        "He had become more confident.",
+        "The back row was full.",
+        "The teacher ordered him to move.",
+        "He could not see the board."
+       ],
+       "answer": 0,
+       "explanation": "Sau khi được mời chỉ cho lớp cách tính nhẩm, ông tự tin hơn nên ngồi lên trên."
+      },
+      {
+       "prompt": "How did his classmates help Mr. Hai during the rainy season?",
+       "options": [
+        "They wrote out their notes for him.",
+        "They lent him some money.",
+        "They worked in his shop.",
+        "They visited him at home on Sunday mornings."
+       ],
+       "answer": 0,
+       "explanation": "Các bạn thay nhau chép bài cho ông."
+      },
+      {
+       "prompt": "The word \"it\" in paragraph 5, in the sentence \"He does not expect it to change his job,\" refers to",
+       "options": [
+        "the mathematics book",
+        "the rainy season",
+        "his shop",
+        "getting the certificate"
+       ],
+       "answer": 3,
+       "explanation": "It chỉ việc thi lấy bằng trung học cơ sở nhắc ở câu trước."
+      },
+      {
+       "prompt": "What can be inferred about Mr. Hai's job?",
+       "options": [
+        "He plans to leave it soon.",
+        "He earns too little from it.",
+        "He is satisfied with it.",
+        "He finds it boring."
+       ],
+       "answer": 2,
+       "explanation": "Ông thích máy móc và có đủ khách nên không định đổi việc."
+      },
+      {
+       "prompt": "How did Mr. Hai feel after he solved the boy's problem?",
+       "options": [
+        "Worried",
+        "Proud",
+        "Confused",
+        "Angry"
+       ],
+       "answer": 1,
+       "explanation": "Ông nói mình còn vui hơn cả cậu bé, tức là thấy tự hào."
+      }
+     ]
+    },
+    {
+     "part": "READING_2",
+     "cefrLevel": "B2",
+     "title": "Small Workers, Big Results",
+     "summaryVi": "Vai trò của ong và các loài thụ phấn.",
+     "passage": "A visitor to an almond orchard in California in February may be surprised to see thousands of wooden boxes standing between the trees. Each box contains a colony of honeybees, and most of them have arrived by truck, some from the other side of the country. Without them, there would be hardly any almonds, for the trees cannot produce nuts unless pollen is carried from one flower to another, and in most cases from one variety of tree to another.\n\nPollination is one of those services that we notice only when it fails. About three quarters of the world's main food crops depend on animals for it, at least to some degree. The exceptions are important ones: wheat, rice and maize are pollinated by the wind or by themselves, so people would not starve if insects disappeared. They would, however, face a much duller diet, with far less fruit, fewer vegetables, and very little chocolate, since the cacao flower is visited mainly by tiny flies.\n\nThe honeybee receives most of the public's attention, but it is only one species among many. There are more than twenty thousand species of bee, and the majority do not live in colonies or make honey. Some of them do the job better. A bumblebee, for example, can hold on to a tomato flower and shake its body so fast that the pollen falls out, something that a honeybee is unable to do. Bumblebees also fly in cooler weather, when honeybees prefer to stay at home.\n\nThese wild pollinators are in trouble in many regions. Large fields planted with a single crop offer a feast for two or three weeks and then nothing at all. Hedges and corners of rough grass, where many species make their nests, have been cleared. Pesticides, diseases and a changing climate add to the pressure. Placing more honeybee hives in the countryside does not solve the problem, and it may even make it worse, because the honeybees compete with wild species for the same flowers.\n\nThe encouraging news is that small changes can help. Farmers who leave strips of wild flowers along the edges of their fields often see the number of pollinators rise within a few years, and some find that their harvests improve as well. People in towns can play a part, too. A balcony with a few pots of herbs that are allowed to flower may not look like much, but to a passing bee it is a place to refuel.",
+     "questions": [
+      {
+       "prompt": "What is the main idea of the passage?",
+       "options": [
+        "Honeybees are the only insects that farmers need.",
+        "Many kinds of pollinators are important and need protection.",
+        "People all over the world would starve if bees disappeared.",
+        "Almond growing is harmful to bees."
+       ],
+       "answer": 1,
+       "explanation": "Bài nêu vai trò của nhiều loài thụ phấn, mối đe dọa với chúng và cách giúp."
+      },
+      {
+       "prompt": "Why are bees brought to California in February?",
+       "options": [
+        "They are sold to farmers there.",
+        "The bees need warm weather in order to make honey.",
+        "They are being protected from disease.",
+        "The almond trees cannot produce nuts without them."
+       ],
+       "answer": 3,
+       "explanation": "Cây hạnh nhân cần phấn hoa được mang từ hoa này sang hoa khác mới kết hạt."
+      },
+      {
+       "prompt": "The word \"it\" in paragraph 2, in the phrase \"depend on animals for it,\" refers to",
+       "options": [
+        "service",
+        "pollination",
+        "food",
+        "the world"
+       ],
+       "answer": 1,
+       "explanation": "It thay cho pollination, chủ đề của câu trước."
+      },
+      {
+       "prompt": "What does the writer say about wheat, rice and maize?",
+       "options": [
+        "They have become less common.",
+        "They do not need insects to reproduce.",
+        "They are less important than fruit.",
+        "They are visited mainly by flies."
+       ],
+       "answer": 1,
+       "explanation": "Ba cây này thụ phấn nhờ gió hoặc tự thụ phấn."
+      },
+      {
+       "prompt": "The word \"duller\" in paragraph 2 is closest in meaning to",
+       "options": [
+        "darker",
+        "less expensive",
+        "healthier",
+        "less interesting"
+       ],
+       "answer": 3,
+       "explanation": "A duller diet là bữa ăn đơn điệu, kém thú vị hơn."
+      },
+      {
+       "prompt": "What advantage do bumblebees have over honeybees?",
+       "options": [
+        "They live in larger colonies and make more honey.",
+        "They can shake pollen out of certain flowers.",
+        "They make better honey.",
+        "They need no flowers."
+       ],
+       "answer": 1,
+       "explanation": "Ong nghệ rung người làm phấn hoa cà chua rơi ra, ong mật không làm được."
+      },
+      {
+       "prompt": "According to paragraph 4, why are large fields of a single crop a problem?",
+       "options": [
+        "They produce too much pollen.",
+        "They are too hot for bees.",
+        "They provide food for only a short time.",
+        "They attract insects that are dangerous to bees."
+       ],
+       "answer": 2,
+       "explanation": "Chỉ có thức ăn hai ba tuần rồi hết hẳn."
+      },
+      {
+       "prompt": "What does the writer say about adding more honeybee hives?",
+       "options": [
+        "It is the best solution.",
+        "It reduces the use of pesticides.",
+        "It is too expensive for farmers.",
+        "It may harm wild species."
+       ],
+       "answer": 3,
+       "explanation": "Ong mật tranh hoa với các loài hoang dã nên có thể làm tình hình tệ hơn."
+      },
+      {
+       "prompt": "The word \"strips\" in paragraph 5 is closest in meaning to",
+       "options": [
+        "types of seed",
+        "tall trees",
+        "long narrow areas",
+        "small boxes"
+       ],
+       "answer": 2,
+       "explanation": "Strips of wild flowers là những dải hoa dại dài và hẹp dọc mép ruộng."
+      },
+      {
+       "prompt": "Why does the writer mention a balcony in the last paragraph?",
+       "options": [
+        "To compare towns with the countryside",
+        "To describe where bees make their nests",
+        "To suggest that herbs grow better in towns",
+        "To show that city people can also help"
+       ],
+       "answer": 3,
+       "explanation": "People in towns can play a part, too: vài chậu cây ra hoa ở ban công cũng có ích."
+      }
+     ]
+    },
+    {
+     "part": "READING_3",
+     "cefrLevel": "B2",
+     "title": "Working from Home",
+     "summaryVi": "Được và mất khi làm việc tại nhà.",
+     "passage": "Before 2020, working from home was a privilege enjoyed by a small minority of office employees. Within a few weeks of that spring, it became the daily routine of millions. Many managers feared that, without supervision, their staff would do as little as possible. On the whole, the fear proved unfounded. Most businesses that could operate online continued to do so, and a good number of employees discovered that they had no wish to return to the old arrangement.\n\nTheir reasons are easy to understand. A person who no longer travels to work may gain an hour or more each day. Parents can collect their children from school. Those who find an open-plan office noisy can finally concentrate. Some have been able to move from expensive cities to smaller towns, taking their salaries with them.\n\nThe disadvantages took longer to appear. One is that the working day has no clear end. When the office is a corner of the bedroom, it is tempting to answer one more message at ten o'clock at night. Another is what might be called the loss of accidental conversation. In an office, people meet at the coffee machine and learn things they did not know they needed to know. Online meetings are planned in advance, have a purpose, and finish on time, which is precisely why such things seldom happen in them.\n\nNew employees may suffer most. Experienced workers already know whom to ask and how things are done. A twenty-two-year-old starting a first job from the kitchen table has to guess. Much of what we learn at work is never taught; we pick it up by watching others handle an angry customer or prepare for a difficult meeting.\n\nFor these reasons, many companies have settled on a mixture, with two or three days a week in the office. Research so far suggests that this pattern does little harm to performance and makes employees less likely to leave. But simply setting the number of days is not enough. If people travel for an hour only to sit in front of a screen with headphones on, they will naturally wonder why they came. The companies that gain most are those that ask what each place is good for, and use the office for teaching, planning and arguing, and the home for work that needs silence.",
+     "questions": [
+      {
+       "prompt": "What is the passage mainly about?",
+       "options": [
+        "The history of the modern office",
+        "How to find a job that can be done at home",
+        "The benefits and problems of remote work",
+        "Why companies should close their offices"
+       ],
+       "answer": 2,
+       "explanation": "Bài cân nhắc cái được, cái mất khi làm tại nhà rồi nêu hướng kết hợp."
+      },
+      {
+       "prompt": "The word \"unfounded\" in paragraph 1 is closest in meaning to",
+       "options": [
+        "widely shared",
+        "very serious",
+        "difficult to express",
+        "without good reason"
+       ],
+       "answer": 3,
+       "explanation": "The fear proved unfounded nghĩa là nỗi lo hóa ra không có cơ sở."
+      },
+      {
+       "prompt": "Which advantage of working from home is NOT mentioned in paragraph 2?",
+       "options": [
+        "Saving travel time",
+        "Living in a less expensive area",
+        "Eating healthier food",
+        "Working in a quieter place"
+       ],
+       "answer": 2,
+       "explanation": "Đoạn 2 không nhắc tới chuyện ăn uống."
+      },
+      {
+       "prompt": "What does the writer mean by \"accidental conversation\"?",
+       "options": [
+        "Talk about injuries that happen at work",
+        "Unplanned talk between colleagues",
+        "Arguments with customers",
+        "Messages sent by mistake"
+       ],
+       "answer": 1,
+       "explanation": "Đó là những lần trò chuyện tình cờ, ví dụ bên máy pha cà phê."
+      },
+      {
+       "prompt": "According to paragraph 3, why are online meetings different from meeting at the coffee machine?",
+       "options": [
+        "They include people from several companies.",
+        "They are usually longer.",
+        "They are arranged for a particular purpose.",
+        "They are held at night."
+       ],
+       "answer": 2,
+       "explanation": "Họp trực tuyến được lên lịch trước và có mục đích, nên ít có chuyện tình cờ."
+      },
+      {
+       "prompt": "The phrase \"pick it up\" in paragraph 4 is closest in meaning to",
+       "options": [
+        "collect it",
+        "lift it",
+        "choose it",
+        "learn it"
+       ],
+       "answer": 3,
+       "explanation": "Pick up ở đây là học được một cách tự nhiên nhờ quan sát."
+      },
+      {
+       "prompt": "Why may new employees find working from home difficult?",
+       "options": [
+        "They cannot learn by watching others.",
+        "They do not own a suitable table.",
+        "They are given too much training at the beginning.",
+        "They have fewer meetings."
+       ],
+       "answer": 0,
+       "explanation": "Phần lớn điều học ở chỗ làm là nhờ nhìn người khác, làm ở nhà thì không thấy."
+      },
+      {
+       "prompt": "What does research suggest about spending part of the week in the office?",
+       "options": [
+        "Workers are more likely to stay with the company.",
+        "It costs companies more money.",
+        "Performance becomes much worse.",
+        "Employees find it harder to concentrate at home."
+       ],
+       "answer": 0,
+       "explanation": "Cách kết hợp này khiến nhân viên ít muốn nghỉ việc hơn."
+      },
+      {
+       "prompt": "What problem does the writer describe in the last paragraph?",
+       "options": [
+        "Managers arrange so many meetings that nobody has time to do any work.",
+        "People go to the office but work there just as they would at home.",
+        "People refuse to travel for more than an hour.",
+        "Companies have too few computers."
+       ],
+       "answer": 1,
+       "explanation": "Đi cả tiếng tới nơi chỉ để ngồi đeo tai nghe trước màn hình thì vô ích."
+      },
+      {
+       "prompt": "What would the writer most likely recommend doing in the office?",
+       "options": [
+        "Writing a long report",
+        "Reading documents quietly",
+        "Training new staff",
+        "Answering e-mail"
+       ],
+       "answer": 2,
+       "explanation": "Văn phòng nên dành cho dạy việc, lên kế hoạch và tranh luận."
+      }
+     ]
+    },
+    {
+     "part": "READING_4",
+     "cefrLevel": "C1",
+     "title": "Finding the Way at Sea",
+     "summaryVi": "Bài toán kinh độ và chiếc đồng hồ đi biển.",
+     "passage": "For most of history, a sailor who lost sight of land knew only half of where he was. Latitude, the distance north or south of the equator, could be worked out from the height of the sun at noon or of the North Star at night. Longitude, the position east or west, was another matter. Ships sailed for weeks on little more than informed guesswork, and the consequences could be dreadful. In 1707 four British warships struck rocks off the Isles of Scilly because their officers had misjudged their position; well over a thousand men drowned.\n\nIn principle, the solution was simple. The earth turns through 360 degrees in twenty-four hours, or fifteen degrees every hour. If a navigator could compare the local time, given by the sun, with the time at a known place, the difference would reveal how far east or west he had traveled. All that was needed was a clock that kept the time of the home port. Unfortunately, no such clock existed. Pendulums were useless on a rolling deck, and changes of temperature caused metal parts to expand and contract. An error of a few seconds a day could, after six weeks, put a ship dozens of miles from where its captain believed it to be.\n\nIn 1714 the British Parliament offered a prize of up to twenty thousand pounds, an enormous fortune, for a practical method. Most learned men expected the answer to come from astronomy, and looked with some disdain on mechanical devices. The man who proved them wrong was John Harrison, a carpenter from the north of England with little formal education. Over more than thirty years he built a series of sea clocks, each more refined than the last, before concluding that he had been on the wrong track altogether. His masterpiece, completed in 1759, was not a large machine but something resembling an oversized pocket watch. On a voyage to Jamaica it lost only about five seconds in over two months.\n\nOne might suppose that the prize was promptly paid. It was not. The officials in charge, some of whom favored the astronomical method, demanded further trials, copies and explanations. Harrison was nearly eighty, and had appealed to the king himself, before Parliament finally granted him most of the money.\n\nIt would be unfair to portray his rivals as mere villains. The astronomical method, based on the position of the moon, did work, and for decades it was a good deal cheaper than a precision watch. The two were commonly used side by side, each serving as a check on the other. But as watches became affordable, they gradually prevailed. Today satellites do the job, and they do it, fittingly enough, by comparing the times of extremely accurate clocks.",
+     "questions": [
+      {
+       "prompt": "What would be the best title for the passage?",
+       "options": [
+        "How a Clock Solved a Problem of Navigation",
+        "The Greatest Storms in British History",
+        "Why Sailors Studied the North Star",
+        "The Life of a King's Astronomer"
+       ],
+       "answer": 0,
+       "explanation": "Bài kể cách chiếc đồng hồ của Harrison giải bài toán kinh độ."
+      },
+      {
+       "prompt": "What does the writer mean by saying that a sailor \"knew only half of where he was\"?",
+       "options": [
+        "He could find his latitude but not his longitude.",
+        "He could see land on only one side.",
+        "He could use the sun by day but not the stars by night.",
+        "He had a map of only half the world."
+       ],
+       "answer": 0,
+       "explanation": "Biết vĩ độ nhưng không biết kinh độ nên mới chỉ biết một nửa vị trí."
+      },
+      {
+       "prompt": "Why does the writer mention the events of 1707?",
+       "options": [
+        "To explain why Britain needed more warships",
+        "To show how dangerous navigation errors could be",
+        "To show that the rocks were not marked on any map",
+        "To describe the skill of British officers"
+       ],
+       "answer": 1,
+       "explanation": "Bốn tàu chiến đâm vào đá vì tính sai vị trí, hơn một nghìn người chết."
+      },
+      {
+       "prompt": "If a ship's local time is two hours different from the time at its home port, how far east or west has it traveled?",
+       "options": [
+        "2 degrees",
+        "15 degrees",
+        "24 degrees",
+        "30 degrees"
+       ],
+       "answer": 3,
+       "explanation": "Trái đất quay 15 độ mỗi giờ nên hai giờ là 30 độ."
+      },
+      {
+       "prompt": "According to paragraph 2, what made it hard to keep accurate time at sea?",
+       "options": [
+        "The movement of the ship and changes in temperature",
+        "The lack of trained clockmakers on board most ships",
+        "The bright light of the sun",
+        "The weight of the clocks"
+       ],
+       "answer": 0,
+       "explanation": "Con lắc vô dụng trên boong lắc lư, nhiệt độ làm kim loại nở ra co lại."
+      },
+      {
+       "prompt": "The word \"disdain\" in paragraph 3 is closest in meaning to",
+       "options": [
+        "lack of respect",
+        "great fear",
+        "honest surprise",
+        "deep interest"
+       ],
+       "answer": 0,
+       "explanation": "Look with disdain on là coi thường, xem nhẹ."
+      },
+      {
+       "prompt": "What did Harrison decide after many years of work?",
+       "options": [
+        "He should give up the prize.",
+        "He should study astronomy.",
+        "He should build clocks that were larger and heavier.",
+        "He should try a completely different design."
+       ],
+       "answer": 3,
+       "explanation": "Ông kết luận mình đã đi sai hướng và chuyển sang làm chiếc đồng hồ nhỏ như đồng hồ bỏ túi."
+      },
+      {
+       "prompt": "The word \"It\" in paragraph 4, in the sentence \"It was not,\" refers to",
+       "options": [
+        "the king",
+        "the voyage",
+        "the watch",
+        "the prize"
+       ],
+       "answer": 3,
+       "explanation": "It was not (paid): giải thưởng đã không được trả ngay."
+      },
+      {
+       "prompt": "What does the writer say about the method based on the moon?",
+       "options": [
+        "It was a useful and less expensive alternative.",
+        "It was invented by Harrison.",
+        "It replaced precision watches in the nineteenth century.",
+        "It never worked in practice."
+       ],
+       "answer": 0,
+       "explanation": "Phương pháp dùng mặt trăng có hiệu quả và rẻ hơn đồng hồ chính xác trong nhiều thập kỷ."
+      },
+      {
+       "prompt": "Why does the writer use the phrase \"fittingly enough\" in the last sentence?",
+       "options": [
+        "Sailors no longer need to know the time.",
+        "Satellites follow the position of the moon.",
+        "Modern systems also depend on accurate clocks.",
+        "Satellites were invented in Britain."
+       ],
+       "answer": 2,
+       "explanation": "Vệ tinh ngày nay cũng dựa vào so giờ của những chiếc đồng hồ cực chính xác, đúng ý tưởng xưa."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
